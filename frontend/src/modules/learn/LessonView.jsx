@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import ReactPlayer from 'react-player';
+import ReactPlayerModule from 'react-player';
 import ReactMarkdown from 'react-markdown';
 import api from '../../services/api';
 import ExerciseSection from './ExerciseSection';
@@ -9,6 +9,12 @@ import { useGamificationNotify } from '../../contexts/GamificationNotifyContext'
 import { CircleCheckIcon, CirclePlayIcon, FileTextIcon, PartyPopperIcon, TriangleAlertIcon } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import ReportProblem from '../../components/common/ReportProblem';
+
+// react-player 2.x is CommonJS. In the production build (Vite 8) the default
+// import is the module object ({ default: ReactPlayer }), not the component,
+// so every video lesson crashed with React error #130 and showed a blank
+// page. Unwrap it so dev, tests and production all get the component.
+const ReactPlayer = ReactPlayerModule?.default ?? ReactPlayerModule;
 
 const LessonView = () => {
   const { t } = useLanguage();
