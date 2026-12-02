@@ -22,15 +22,12 @@ export const translations = {
     // Nav
     navHome: 'Home',
     navLearn: 'Learn',
-    navExplore: 'Explore',
     navPractice: 'Practice',
     navFlashcards: 'Flashcards',
-    navPlan: 'Plan',
     navProfile: 'Profile',
-    navCommunity: 'Community',
     navAdmin: 'Admin',
-    navSchoolAdmin: 'School Admin',
-    navImpact: 'Impact',
+    navSchoolAdmin: 'School',
+    navContentTools: 'Content tools',
     navProgress: 'Progress',
     navMore: 'More',
 
@@ -120,7 +117,7 @@ export const translations = {
 
     // Country selector
     whereLearningFrom: 'Where are you learning from?',
-    countrySelectorDescription: "We'll show you courses, careers, and universities relevant to your country.",
+    countrySelectorDescription: "We'll show you courses and practice questions for your country's syllabus.",
     moreCountriesComingSoon: 'More African countries coming soon.',
 
     // Learn module
@@ -194,15 +191,12 @@ export const translations = {
     // Nav
     navHome: 'Fie',
     navLearn: 'Sua',
-    navExplore: 'Hwehwɛ mu',
     navPractice: 'Sɔ hwɛ',
     navFlashcards: 'Flashcards',
-    navPlan: 'Nhyehyɛe',
     navProfile: 'Wo ho nsɛm',
-    navCommunity: 'Mpɔtam',
     navAdmin: 'Sohwɛfoɔ',
-    navSchoolAdmin: 'Sukuu Sohwɛfoɔ',
-    navImpact: 'Nkɛntɛnso',
+    navSchoolAdmin: 'Sukuu',
+    navContentTools: 'Content tools',
 
     // Login
     welcomeBack: 'Akwaaba Bio',
@@ -267,7 +261,7 @@ export const translations = {
 
     // Country selector
     whereLearningFrom: 'Ɛhe wo suasua fi?',
-    countrySelectorDescription: 'Yɛbɛkyerɛ wo nsuadesua, adwuma, ne sukuu a ɛfata wo ɔman.',
+    countrySelectorDescription: 'Yɛbɛkyerɛ wo nsuadesua ne nsɛmmisa a ɛfata wo ɔman.',
     moreCountriesComingSoon: 'Aman foforo a ɛwɔ Afrika reba nnansa yi ara.',
 
     // Learn module
@@ -340,15 +334,12 @@ export const translations = {
     // Nav
     navHome: 'Home',
     navLearn: 'Learn',
-    navExplore: 'Explore',
     navPractice: 'Practice',
     navFlashcards: 'Flashcards',
-    navPlan: 'Plan',
     navProfile: 'Profile',
-    navCommunity: 'Community',
     navAdmin: 'Admin',
-    navSchoolAdmin: 'School Admin',
-    navImpact: 'Impact',
+    navSchoolAdmin: 'School',
+    navContentTools: 'Content tools',
     navProgress: 'Progress',
     navMore: 'More',
 
@@ -438,7 +429,7 @@ export const translations = {
 
     // Country selector
     whereLearningFrom: 'Where you dey learn from?',
-    countrySelectorDescription: 'We go show you courses, career, and universities wey fit your country.',
+    countrySelectorDescription: 'We go show you courses and practice questions wey fit your country.',
     moreCountriesComingSoon: 'More African countries dey come soon.',
 
     // Learn module

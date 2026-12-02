@@ -17,10 +17,11 @@ than ever served to a student unverified.
 """
 
 import logging
-from typing import List, Literal, Optional
+from typing import Iterable, List, Literal, Optional
 
 from pydantic import BaseModel
 
+from core.ai import AIRequestFailed, generate_json
 from modules.tutor.mathtool import evaluate_expression
 
 logger = logging.getLogger(__name__)
@@ -83,27 +84,22 @@ def _verify(candidate: GeneratedMathQuestion) -> bool:
 
 
 def generate_math_question(
-    gemini_client, topic: Optional[str], difficulty: Literal["easy", "medium", "hard"], level: Optional[str] = None
+    topic: Optional[str],
+    difficulty: Literal["easy", "medium", "hard"],
+    level: Optional[str] = None,
+    private_terms: Iterable[str] = (),
 ) -> Optional[dict]:
     """Returns a verified question dict, or None if no verified question
     could be produced within the retry budget - the caller should treat
-    None as "generation unavailable right now", not retry indefinitely."""
+    None as "generation unavailable right now", not retry indefinitely.
+    The provider is whichever core/ai.py is configured for."""
     prompt = _build_prompt(topic, difficulty, level)
 
     for attempt in range(MAX_GENERATION_ATTEMPTS):
         try:
-            response = gemini_client.models.generate_content(
-                model="gemini-3.6-flash",
-                contents=[{"role": "user", "parts": [{"text": prompt}]}],
-                config={
-                    "response_mime_type": "application/json",
-                    "response_schema": GeneratedMathQuestion,
-                    "max_output_tokens": 1024,
-                },
-            )
-            candidate = response.parsed
-        except Exception as e:
-            logger.warning(f"AI question generation attempt {attempt + 1} failed to call/parse Gemini: {e}")
+            candidate = generate_json(prompt, GeneratedMathQuestion, private_terms=private_terms)
+        except AIRequestFailed as e:
+            logger.warning(f"AI question generation attempt {attempt + 1} failed to call/parse the AI provider: {e}")
             continue
 
         if candidate is None:

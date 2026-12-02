@@ -32,6 +32,7 @@ from models.school import School
 from models.user import User
 from modules.dashboard.aggregation import overview_for_users, summarize_overviews
 from modules.licence.service import grant_trial, join_block_reason, licence_status
+from modules.tutor.safety import record_ai_consent
 from modules.school.digest import build_school_digest_text, eligible_admins_for_digest
 
 router = APIRouter(tags=["school"])
@@ -342,6 +343,52 @@ _PER_STUDENT_FIELDS = (
 )
 
 
+class AiConsentRequest(BaseModel):
+    consent: bool
+
+
+class BulkAiConsentRequest(BaseModel):
+    consent: bool
+    # Either specific pupils, or every pupil at the school.
+    student_ids: Optional[List[int]] = None
+    all_students: bool = False
+
+
+@router.patch("/students/{student_id}/ai-consent")
+def set_student_ai_consent(
+    student_id: int,
+    request: AiConsentRequest,
+    current_user: User = Depends(require_school_admin),
+    db: Session = Depends(get_db),
+):
+    """Records that this pupil's parent or guardian agrees (or no longer
+    agrees) to them using the AI tutor."""
+    student = _own_student(db, current_user, student_id)
+    record_ai_consent(student, request.consent, current_user)
+    db.commit()
+    return {"success": True, "student_id": student.id, "ai_consent": student.ai_consent}
+
+
+@router.post("/students/ai-consent")
+def set_bulk_ai_consent(
+    request: BulkAiConsentRequest,
+    current_user: User = Depends(require_school_admin),
+    db: Session = Depends(get_db),
+):
+    query = db.query(User).filter(User.school_id == current_user.school_id, User.is_school_admin.is_(False))
+    if not request.all_students:
+        if not request.student_ids:
+            raise HTTPException(status_code=400, detail="Choose the pupils, or all pupils")
+        query = query.filter(User.id.in_(request.student_ids))
+    students = query.all()
+    if not request.all_students and len(students) != len(set(request.student_ids)):
+        raise HTTPException(status_code=404, detail="Some of those pupils aren't at your school")
+    for student in students:
+        record_ai_consent(student, request.consent, current_user)
+    db.commit()
+    return {"success": True, "updated": len(students), "ai_consent": request.consent}
+
+
 def _roster(db: Session, school_id: int) -> tuple:
     students = db.query(User).filter(User.school_id == school_id).all()
     overview_by_user = overview_for_users(db, [s.id for s in students])
@@ -354,6 +401,8 @@ def _roster(db: Session, school_id: int) -> tuple:
             "level": s.level,
             "grade": s.grade,
             "is_school_admin": s.is_school_admin,
+            "ai_consent": bool(s.ai_consent),
+            "ai_consent_recorded_at": s.ai_consent_recorded_at.isoformat() if s.ai_consent_recorded_at else None,
             **overview_by_user[s.id],
         }
         for s in students

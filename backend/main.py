@@ -35,7 +35,7 @@ logger = logging.getLogger(__name__)
 # Create FastAPI app
 app = FastAPI(
     title="Learning Hotspot API",
-    description="AI-Powered Learning and Career Guidance Platform",
+    description="AI-Powered Learning Platform",
     version="3.0.0",
     docs_url="/api/docs",
     redoc_url="/api/redoc"
@@ -78,22 +78,14 @@ def root():
             "auth": "/api/auth",
             "learn": "/api/learn",
             "practice": "/api/practice",
-            "explore": "/api/explore",
-            "plan": "/api/plan",
-            "community": "/api/community",
             "parent": "/api/parent",
             "school": "/api/school",
             "payment": "/api/payment",
-            "live": "/api/live",
             "profile": "/api/profile",
             "dashboard": "/api/dashboard",
-            "activity": "/api/activity",
-            "analytics": "/api/analytics",
             "tutor": "/api/tutor",
-            "paths": "/api/paths",
-            "recommendations": "/api/recommendations",
-            "knowledge_graph": "/api/knowledge_graph",
-            "admin": "/api/admin"
+            "admin": "/api/admin",
+            "content": "/api/content"
         }
     }
 
@@ -150,34 +142,28 @@ print("=" * 60)
 print("🚀 Learning Hotspot - Loading Modules")
 print("=" * 60)
 
-# Define all modules
+# Learning-only modules. Explore, Plan, Community, School Selection
+# (school_choice), Q&A, live sessions, Impact and the never-built stubs
+# (paths, recommendations, knowledge_graph, activity, analytics) were removed
+# in the learning-only rebuild; their database tables are kept for one term
+# and dropped by a later migration. No route under /api/explore, /api/plan,
+# /api/community, /api/school-choice, /api/qa, /api/live, /api/impact (or the
+# stubs' prefixes) is served any more.
 modules = [
     ("auth", "modules.auth.router", "/api/auth"),
     ("learn", "modules.learn.router", "/api/learn"),
     ("practice", "modules.practice.router", "/api/practice"),
-    ("explore", "modules.explore.router", "/api/explore"),
-    ("plan", "modules.plan.router", "/api/plan"),
-    ("community", "modules.community.router", "/api/community"),
     ("profile", "modules.profile.router", "/api/profile"),
     ("parent", "modules.parent.router", "/api/parent"),
     ("school", "modules.school.router", "/api/school"),
     ("payment", "modules.payment.router", "/api/payment"),
-    ("school_choice", "modules.school_choice.router", "/api/school-choice"),
     ("practice_sms", "modules.practice_sms.router", "/api/practice-sms"),
     ("gamification", "modules.gamification.router", "/api/gamification"),
     ("vocabulary", "modules.vocabulary.router", "/api/vocabulary"),
     ("flashcards", "modules.flashcards.router", "/api/flashcards"),
     ("ai_questions", "modules.ai_questions.router", "/api/ai-questions"),
-    ("qa", "modules.qa.router", "/api/qa"),
-    ("live", "modules.live.router", "/api/live"),
     ("dashboard", "modules.dashboard.router", "/api/dashboard"),
-    ("impact", "modules.impact.router", "/api/impact"),
-    ("activity", "modules.activity.router", "/api/activity"),
-    ("analytics", "modules.analytics.router", "/api/analytics"),
     ("tutor", "modules.tutor.router", "/api/tutor"),
-    ("paths", "modules.paths.router", "/api/paths"),
-    ("recommendations", "modules.recommendations.router", "/api/recommendations"),
-    ("knowledge_graph", "modules.knowledge_graph.router", "/api/knowledge_graph"),
     ("admin", "modules.admin.router", "/api/admin"),
     ("content", "modules.content.router", "/api/content"),
 ]
@@ -201,23 +187,6 @@ for module_name, import_path, prefix in modules:
     except Exception as e:
         failed.append(f"{module_name}: {str(e)}")
         print(f"  ❌ Error loading {module_name}: {e}")
-
-# ============================================
-# LEGACY CAREERS ENDPOINT
-# ============================================
-
-@app.get("/api/careers")
-def legacy_careers():
-    return {
-        "success": True,
-        "careers": [
-            {"id": "medical_doctor", "title": "Medical Doctor", "category": "Healthcare"},
-            {"id": "software_engineer", "title": "Software Engineer", "category": "Technology"},
-            {"id": "civil_engineer", "title": "Civil Engineer", "category": "Engineering"},
-            {"id": "teacher", "title": "Teacher", "category": "Education"},
-            {"id": "pharmacist", "title": "Pharmacist", "category": "Healthcare"}
-        ]
-    }
 
 # ============================================
 # STARTUP SUMMARY

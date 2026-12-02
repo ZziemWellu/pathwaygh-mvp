@@ -108,3 +108,79 @@ def register_user(
 def auth_headers(client):
     data = register_user(client)
     return {"Authorization": f"Bearer {data['token']}"}, data["user"]
+
+
+# --- AI provider fakes ------------------------------------------------------
+# core/ai.py builds real SDK clients lazily; tests swap in these fakes so no
+# request ever leaves the machine, whichever provider is configured.
+
+
+class FakeGeminiResponse:
+    def __init__(self, text="A helpful, hint-first reply.", parsed=None, blocked=False):
+        self.text = text
+        self.parsed = parsed
+        self.prompt_feedback = type("Feedback", (), {"block_reason": "SAFETY" if blocked else None})()
+        self.candidates = []
+
+
+class FakeGeminiClient:
+    def __init__(self, response=None):
+        self.calls = []
+        self.response = response or FakeGeminiResponse()
+        client = self
+
+        class _Models:
+            def generate_content(self, **kwargs):
+                client.calls.append(kwargs)
+                return client.response
+
+        self.models = _Models()
+
+
+class FakeAnthropicClient:
+    def __init__(self, text="A helpful, hint-first reply.", stop_reason="end_turn", parsed=None):
+        self.calls = []
+        client = self
+
+        class _Messages:
+            def create(self, **kwargs):
+                client.calls.append(kwargs)
+                block = type("Block", (), {"type": "text", "text": text})()
+                return type("Message", (), {"content": [block], "stop_reason": stop_reason})()
+
+            def parse(self, **kwargs):
+                client.calls.append(kwargs)
+                return type("Parsed", (), {"parsed_output": parsed, "stop_reason": stop_reason})()
+
+        self.messages = _Messages()
+
+
+def use_fake_ai(monkeypatch, provider="gemini", fake=None):
+    import core.ai as ai
+
+    fake = fake or (FakeAnthropicClient() if provider == "anthropic" else FakeGeminiClient())
+    monkeypatch.setenv("AI_PROVIDER", provider)
+    monkeypatch.delenv("AI_MODEL", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY" if provider == "gemini" else "ANTHROPIC_API_KEY", "test-key")
+    monkeypatch.setattr(ai, "_gemini_client" if provider == "gemini" else "_anthropic_client", lambda: fake)
+    return fake
+
+
+@pytest.fixture()
+def fake_ai(monkeypatch):
+    return use_fake_ai(monkeypatch, "gemini")
+
+
+def provider_text(call) -> str:
+    """Everything one fake provider call would have sent, as one string."""
+    import json
+
+    return json.dumps(call, default=str)
+
+
+def allow_tutor(db_session, user_id):
+    from models.user import User
+
+    user = db_session.query(User).filter(User.id == user_id).first()
+    user.ai_consent = True
+    db_session.commit()

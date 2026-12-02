@@ -16,6 +16,7 @@ from core.database import get_db
 from core.security import require_admin
 from models.course import Course, Exercise, Lesson
 from models.user import User
+from modules.tutor.safety import record_ai_consent
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["admin"])
@@ -293,6 +294,8 @@ def _student_summary(student: User) -> dict:
         "country": student.country,
         "level": student.level,
         "grade": student.grade,
+        "ai_consent": bool(student.ai_consent),
+        "ai_tutor_exempt": bool(student.ai_tutor_exempt),
     }
 
 
@@ -316,4 +319,33 @@ def admin_correct_level(
         raise HTTPException(status_code=404, detail="No account has exactly that email or username")
     correct_level(db, student, request.level, admin, request.reason)
     db.commit()
+    return {"success": True, "student": _student_summary(student)}
+
+
+class AdminAiTutorRequest(BaseModel):
+    identifier: str
+    ai_tutor_exempt: Optional[bool] = None
+    ai_consent: Optional[bool] = None
+
+
+@router.post("/students/ai-tutor")
+def admin_set_ai_tutor_access(
+    request: AdminAiTutorRequest,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    """Exempts a test account from the AI tutor consent gate, or records AI
+    consent for a pupil with no school (whose parent agreed directly)."""
+    student = find_user(db, request.identifier)
+    if not student:
+        raise HTTPException(status_code=404, detail="No account has exactly that email or username")
+    if request.ai_tutor_exempt is not None:
+        student.ai_tutor_exempt = request.ai_tutor_exempt
+    if request.ai_consent is not None:
+        record_ai_consent(student, request.ai_consent, admin)
+    db.commit()
+    logger.info(
+        "Admin %s set AI tutor access for %s: exempt=%s consent=%s",
+        admin.id, student.id, request.ai_tutor_exempt, request.ai_consent,
+    )
     return {"success": True, "student": _student_summary(student)}

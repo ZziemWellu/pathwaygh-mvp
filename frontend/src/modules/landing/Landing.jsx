@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowRight, Bot, GraduationCap, Layers, ListChecks, PlayCircle, Users,
+  ArrowRight, Bot, Layers, PlayCircle, Users,
 } from 'lucide-react';
 import GhanaFlag from '../../components/common/GhanaFlag';
 import NigeriaFlag from '../../components/common/NigeriaFlag';
@@ -21,24 +21,18 @@ const COUNTRIES = [
 const STEPS = [
   {
     title: 'Choose your country and level',
-    body: "Courses, practice questions and universities follow your country's syllabus - primary, JHS or SHS.",
+    body: "Courses and practice questions follow your country's syllabus - primary, JHS or SHS.",
   },
   {
     title: 'Learn and practise every day',
     body: "Watch short video lessons, take WASSCE practice quizzes and ask the AI tutor when you're stuck.",
-  },
-  {
-    title: 'Plan what comes next',
-    body: 'Career Match suggests careers that fit your strengths, with the universities, programmes and scholarships to get there.',
   },
 ];
 
 const FEATURES = [
   { icon: PlayCircle, tint: 'primary', title: 'Video courses', body: 'Short lessons for primary, JHS and SHS subjects, with progress tracking.' },
   { icon: Bot, tint: 'accent', title: 'Practice with an AI tutor', body: 'Exam-style quizzes, and a tutor that gives hints before answers and double-checks its maths with a calculator.' },
-  { icon: GraduationCap, tint: 'violet', title: 'Career Match & universities', body: 'Careers matched to your interests, WASSCE subject requirements, university programmes and scholarships.' },
   { icon: Layers, tint: 'info', title: 'Flashcards & Word of the Day', body: "Spaced-repetition flashcards bring back what you're about to forget; a new word every day builds vocabulary." },
-  { icon: ListChecks, tint: 'primary', title: 'Study planner', body: "Build a plan for WASSCE or university entrance and keep track of what's left to cover." },
   { icon: Users, tint: 'rose', title: 'Parents & schools in the loop', body: 'Weekly WhatsApp progress summaries for guardians, and class rosters and completion reports for schools.' },
 ];
 
@@ -66,11 +60,11 @@ const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) =>
         <div className="landing__hero-copy">
           <p className="landing__eyebrow">For primary, JHS &amp; SHS students across West Africa</p>
           <h1 className="landing__title">
-            Find your path.<br />Pass your exams.<br /><span>Plan your future.</span>
+            Find your path.<br /><span>Pass your exams.</span>
           </h1>
           <p className="landing__lede">
-            Video courses, WASSCE practice with an AI tutor that checks its own maths, and career guidance
-            matched to your subjects - in English, Twi and Nigerian Pidgin.
+            Video courses, WASSCE practice with an AI tutor that checks its own maths, and flashcards - in
+            English, Twi and Nigerian Pidgin.
           </p>
           <div className="landing__ctas">
             <button type="button" className="btn btn-primary btn-lg" onClick={onGetStarted}>
@@ -100,7 +94,7 @@ const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) =>
             <div className="landing__phone-row">Mathematics quiz · 5 questions</div>
             <div className="landing__phone-row">Word of the day · articulate</div>
             <div className="landing__phone-tabs">
-              <b>Home</b><span>Learn</span><span>Practice</span><span>Explore</span><span>More</span>
+              <b>Home</b><span>Learn</span><span>Practice</span><span>Flashcards</span><span>Progress</span>
             </div>
           </div>
         </div>

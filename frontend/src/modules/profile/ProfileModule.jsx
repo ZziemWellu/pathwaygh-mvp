@@ -6,7 +6,7 @@ import { seniorExamName } from '../../utils/examNames';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import { useAccessibility } from '../../contexts/AccessibilityContext';
 import { formatDate } from '../../utils/date';
-import { BookOpen, BookOpenIcon, BookOpenTextIcon, Bookmark, BookmarkIcon, BriefcaseIcon, CameraIcon, ClipboardList, ClipboardListIcon, CoinsIcon, FileTextIcon, FlameIcon, HourglassIcon, LandmarkIcon, Pencil, School, SchoolIcon, Settings, SettingsIcon, StarIcon, Target, TargetIcon, User } from 'lucide-react';
+import { BookOpen, BookOpenIcon, BookOpenTextIcon, CameraIcon, ClipboardList, ClipboardListIcon, FileTextIcon, FlameIcon, HourglassIcon, Pencil, School, SchoolIcon, Settings, SettingsIcon, StarIcon, Target, TargetIcon, User } from 'lucide-react';
 import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
 
@@ -45,9 +45,6 @@ const ProfileModule = () => {
     xp: 0,
     badges: []
   });
-  const [savedCareers, setSavedCareers] = useState([]);
-  const [savedUniversities, setSavedUniversities] = useState([]);
-  const [savedScholarships, setSavedScholarships] = useState([]);
   const [schoolInfo, setSchoolInfo] = useState(null);
   const [schoolFormMode, setSchoolFormMode] = useState(null); // null | 'create' | 'join'
   const [schoolFormValue, setSchoolFormValue] = useState('');
@@ -80,15 +77,6 @@ const ProfileModule = () => {
 
       const statsRes = await api.get('/api/dashboard/statistics').catch(() => ({ data: {} }));
       setStats(prev => ({ ...prev, ...statsRes.data }));
-
-      const [careersRes, uniRes, schRes] = await Promise.all([
-        api.get('/api/profile/saved/careers').catch(() => ({ data: { careers: [] } })),
-        api.get('/api/profile/saved/universities').catch(() => ({ data: { universities: [] } })),
-        api.get('/api/profile/saved/scholarships').catch(() => ({ data: { scholarships: [] } })),
-      ]);
-      setSavedCareers(careersRes.data?.careers || []);
-      setSavedUniversities(uniRes.data?.universities || []);
-      setSavedScholarships(schRes.data?.scholarships || []);
 
       const schoolRes = await api.get('/api/school/me').catch(() => ({ data: { school: null, is_school_admin: false } }));
       setSchoolInfo(schoolRes.data);
@@ -226,7 +214,6 @@ const ProfileModule = () => {
     { id: 'overview', icon: ClipboardList, label: 'Overview' },
     { id: 'academic', icon: BookOpen, label: 'Academic' },
     { id: 'goals', icon: Target, label: 'Goals' },
-    { id: 'saved', icon: Bookmark, label: 'Saved' },
     { id: 'school', icon: School, label: 'School' },
     { id: 'settings', icon: Settings, label: 'Settings' },
   ];
@@ -478,7 +465,7 @@ const ProfileModule = () => {
                   <input name="location" value={formData.location || ''} onChange={handleChange} placeholder="Accra, Kumasi, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Career Interests (comma separated)</label>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Interests (comma separated)</label>
                   <input name="interests" value={formData.interests?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'interests')} placeholder="Engineering, Medicine, Technology, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
                 </div>
                 <div>
@@ -602,7 +589,7 @@ const ProfileModule = () => {
             <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><TargetIcon className="icon-inline" size="1em" aria-hidden="true" /> Goals & Interests</h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Career Interests:</strong></p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Interests:</strong></p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
                   {profile?.interests?.length > 0 ? (
                     profile.interests.map((interest, i) => (
@@ -624,38 +611,6 @@ const ProfileModule = () => {
                     <span style={{ color: 'var(--gray-500)' }}>No goals added yet</span>
                   )}
                 </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'saved' && (
-          <div>
-            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><BookmarkIcon className="icon-inline" size="1em" aria-hidden="true" /> Saved Items</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
-              <div style={{ background: 'var(--surface-muted)', borderRadius: '8px', padding: '16px' }}>
-                <h4 style={{ margin: '0 0 8px 0', color: 'var(--primary)' }}><BriefcaseIcon className="icon-inline" size="1em" aria-hidden="true" /> Careers ({savedCareers.length})</h4>
-                {savedCareers.length > 0 ? (
-                  savedCareers.map((career, i) => <div key={i} style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', padding: '4px 0' }}>• {career}</div>)
-                ) : (
-                  <span style={{ color: 'var(--gray-500)', fontSize: '0.9375rem' }}>No saved careers</span>
-                )}
-              </div>
-              <div style={{ background: 'var(--surface-muted)', borderRadius: '8px', padding: '16px' }}>
-                <h4 style={{ margin: '0 0 8px 0', color: 'var(--primary)' }}><LandmarkIcon className="icon-inline" size="1em" aria-hidden="true" /> Universities ({savedUniversities.length})</h4>
-                {savedUniversities.length > 0 ? (
-                  savedUniversities.map((uni, i) => <div key={i} style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', padding: '4px 0' }}>• {uni}</div>)
-                ) : (
-                  <span style={{ color: 'var(--gray-500)', fontSize: '0.9375rem' }}>No saved universities</span>
-                )}
-              </div>
-              <div style={{ background: 'var(--surface-muted)', borderRadius: '8px', padding: '16px' }}>
-                <h4 style={{ margin: '0 0 8px 0', color: 'var(--primary)' }}><CoinsIcon className="icon-inline" size="1em" aria-hidden="true" /> Scholarships ({savedScholarships.length})</h4>
-                {savedScholarships.length > 0 ? (
-                  savedScholarships.map((sch, i) => <div key={i} style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', padding: '4px 0' }}>• {sch}</div>)
-                ) : (
-                  <span style={{ color: 'var(--gray-500)', fontSize: '0.9375rem' }}>No saved scholarships</span>
-                )}
               </div>
             </div>
           </div>

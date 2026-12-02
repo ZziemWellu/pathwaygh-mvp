@@ -1,4 +1,7 @@
+import modules.ai_questions.generator as generator
 import modules.ai_questions.router as ai_questions_router
+from core import ai
+from core.ai import AIRequestFailed
 from modules.ai_questions.generator import GeneratedMathQuestion, _verify, generate_math_question
 from tests.conftest import register_user
 
@@ -48,58 +51,53 @@ def test_verify_rejects_an_unsafe_or_unparseable_verification_expression():
 # --- generate_math_question (retry loop) --------------------------------
 
 
-class _FakeResponse:
-    def __init__(self, parsed=None):
-        self.parsed = parsed
+class _FakeGenerator:
+    """Stands in for core.ai.generate_json: returns (or raises) the queued
+    items in order, whichever provider is configured."""
 
-
-class _FakeModels:
     def __init__(self, responses):
         self._responses = list(responses)
         self.calls = 0
 
-    def generate_content(self, **kwargs):
+    def __call__(self, prompt, schema, **kwargs):
         self.calls += 1
         item = self._responses.pop(0)
         if isinstance(item, Exception):
             raise item
-        return _FakeResponse(parsed=item)
+        return item
 
 
-class _FakeGeminiClient:
-    def __init__(self, responses):
-        self.models = _FakeModels(responses)
+def _use(monkeypatch, responses):
+    fake = _FakeGenerator(responses)
+    monkeypatch.setattr(generator, "generate_json", fake)
+    return fake
 
 
-def test_generate_returns_the_first_verified_candidate():
-    client = _FakeGeminiClient([_question()])
-    result = generate_math_question(client, topic=None, difficulty="medium")
+def test_generate_returns_the_first_verified_candidate(monkeypatch):
+    fake = _use(monkeypatch, [_question()])
+    result = generate_math_question(topic=None, difficulty="medium")
     assert result is not None
     assert result["correct"] == "13"
     assert "verification_expression" not in result  # internal-only, never shown to the student
-    assert client.models.calls == 1
+    assert fake.calls == 1
 
 
-def test_generate_retries_after_a_bad_candidate_then_succeeds():
-    bad = _question(verification_expression="6+6")
-    good = _question()
-    client = _FakeGeminiClient([bad, good])
-    result = generate_math_question(client, topic="algebra", difficulty="easy")
+def test_generate_retries_after_a_bad_candidate_then_succeeds(monkeypatch):
+    fake = _use(monkeypatch, [_question(verification_expression="6+6"), _question()])
+    result = generate_math_question(topic="algebra", difficulty="easy")
     assert result is not None
-    assert client.models.calls == 2
+    assert fake.calls == 2
 
 
-def test_generate_gives_up_after_the_retry_budget_is_exhausted():
+def test_generate_gives_up_after_the_retry_budget_is_exhausted(monkeypatch):
     bad = _question(verification_expression="6+6")
-    client = _FakeGeminiClient([bad, bad, bad])
-    result = generate_math_question(client, topic=None, difficulty="hard")
-    assert result is None
+    _use(monkeypatch, [bad, bad, bad])
+    assert generate_math_question(topic=None, difficulty="hard") is None
 
 
-def test_generate_tolerates_a_gemini_call_exception_and_retries():
-    client = _FakeGeminiClient([RuntimeError("boom"), _question()])
-    result = generate_math_question(client, topic=None, difficulty="medium")
-    assert result is not None
+def test_generate_tolerates_a_provider_failure_and_retries(monkeypatch):
+    _use(monkeypatch, [AIRequestFailed("boom"), _question()])
+    assert generate_math_question(topic=None, difficulty="medium") is not None
 
 
 # --- router.py ------------------------------------------------------------
@@ -110,9 +108,9 @@ def test_generate_requires_auth(client):
     assert response.status_code == 401
 
 
-def test_generate_503_when_gemini_is_not_configured(client, monkeypatch):
+def test_generate_503_when_no_ai_provider_is_configured(client, monkeypatch):
     headers, _ = _register(client, "ai_q_no_key@test.com")
-    monkeypatch.setattr(ai_questions_router, "get_gemini_client", lambda: None)
+    monkeypatch.setattr(ai, "is_configured", lambda: False)
 
     response = client.post("/api/ai-questions/generate", json={}, headers=headers)
     assert response.status_code == 503
@@ -120,7 +118,7 @@ def test_generate_503_when_gemini_is_not_configured(client, monkeypatch):
 
 def test_generate_502_when_no_verified_question_could_be_produced(client, monkeypatch):
     headers, _ = _register(client, "ai_q_fail@test.com")
-    monkeypatch.setattr(ai_questions_router, "get_gemini_client", lambda: object())
+    monkeypatch.setattr(ai, "is_configured", lambda: True)
 
     def _always_fails(*args, **kwargs):
         return None
@@ -133,8 +131,8 @@ def test_generate_502_when_no_verified_question_could_be_produced(client, monkey
 
 def test_generate_returns_a_verified_question_end_to_end(client, monkeypatch):
     headers, _ = _register(client, "ai_q_success@test.com")
-    fake_client = _FakeGeminiClient([_question()])
-    monkeypatch.setattr(ai_questions_router, "get_gemini_client", lambda: fake_client)
+    monkeypatch.setattr(ai, "is_configured", lambda: True)
+    _use(monkeypatch, [_question()])
 
     response = client.post(
         "/api/ai-questions/generate", json={"topic": "algebra", "difficulty": "easy"}, headers=headers
@@ -144,3 +142,10 @@ def test_generate_returns_a_verified_question_end_to_end(client, monkeypatch):
     assert body["tracked"] is False
     assert body["question"]["correct"] == "13"
     assert len(body["question"]["options"]) == 4
+
+
+def test_generate_retries_after_a_cut_off_reply(monkeypatch):
+    from core.ai import AITruncated
+
+    _use(monkeypatch, [AITruncated("cut off"), _question()])
+    assert generate_math_question(topic=None, difficulty="medium") is not None

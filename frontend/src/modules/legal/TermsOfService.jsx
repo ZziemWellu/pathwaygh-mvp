@@ -14,8 +14,7 @@ const TermsOfService = ({ onBack }) => (
 
     <Section title="What we provide">
       <P>
-        Online lessons, practice questions, an AI tutor, career and university guidance, and study planning for primary,
-        JHS and SHS students. Students use {BUSINESS.tradingName} free of charge. Schools can buy a licence for extra
+        Online lessons, practice questions, flashcards and an AI tutor for primary, JHS and SHS students. Students use {BUSINESS.tradingName} free of charge. Schools can buy a licence for extra
         features, such as reports on their students&apos; progress.
       </P>
       <P>
@@ -35,7 +34,7 @@ const TermsOfService = ({ onBack }) => (
 
     <Section title="Using the platform properly">
       <P>
-        Don&apos;t share anyone else&apos;s personal details, post anything harmful or offensive in the community, try to
+        Don&apos;t share anyone else&apos;s personal details, post anything harmful or offensive, try to
         get into other people&apos;s accounts, or copy our content for sale. We may remove content or close an account
         that breaks these rules.
       </P>

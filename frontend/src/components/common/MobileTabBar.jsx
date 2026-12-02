@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { ClipboardCheck, LogOut, Menu, X } from 'lucide-react';
+import { LogOut, Menu, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useModalA11y } from '../../hooks/useModalA11y';
 import LanguageSwitcher from '../LanguageSwitcher';
 import { getNavItems, useActiveNavId } from './navItems';
 
-// Phone navigation: a bottom tab bar with the four core destinations plus
-// "More", which opens a sheet holding the remaining pages and the account
+// Phone navigation: a bottom tab bar with the five learning destinations plus
+// "More", which opens a sheet holding staff tools and the account
 // controls (name, language, log out) that the compact phone header drops.
 // Hidden above 768px by CSS, where the top EcosystemNavigation is used.
 const MobileTabBar = ({ user, onLogout }) => {
@@ -105,19 +105,6 @@ const MobileTabBar = ({ user, onLogout }) => {
                   </li>
                 );
               })}
-              {(user?.is_admin || user?.is_contributor) && (
-                <li>
-                  <button
-                    type="button"
-                    className={`mobile-sheet__item${pathname === '/content' ? ' is-active' : ''}`}
-                    aria-current={pathname === '/content' ? 'page' : undefined}
-                    onClick={() => go('/content')}
-                  >
-                    <ClipboardCheck size={20} aria-hidden="true" />
-                    Content tools
-                  </button>
-                </li>
-              )}
             </ul>
             <div className="mobile-sheet__footer">
               <LanguageSwitcher style={{ fontSize: '0.9375rem', padding: '8px 10px' }} />

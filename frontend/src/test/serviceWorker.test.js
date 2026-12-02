@@ -64,11 +64,13 @@ describe('service worker', () => {
     expect(await response.text()).not.toContain('Another Child');
   });
 
-  it('keeps public career and university information for offline reading', async () => {
-    const url = `${API}/api/explore/careers`;
-    const { send, puts } = loadWorker({ network: async () => okResponse() });
-    await send(url);
-    await new Promise((r) => setTimeout(r));
-    expect(puts).toEqual([url]);
+  it('keeps no API response for offline reading, now that Explore is gone', async () => {
+    for (const path of ['/api/explore/careers', '/api/learn/courses']) {
+      const url = `${API}${path}`;
+      const { send, puts } = loadWorker({ network: async () => okResponse() });
+      await send(url);
+      await new Promise((r) => setTimeout(r));
+      expect(puts).toEqual([]);
+    }
   });
 });

@@ -2,12 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { RadialBar, RadialBarChart, PolarAngleAxis } from 'recharts';
 import {
-  ArrowRight, BookOpen, Bot, Calculator, CheckCircle2, ChevronRight, Flame, HelpCircle,
-  ListChecks, PencilLine, PlayCircle, Sparkles, Target,
+  ArrowRight, BookOpen, Calculator, CheckCircle2, ChevronRight, Flame, HelpCircle,
+  ListChecks, PencilLine, PlayCircle, Sparkles,
 } from 'lucide-react';
 import api from '../../services/api';
 import { getUser, setUser as setCachedUser } from '../../constants/auth';
-import { OPEN_TUTOR_EVENT } from '../../components/ai/AIChat';
 import GamificationSummary from './GamificationSummary';
 import WordOfTheDayCard from './WordOfTheDayCard';
 import './DashboardModule.css';
@@ -72,8 +71,6 @@ const DashboardModule = () => {
     if (hour < 17) return 'Good afternoon';
     return 'Good evening';
   };
-
-  const openTutor = () => window.dispatchEvent(new Event(OPEN_TUTOR_EVENT));
 
   if (loading) {
     return (
@@ -171,13 +168,6 @@ const DashboardModule = () => {
               <ChevronRight size={18} aria-hidden="true" />
             </button>
           </li>
-          <li>
-            <button type="button" className="dash-today-row" onClick={openTutor}>
-              <span className="dash-today-icon" style={{ background: 'var(--info-bg)', color: 'var(--info)' }}><Bot size={22} aria-hidden="true" /></span>
-              <span className="dash-today-text"><strong>Ask the AI tutor</strong><span>Stuck on homework? Get a hint</span></span>
-              <ChevronRight size={18} aria-hidden="true" />
-            </button>
-          </li>
         </ul>
       </section>
 
@@ -254,12 +244,6 @@ const DashboardModule = () => {
           )}
         </div>
       )}
-
-      <button type="button" className="dash-career" onClick={() => navigate('/explore/career-match')}>
-        <span className="dash-career-icon"><Target size={24} aria-hidden="true" /></span>
-        <span className="dash-today-text"><strong>Find careers that fit you</strong><span>Take Career Match · 5 questions</span></span>
-        <ArrowRight size={18} aria-hidden="true" />
-      </button>
 
       {hasCourses && recent_activity.length > 0 && (
         <section style={{ marginTop: '28px' }} aria-labelledby="dash-activity">

@@ -9,11 +9,11 @@ from typing import Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 
+from core import ai
 from core.rate_limit import limiter, user_or_ip
 from core.security import get_current_user
 from models.user import User
 from modules.ai_questions.generator import generate_math_question
-from modules.tutor.router import get_gemini_client
 
 router = APIRouter(tags=["ai_questions"])
 
@@ -35,11 +35,12 @@ def generate_question(
     body: GenerateQuestionRequest,
     current_user: User = Depends(get_current_user),
 ):
-    client = get_gemini_client()
-    if client is None:
-        raise HTTPException(status_code=503, detail="AI question generation is not configured (missing GEMINI_API_KEY)")
+    if not ai.is_configured():
+        raise HTTPException(status_code=503, detail=f"AI question generation is not available: {ai.not_configured_detail()}")
 
-    question = generate_math_question(client, body.topic, body.difficulty, level=current_user.level)
+    question = generate_math_question(
+        body.topic, body.difficulty, level=current_user.level, private_terms=ai.private_terms_for(current_user)
+    )
     if question is None:
         raise HTTPException(
             status_code=502,

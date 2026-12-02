@@ -11,6 +11,7 @@ import { SubjectIcon } from '../../components/ui/icons';
 import { formatDate } from '../../utils/date';
 import PageHeader from '../../components/ui/PageHeader';
 import ReportProblem from '../../components/common/ReportProblem';
+import AskTutorButton from '../../components/ai/AskTutorButton';
 import Button from '../../components/ui/Button';
 
 const PracticeModule = () => {
@@ -316,6 +317,12 @@ const PracticeModule = () => {
                 <Button onClick={() => setCurrentQuestion(prev => Math.min(totalQuestions - 1, prev + 1))}>Next →</Button>
               )}
             </div>
+            {currentQ.id && (
+              <div style={{ marginTop: '12px' }}>
+                {/* key: a new question starts a new tutor conversation. */}
+                <AskTutorButton key={currentQ.id} context={{ subjectId: currentQ.subject_id, questionId: currentQ.id }} />
+              </div>
+            )}
             {currentQ.id && <ReportProblem key={currentQ.id} itemType="question" itemId={currentQ.id} />}
           </div>
         )}

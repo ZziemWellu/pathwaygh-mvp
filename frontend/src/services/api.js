@@ -104,26 +104,11 @@ export const ENDPOINTS = {
     COURSE: (id) => `/api/learn/courses/${id}`,
     PROGRESS: '/api/learn/progress',
   },
-  EXPLORE: {
-    CAREERS: '/api/explore/careers',
-    CAREER: (id) => `/api/explore/career/${id}`,
-    UNIVERSITIES: '/api/explore/universities',
-    SCHOLARSHIPS: '/api/explore/scholarships',
-  },
   PRACTICE: {
     SUBJECTS: '/api/practice/subjects',
     SUBJECT: (id) => `/api/practice/subject/${id}`,
     QUIZ_START: '/api/practice/quiz/start',
     QUIZ_SUBMIT: '/api/practice/quiz/submit',
-  },
-  PLAN: {
-    STUDY_PLANS: '/api/plan/study-plans',
-    PLAN: (id) => `/api/plan/study-plans/${id}`,
-    CREATE: '/api/plan/study-plans/create',
-    UPDATE: (id) => `/api/plan/study-plans/${id}`,
-    DELETE: (id) => `/api/plan/study-plans/${id}`,
-    PROGRESS: (id) => `/api/plan/study-plans/${id}/progress`,
-    ROADMAPS: '/api/plan/roadmaps',
   },
   DASHBOARD: {
     DATA: (id) => `/api/dashboard/${id}`,
@@ -144,8 +129,6 @@ export default api;
 export const profileApi = {
   getProfile: (id) => api.get(`/api/profile/${id}`),
   updateProfile: (id, data) => api.put(`/api/profile/${id}`, data),
-  getSavedCareers: (id) => api.get(`/api/profile/${id}/saved-careers`).catch(() => ({ data: [] })),
-  getSavedUniversities: (id) => api.get(`/api/profile/${id}/saved-universities`).catch(() => ({ data: [] })),
 };
 
 // Add avatar upload helper

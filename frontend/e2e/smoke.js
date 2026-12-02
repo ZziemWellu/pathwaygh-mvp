@@ -101,22 +101,37 @@ try {
   await nameLink.waitFor();
   const nav = page.locator('nav').first();
   const labels = (await nav.getByRole('button').allInnerTexts()).concat(await nav.getByRole('link').allInnerTexts()).map((t) => t.trim()).filter(Boolean);
-  check('menu keeps the agreed order', labels.join() === 'Home,Plan,Learn,Practice,Flashcards,Progress,Explore,Community', labels.join());
+  check('menu is the learning-only menu', labels.join() === 'Home,Learn,Practice,Flashcards,Progress', labels.join());
+  check('Home has no floating AI tutor button', (await page.locator('.ai-chat-fab').count()) === 0);
+  check('Home offers no AI tutor', (await page.getByRole('button', { name: /ai tutor|ask for a hint/i }).count()) === 0);
   await nameLink.click();
   await page.waitForURL('**/profile');
   check('the name in the header opens Profile', true);
 
-  // --- School Selection
-  await page.goto(`${BASE}/explore`);
-  await page.getByRole('button', { name: /plan my choices/i }).click();
-  await page.waitForURL('**/explore/school-selection');
-  await page.getByRole('heading', { name: 'The 2026 rules' }).waitFor();
-  check('School Selection opens from Explore', true);
+  // --- Removed features: old addresses land on Home
+  for (const removed of ['/explore', '/explore/school-selection', '/school-choice', '/plan', '/community', '/impact']) {
+    await page.goto(`${BASE}${removed}`);
+    await page.waitForURL(`${BASE}/`);
+    check(`${removed} goes to Home`, new URL(page.url()).pathname === '/');
+  }
+
+  // --- The AI tutor opens from a lesson, and waits for consent
+  await page.goto(`${BASE}/learn`);
+  await page.getByText('JHS Core Mathematics').first().click();
+  await page.getByRole('button', { name: /enroll in course/i }).click();
+  await page.getByText('One', { exact: true }).first().click();
+  await page.waitForURL('**/lessons/**');
+  await page.getByRole('button', { name: /stuck\? ask for a hint/i }).click();
+  const tutor = page.getByRole('dialog', { name: 'AI tutor' });
+  await tutor.getByRole('note').waitFor();
+  check('the tutor panel always says it is an AI helper', /AI helper/.test(await tutor.getByRole('note').innerText()));
+  await tutor.getByRole('status').waitFor();
+  check('the tutor waits for consent with a plain message', /parent or guardian agrees/.test(await tutor.getByRole('status').innerText()));
+  await tutor.getByRole('button', { name: 'Close AI tutor' }).click();
 
   // --- Privacy on a shared device: signed-in data must not be stored
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
-  await page.getByRole('heading', { name: 'The 2026 rules' }).waitFor();
   await page.goto(`${BASE}/profile`);
   await page.getByRole('link', { name: /Ama Mensah/ }).first().waitFor();
   await page.waitForTimeout(1500);
@@ -126,7 +141,7 @@ try {
       const cache = await caches.open(name);
       urls.push(...(await cache.keys()).map((r) => r.url));
     }
-    return urls.filter((url) => new URL(url).pathname.startsWith('/api/') && !new URL(url).pathname.startsWith('/api/explore/'));
+    return urls.filter((url) => new URL(url).pathname.startsWith('/api/'));
   });
   check('no signed-in API response is stored on the device', stored.length === 0, stored.slice(0, 3).join(', '));
 
@@ -162,7 +177,7 @@ try {
   await mobile.getByText(/WASSCE practice questions/).waitFor();
   check('SHS practice in Ghana says WASSCE practice questions', true);
   const tabs = (await mobile.locator('.mobile-tabbar button').allInnerTexts()).map((text) => text.trim());
-  check('phone bar is Home, Plan, Learn, Practice, More', tabs.join() === 'Home,Plan,Learn,Practice,More', tabs.join());
+  check('phone bar is Home, Learn, Practice, Flashcards, Progress, More', tabs.join() === 'Home,Learn,Practice,Flashcards,Progress,More', tabs.join());
 
   const nigeria = await phone.newPage();
   await signIn(nigeria, await register(phone.request, { email: `n${RUN}@test.com`, full_name: 'Tunde Ade', country: 'NG', level: 'shs', grade: 'SHS 1' }));
@@ -172,7 +187,7 @@ try {
   await nigeria.close();
 
   for (const scale of ['normal', 'larger']) {
-    for (const route of ['/', '/learn', '/practice', '/plan', '/explore', '/flashcards', '/progress', '/community', '/profile']) {
+    for (const route of ['/', '/learn', '/practice', '/flashcards', '/progress', '/profile']) {
       await mobile.goto(`${BASE}${route}`);
       await mobile.evaluate((s) => document.documentElement.setAttribute('data-text-scale', s), scale);
       await mobile.waitForTimeout(600);

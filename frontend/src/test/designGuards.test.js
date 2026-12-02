@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { canUseSchoolSelection, getNavItems } from '../components/common/navItems';
+import { getNavItems } from '../components/common/navItems';
 
 const t = (key) => key;
 const ids = (user) => getNavItems(user, t).map((item) => item.id);
@@ -46,26 +46,36 @@ describe('certificates', () => {
 });
 
 describe('menu', () => {
-  it('keeps the agreed order, with Profile reached from the name instead', () => {
-    expect(ids({ level: 'shs', country: 'GH' })).toEqual([
-      'home', 'plan', 'learn', 'practice', 'flashcards', 'progress', 'explore', 'community',
-    ]);
+  it('is Home, Learn, Practice, Flashcards, Progress for pupils, with Profile reached from the name', () => {
+    expect(ids({ level: 'shs', country: 'GH' })).toEqual(['home', 'learn', 'practice', 'flashcards', 'progress']);
+    expect(ids({ level: 'primary', country: 'GH' })).toEqual(['home', 'learn', 'practice', 'flashcards', 'progress']);
   });
 
-  it('puts Home, Plan, Learn and Practice on the phone bar, with the rest under More', () => {
-    const items = getNavItems({ level: 'shs', country: 'GH' }, t);
-    expect(items.filter((item) => item.primary).map((item) => item.id)).toEqual(['home', 'plan', 'learn', 'practice']);
-    expect(items.filter((item) => !item.primary).map((item) => item.id)).toEqual(['flashcards', 'progress', 'explore', 'community']);
+  it('puts all five learning pages on the phone bar, with staff tools under More', () => {
+    const items = getNavItems({ is_admin: true, is_school_admin: true }, t);
+    expect(items.filter((item) => item.primary).map((item) => item.id)).toEqual(['home', 'learn', 'practice', 'flashcards', 'progress']);
+    expect(items.filter((item) => !item.primary).map((item) => item.id)).toEqual(['admin', 'content', 'school-admin']);
   });
 
-  it('hides Community from primary pupils', () => {
-    expect(ids({ level: 'primary', country: 'GH' })).not.toContain('community');
+  it('gives contributors Content tools only', () => {
+    expect(ids({ is_contributor: true })).toEqual(['home', 'learn', 'practice', 'flashcards', 'progress', 'content']);
+  });
+});
+
+describe('learning-only', () => {
+  const removed = [/\/explore/, /\/school-choice/, /\/community\b/, /['"`]\/plan['"`/]/, /\/impact\b/, /\/api\/qa\b/, /career[- ]match/i];
+  const files = sourceFiles(resolve(process.cwd(), 'src')).filter((file) => !file.endsWith('removedPaths.js'));
+
+  it('has no link, route or API call to a removed feature', () => {
+    const hits = files.flatMap((file) => {
+      const text = readFileSync(file, 'utf8');
+      return removed.filter((pattern) => pattern.test(text)).map((pattern) => `${file}: ${pattern}`);
+    });
+    expect(hits).toEqual([]);
   });
 
-  it('only offers School Selection to JHS students in Ghana, and staff', () => {
-    expect(canUseSchoolSelection({ level: 'jhs', country: 'GH' })).toBe(true);
-    expect(canUseSchoolSelection({ level: 'shs', country: 'GH' })).toBeFalsy();
-    expect(canUseSchoolSelection({ level: 'jhs', country: 'NG' })).toBeFalsy();
-    expect(canUseSchoolSelection({ is_school_admin: true, country: 'NG' })).toBe(true);
+  it('has no floating AI tutor button', () => {
+    const hits = files.filter((file) => /ai-chat-fab|OPEN_TUTOR_EVENT/.test(readFileSync(file, 'utf8')));
+    expect(hits).toEqual([]);
   });
 });

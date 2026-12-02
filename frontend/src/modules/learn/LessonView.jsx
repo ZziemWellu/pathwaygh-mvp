@@ -9,6 +9,7 @@ import { useGamificationNotify } from '../../contexts/GamificationNotifyContext'
 import { CircleCheckIcon, CirclePlayIcon, FileTextIcon, PartyPopperIcon, TriangleAlertIcon } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import ReportProblem from '../../components/common/ReportProblem';
+import AskTutorButton from '../../components/ai/AskTutorButton';
 
 // react-player 2.x is CommonJS. In the production build (Vite 8) the default
 // import is the module object ({ default: ReactPlayer }), not the component,
@@ -120,7 +121,7 @@ const LessonView = () => {
         <p style={{ color: 'var(--text-subtle)', fontSize: '0.875rem', margin: '8px 0' }}>Adapted from: {lesson.attribution}</p>
       )}
 
-      <div style={{ marginTop: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
         {lesson.watched ? (
           <span style={{ color: 'var(--primary)', fontWeight: 'bold' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {lesson.lesson_type === 'text' ? t('learnCompleted') : t('learnWatched')}</span>
         ) : (
@@ -128,6 +129,7 @@ const LessonView = () => {
             {marking ? t('learnMarking') : lesson.lesson_type === 'text' ? t('learnMarkAsRead') : t('learnMarkAsWatched')}
           </Button>
         )}
+        <AskTutorButton context={{ lessonId: lesson.id }} />
       </div>
 
       {justCompleted && (

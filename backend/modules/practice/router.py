@@ -249,7 +249,7 @@ def start_quiz(
         "subject_ids": {i: q.get("subject_id") for i, q in enumerate(selected)},
         "sub_skills": {i: q.get("sub_skill") for i, q in enumerate(selected)},
         "questions": [
-            {"id": q["id"], "question": q["question"], "options": q.get("options", []), "difficulty": q.get("difficulty", "medium"), "review_status": q.get("review_status")}
+            {"id": q["id"], "subject_id": q.get("subject_id"), "question": q["question"], "options": q.get("options", []), "difficulty": q.get("difficulty", "medium"), "review_status": q.get("review_status")}
             for q in selected
         ],
     }
