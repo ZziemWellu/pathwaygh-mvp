@@ -1,0 +1,385 @@
+{
+  "course": "jhs-mathematics",
+  "lesson_slug": "jhs_math_stats_intro",
+  "lesson_title": "Introduction to Statistics",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the lesson video. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "In statistics, what is the frequency of a value?",
+      "options": [
+        "The total of all the values",
+        "The value in the middle of the data",
+        "The number of times the value occurs",
+        "The largest value in the data"
+      ],
+      "correct_index": 2,
+      "explanation": "Frequency is the number of times an event (a value) occurs. If 3 pupils scored 7, the frequency of 7 is 3.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-001"
+    },
+    {
+      "type": "mcq",
+      "question": "What is a tally?",
+      "options": [
+        "A mark used to count how many times something occurs",
+        "The difference between the highest and lowest values",
+        "The total of a frequency table",
+        "A bar on a bar chart"
+      ],
+      "correct_index": 0,
+      "explanation": "A tally is a mark (a stroke) made each time an event occurs. Counting the strokes gives the frequency.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-002"
+    },
+    {
+      "type": "mcq",
+      "question": "When tallying, how is a group of five usually drawn?",
+      "options": [
+        "Two strokes crossed to make an X",
+        "Five strokes side by side with a gap",
+        "The number 5 written in a circle",
+        "Four strokes with a fifth stroke drawn across them"
+      ],
+      "correct_index": 3,
+      "explanation": "Tallies are bundled in fives: four upright strokes and a fifth stroke across them. This makes counting quick: count the bundles in fives, then add the single strokes.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-003"
+    },
+    {
+      "type": "mcq",
+      "question": "Statistics is the branch of mathematics that deals with...",
+      "options": [
+        "how to solve equations with letters",
+        "how money earns interest in a bank",
+        "how data is collected, grouped, represented and interpreted",
+        "how shapes are drawn and measured"
+      ],
+      "correct_index": 2,
+      "explanation": "Statistics deals with collecting data, grouping it in a suitable way (for example in a frequency table), showing it on graphs and interpreting it.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-004"
+    },
+    {
+      "type": "mcq",
+      "question": "A frequency distribution where the marks are put into classes such as 0 – 9, 10 – 19 and 20 – 29 is called...",
+      "options": [
+        "an ungrouped frequency distribution",
+        "a grouped frequency distribution",
+        "a tally chart",
+        "a pie chart"
+      ],
+      "correct_index": 1,
+      "explanation": "When the marks are grouped into classes (0 – 9, 10 – 19, ...), it is a grouped frequency distribution.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-005"
+    },
+    {
+      "type": "numeric",
+      "question": "A tally for votes for Ama as class prefect has 4 complete groups of five and 2 single strokes. What is the frequency?",
+      "answer": 22,
+      "tolerance": 0.0,
+      "explanation": "Each complete group stands for 5. 4 × 5 = 20. Add the single strokes: 20 + 2 = 22.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-006"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks scored by 18 pupils in a short test: 3, 5, 4, 5, 2, 4, 1, 4, 5, 4, 1, 4, 1, 5, 4, 2, 3, 3. What is the frequency of the mark 5?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "Count how many times 5 appears in the list. A tally helps: it appears 4 times, so the frequency of 5 is 4.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-007"
+    },
+    {
+      "type": "numeric",
+      "question": "A frequency table shows the marks of a class (mark 1: 10; mark 2: 12; mark 3: 10; mark 4: 15; mark 5: 4). How many pupils are in the class?",
+      "answer": 51,
+      "tolerance": 0.0,
+      "explanation": "The number of pupils is the total frequency: 10 + 12 + 10 + 15 + 4 = 51.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-008"
+    },
+    {
+      "type": "mcq",
+      "question": "Marks are grouped into the classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39. In which class is a mark of 7?",
+      "options": [
+        "10 – 19",
+        "20 – 29",
+        "0 – 9",
+        "30 – 39"
+      ],
+      "correct_index": 2,
+      "explanation": "7 lies between 0 and 9 (inclusive), so it goes in the class 0 – 9.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-009"
+    },
+    {
+      "type": "numeric",
+      "question": "A grouped frequency table of test marks shows: 0 – 9: 14; 10 – 19: 7; 20 – 29: 15; 30 – 39: 4. How many pupils scored 30 or more?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "Pupils with 30 or more are in the classes from 30 – 39 upwards: 4 = 4.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-010"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks of 12 pupils: 10, 18, 18, 38, 29, 39, 2, 4, 36, 1, 31, 26. If the marks are grouped into classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39, what is the frequency of the class 0 – 9?",
+      "answer": 3,
+      "tolerance": 0.0,
+      "explanation": "Count the marks from 0 to 9: 2, 4, 1. That is 3 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-011"
+    },
+    {
+      "type": "numeric",
+      "question": "A tally for pupils who walk to school has 5 complete groups of five and 1 single stroke. What is the frequency?",
+      "answer": 26,
+      "tolerance": 0.0,
+      "explanation": "Each complete group stands for 5. 5 × 5 = 25. Add the single strokes: 25 + 1 = 26.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-012"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks scored by 15 pupils in a short test: 1, 5, 2, 2, 3, 2, 3, 2, 2, 5, 1, 2, 1, 5, 2. What is the frequency of the mark 3?",
+      "answer": 2,
+      "tolerance": 0.0,
+      "explanation": "Count how many times 3 appears in the list. A tally helps: it appears 2 times, so the frequency of 3 is 2.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-013"
+    },
+    {
+      "type": "numeric",
+      "question": "A frequency table shows the marks of a class (mark 1: 12; mark 2: 10; mark 3: 14; mark 4: 18). How many pupils are in the class?",
+      "answer": 54,
+      "tolerance": 0.0,
+      "explanation": "The number of pupils is the total frequency: 12 + 10 + 14 + 18 = 54.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-014"
+    },
+    {
+      "type": "mcq",
+      "question": "Marks are grouped into the classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39. In which class is a mark of 27?",
+      "options": [
+        "10 – 19",
+        "20 – 29",
+        "0 – 9",
+        "30 – 39"
+      ],
+      "correct_index": 1,
+      "explanation": "27 lies between 20 and 29 (inclusive), so it goes in the class 20 – 29.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-015"
+    },
+    {
+      "type": "numeric",
+      "question": "A grouped frequency table of test marks shows: 0 – 9: 15; 10 – 19: 8; 20 – 29: 8; 30 – 39: 6. How many pupils scored 30 or more?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "Pupils with 30 or more are in the classes from 30 – 39 upwards: 6 = 6.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-016"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks of 14 pupils: 38, 2, 4, 38, 32, 30, 2, 9, 6, 22, 4, 29, 3, 8. If the marks are grouped into classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39, what is the frequency of the class 0 – 9?",
+      "answer": 8,
+      "tolerance": 0.0,
+      "explanation": "Count the marks from 0 to 9: 2, 4, 2, 9, 6, 4, 3, 8. That is 8 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-017"
+    },
+    {
+      "type": "numeric",
+      "question": "A tally for goals scored by Form 2 this term has 5 complete groups of five and 2 single strokes. What is the frequency?",
+      "answer": 27,
+      "tolerance": 0.0,
+      "explanation": "Each complete group stands for 5. 5 × 5 = 25. Add the single strokes: 25 + 2 = 27.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-018"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks scored by 18 pupils in a short test: 1, 2, 1, 1, 4, 4, 5, 3, 1, 5, 3, 5, 2, 5, 3, 4, 3, 1. What is the frequency of the mark 3?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "Count how many times 3 appears in the list. A tally helps: it appears 4 times, so the frequency of 3 is 4.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-019"
+    },
+    {
+      "type": "numeric",
+      "question": "A frequency table shows the marks of a class (mark 1: 17; mark 2: 2; mark 3: 11; mark 4: 17; mark 5: 5; mark 6: 17). How many pupils are in the class?",
+      "answer": 69,
+      "tolerance": 0.0,
+      "explanation": "The number of pupils is the total frequency: 17 + 2 + 11 + 17 + 5 + 17 = 69.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-020"
+    },
+    {
+      "type": "mcq",
+      "question": "Marks are grouped into the classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39. In which class is a mark of 6?",
+      "options": [
+        "30 – 39",
+        "0 – 9",
+        "10 – 19",
+        "20 – 29"
+      ],
+      "correct_index": 1,
+      "explanation": "6 lies between 0 and 9 (inclusive), so it goes in the class 0 – 9.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-021"
+    },
+    {
+      "type": "numeric",
+      "question": "A grouped frequency table of test marks shows: 0 – 9: 10; 10 – 19: 7; 20 – 29: 11; 30 – 39: 6. How many pupils scored 30 or more?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "Pupils with 30 or more are in the classes from 30 – 39 upwards: 6 = 6.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-022"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks of 12 pupils: 29, 30, 26, 4, 0, 4, 13, 16, 6, 20, 23, 31. If the marks are grouped into classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39, what is the frequency of the class 0 – 9?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "Count the marks from 0 to 9: 4, 0, 4, 6. That is 4 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-023"
+    },
+    {
+      "type": "numeric",
+      "question": "A tally for pupils who walk to school has 5 complete groups of five and 3 single strokes. What is the frequency?",
+      "answer": 28,
+      "tolerance": 0.0,
+      "explanation": "Each complete group stands for 5. 5 × 5 = 25. Add the single strokes: 25 + 3 = 28.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-024"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks scored by 15 pupils in a short test: 4, 1, 2, 2, 3, 2, 4, 2, 1, 3, 1, 4, 5, 2, 5. What is the frequency of the mark 2?",
+      "answer": 5,
+      "tolerance": 0.0,
+      "explanation": "Count how many times 2 appears in the list. A tally helps: it appears 5 times, so the frequency of 2 is 5.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-025"
+    },
+    {
+      "type": "numeric",
+      "question": "A frequency table shows the marks of a class (mark 1: 9; mark 2: 7; mark 3: 16; mark 4: 5; mark 5: 14; mark 6: 16). How many pupils are in the class?",
+      "answer": 67,
+      "tolerance": 0.0,
+      "explanation": "The number of pupils is the total frequency: 9 + 7 + 16 + 5 + 14 + 16 = 67.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-026"
+    },
+    {
+      "type": "mcq",
+      "question": "Marks are grouped into the classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39. In which class is a mark of 5?",
+      "options": [
+        "0 – 9",
+        "20 – 29",
+        "30 – 39",
+        "10 – 19"
+      ],
+      "correct_index": 0,
+      "explanation": "5 lies between 0 and 9 (inclusive), so it goes in the class 0 – 9.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-027"
+    },
+    {
+      "type": "numeric",
+      "question": "A grouped frequency table of test marks shows: 0 – 9: 5; 10 – 19: 14; 20 – 29: 6; 30 – 39: 8. How many pupils scored 10 or more?",
+      "answer": 28,
+      "tolerance": 0.0,
+      "explanation": "Pupils with 10 or more are in the classes from 10 – 19 upwards: 14 + 6 + 8 = 28.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-028"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks of 14 pupils: 26, 35, 30, 31, 22, 38, 38, 25, 32, 4, 34, 37, 22, 22. If the marks are grouped into classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39, what is the frequency of the class 10 – 19?",
+      "answer": 0,
+      "tolerance": 0.0,
+      "explanation": "Count the marks from 10 to 19: none. That is 0 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-029"
+    },
+    {
+      "type": "numeric",
+      "question": "A tally for votes for Ama as class prefect has 5 complete groups of five and 0 single strokes. What is the frequency?",
+      "answer": 25,
+      "tolerance": 0.0,
+      "explanation": "Each complete group stands for 5. 5 × 5 = 25. Add the single strokes: 25 + 0 = 25.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-030"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks scored by 20 pupils in a short test: 5, 3, 3, 2, 3, 4, 3, 5, 2, 4, 4, 3, 3, 5, 5, 2, 3, 3, 4, 3. What is the frequency of the mark 2?",
+      "answer": 3,
+      "tolerance": 0.0,
+      "explanation": "Count how many times 2 appears in the list. A tally helps: it appears 3 times, so the frequency of 2 is 3.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-031"
+    },
+    {
+      "type": "numeric",
+      "question": "A frequency table shows the marks of a class (mark 1: 9; mark 2: 17; mark 3: 8; mark 4: 2). How many pupils are in the class?",
+      "answer": 36,
+      "tolerance": 0.0,
+      "explanation": "The number of pupils is the total frequency: 9 + 17 + 8 + 2 = 36.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-032"
+    },
+    {
+      "type": "mcq",
+      "question": "Marks are grouped into the classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39. In which class is a mark of 11?",
+      "options": [
+        "0 – 9",
+        "30 – 39",
+        "20 – 29",
+        "10 – 19"
+      ],
+      "correct_index": 3,
+      "explanation": "11 lies between 10 and 19 (inclusive), so it goes in the class 10 – 19.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-033"
+    },
+    {
+      "type": "numeric",
+      "question": "A grouped frequency table of test marks shows: 0 – 9: 8; 10 – 19: 15; 20 – 29: 8; 30 – 39: 9. How many pupils scored 30 or more?",
+      "answer": 9,
+      "tolerance": 0.0,
+      "explanation": "Pupils with 30 or more are in the classes from 30 – 39 upwards: 9 = 9.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-034"
+    },
+    {
+      "type": "numeric",
+      "question": "These are the marks of 13 pupils: 33, 3, 18, 18, 11, 3, 23, 4, 22, 11, 21, 31, 27. If the marks are grouped into classes 0 – 9, 10 – 19, 20 – 29 and 30 – 39, what is the frequency of the class 10 – 19?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "Count the marks from 10 to 19: 18, 18, 11, 11. That is 4 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-stats-intro-035"
+    },
+    {
+      "type": "numeric",
+      "question": "A tally for pupils who like jollof best has 2 complete groups of five and 4 single strokes. What is the frequency?",
+      "answer": 14,
+      "tolerance": 0.0,
+      "explanation": "Each complete group stands for 5. 2 × 5 = 10. Add the single strokes: 10 + 4 = 14.",
+      "difficulty": "easy",
+      "id": "jhs-math-stats-intro-036"
+    }
+  ]
+}

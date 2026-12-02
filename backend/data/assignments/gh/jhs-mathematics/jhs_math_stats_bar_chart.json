@@ -1,0 +1,403 @@
+{
+  "course": "jhs-mathematics",
+  "lesson_slug": "jhs_math_stats_bar_chart",
+  "lesson_title": "Bar Chart Practice",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the lesson video. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "A bar chart is a diagram made of...",
+      "options": [
+        "vertical or horizontal bars of equal width",
+        "circles divided into sectors",
+        "pictures that each stand for a number",
+        "points joined by straight lines"
+      ],
+      "correct_index": 0,
+      "explanation": "A bar chart is a diagram of vertical or horizontal bars of equal width. The height (or length) of each bar shows the value.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-001"
+    },
+    {
+      "type": "mcq",
+      "question": "In a horizontal bar chart, what shows the size of each value?",
+      "options": [
+        "The length of the bar",
+        "The width of the bar",
+        "The colour of the bar",
+        "The gap between the bars"
+      ],
+      "correct_index": 0,
+      "explanation": "In a horizontal bar chart the bars go across the page, so the length of each bar shows the value. All bars still have the same width.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-002"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 60 cm, 2019: 35 cm, 2020: 45 cm, 2021: 25 cm, 2022: 40 cm. How much rain fell in 2022, in cm?",
+      "answer": 40,
+      "tolerance": 0.0,
+      "explanation": "Read the bar for 2022: it reaches 40 cm.",
+      "difficulty": "easy",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-003"
+    },
+    {
+      "type": "mcq",
+      "question": "A bar chart shows the rainfall in a town: 2010: 30 cm, 2011: 55 cm, 2012: 40 cm, 2013: 25 cm. Which year had the most rain?",
+      "options": [
+        "2011",
+        "2012",
+        "2013",
+        "2010"
+      ],
+      "correct_index": 0,
+      "explanation": "The tallest (longest) bar is for 2011, with 55 cm.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-004"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 55 cm, 2002: 30 cm, 2003: 40 cm, 2004: 60 cm. What is the difference between the highest and the lowest rainfall, in cm?",
+      "answer": 30,
+      "tolerance": 0.0,
+      "explanation": "Highest = 60 cm, lowest = 30 cm. Difference = 60 − 30 = 30 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-005"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 40 cm, 2019: 35 cm, 2020: 45 cm, 2021: 50 cm. What was the total rainfall for all the years shown, in cm?",
+      "answer": 170,
+      "tolerance": 0.0,
+      "explanation": "Add all the bars: 40 + 35 + 45 + 50 = 170 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-006"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 35 cm, 2002: 20 cm, 2003: 50 cm, 2004: 25 cm, 2005: 45 cm. What was the mean yearly rainfall, in cm? Give your answer to 2 decimal places if needed.",
+      "answer": 35,
+      "tolerance": 0.005,
+      "explanation": "Total = 175 cm over 5 years. Mean = 175 ÷ 5 = 35 cm.",
+      "difficulty": "hard",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-007"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar chart, 1 small square on the vertical axis stands for 2 cm of rain. A bar is 10 squares tall. How much rain does it show, in cm?",
+      "answer": 20,
+      "tolerance": 0.0,
+      "explanation": "Each square is 2 cm, so 10 squares = 10 × 2 = 20 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-008"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 60 cm, 2002: 40 cm, 2003: 45 cm, 2004: 30 cm. How much rain fell in 2002, in cm?",
+      "answer": 40,
+      "tolerance": 0.0,
+      "explanation": "Read the bar for 2002: it reaches 40 cm.",
+      "difficulty": "easy",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-009"
+    },
+    {
+      "type": "mcq",
+      "question": "A bar chart shows the rainfall in a town: 2018: 60 cm, 2019: 50 cm, 2020: 25 cm, 2021: 55 cm. Which year had the most rain?",
+      "options": [
+        "2019",
+        "2021",
+        "2020",
+        "2018"
+      ],
+      "correct_index": 3,
+      "explanation": "The tallest (longest) bar is for 2018, with 60 cm.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-010"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 40 cm, 2002: 35 cm, 2003: 60 cm, 2004: 45 cm. What is the difference between the highest and the lowest rainfall, in cm?",
+      "answer": 25,
+      "tolerance": 0.0,
+      "explanation": "Highest = 60 cm, lowest = 35 cm. Difference = 60 − 35 = 25 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-011"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2010: 25 cm, 2011: 40 cm, 2012: 35 cm, 2013: 55 cm. What was the total rainfall for all the years shown, in cm?",
+      "answer": 155,
+      "tolerance": 0.0,
+      "explanation": "Add all the bars: 25 + 40 + 35 + 55 = 155 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-012"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 50 cm, 2002: 20 cm, 2003: 25 cm, 2004: 60 cm, 2005: 30 cm. What was the mean yearly rainfall, in cm? Give your answer to 2 decimal places if needed.",
+      "answer": 37,
+      "tolerance": 0.005,
+      "explanation": "Total = 185 cm over 5 years. Mean = 185 ÷ 5 = 37 cm.",
+      "difficulty": "hard",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-013"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar chart, 1 small square on the vertical axis stands for 10 cm of rain. A bar is 11 squares tall. How much rain does it show, in cm?",
+      "answer": 110,
+      "tolerance": 0.0,
+      "explanation": "Each square is 10 cm, so 11 squares = 11 × 10 = 110 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-014"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 50 cm, 2019: 35 cm, 2020: 55 cm, 2021: 20 cm. How much rain fell in 2018, in cm?",
+      "answer": 50,
+      "tolerance": 0.0,
+      "explanation": "Read the bar for 2018: it reaches 50 cm.",
+      "difficulty": "easy",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-015"
+    },
+    {
+      "type": "mcq",
+      "question": "A bar chart shows the rainfall in a town: 2010: 30 cm, 2011: 50 cm, 2012: 20 cm, 2013: 60 cm, 2014: 45 cm. Which year had the most rain?",
+      "options": [
+        "2012",
+        "2013",
+        "2010",
+        "2011"
+      ],
+      "correct_index": 1,
+      "explanation": "The tallest (longest) bar is for 2013, with 60 cm.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-016"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 35 cm, 2019: 50 cm, 2020: 20 cm, 2021: 25 cm. What is the difference between the highest and the lowest rainfall, in cm?",
+      "answer": 30,
+      "tolerance": 0.0,
+      "explanation": "Highest = 50 cm, lowest = 20 cm. Difference = 50 − 20 = 30 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-017"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 45 cm, 2019: 35 cm, 2020: 60 cm, 2021: 40 cm, 2022: 25 cm. What was the total rainfall for all the years shown, in cm?",
+      "answer": 205,
+      "tolerance": 0.0,
+      "explanation": "Add all the bars: 45 + 35 + 60 + 40 + 25 = 205 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-018"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 20 cm, 2019: 40 cm, 2020: 25 cm, 2021: 55 cm. What was the mean yearly rainfall, in cm? Give your answer to 2 decimal places if needed.",
+      "answer": 35,
+      "tolerance": 0.005,
+      "explanation": "Total = 140 cm over 4 years. Mean = 140 ÷ 4 = 35 cm.",
+      "difficulty": "hard",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-019"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar chart, 1 small square on the vertical axis stands for 5 cm of rain. A bar is 10 squares tall. How much rain does it show, in cm?",
+      "answer": 50,
+      "tolerance": 0.0,
+      "explanation": "Each square is 5 cm, so 10 squares = 10 × 5 = 50 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-020"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 20 cm, 2019: 55 cm, 2020: 45 cm, 2021: 25 cm. How much rain fell in 2021, in cm?",
+      "answer": 25,
+      "tolerance": 0.0,
+      "explanation": "Read the bar for 2021: it reaches 25 cm.",
+      "difficulty": "easy",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-021"
+    },
+    {
+      "type": "mcq",
+      "question": "A bar chart shows the rainfall in a town: 2018: 30 cm, 2019: 50 cm, 2020: 55 cm, 2021: 60 cm, 2022: 45 cm. Which year had the most rain?",
+      "options": [
+        "2019",
+        "2018",
+        "2021",
+        "2020"
+      ],
+      "correct_index": 2,
+      "explanation": "The tallest (longest) bar is for 2021, with 60 cm.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-022"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 50 cm, 2002: 25 cm, 2003: 60 cm, 2004: 35 cm, 2005: 55 cm. What is the difference between the highest and the lowest rainfall, in cm?",
+      "answer": 35,
+      "tolerance": 0.0,
+      "explanation": "Highest = 60 cm, lowest = 25 cm. Difference = 60 − 25 = 35 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-023"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2010: 60 cm, 2011: 20 cm, 2012: 45 cm, 2013: 25 cm. What was the total rainfall for all the years shown, in cm?",
+      "answer": 150,
+      "tolerance": 0.0,
+      "explanation": "Add all the bars: 60 + 20 + 45 + 25 = 150 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-024"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2010: 30 cm, 2011: 55 cm, 2012: 50 cm, 2013: 60 cm, 2014: 20 cm. What was the mean yearly rainfall, in cm? Give your answer to 2 decimal places if needed.",
+      "answer": 43,
+      "tolerance": 0.005,
+      "explanation": "Total = 215 cm over 5 years. Mean = 215 ÷ 5 = 43 cm.",
+      "difficulty": "hard",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-025"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar chart, 1 small square on the vertical axis stands for 10 cm of rain. A bar is 7 squares tall. How much rain does it show, in cm?",
+      "answer": 70,
+      "tolerance": 0.0,
+      "explanation": "Each square is 10 cm, so 7 squares = 7 × 10 = 70 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-026"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2010: 60 cm, 2011: 40 cm, 2012: 35 cm, 2013: 30 cm. How much rain fell in 2011, in cm?",
+      "answer": 40,
+      "tolerance": 0.0,
+      "explanation": "Read the bar for 2011: it reaches 40 cm.",
+      "difficulty": "easy",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-027"
+    },
+    {
+      "type": "mcq",
+      "question": "A bar chart shows the rainfall in a town: 2001: 55 cm, 2002: 40 cm, 2003: 60 cm, 2004: 25 cm. Which year had the most rain?",
+      "options": [
+        "2004",
+        "2003",
+        "2001",
+        "2002"
+      ],
+      "correct_index": 1,
+      "explanation": "The tallest (longest) bar is for 2003, with 60 cm.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-028"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2010: 35 cm, 2011: 45 cm, 2012: 25 cm, 2013: 40 cm, 2014: 60 cm. What is the difference between the highest and the lowest rainfall, in cm?",
+      "answer": 35,
+      "tolerance": 0.0,
+      "explanation": "Highest = 60 cm, lowest = 25 cm. Difference = 60 − 25 = 35 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-029"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2018: 45 cm, 2019: 60 cm, 2020: 30 cm, 2021: 25 cm. What was the total rainfall for all the years shown, in cm?",
+      "answer": 160,
+      "tolerance": 0.0,
+      "explanation": "Add all the bars: 45 + 60 + 30 + 25 = 160 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-030"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2010: 35 cm, 2011: 50 cm, 2012: 45 cm, 2013: 30 cm. What was the mean yearly rainfall, in cm? Give your answer to 2 decimal places if needed.",
+      "answer": 40,
+      "tolerance": 0.005,
+      "explanation": "Total = 160 cm over 4 years. Mean = 160 ÷ 4 = 40 cm.",
+      "difficulty": "hard",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-031"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar chart, 1 small square on the vertical axis stands for 5 cm of rain. A bar is 7 squares tall. How much rain does it show, in cm?",
+      "answer": 35,
+      "tolerance": 0.0,
+      "explanation": "Each square is 5 cm, so 7 squares = 7 × 5 = 35 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-032"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 60 cm, 2002: 40 cm, 2003: 35 cm, 2004: 30 cm, 2005: 45 cm. How much rain fell in 2005, in cm?",
+      "answer": 45,
+      "tolerance": 0.0,
+      "explanation": "Read the bar for 2005: it reaches 45 cm.",
+      "difficulty": "easy",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-033"
+    },
+    {
+      "type": "mcq",
+      "question": "A bar chart shows the rainfall in a town: 2018: 55 cm, 2019: 45 cm, 2020: 25 cm, 2021: 40 cm, 2022: 60 cm. Which year had the most rain?",
+      "options": [
+        "2018",
+        "2020",
+        "2022",
+        "2019"
+      ],
+      "correct_index": 2,
+      "explanation": "The tallest (longest) bar is for 2022, with 60 cm.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-chart-034"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2010: 20 cm, 2011: 30 cm, 2012: 35 cm, 2013: 25 cm, 2014: 55 cm. What is the difference between the highest and the lowest rainfall, in cm?",
+      "answer": 35,
+      "tolerance": 0.0,
+      "explanation": "Highest = 55 cm, lowest = 20 cm. Difference = 55 − 20 = 35 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-035"
+    },
+    {
+      "type": "numeric",
+      "question": "A bar chart shows the rainfall in a town: 2001: 55 cm, 2002: 60 cm, 2003: 25 cm, 2004: 50 cm. What was the total rainfall for all the years shown, in cm?",
+      "answer": 190,
+      "tolerance": 0.0,
+      "explanation": "Add all the bars: 55 + 60 + 25 + 50 = 190 cm.",
+      "difficulty": "medium",
+      "unit": "cm",
+      "id": "jhs-math-bar-chart-036"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "course": "jhs-mathematics",
+  "lesson_slug": "jhs_math_stats_central_tendency",
+  "lesson_title": "Measures of Central Tendency",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the lesson video. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 1; mark 2: frequency 5; mark 3: frequency 5; mark 4: frequency 3; mark 5: frequency 6. Find Σf (the total frequency).",
+      "answer": 20,
+      "tolerance": 0.0,
+      "explanation": "Σf means add all the frequencies: 1 + 5 + 5 + 3 + 6 = 20.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-001"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 5; mark 2: frequency 5; mark 3: frequency 6; mark 4: frequency 2; mark 5: frequency 1. Find Σfx.",
+      "answer": 46,
+      "tolerance": 0.0,
+      "explanation": "Multiply each mark by its frequency, then add: 1×5 + 2×5 + 3×6 + 4×2 + 5×1 = 5 + 10 + 18 + 8 + 5 = 46.",
+      "difficulty": "medium",
+      "id": "jhs-math-central-002"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 3; mark 2: frequency 2; mark 3: frequency 2; mark 4: frequency 5; mark 5: frequency 4; mark 6: frequency 1; mark 7: frequency 4. Find the mean mark. Give your answer to 2 decimal places if it is not a whole number.",
+      "answer": 4.1429,
+      "tolerance": 0.005,
+      "explanation": "Mean x̄ = Σfx ÷ Σf. Σfx = 1×3 + 2×2 + 3×2 + 4×5 + 5×4 + 6×1 + 7×4 = 87. Σf = 21. x̄ = 87 ÷ 21 = 4.14.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-003"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 2; mark 2: frequency 5; mark 3: frequency 3; mark 4: frequency 5; mark 5: frequency 3; mark 6: frequency 6; mark 7: frequency 5. What is the modal mark?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The modal mark has the highest frequency. The highest frequency is 6, for the mark 6.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-004"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 3; mark 2: frequency 1; mark 3: frequency 5; mark 4: frequency 3; mark 5: frequency 6; mark 6: frequency 3; mark 7: frequency 4. Find the median mark.",
+      "answer": 5,
+      "tolerance": 0.001,
+      "explanation": "List the marks in order using the frequencies: 1, 1, 1, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7. Σf = 25 (odd), so the median is the 13th mark: 5.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-005"
+    },
+    {
+      "type": "mcq",
+      "question": "Which three are called the measures of central tendency?",
+      "options": [
+        "Mean, median and mode",
+        "Bar chart, pie chart and table",
+        "Tally, frequency and mode",
+        "Mean, range and frequency"
+      ],
+      "correct_index": 0,
+      "explanation": "Measures of central tendency are the 'averages' of a distribution: the mean, the median and the mode.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-006"
+    },
+    {
+      "type": "mcq",
+      "question": "In the formula x̄ = Σfx ÷ Σf, what does Σf stand for?",
+      "options": [
+        "The total of the marks",
+        "The total of the frequencies",
+        "The highest frequency",
+        "The mark times its frequency"
+      ],
+      "correct_index": 1,
+      "explanation": "Σ means 'the sum of'. Σf is the sum of all the frequencies, which is the number of pupils (or items).",
+      "difficulty": "easy",
+      "id": "jhs-math-central-007"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 1; mark 2: frequency 3; mark 3: frequency 2; mark 4: frequency 1; mark 5: frequency 6; mark 6: frequency 1; mark 7: frequency 2. Find Σf (the total frequency).",
+      "answer": 16,
+      "tolerance": 0.0,
+      "explanation": "Σf means add all the frequencies: 1 + 3 + 2 + 1 + 6 + 1 + 2 = 16.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-008"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 3; mark 2: frequency 5; mark 3: frequency 5; mark 4: frequency 3; mark 5: frequency 4; mark 6: frequency 4; mark 7: frequency 6. Find Σfx.",
+      "answer": 126,
+      "tolerance": 0.0,
+      "explanation": "Multiply each mark by its frequency, then add: 1×3 + 2×5 + 3×5 + 4×3 + 5×4 + 6×4 + 7×6 = 3 + 10 + 15 + 12 + 20 + 24 + 42 = 126.",
+      "difficulty": "medium",
+      "id": "jhs-math-central-009"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 2; mark 2: frequency 3; mark 3: frequency 3; mark 4: frequency 2; mark 5: frequency 1; mark 6: frequency 5; mark 7: frequency 3. Find the mean mark. Give your answer to 2 decimal places if it is not a whole number.",
+      "answer": 4.2632,
+      "tolerance": 0.005,
+      "explanation": "Mean x̄ = Σfx ÷ Σf. Σfx = 1×2 + 2×3 + 3×3 + 4×2 + 5×1 + 6×5 + 7×3 = 81. Σf = 19. x̄ = 81 ÷ 19 = 4.26.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-010"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 3; mark 2: frequency 3; mark 3: frequency 3; mark 4: frequency 3; mark 5: frequency 3; mark 6: frequency 6; mark 7: frequency 3. What is the modal mark?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The modal mark has the highest frequency. The highest frequency is 6, for the mark 6.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-011"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 1; mark 2: frequency 3; mark 3: frequency 4; mark 4: frequency 1; mark 5: frequency 1; mark 6: frequency 1. Find the median mark.",
+      "answer": 3,
+      "tolerance": 0.001,
+      "explanation": "List the marks in order using the frequencies: 1, 2, 2, 2, 3, 3, 3, 3, 4, 5, 6. Σf = 11 (odd), so the median is the 6th mark: 3.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-012"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 1; mark 2: frequency 4; mark 3: frequency 1; mark 4: frequency 4; mark 5: frequency 5; mark 6: frequency 6; mark 7: frequency 4. Find Σf (the total frequency).",
+      "answer": 25,
+      "tolerance": 0.0,
+      "explanation": "Σf means add all the frequencies: 1 + 4 + 1 + 4 + 5 + 6 + 4 = 25.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-013"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 4; mark 2: frequency 1; mark 3: frequency 1; mark 4: frequency 1; mark 5: frequency 3; mark 6: frequency 6; mark 7: frequency 3. Find Σfx.",
+      "answer": 85,
+      "tolerance": 0.0,
+      "explanation": "Multiply each mark by its frequency, then add: 1×4 + 2×1 + 3×1 + 4×1 + 5×3 + 6×6 + 7×3 = 4 + 2 + 3 + 4 + 15 + 36 + 21 = 85.",
+      "difficulty": "medium",
+      "id": "jhs-math-central-014"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 2; mark 2: frequency 3; mark 3: frequency 1; mark 4: frequency 4; mark 5: frequency 6. Find the mean mark. Give your answer to 2 decimal places if it is not a whole number.",
+      "answer": 3.5625,
+      "tolerance": 0.005,
+      "explanation": "Mean x̄ = Σfx ÷ Σf. Σfx = 1×2 + 2×3 + 3×1 + 4×4 + 5×6 = 57. Σf = 16. x̄ = 57 ÷ 16 = 3.56.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-015"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 1; mark 2: frequency 4; mark 3: frequency 2; mark 4: frequency 4; mark 5: frequency 1; mark 6: frequency 5; mark 7: frequency 4. What is the modal mark?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The modal mark has the highest frequency. The highest frequency is 5, for the mark 6.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-016"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 1; mark 2: frequency 1; mark 3: frequency 5; mark 4: frequency 2; mark 5: frequency 2. Find the median mark.",
+      "answer": 3,
+      "tolerance": 0.001,
+      "explanation": "List the marks in order using the frequencies: 1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5. Σf = 11 (odd), so the median is the 6th mark: 3.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-017"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 4; mark 2: frequency 5; mark 3: frequency 5; mark 4: frequency 4; mark 5: frequency 3; mark 6: frequency 6; mark 7: frequency 5. Find Σf (the total frequency).",
+      "answer": 32,
+      "tolerance": 0.0,
+      "explanation": "Σf means add all the frequencies: 4 + 5 + 5 + 4 + 3 + 6 + 5 = 32.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-018"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 3; mark 2: frequency 1; mark 3: frequency 4; mark 4: frequency 4; mark 5: frequency 3; mark 6: frequency 6. Find Σfx.",
+      "answer": 84,
+      "tolerance": 0.0,
+      "explanation": "Multiply each mark by its frequency, then add: 1×3 + 2×1 + 3×4 + 4×4 + 5×3 + 6×6 = 3 + 2 + 12 + 16 + 15 + 36 = 84.",
+      "difficulty": "medium",
+      "id": "jhs-math-central-019"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 3; mark 2: frequency 5; mark 3: frequency 6; mark 4: frequency 3; mark 5: frequency 1; mark 6: frequency 2. Find the mean mark. Give your answer to 2 decimal places if it is not a whole number.",
+      "answer": 3,
+      "tolerance": 0.005,
+      "explanation": "Mean x̄ = Σfx ÷ Σf. Σfx = 1×3 + 2×5 + 3×6 + 4×3 + 5×1 + 6×2 = 60. Σf = 20. x̄ = 60 ÷ 20 = 3.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-020"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 2; mark 2: frequency 1; mark 3: frequency 1; mark 4: frequency 4; mark 5: frequency 1. What is the modal mark?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "The modal mark has the highest frequency. The highest frequency is 4, for the mark 4.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-021"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 3; mark 2: frequency 1; mark 3: frequency 3; mark 4: frequency 6; mark 5: frequency 5. Find the median mark.",
+      "answer": 4,
+      "tolerance": 0.001,
+      "explanation": "List the marks in order using the frequencies: 1, 1, 1, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5. Σf = 18 (even), so the median is the average of the 9th and 10th marks: (4 + 4) ÷ 2 = 4.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-022"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 4; mark 2: frequency 5; mark 3: frequency 2; mark 4: frequency 6; mark 5: frequency 2; mark 6: frequency 3; mark 7: frequency 2. Find Σf (the total frequency).",
+      "answer": 24,
+      "tolerance": 0.0,
+      "explanation": "Σf means add all the frequencies: 4 + 5 + 2 + 6 + 2 + 3 + 2 = 24.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-023"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 3; mark 2: frequency 6; mark 3: frequency 2; mark 4: frequency 1; mark 5: frequency 1; mark 6: frequency 2. Find Σfx.",
+      "answer": 42,
+      "tolerance": 0.0,
+      "explanation": "Multiply each mark by its frequency, then add: 1×3 + 2×6 + 3×2 + 4×1 + 5×1 + 6×2 = 3 + 12 + 6 + 4 + 5 + 12 = 42.",
+      "difficulty": "medium",
+      "id": "jhs-math-central-024"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 3; mark 2: frequency 2; mark 3: frequency 1; mark 4: frequency 2; mark 5: frequency 2; mark 6: frequency 4. Find the mean mark. Give your answer to 2 decimal places if it is not a whole number.",
+      "answer": 3.7143,
+      "tolerance": 0.005,
+      "explanation": "Mean x̄ = Σfx ÷ Σf. Σfx = 1×3 + 2×2 + 3×1 + 4×2 + 5×2 + 6×4 = 52. Σf = 14. x̄ = 52 ÷ 14 = 3.71.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-025"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 5; mark 2: frequency 3; mark 3: frequency 5; mark 4: frequency 2; mark 5: frequency 6; mark 6: frequency 4; mark 7: frequency 5. What is the modal mark?",
+      "answer": 5,
+      "tolerance": 0.0,
+      "explanation": "The modal mark has the highest frequency. The highest frequency is 6, for the mark 5.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-026"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 4; mark 2: frequency 6; mark 3: frequency 4; mark 4: frequency 5; mark 5: frequency 2. Find the median mark.",
+      "answer": 3,
+      "tolerance": 0.001,
+      "explanation": "List the marks in order using the frequencies: 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5. Σf = 21 (odd), so the median is the 11th mark: 3.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-027"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 3; mark 2: frequency 3; mark 3: frequency 2; mark 4: frequency 5; mark 5: frequency 4. Find Σf (the total frequency).",
+      "answer": 17,
+      "tolerance": 0.0,
+      "explanation": "Σf means add all the frequencies: 3 + 3 + 2 + 5 + 4 = 17.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-028"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 3; mark 2: frequency 3; mark 3: frequency 1; mark 4: frequency 5; mark 5: frequency 4; mark 6: frequency 6. Find Σfx.",
+      "answer": 88,
+      "tolerance": 0.0,
+      "explanation": "Multiply each mark by its frequency, then add: 1×3 + 2×3 + 3×1 + 4×5 + 5×4 + 6×6 = 3 + 6 + 3 + 20 + 20 + 36 = 88.",
+      "difficulty": "medium",
+      "id": "jhs-math-central-029"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 1; mark 2: frequency 6; mark 3: frequency 1; mark 4: frequency 3; mark 5: frequency 1; mark 6: frequency 4. Find the mean mark. Give your answer to 2 decimal places if it is not a whole number.",
+      "answer": 3.5625,
+      "tolerance": 0.005,
+      "explanation": "Mean x̄ = Σfx ÷ Σf. Σfx = 1×1 + 2×6 + 3×1 + 4×3 + 5×1 + 6×4 = 57. Σf = 16. x̄ = 57 ÷ 16 = 3.56.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-030"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 1; mark 2: frequency 3; mark 3: frequency 6; mark 4: frequency 4; mark 5: frequency 1. What is the modal mark?",
+      "answer": 3,
+      "tolerance": 0.0,
+      "explanation": "The modal mark has the highest frequency. The highest frequency is 6, for the mark 3.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-031"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 3; mark 2: frequency 2; mark 3: frequency 5; mark 4: frequency 6; mark 5: frequency 5; mark 6: frequency 3; mark 7: frequency 2. Find the median mark.",
+      "answer": 4,
+      "tolerance": 0.001,
+      "explanation": "List the marks in order using the frequencies: 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7. Σf = 26 (even), so the median is the average of the 13th and 14th marks: (4 + 4) ÷ 2 = 4.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-032"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 4; mark 2: frequency 5; mark 3: frequency 2; mark 4: frequency 1; mark 5: frequency 4. Find Σf (the total frequency).",
+      "answer": 16,
+      "tolerance": 0.0,
+      "explanation": "Σf means add all the frequencies: 4 + 5 + 2 + 1 + 4 = 16.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-033"
+    },
+    {
+      "type": "numeric",
+      "question": "A quiz frequency table is: mark 1: frequency 1; mark 2: frequency 4; mark 3: frequency 2; mark 4: frequency 4; mark 5: frequency 6; mark 6: frequency 1; mark 7: frequency 1. Find Σfx.",
+      "answer": 74,
+      "tolerance": 0.0,
+      "explanation": "Multiply each mark by its frequency, then add: 1×1 + 2×4 + 3×2 + 4×4 + 5×6 + 6×1 + 7×1 = 1 + 8 + 6 + 16 + 30 + 6 + 7 = 74.",
+      "difficulty": "medium",
+      "id": "jhs-math-central-034"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 4; mark 2: frequency 4; mark 3: frequency 6; mark 4: frequency 2; mark 5: frequency 1; mark 6: frequency 5. Find the mean mark. Give your answer to 2 decimal places if it is not a whole number.",
+      "answer": 3.3182,
+      "tolerance": 0.005,
+      "explanation": "Mean x̄ = Σfx ÷ Σf. Σfx = 1×4 + 2×4 + 3×6 + 4×2 + 5×1 + 6×5 = 73. Σf = 22. x̄ = 73 ÷ 22 = 3.32.",
+      "difficulty": "hard",
+      "id": "jhs-math-central-035"
+    },
+    {
+      "type": "numeric",
+      "question": "The table gives the marks of pupils in a quiz: mark 1: frequency 5; mark 2: frequency 4; mark 3: frequency 6; mark 4: frequency 2; mark 5: frequency 2; mark 6: frequency 2. What is the modal mark?",
+      "answer": 3,
+      "tolerance": 0.0,
+      "explanation": "The modal mark has the highest frequency. The highest frequency is 6, for the mark 3.",
+      "difficulty": "easy",
+      "id": "jhs-math-central-036"
+    }
+  ]
+}
