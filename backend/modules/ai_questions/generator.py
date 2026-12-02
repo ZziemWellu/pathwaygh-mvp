@@ -97,7 +97,7 @@ def generate_math_question(
 
     for attempt in range(MAX_GENERATION_ATTEMPTS):
         try:
-            candidate = generate_json(prompt, GeneratedMathQuestion, private_terms=private_terms, max_tokens=1024)
+            candidate = generate_json(prompt, GeneratedMathQuestion, private_terms=private_terms)
         except AIRequestFailed as e:
             logger.warning(f"AI question generation attempt {attempt + 1} failed to call/parse the AI provider: {e}")
             continue

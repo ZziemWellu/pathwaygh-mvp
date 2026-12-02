@@ -362,11 +362,13 @@ def chat(
             system,
             messages,
             private_terms=ai.private_terms_for(current_user, school.name if school else None),
-            max_tokens=2048,
         )
     except ai.AINotConfigured as e:
         db.commit()
         raise HTTPException(status_code=503, detail=f"AI tutor is not available: {e}") from e
+    except ai.AITruncated as e:
+        db.commit()
+        raise HTTPException(status_code=502, detail="That answer got cut short - please try again") from e
     except ai.AIRequestFailed as e:
         db.commit()
         raise HTTPException(status_code=502, detail="The AI tutor couldn't answer just now - please try again") from e

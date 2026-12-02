@@ -49,6 +49,18 @@ class AIRequestFailed(Exception):
     """The provider call itself failed - callers answer 502."""
 
 
+class AITruncated(AIRequestFailed):
+    """The reply hit max_tokens and was cut off. Callers treat it as a failed
+    request ("please try again") rather than show a half-finished answer."""
+
+
+# Output caps. On Claude, thinking is always on and its tokens count against
+# max_tokens, so these are generous; replies are kept short by the prompt,
+# not by the cap. On Gemini they are simply a ceiling.
+CHAT_MAX_TOKENS = 8000
+JSON_MAX_TOKENS = 4000
+
+
 @dataclass
 class ChatMessage:
     role: Literal["user", "assistant"]
@@ -187,7 +199,7 @@ def chat(
     messages: List[ChatMessage],
     *,
     private_terms: Iterable[str] = (),
-    max_tokens: int = 2048,
+    max_tokens: int = CHAT_MAX_TOKENS,
 ) -> ChatResult:
     """One assistant reply to a conversation. `messages` must end with the
     user's turn."""
@@ -248,6 +260,8 @@ def _anthropic_chat(system: str, messages: List[ChatMessage], max_tokens: int) -
     # flag instead.
     if response.stop_reason == "refusal":
         return ChatResult(text="", blocked=True)
+    if response.stop_reason == "max_tokens":
+        raise AITruncated("The reply was cut off at max_tokens")
     text = "".join(block.text for block in response.content if block.type == "text")
     return ChatResult(text=text)
 
@@ -262,7 +276,7 @@ def generate_json(
     schema: Type[T],
     *,
     private_terms: Iterable[str] = (),
-    max_tokens: int = 1024,
+    max_tokens: int = JSON_MAX_TOKENS,
 ) -> Optional[T]:
     """One object matching `schema`, or None if the provider returned nothing
     usable. Raises AINotConfigured / AIRequestFailed like chat()."""
@@ -279,6 +293,8 @@ def generate_json(
             )
             if response.stop_reason == "refusal":
                 return None
+            if response.stop_reason == "max_tokens":
+                raise AITruncated("The structured reply was cut off at max_tokens")
             return response.parsed_output
         response = _gemini_client().models.generate_content(
             model=model_name(),
@@ -300,5 +316,7 @@ def generate_json(
     except (ValidationError, ValueError) as e:
         logger.warning(f"AI returned output that doesn't match {schema.__name__}: {e}")
         return None
+    except AIRequestFailed:
+        raise
     except Exception as e:
         raise AIRequestFailed(str(e)) from e

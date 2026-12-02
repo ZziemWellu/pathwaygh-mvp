@@ -111,3 +111,23 @@ def test_personal_details_never_reach_the_provider(monkeypatch, provider):
     for secret in ("Ama", "Serwaa", "Mensah", "ama.m", "example.com", "Achimota", "Wesley", "024 123 4567"):
         assert secret not in sent, secret
     assert "1234567 x 3" in sent  # maths survives
+
+
+def test_anthropic_gets_room_for_thinking(monkeypatch):
+    fake = use_fake_ai(monkeypatch, "anthropic", FakeAnthropicClient(parsed=_Answer(value="1")))
+    ai.chat("system", _conversation())
+    ai.generate_json("Make a question", _Answer)
+    assert fake.calls[0]["max_tokens"] == ai.CHAT_MAX_TOKENS == 8000
+    assert fake.calls[1]["max_tokens"] == ai.JSON_MAX_TOKENS == 4000
+
+
+def test_anthropic_reply_cut_off_at_max_tokens_is_a_failure(monkeypatch):
+    use_fake_ai(monkeypatch, "anthropic", FakeAnthropicClient(text="First, think about", stop_reason="max_tokens"))
+    with pytest.raises(ai.AITruncated):
+        ai.chat("system", _conversation())
+
+
+def test_anthropic_structured_reply_cut_off_is_a_failure(monkeypatch):
+    use_fake_ai(monkeypatch, "anthropic", FakeAnthropicClient(stop_reason="max_tokens"))
+    with pytest.raises(ai.AITruncated):
+        ai.generate_json("Make a question", _Answer)

@@ -308,3 +308,16 @@ def test_question_context_is_grounded_with_the_answer_in_learn_mode(client, db_s
     system = fake_ai.calls[0]["config"]["system_instruction"]
     assert "stuck on this practice question" in system
     assert "Correct answer" in system
+
+
+def test_a_cut_off_reply_asks_the_pupil_to_try_again(client, db_session, monkeypatch):
+    from tests.conftest import FakeAnthropicClient, use_fake_ai
+
+    use_fake_ai(monkeypatch, "anthropic", FakeAnthropicClient(text="First, think about", stop_reason="max_tokens"))
+    headers, user = _register(client, "cut_off_pupil@test.com")
+    allow_tutor(db_session, user["id"])
+    response = _chat(client, headers)
+    assert response.status_code == 502
+    assert "try again" in response.json()["detail"]
+    # No half-finished hint is stored or shown.
+    assert db_session.query(TutorMessage).filter(TutorMessage.role == "assistant").count() == 0

@@ -142,3 +142,10 @@ def test_generate_returns_a_verified_question_end_to_end(client, monkeypatch):
     assert body["tracked"] is False
     assert body["question"]["correct"] == "13"
     assert len(body["question"]["options"]) == 4
+
+
+def test_generate_retries_after_a_cut_off_reply(monkeypatch):
+    from core.ai import AITruncated
+
+    _use(monkeypatch, [AITruncated("cut off"), _question()])
+    assert generate_math_question(topic=None, difficulty="medium") is not None
