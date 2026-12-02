@@ -1,0 +1,465 @@
+{
+  "course": "jhs-mathematics",
+  "lesson_slug": "jhs_math_algebra_add_subtract",
+  "lesson_title": "Addition and Subtraction of Algebraic Expressions",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the lesson video. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Simplify: 3m + 9m",
+      "options": [
+        "11m",
+        "12m",
+        "12m²",
+        "27m"
+      ],
+      "correct_index": 1,
+      "explanation": "3m and 9m are like terms (same letters, same powers), so add the coefficients only: (3 + 9)m = 12m. The letters do not change.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-001"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 2m − 14m",
+      "options": [
+        "12m",
+        "−12m",
+        "−12",
+        "16m"
+      ],
+      "correct_index": 1,
+      "explanation": "These are like terms, so subtract the coefficients: (2 − 14)m = −12m.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-002"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 3y + 7x",
+      "options": [
+        "It cannot be simplified",
+        "21yx",
+        "10y",
+        "10x"
+      ],
+      "correct_index": 0,
+      "explanation": "3y and 7x are unlike terms (different letters or different powers). Only like terms can be added, so the expression stays as 3y + 7x.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-003"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 6q + 8q − 2q",
+      "options": [
+        "16q",
+        "12q",
+        "−4q",
+        "12q²"
+      ],
+      "correct_index": 1,
+      "explanation": "All three are like terms. Work out the coefficients: 6 + 8 − 2 = 12. Answer: 12q.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-004"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 3b + 6y + 4b − 5y",
+      "options": [
+        "7b + 11y",
+        "7b + y",
+        "8by",
+        "9b − y"
+      ],
+      "correct_index": 1,
+      "explanation": "Group the like terms: (3b + 4b) + (6y − 5y) = 7b + y. The b-terms and y-terms cannot be combined with each other.",
+      "difficulty": "hard",
+      "id": "jhs-math-alg-005"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 4ny − 12ny + 5ny. What number (coefficient) is in front of ny in your answer?",
+      "answer": -3,
+      "tolerance": 0.0,
+      "explanation": "Like terms: 4 − 12 + 5 = −3, so the answer is −3ny and the coefficient is −3.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-006"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 8a + 6a, then find its value when a = 5.",
+      "answer": 70,
+      "tolerance": 0.0,
+      "explanation": "8a + 6a = 14a. When a = 5: 14 × 5 = 70.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-007"
+    },
+    {
+      "type": "mcq",
+      "question": "Which pair are like terms?",
+      "options": [
+        "6qy and 9yq",
+        "6q and 9y",
+        "6q²y and 9qy²",
+        "6q and 9q²"
+      ],
+      "correct_index": 0,
+      "explanation": "Like terms have exactly the same letters with the same powers. qy and yq are the same (q × y = y × q), so 6qy and 9yq are like terms.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-008"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 5p + 3p",
+      "options": [
+        "15p",
+        "8p",
+        "8p²",
+        "7p"
+      ],
+      "correct_index": 1,
+      "explanation": "5p and 3p are like terms (same letters, same powers), so add the coefficients only: (5 + 3)p = 8p. The letters do not change.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-009"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 4y − 9y",
+      "options": [
+        "−5",
+        "5y",
+        "13y",
+        "−5y"
+      ],
+      "correct_index": 3,
+      "explanation": "These are like terms, so subtract the coefficients: (4 − 9)y = −5y.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-010"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 8y² + 7y",
+      "options": [
+        "It cannot be simplified",
+        "15y",
+        "56y²y",
+        "15y²"
+      ],
+      "correct_index": 0,
+      "explanation": "8y² and 7y are unlike terms (different letters or different powers). Only like terms can be added, so the expression stays as 8y² + 7y.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-011"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 3b + 8b − 7b",
+      "options": [
+        "18b",
+        "4b",
+        "−12b",
+        "4b²"
+      ],
+      "correct_index": 1,
+      "explanation": "All three are like terms. Work out the coefficients: 3 + 8 − 7 = 4. Answer: 4b.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-012"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 5x + 5a + 3x − 4a",
+      "options": [
+        "8x + 9a",
+        "10x − a",
+        "9xa",
+        "8x + a"
+      ],
+      "correct_index": 3,
+      "explanation": "Group the like terms: (5x + 3x) + (5a − 4a) = 8x + a. The x-terms and a-terms cannot be combined with each other.",
+      "difficulty": "hard",
+      "id": "jhs-math-alg-013"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 4qy − 4qy + 8qy. What number (coefficient) is in front of qy in your answer?",
+      "answer": 8,
+      "tolerance": 0.0,
+      "explanation": "Like terms: 4 − 4 + 8 = 8, so the answer is 8qy and the coefficient is 8.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-014"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 8a + 3a, then find its value when a = 5.",
+      "answer": 55,
+      "tolerance": 0.0,
+      "explanation": "8a + 3a = 11a. When a = 5: 11 × 5 = 55.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-015"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 10nx²m + 5nx²m",
+      "options": [
+        "14nx²m",
+        "15nx²⁴",
+        "50nx²m",
+        "15nx²m"
+      ],
+      "correct_index": 3,
+      "explanation": "10nx²m and 5nx²m are like terms (same letters, same powers), so add the coefficients only: (10 + 5)nx²m = 15nx²m. The letters do not change.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-016"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 8px − 6px",
+      "options": [
+        "2px",
+        "−2px",
+        "2",
+        "14px"
+      ],
+      "correct_index": 0,
+      "explanation": "These are like terms, so subtract the coefficients: (8 − 6)px = 2px.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-017"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 9y² + 2y",
+      "options": [
+        "18y²y",
+        "11y²",
+        "11y",
+        "It cannot be simplified"
+      ],
+      "correct_index": 3,
+      "explanation": "9y² and 2y are unlike terms (different letters or different powers). Only like terms can be added, so the expression stays as 9y² + 2y.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-018"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 8b + 10b − b",
+      "options": [
+        "19b",
+        "17b²",
+        "−3b",
+        "17b"
+      ],
+      "correct_index": 3,
+      "explanation": "All three are like terms. Work out the coefficients: 8 + 10 − 1 = 17. Answer: 17b.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-019"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 4b + 5y + 5b − 2y",
+      "options": [
+        "12by",
+        "9b − 3y",
+        "9b + 7y",
+        "9b + 3y"
+      ],
+      "correct_index": 3,
+      "explanation": "Group the like terms: (4b + 5b) + (5y − 2y) = 9b + 3y. The b-terms and y-terms cannot be combined with each other.",
+      "difficulty": "hard",
+      "id": "jhs-math-alg-020"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 8y − 9y + 2y. What number (coefficient) is in front of y in your answer?",
+      "answer": 1,
+      "tolerance": 0.0,
+      "explanation": "Like terms: 8 − 9 + 2 = 1, so the answer is y and the coefficient is 1.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-021"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 5a + 8a, then find its value when a = 4.",
+      "answer": 52,
+      "tolerance": 0.0,
+      "explanation": "5a + 8a = 13a. When a = 4: 13 × 4 = 52.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-022"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 9n² + 12n²",
+      "options": [
+        "21n⁴",
+        "20n²",
+        "108n²",
+        "21n²"
+      ],
+      "correct_index": 3,
+      "explanation": "9n² and 12n² are like terms (same letters, same powers), so add the coefficients only: (9 + 12)n² = 21n². The letters do not change.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-023"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 6a − 3a",
+      "options": [
+        "3a",
+        "3",
+        "9a",
+        "−3a"
+      ],
+      "correct_index": 0,
+      "explanation": "These are like terms, so subtract the coefficients: (6 − 3)a = 3a.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-024"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 7y² + 9y",
+      "options": [
+        "16y",
+        "63y²y",
+        "It cannot be simplified",
+        "16y²"
+      ],
+      "correct_index": 2,
+      "explanation": "7y² and 9y are unlike terms (different letters or different powers). Only like terms can be added, so the expression stays as 7y² + 9y.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-025"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 2ya + 7ya − ya",
+      "options": [
+        "8ya²",
+        "8ya",
+        "10ya",
+        "−6ya"
+      ],
+      "correct_index": 1,
+      "explanation": "All three are like terms. Work out the coefficients: 2 + 7 − 1 = 8. Answer: 8ya.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-026"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 9a + 8b + 4a − b",
+      "options": [
+        "13a + 7b",
+        "20ab",
+        "13a + 9b",
+        "17a + 3b"
+      ],
+      "correct_index": 0,
+      "explanation": "Group the like terms: (9a + 4a) + (8b − 1b) = 13a + 7b. The a-terms and b-terms cannot be combined with each other.",
+      "difficulty": "hard",
+      "id": "jhs-math-alg-027"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 7ym − 4ym + 5ym. What number (coefficient) is in front of ym in your answer?",
+      "answer": 8,
+      "tolerance": 0.0,
+      "explanation": "Like terms: 7 − 4 + 5 = 8, so the answer is 8ym and the coefficient is 8.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-028"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 9m + 4m, then find its value when m = 3.",
+      "answer": 39,
+      "tolerance": 0.0,
+      "explanation": "9m + 4m = 13m. When m = 3: 13 × 3 = 39.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-029"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 2yn²m + 5yn²m",
+      "options": [
+        "7yn²⁴",
+        "10yn²m",
+        "6yn²m",
+        "7yn²m"
+      ],
+      "correct_index": 3,
+      "explanation": "2yn²m and 5yn²m are like terms (same letters, same powers), so add the coefficients only: (2 + 5)yn²m = 7yn²m. The letters do not change.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-030"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 3a + 8x",
+      "options": [
+        "11a",
+        "11x",
+        "24ax",
+        "It cannot be simplified"
+      ],
+      "correct_index": 3,
+      "explanation": "3a and 8x are unlike terms (different letters or different powers). Only like terms can be added, so the expression stays as 3a + 8x.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-031"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 10xq + 6xq − 2xq",
+      "options": [
+        "18xq",
+        "2xq",
+        "14xq",
+        "14xq²"
+      ],
+      "correct_index": 2,
+      "explanation": "All three are like terms. Work out the coefficients: 10 + 6 − 2 = 14. Answer: 14xq.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-032"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: 8y + 2b + 9y − b",
+      "options": [
+        "18yb",
+        "17y + b",
+        "17y + 3b",
+        "10y + 8b"
+      ],
+      "correct_index": 1,
+      "explanation": "Group the like terms: (8y + 9y) + (2b − 1b) = 17y + b. The y-terms and b-terms cannot be combined with each other.",
+      "difficulty": "hard",
+      "id": "jhs-math-alg-033"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 15y² − 4y² + 9y². What number (coefficient) is in front of y² in your answer?",
+      "answer": 20,
+      "tolerance": 0.0,
+      "explanation": "Like terms: 15 − 4 + 9 = 20, so the answer is 20y² and the coefficient is 20.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-034"
+    },
+    {
+      "type": "numeric",
+      "question": "Simplify 2a + 8a, then find its value when a = 4.",
+      "answer": 40,
+      "tolerance": 0.0,
+      "explanation": "2a + 8a = 10a. When a = 4: 10 × 4 = 40.",
+      "difficulty": "medium",
+      "id": "jhs-math-alg-035"
+    },
+    {
+      "type": "mcq",
+      "question": "Simplify: y + y",
+      "options": [
+        "3y",
+        "2y",
+        "y",
+        "2y²"
+      ],
+      "correct_index": 1,
+      "explanation": "y and y are like terms (same letters, same powers), so add the coefficients only: (1 + 1)y = 2y. The letters do not change.",
+      "difficulty": "easy",
+      "id": "jhs-math-alg-036"
+    }
+  ]
+}

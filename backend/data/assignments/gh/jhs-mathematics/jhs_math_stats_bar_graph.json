@@ -1,0 +1,345 @@
+{
+  "course": "jhs-mathematics",
+  "lesson_slug": "jhs_math_stats_bar_graph",
+  "lesson_title": "Drawing a Bar Graph",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the lesson video. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 6 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 5 units tall. How many pupils scored 6 marks?",
+      "answer": 5,
+      "tolerance": 0.0,
+      "explanation": "The height of the bar for 6 marks is 5 units, and 1 unit = 1 pupil, so 5 pupils scored 6.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-001"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 5 units tall, the bar for 4 marks is 5 units tall, the bar for 5 marks is 5 units tall, the bar for 6 marks is 7 units tall, the bar for 7 marks is 6 units tall. How many more pupils scored 7 marks than 5 marks?",
+      "answer": 1,
+      "tolerance": 0.0,
+      "explanation": "6 pupils scored 7 and 5 pupils scored 5. Difference = 6 − 5 = 1.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-002"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 5 units tall, the bar for 5 marks is 6 units tall, the bar for 6 marks is 4 units tall, the bar for 7 marks is 3 units tall. How many pupils took the test?",
+      "answer": 18,
+      "tolerance": 0.0,
+      "explanation": "Add the heights of all the bars: 5 + 6 + 4 + 3 = 18 pupils.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-003"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks, the bar for 2 marks is 5 units tall, the bar for 3 marks is 2 units tall, the bar for 4 marks is 4 units tall, the bar for 5 marks is 2 units tall, the bar for 6 marks is 6 units tall. What is the modal mark?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (6 units) is for 6 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-004"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 7 units tall, the bar for 4 marks is 6 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 4 units tall. How many pupils scored 5 marks or more?",
+      "answer": 5,
+      "tolerance": 0.0,
+      "explanation": "Add the bars for 5 marks and above: 1 + 4 = 5.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-005"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 6 units tall, the bar for 5 marks is 2 units tall, the bar for 6 marks is 1 unit tall, the bar for 7 marks is 2 units tall, the bar for 8 marks is 1 unit tall. Find the median mark.",
+      "answer": 4.5,
+      "tolerance": 0.001,
+      "explanation": "List the marks using the bar heights: 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 7, 8. There are 12 pupils. The median is the average of the 6th and 7th marks = 4.5.",
+      "difficulty": "hard",
+      "id": "jhs-math-bar-graph-006"
+    },
+    {
+      "type": "mcq",
+      "question": "When drawing a bar graph of marks and the number of pupils, what does the height of each bar show?",
+      "options": [
+        "The total of all the marks",
+        "The frequency (number of pupils) for that mark",
+        "The position of the pupil in class",
+        "The mark itself"
+      ],
+      "correct_index": 1,
+      "explanation": "The mark goes on the horizontal axis. The height of each bar is the frequency, the number of pupils who got that mark.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-007"
+    },
+    {
+      "type": "mcq",
+      "question": "Which is the correct way to draw the bars of a bar graph?",
+      "options": [
+        "Each bar has a different width",
+        "Bars must touch with no gaps",
+        "All bars have the same width, and the gaps between them are equal",
+        "Wider bars for bigger frequencies"
+      ],
+      "correct_index": 2,
+      "explanation": "Bars must have equal width with equal gaps. Only the height (or length) of a bar shows the frequency.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-008"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 4 units tall, the bar for 3 marks is 3 units tall, the bar for 4 marks is 2 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 3 units tall. How many pupils scored 4 marks?",
+      "answer": 2,
+      "tolerance": 0.0,
+      "explanation": "The height of the bar for 4 marks is 2 units, and 1 unit = 1 pupil, so 2 pupils scored 4.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-009"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 6 units tall, the bar for 4 marks is 3 units tall, the bar for 5 marks is 3 units tall, the bar for 6 marks is 2 units tall, the bar for 7 marks is 1 unit tall. How many more pupils scored 4 marks than 6 marks?",
+      "answer": 1,
+      "tolerance": 0.0,
+      "explanation": "3 pupils scored 4 and 2 pupils scored 6. Difference = 3 − 2 = 1.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-010"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 4 units tall, the bar for 4 marks is 5 units tall, the bar for 5 marks is 7 units tall, the bar for 6 marks is 6 units tall. How many pupils took the test?",
+      "answer": 22,
+      "tolerance": 0.0,
+      "explanation": "Add the heights of all the bars: 4 + 5 + 7 + 6 = 22 pupils.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-011"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks, the bar for 2 marks is 5 units tall, the bar for 3 marks is 4 units tall, the bar for 4 marks is 3 units tall, the bar for 5 marks is 3 units tall, the bar for 6 marks is 2 units tall. What is the modal mark?",
+      "answer": 2,
+      "tolerance": 0.0,
+      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (5 units) is for 2 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-012"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 6 units tall, the bar for 4 marks is 7 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 5 units tall, the bar for 7 marks is 5 units tall. How many pupils scored 5 marks or more?",
+      "answer": 14,
+      "tolerance": 0.0,
+      "explanation": "Add the bars for 5 marks and above: 4 + 5 + 5 = 14.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-013"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 7 units tall, the bar for 3 marks is 2 units tall, the bar for 4 marks is 1 unit tall, the bar for 5 marks is 5 units tall, the bar for 6 marks is 3 units tall, the bar for 7 marks is 3 units tall, the bar for 8 marks is 1 unit tall. Find the median mark.",
+      "answer": 5,
+      "tolerance": 0.001,
+      "explanation": "List the marks using the bar heights: 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8. There are 22 pupils. The median is the average of the 11th and 12th marks = 5.",
+      "difficulty": "hard",
+      "id": "jhs-math-bar-graph-014"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 1 unit tall, the bar for 4 marks is 4 units tall, the bar for 5 marks is 2 units tall, the bar for 6 marks is 7 units tall, the bar for 7 marks is 2 units tall, the bar for 8 marks is 3 units tall. How many pupils scored 7 marks?",
+      "answer": 2,
+      "tolerance": 0.0,
+      "explanation": "The height of the bar for 7 marks is 2 units, and 1 unit = 1 pupil, so 2 pupils scored 7.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-015"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 2 units tall, the bar for 3 marks is 4 units tall, the bar for 4 marks is 1 unit tall, the bar for 5 marks is 2 units tall, the bar for 6 marks is 5 units tall, the bar for 7 marks is 2 units tall, the bar for 8 marks is 1 unit tall. How many more pupils scored 6 marks than 8 marks?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "5 pupils scored 6 and 1 pupils scored 8. Difference = 5 − 1 = 4.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-016"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 1 unit tall, the bar for 4 marks is 2 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 7 units tall. How many pupils took the test?",
+      "answer": 11,
+      "tolerance": 0.0,
+      "explanation": "Add the heights of all the bars: 1 + 2 + 1 + 7 = 11 pupils.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-017"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks, the bar for 4 marks is 3 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 2 units tall, the bar for 7 marks is 2 units tall. What is the modal mark?",
+      "answer": 4,
+      "tolerance": 0.0,
+      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (3 units) is for 4 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-018"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 6 units tall, the bar for 4 marks is 6 units tall, the bar for 5 marks is 3 units tall, the bar for 6 marks is 7 units tall, the bar for 7 marks is 5 units tall. How many pupils scored 5 marks or more?",
+      "answer": 15,
+      "tolerance": 0.0,
+      "explanation": "Add the bars for 5 marks and above: 3 + 7 + 5 = 15.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-019"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 3 units tall, the bar for 3 marks is 4 units tall, the bar for 4 marks is 7 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 4 units tall. Find the median mark.",
+      "answer": 4,
+      "tolerance": 0.001,
+      "explanation": "List the marks using the bar heights: 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6. There are 22 pupils. The median is the average of the 11th and 12th marks = 4.",
+      "difficulty": "hard",
+      "id": "jhs-math-bar-graph-020"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 6 units tall, the bar for 5 marks is 2 units tall, the bar for 6 marks is 3 units tall, the bar for 7 marks is 5 units tall. How many pupils scored 4 marks?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The height of the bar for 4 marks is 6 units, and 1 unit = 1 pupil, so 6 pupils scored 4.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-021"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 6 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 2 units tall, the bar for 7 marks is 4 units tall, the bar for 8 marks is 7 units tall. How many more pupils scored 4 marks than 5 marks?",
+      "answer": 2,
+      "tolerance": 0.0,
+      "explanation": "6 pupils scored 4 and 4 pupils scored 5. Difference = 6 − 4 = 2.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-022"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 2 units tall, the bar for 3 marks is 5 units tall, the bar for 4 marks is 2 units tall, the bar for 5 marks is 7 units tall, the bar for 6 marks is 2 units tall, the bar for 7 marks is 3 units tall, the bar for 8 marks is 4 units tall. How many pupils took the test?",
+      "answer": 25,
+      "tolerance": 0.0,
+      "explanation": "Add the heights of all the bars: 2 + 5 + 2 + 7 + 2 + 3 + 4 = 25 pupils.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-023"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks, the bar for 3 marks is 4 units tall, the bar for 4 marks is 2 units tall, the bar for 5 marks is 3 units tall, the bar for 6 marks is 5 units tall. What is the modal mark?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (5 units) is for 6 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-024"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 3 units tall, the bar for 3 marks is 3 units tall, the bar for 4 marks is 1 unit tall, the bar for 5 marks is 3 units tall, the bar for 6 marks is 1 unit tall, the bar for 7 marks is 6 units tall, the bar for 8 marks is 2 units tall. How many pupils scored 4 marks or more?",
+      "answer": 13,
+      "tolerance": 0.0,
+      "explanation": "Add the bars for 4 marks and above: 1 + 3 + 1 + 6 + 2 = 13.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-025"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 1 unit tall, the bar for 5 marks is 5 units tall, the bar for 6 marks is 4 units tall, the bar for 7 marks is 4 units tall, the bar for 8 marks is 1 unit tall. Find the median mark.",
+      "answer": 6,
+      "tolerance": 0.001,
+      "explanation": "List the marks using the bar heights: 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8. There are 15 pupils. The median is the 8th mark = 6.",
+      "difficulty": "hard",
+      "id": "jhs-math-bar-graph-026"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 6 units tall, the bar for 3 marks is 5 units tall, the bar for 4 marks is 4 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 7 units tall, the bar for 7 marks is 6 units tall, the bar for 8 marks is 1 unit tall. How many pupils scored 3 marks?",
+      "answer": 5,
+      "tolerance": 0.0,
+      "explanation": "The height of the bar for 3 marks is 5 units, and 1 unit = 1 pupil, so 5 pupils scored 3.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-027"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 1 unit tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 3 units tall. How many more pupils scored 5 marks than 4 marks?",
+      "answer": 3,
+      "tolerance": 0.0,
+      "explanation": "4 pupils scored 5 and 1 pupils scored 4. Difference = 4 − 1 = 3.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-028"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 5 units tall, the bar for 3 marks is 1 unit tall, the bar for 4 marks is 6 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 2 units tall. How many pupils took the test?",
+      "answer": 15,
+      "tolerance": 0.0,
+      "explanation": "Add the heights of all the bars: 5 + 1 + 6 + 1 + 2 = 15 pupils.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-029"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks, the bar for 3 marks is 2 units tall, the bar for 4 marks is 1 unit tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 6 units tall. What is the modal mark?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (6 units) is for 6 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-030"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 6 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 3 units tall. How many pupils scored 5 marks or more?",
+      "answer": 7,
+      "tolerance": 0.0,
+      "explanation": "Add the bars for 5 marks and above: 4 + 3 = 7.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-031"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 4 units tall, the bar for 4 marks is 1 unit tall, the bar for 5 marks is 6 units tall, the bar for 6 marks is 4 units tall. Find the median mark.",
+      "answer": 5,
+      "tolerance": 0.001,
+      "explanation": "List the marks using the bar heights: 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6. There are 15 pupils. The median is the 8th mark = 5.",
+      "difficulty": "hard",
+      "id": "jhs-math-bar-graph-032"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 6 units tall, the bar for 3 marks is 2 units tall, the bar for 4 marks is 5 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 5 units tall, the bar for 7 marks is 2 units tall, the bar for 8 marks is 1 unit tall. How many pupils scored 2 marks?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "The height of the bar for 2 marks is 6 units, and 1 unit = 1 pupil, so 6 pupils scored 2.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-033"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 5 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 3 units tall, the bar for 7 marks is 5 units tall, the bar for 8 marks is 7 units tall. How many more pupils scored 8 marks than 7 marks?",
+      "answer": 2,
+      "tolerance": 0.0,
+      "explanation": "7 pupils scored 8 and 5 pupils scored 7. Difference = 7 − 5 = 2.",
+      "difficulty": "easy",
+      "id": "jhs-math-bar-graph-034"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 1 unit tall, the bar for 5 marks is 5 units tall, the bar for 6 marks is 1 unit tall, the bar for 7 marks is 4 units tall, the bar for 8 marks is 3 units tall. How many pupils took the test?",
+      "answer": 14,
+      "tolerance": 0.0,
+      "explanation": "Add the heights of all the bars: 1 + 5 + 1 + 4 + 3 = 14 pupils.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-035"
+    },
+    {
+      "type": "numeric",
+      "question": "On a bar graph of test marks, the bar for 4 marks is 5 units tall, the bar for 5 marks is 1 unit tall, the bar for 6 marks is 5 units tall, the bar for 7 marks is 7 units tall. What is the modal mark?",
+      "answer": 7,
+      "tolerance": 0.0,
+      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (7 units) is for 7 marks.",
+      "difficulty": "medium",
+      "id": "jhs-math-bar-graph-036"
+    }
+  ]
+}

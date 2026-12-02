@@ -1,0 +1,376 @@
+{
+  "course": "jhs-mathematics",
+  "lesson_slug": "jhs_math_stats_mean",
+  "lesson_title": "Finding the Mean",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the lesson video. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 2, 9, 2, 12, 12, 2, 7, 2",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "Mean = sum of the numbers ÷ how many numbers. Sum = 2 + 9 + 2 + 12 + 12 + 2 + 7 + 2 = 48. There are 8 numbers. Mean = 48 ÷ 8 = 6.",
+      "difficulty": "easy",
+      "id": "jhs-math-mean-001"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 8, 7, 8, 7, 12. Give your answer as a decimal.",
+      "answer": 8.4,
+      "tolerance": 0.005,
+      "explanation": "Sum = 42. Number of values = 5. Mean = 42 ÷ 5 = 8.4.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-002"
+    },
+    {
+      "type": "numeric",
+      "question": "Kofi sold oranges and made GH₵12 on Monday, GH₵16 on Tuesday, GH₵36 on Wednesday, GH₵20 on Thursday. What was the mean amount made per day, in cedis?",
+      "answer": 21,
+      "tolerance": 0.0,
+      "explanation": "Total = 12 + 16 + 36 + 20 = GH₵84. Number of days = 4. Mean = 84 ÷ 4 = GH₵21.",
+      "difficulty": "medium",
+      "unit": "cedis",
+      "id": "jhs-math-mean-003"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean of 5 numbers is 12. 4 of the numbers are 8, 11, 14, 14. What is the last number?",
+      "answer": 13,
+      "tolerance": 0.0,
+      "explanation": "If the mean of 5 numbers is 12, their total is 12 × 5 = 60. The known numbers add up to 47. The last number = 60 − 47 = 13.",
+      "difficulty": "hard",
+      "id": "jhs-math-mean-004"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean mark of 32 pupils in a test is 12. What is the total of all their marks?",
+      "answer": 384,
+      "tolerance": 0.0,
+      "explanation": "Mean = total ÷ number of pupils, so total = mean × number of pupils = 12 × 32 = 384.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-005"
+    },
+    {
+      "type": "mcq",
+      "question": "How do you find the mean of a set of numbers?",
+      "options": [
+        "Arrange the numbers and take the middle one",
+        "Take the number that appears most often",
+        "Add all the numbers, then divide by how many numbers there are",
+        "Subtract the smallest number from the largest"
+      ],
+      "correct_index": 2,
+      "explanation": "The mean (average) = sum of all the values ÷ the number of values. The middle value is the median; the most common value is the mode.",
+      "difficulty": "easy",
+      "id": "jhs-math-mean-006"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the mean of 6, 1, 6, 6, 6?",
+      "options": [
+        "5",
+        "6.25",
+        "25",
+        "12.5"
+      ],
+      "correct_index": 0,
+      "explanation": "Count the numbers carefully: there are 5 of them. Sum = 25. Mean = 25 ÷ 5 = 5.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-007"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 10, 2, 5, 9, 4, 8, 1, 1",
+      "answer": 5,
+      "tolerance": 0.0,
+      "explanation": "Mean = sum of the numbers ÷ how many numbers. Sum = 10 + 2 + 5 + 9 + 4 + 8 + 1 + 1 = 40. There are 8 numbers. Mean = 40 ÷ 8 = 5.",
+      "difficulty": "easy",
+      "id": "jhs-math-mean-008"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 8, 10, 1, 3. Give your answer as a decimal.",
+      "answer": 5.5,
+      "tolerance": 0.005,
+      "explanation": "Sum = 22. Number of values = 4. Mean = 22 ÷ 4 = 5.5.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-009"
+    },
+    {
+      "type": "numeric",
+      "question": "Efua sold oranges and made GH₵25 on Monday, GH₵27 on Tuesday, GH₵12 on Wednesday, GH₵12 on Thursday, GH₵26 on Friday, GH₵12 on Saturday. What was the mean amount made per day, in cedis?",
+      "answer": 19,
+      "tolerance": 0.0,
+      "explanation": "Total = 25 + 27 + 12 + 12 + 26 + 12 = GH₵114. Number of days = 6. Mean = 114 ÷ 6 = GH₵19.",
+      "difficulty": "medium",
+      "unit": "cedis",
+      "id": "jhs-math-mean-010"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean of 4 numbers is 10. 3 of the numbers are 13, 12, 12. What is the last number?",
+      "answer": 3,
+      "tolerance": 0.0,
+      "explanation": "If the mean of 4 numbers is 10, their total is 10 × 4 = 40. The known numbers add up to 37. The last number = 40 − 37 = 3.",
+      "difficulty": "hard",
+      "id": "jhs-math-mean-011"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean mark of 24 pupils in a test is 7. What is the total of all their marks?",
+      "answer": 168,
+      "tolerance": 0.0,
+      "explanation": "Mean = total ÷ number of pupils, so total = mean × number of pupils = 7 × 24 = 168.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-012"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the mean of 10, 6, 7, 1, 2, 6, 3?",
+      "options": [
+        "5.83",
+        "17.5",
+        "35",
+        "5"
+      ],
+      "correct_index": 3,
+      "explanation": "Count the numbers carefully: there are 7 of them. Sum = 35. Mean = 35 ÷ 7 = 5.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-013"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 5, 9, 4, 10, 9, 4, 5, 6, 11",
+      "answer": 7,
+      "tolerance": 0.0,
+      "explanation": "Mean = sum of the numbers ÷ how many numbers. Sum = 5 + 9 + 4 + 10 + 9 + 4 + 5 + 6 + 11 = 63. There are 9 numbers. Mean = 63 ÷ 9 = 7.",
+      "difficulty": "easy",
+      "id": "jhs-math-mean-014"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 4, 1, 4, 6. Give your answer as a decimal.",
+      "answer": 3.75,
+      "tolerance": 0.005,
+      "explanation": "Sum = 15. Number of values = 4. Mean = 15 ÷ 4 = 3.75.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-015"
+    },
+    {
+      "type": "numeric",
+      "question": "Zainab sold oranges and made GH₵35 on Monday, GH₵38 on Tuesday, GH₵18 on Wednesday, GH₵11 on Thursday, GH₵13 on Friday. What was the mean amount made per day, in cedis?",
+      "answer": 23,
+      "tolerance": 0.0,
+      "explanation": "Total = 35 + 38 + 18 + 11 + 13 = GH₵115. Number of days = 5. Mean = 115 ÷ 5 = GH₵23.",
+      "difficulty": "medium",
+      "unit": "cedis",
+      "id": "jhs-math-mean-016"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean of 6 numbers is 10. 5 of the numbers are 11, 4, 15, 14, 6. What is the last number?",
+      "answer": 10,
+      "tolerance": 0.0,
+      "explanation": "If the mean of 6 numbers is 10, their total is 10 × 6 = 60. The known numbers add up to 50. The last number = 60 − 50 = 10.",
+      "difficulty": "hard",
+      "id": "jhs-math-mean-017"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean mark of 12 pupils in a test is 9. What is the total of all their marks?",
+      "answer": 108,
+      "tolerance": 0.0,
+      "explanation": "Mean = total ÷ number of pupils, so total = mean × number of pupils = 9 × 12 = 108.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-018"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the mean of 1, 1, 6, 8, 10, 10?",
+      "options": [
+        "7.2",
+        "18",
+        "6",
+        "36"
+      ],
+      "correct_index": 2,
+      "explanation": "Count the numbers carefully: there are 6 of them. Sum = 36. Mean = 36 ÷ 6 = 6.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-019"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 3, 2, 9, 6",
+      "answer": 5,
+      "tolerance": 0.0,
+      "explanation": "Mean = sum of the numbers ÷ how many numbers. Sum = 3 + 2 + 9 + 6 = 20. There are 4 numbers. Mean = 20 ÷ 4 = 5.",
+      "difficulty": "easy",
+      "id": "jhs-math-mean-020"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 4, 12, 6, 4, 13. Give your answer as a decimal.",
+      "answer": 7.8,
+      "tolerance": 0.005,
+      "explanation": "Sum = 39. Number of values = 5. Mean = 39 ÷ 5 = 7.8.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-021"
+    },
+    {
+      "type": "numeric",
+      "question": "Fuseini sold oranges and made GH₵13 on Monday, GH₵39 on Tuesday, GH₵20 on Wednesday, GH₵28 on Thursday. What was the mean amount made per day, in cedis?",
+      "answer": 25,
+      "tolerance": 0.0,
+      "explanation": "Total = 13 + 39 + 20 + 28 = GH₵100. Number of days = 4. Mean = 100 ÷ 4 = GH₵25.",
+      "difficulty": "medium",
+      "unit": "cedis",
+      "id": "jhs-math-mean-022"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean of 4 numbers is 7. 3 of the numbers are 7, 7, 3. What is the last number?",
+      "answer": 11,
+      "tolerance": 0.0,
+      "explanation": "If the mean of 4 numbers is 7, their total is 7 × 4 = 28. The known numbers add up to 17. The last number = 28 − 17 = 11.",
+      "difficulty": "hard",
+      "id": "jhs-math-mean-023"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean mark of 24 pupils in a test is 14. What is the total of all their marks?",
+      "answer": 336,
+      "tolerance": 0.0,
+      "explanation": "Mean = total ÷ number of pupils, so total = mean × number of pupils = 14 × 24 = 336.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-024"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the mean of 8, 4, 4, 8, 4, 4, 1, 7?",
+      "options": [
+        "5",
+        "40",
+        "20",
+        "5.71"
+      ],
+      "correct_index": 0,
+      "explanation": "Count the numbers carefully: there are 8 of them. Sum = 40. Mean = 40 ÷ 8 = 5.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-025"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 4, 11, 9, 5, 7, 12",
+      "answer": 8,
+      "tolerance": 0.0,
+      "explanation": "Mean = sum of the numbers ÷ how many numbers. Sum = 4 + 11 + 9 + 5 + 7 + 12 = 48. There are 6 numbers. Mean = 48 ÷ 6 = 8.",
+      "difficulty": "easy",
+      "id": "jhs-math-mean-026"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 15, 5, 1, 11, 9. Give your answer as a decimal.",
+      "answer": 8.2,
+      "tolerance": 0.005,
+      "explanation": "Sum = 41. Number of values = 5. Mean = 41 ÷ 5 = 8.2.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-027"
+    },
+    {
+      "type": "numeric",
+      "question": "Ibrahim sold oranges and made GH₵39 on Monday, GH₵35 on Tuesday, GH₵31 on Wednesday, GH₵34 on Thursday, GH₵21 on Friday. What was the mean amount made per day, in cedis?",
+      "answer": 32,
+      "tolerance": 0.0,
+      "explanation": "Total = 39 + 35 + 31 + 34 + 21 = GH₵160. Number of days = 5. Mean = 160 ÷ 5 = GH₵32.",
+      "difficulty": "medium",
+      "unit": "cedis",
+      "id": "jhs-math-mean-028"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean of 5 numbers is 8. 4 of the numbers are 6, 12, 11, 5. What is the last number?",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "If the mean of 5 numbers is 8, their total is 8 × 5 = 40. The known numbers add up to 34. The last number = 40 − 34 = 6.",
+      "difficulty": "hard",
+      "id": "jhs-math-mean-029"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean mark of 33 pupils in a test is 8. What is the total of all their marks?",
+      "answer": 264,
+      "tolerance": 0.0,
+      "explanation": "Mean = total ÷ number of pupils, so total = mean × number of pupils = 8 × 33 = 264.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-030"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the mean of 1, 8, 3, 4, 4, 9, 6?",
+      "options": [
+        "5.83",
+        "35",
+        "17.5",
+        "5"
+      ],
+      "correct_index": 3,
+      "explanation": "Count the numbers carefully: there are 7 of them. Sum = 35. Mean = 35 ÷ 7 = 5.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-031"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 5, 8, 2, 8, 7",
+      "answer": 6,
+      "tolerance": 0.0,
+      "explanation": "Mean = sum of the numbers ÷ how many numbers. Sum = 5 + 8 + 2 + 8 + 7 = 30. There are 5 numbers. Mean = 30 ÷ 5 = 6.",
+      "difficulty": "easy",
+      "id": "jhs-math-mean-032"
+    },
+    {
+      "type": "numeric",
+      "question": "Find the mean of: 1, 14, 1, 13, 12, 3, 5, 8. Give your answer as a decimal.",
+      "answer": 7.125,
+      "tolerance": 0.005,
+      "explanation": "Sum = 57. Number of values = 8. Mean = 57 ÷ 8 = 7.12.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-033"
+    },
+    {
+      "type": "numeric",
+      "question": "Kofi sold oranges and made GH₵16 on Monday, GH₵31 on Tuesday, GH₵29 on Wednesday, GH₵30 on Thursday, GH₵8 on Friday, GH₵18 on Saturday. What was the mean amount made per day, in cedis?",
+      "answer": 22,
+      "tolerance": 0.0,
+      "explanation": "Total = 16 + 31 + 29 + 30 + 8 + 18 = GH₵132. Number of days = 6. Mean = 132 ÷ 6 = GH₵22.",
+      "difficulty": "medium",
+      "unit": "cedis",
+      "id": "jhs-math-mean-034"
+    },
+    {
+      "type": "numeric",
+      "question": "The mean of 6 numbers is 10. 5 of the numbers are 12, 15, 7, 15, 2. What is the last number?",
+      "answer": 9,
+      "tolerance": 0.0,
+      "explanation": "If the mean of 6 numbers is 10, their total is 10 × 6 = 60. The known numbers add up to 51. The last number = 60 − 51 = 9.",
+      "difficulty": "hard",
+      "id": "jhs-math-mean-035"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the mean of 10, 8, 8, 10, 9, 10, 1?",
+      "options": [
+        "28",
+        "9.33",
+        "56",
+        "8"
+      ],
+      "correct_index": 3,
+      "explanation": "Count the numbers carefully: there are 7 of them. Sum = 56. Mean = 56 ÷ 7 = 8.",
+      "difficulty": "medium",
+      "id": "jhs-math-mean-036"
+    }
+  ]
+}

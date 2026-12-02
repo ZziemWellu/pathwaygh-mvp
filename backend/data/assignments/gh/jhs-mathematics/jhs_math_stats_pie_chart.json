@@ -1,0 +1,391 @@
+{
+  "course": "jhs-mathematics",
+  "lesson_slug": "jhs_math_stats_pie_chart",
+  "lesson_title": "Representing Data on a Pie Chart",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the lesson video. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "numeric",
+      "question": "A JHS canteen sold these numbers of bottles in a week: Coca-Cola: 16, Malt: 15, Pepsi: 13, Sprite: 16. In a pie chart, what is the angle of the sector for Coca-Cola, in degrees?",
+      "answer": 96,
+      "tolerance": 0.0,
+      "explanation": "Total bottles = 16 + 15 + 13 + 16 = 60. Angle = (frequency ÷ total) × 360° = (16 ÷ 60) × 360° = 96°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-001"
+    },
+    {
+      "type": "numeric",
+      "question": "Before drawing a pie chart of drinks sold (Coca-Cola: 9, Malt: 56, Fanta: 7), you first find the total. What is the total?",
+      "answer": 72,
+      "tolerance": 0.0,
+      "explanation": "Add all the frequencies: 9 + 56 + 7 = 72.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-002"
+    },
+    {
+      "type": "mcq",
+      "question": "A canteen sold these drinks: Malt: 36, Pepsi: 6, Sprite: 13, Sobolo: 17. What fraction of the drinks sold were Malt? (in its simplest form)",
+      "options": [
+        "1/12",
+        "1/2",
+        "36/360",
+        "36/108"
+      ],
+      "correct_index": 1,
+      "explanation": "Fraction = Malt ÷ total = 36/72, which simplifies to 1/2.",
+      "difficulty": "medium",
+      "id": "jhs-math-pie-003"
+    },
+    {
+      "type": "numeric",
+      "question": "A pie chart shows how 120 pupils travel to school. The sector for 'walking' has an angle of 42°. How many pupils walk to school?",
+      "answer": 14,
+      "tolerance": 0.0,
+      "explanation": "Each pupil is 360° ÷ 120 = 3°. Pupils who walk = 42° ÷ 3° = 14.",
+      "difficulty": "hard",
+      "id": "jhs-math-pie-004"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart, a sector has an angle of 54°. What percentage of the whole does it show?",
+      "answer": 15,
+      "tolerance": 0.005,
+      "explanation": "Percentage = (54 ÷ 360) × 100% = 15%.",
+      "difficulty": "medium",
+      "unit": "%",
+      "id": "jhs-math-pie-005"
+    },
+    {
+      "type": "mcq",
+      "question": "The angles of all the sectors in a pie chart add up to...",
+      "options": [
+        "360°",
+        "100°",
+        "180°",
+        "90°"
+      ],
+      "correct_index": 0,
+      "explanation": "A pie chart is a full circle, and the angles at the centre of a circle add up to 360°.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-006"
+    },
+    {
+      "type": "mcq",
+      "question": "Which instrument do you use to draw the angle of each sector in a pie chart?",
+      "options": [
+        "A set square",
+        "A pair of dividers",
+        "A ruler only",
+        "A protractor"
+      ],
+      "correct_index": 3,
+      "explanation": "After working out each angle, use a protractor at the centre of the circle to measure and draw it.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-007"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart of drinks sold, the angles are Sobolo: 40°, Asaana: 112°, and the rest of the circle is Malt. What is the angle for Malt?",
+      "answer": 208,
+      "tolerance": 0.0,
+      "explanation": "All the angles add up to 360°. Angle for Malt = 360° − (40 + 112) = 360° − 152° = 208°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-008"
+    },
+    {
+      "type": "numeric",
+      "question": "A JHS canteen sold these numbers of bottles in a week: Sprite: 4, Fanta: 27, Coca-Cola: 5. In a pie chart, what is the angle of the sector for Fanta, in degrees?",
+      "answer": 270,
+      "tolerance": 0.0,
+      "explanation": "Total bottles = 4 + 27 + 5 = 36. Angle = (frequency ÷ total) × 360° = (27 ÷ 36) × 360° = 270°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-009"
+    },
+    {
+      "type": "numeric",
+      "question": "Before drawing a pie chart of drinks sold (Fanta: 29, Coca-Cola: 19, Asaana: 12), you first find the total. What is the total?",
+      "answer": 60,
+      "tolerance": 0.0,
+      "explanation": "Add all the frequencies: 29 + 19 + 12 = 60.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-010"
+    },
+    {
+      "type": "mcq",
+      "question": "A canteen sold these drinks: Fanta: 28, Malt: 11, Pepsi: 9, Asaana: 16, Sprite: 26. What fraction of the drinks sold were Pepsi? (in its simplest form)",
+      "options": [
+        "8/45",
+        "9/360",
+        "1/10",
+        "9/99"
+      ],
+      "correct_index": 2,
+      "explanation": "Fraction = Pepsi ÷ total = 9/90, which simplifies to 1/10.",
+      "difficulty": "medium",
+      "id": "jhs-math-pie-011"
+    },
+    {
+      "type": "numeric",
+      "question": "A pie chart shows how 90 pupils travel to school. The sector for 'walking' has an angle of 76°. How many pupils walk to school?",
+      "answer": 19,
+      "tolerance": 0.0,
+      "explanation": "Each pupil is 360° ÷ 90 = 4°. Pupils who walk = 76° ÷ 4° = 19.",
+      "difficulty": "hard",
+      "id": "jhs-math-pie-012"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart, a sector has an angle of 108°. What percentage of the whole does it show?",
+      "answer": 30,
+      "tolerance": 0.005,
+      "explanation": "Percentage = (108 ÷ 360) × 100% = 30%.",
+      "difficulty": "medium",
+      "unit": "%",
+      "id": "jhs-math-pie-013"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart of drinks sold, the angles are Pepsi: 190°, Asaana: 80°, Fanta: 30°, and the rest of the circle is Sobolo. What is the angle for Sobolo?",
+      "answer": 60,
+      "tolerance": 0.0,
+      "explanation": "All the angles add up to 360°. Angle for Sobolo = 360° − (190 + 80 + 30) = 360° − 300° = 60°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-014"
+    },
+    {
+      "type": "numeric",
+      "question": "A JHS canteen sold these numbers of bottles in a week: Fanta: 11, Pepsi: 2, Malt: 5. In a pie chart, what is the angle of the sector for Fanta, in degrees?",
+      "answer": 220,
+      "tolerance": 0.0,
+      "explanation": "Total bottles = 11 + 2 + 5 = 18. Angle = (frequency ÷ total) × 360° = (11 ÷ 18) × 360° = 220°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-015"
+    },
+    {
+      "type": "numeric",
+      "question": "Before drawing a pie chart of drinks sold (Pepsi: 34, Asaana: 3, Fanta: 8), you first find the total. What is the total?",
+      "answer": 45,
+      "tolerance": 0.0,
+      "explanation": "Add all the frequencies: 34 + 3 + 8 = 45.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-016"
+    },
+    {
+      "type": "mcq",
+      "question": "A canteen sold these drinks: Fanta: 3, Sprite: 7, Sobolo: 2. What fraction of the drinks sold were Fanta? (in its simplest form)",
+      "options": [
+        "3/15",
+        "1/4",
+        "7/12",
+        "3/360"
+      ],
+      "correct_index": 1,
+      "explanation": "Fraction = Fanta ÷ total = 3/12, which simplifies to 1/4.",
+      "difficulty": "medium",
+      "id": "jhs-math-pie-017"
+    },
+    {
+      "type": "numeric",
+      "question": "A pie chart shows how 120 pupils travel to school. The sector for 'walking' has an angle of 66°. How many pupils walk to school?",
+      "answer": 22,
+      "tolerance": 0.0,
+      "explanation": "Each pupil is 360° ÷ 120 = 3°. Pupils who walk = 66° ÷ 3° = 22.",
+      "difficulty": "hard",
+      "id": "jhs-math-pie-018"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart, a sector has an angle of 270°. What percentage of the whole does it show?",
+      "answer": 75,
+      "tolerance": 0.005,
+      "explanation": "Percentage = (270 ÷ 360) × 100% = 75%.",
+      "difficulty": "medium",
+      "unit": "%",
+      "id": "jhs-math-pie-019"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart of drinks sold, the angles are Sobolo: 96°, Pepsi: 184°, Fanta: 16°, and the rest of the circle is Malt. What is the angle for Malt?",
+      "answer": 64,
+      "tolerance": 0.0,
+      "explanation": "All the angles add up to 360°. Angle for Malt = 360° − (96 + 184 + 16) = 360° − 296° = 64°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-020"
+    },
+    {
+      "type": "numeric",
+      "question": "A JHS canteen sold these numbers of bottles in a week: Pepsi: 4, Coca-Cola: 5, Sprite: 9. In a pie chart, what is the angle of the sector for Coca-Cola, in degrees?",
+      "answer": 100,
+      "tolerance": 0.0,
+      "explanation": "Total bottles = 4 + 5 + 9 = 18. Angle = (frequency ÷ total) × 360° = (5 ÷ 18) × 360° = 100°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-021"
+    },
+    {
+      "type": "numeric",
+      "question": "Before drawing a pie chart of drinks sold (Fanta: 9, Asaana: 14, Sobolo: 13), you first find the total. What is the total?",
+      "answer": 36,
+      "tolerance": 0.0,
+      "explanation": "Add all the frequencies: 9 + 14 + 13 = 36.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-022"
+    },
+    {
+      "type": "mcq",
+      "question": "A canteen sold these drinks: Asaana: 10, Sprite: 3, Sobolo: 36, Fanta: 7, Pepsi: 34. What fraction of the drinks sold were Sprite? (in its simplest form)",
+      "options": [
+        "3/93",
+        "2/5",
+        "3/360",
+        "1/30"
+      ],
+      "correct_index": 3,
+      "explanation": "Fraction = Sprite ÷ total = 3/90, which simplifies to 1/30.",
+      "difficulty": "medium",
+      "id": "jhs-math-pie-023"
+    },
+    {
+      "type": "numeric",
+      "question": "A pie chart shows how 40 pupils travel to school. The sector for 'walking' has an angle of 117°. How many pupils walk to school?",
+      "answer": 13,
+      "tolerance": 0.0,
+      "explanation": "Each pupil is 360° ÷ 40 = 9°. Pupils who walk = 117° ÷ 9° = 13.",
+      "difficulty": "hard",
+      "id": "jhs-math-pie-024"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart, a sector has an angle of 162°. What percentage of the whole does it show?",
+      "answer": 45,
+      "tolerance": 0.005,
+      "explanation": "Percentage = (162 ÷ 360) × 100% = 45%.",
+      "difficulty": "medium",
+      "unit": "%",
+      "id": "jhs-math-pie-025"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart of drinks sold, the angles are Sobolo: 52°, Sprite: 128°, Coca-Cola: 84°, and the rest of the circle is Pepsi. What is the angle for Pepsi?",
+      "answer": 96,
+      "tolerance": 0.0,
+      "explanation": "All the angles add up to 360°. Angle for Pepsi = 360° − (52 + 128 + 84) = 360° − 264° = 96°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-026"
+    },
+    {
+      "type": "numeric",
+      "question": "A JHS canteen sold these numbers of bottles in a week: Sobolo: 19, Fanta: 11, Malt: 30. In a pie chart, what is the angle of the sector for Malt, in degrees?",
+      "answer": 180,
+      "tolerance": 0.0,
+      "explanation": "Total bottles = 19 + 11 + 30 = 60. Angle = (frequency ÷ total) × 360° = (30 ÷ 60) × 360° = 180°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-027"
+    },
+    {
+      "type": "numeric",
+      "question": "Before drawing a pie chart of drinks sold (Fanta: 2, Pepsi: 3, Malt: 6, Sprite: 13), you first find the total. What is the total?",
+      "answer": 24,
+      "tolerance": 0.0,
+      "explanation": "Add all the frequencies: 2 + 3 + 6 + 13 = 24.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-028"
+    },
+    {
+      "type": "mcq",
+      "question": "A canteen sold these drinks: Coca-Cola: 8, Sprite: 9, Fanta: 4, Asaana: 3. What fraction of the drinks sold were Sprite? (in its simplest form)",
+      "options": [
+        "1/6",
+        "9/33",
+        "3/8",
+        "9/360"
+      ],
+      "correct_index": 2,
+      "explanation": "Fraction = Sprite ÷ total = 9/24, which simplifies to 3/8.",
+      "difficulty": "medium",
+      "id": "jhs-math-pie-029"
+    },
+    {
+      "type": "numeric",
+      "question": "A pie chart shows how 36 pupils travel to school. The sector for 'walking' has an angle of 20°. How many pupils walk to school?",
+      "answer": 2,
+      "tolerance": 0.0,
+      "explanation": "Each pupil is 360° ÷ 36 = 10°. Pupils who walk = 20° ÷ 10° = 2.",
+      "difficulty": "hard",
+      "id": "jhs-math-pie-030"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart, a sector has an angle of 216°. What percentage of the whole does it show?",
+      "answer": 60,
+      "tolerance": 0.005,
+      "explanation": "Percentage = (216 ÷ 360) × 100% = 60%.",
+      "difficulty": "medium",
+      "unit": "%",
+      "id": "jhs-math-pie-031"
+    },
+    {
+      "type": "numeric",
+      "question": "In a pie chart of drinks sold, the angles are Coca-Cola: 126°, Pepsi: 120°, Malt: 96°, and the rest of the circle is Sobolo. What is the angle for Sobolo?",
+      "answer": 18,
+      "tolerance": 0.0,
+      "explanation": "All the angles add up to 360°. Angle for Sobolo = 360° − (126 + 120 + 96) = 360° − 342° = 18°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-032"
+    },
+    {
+      "type": "numeric",
+      "question": "A JHS canteen sold these numbers of bottles in a week: Pepsi: 8, Asaana: 9, Coca-Cola: 20, Sobolo: 21, Malt: 2. In a pie chart, what is the angle of the sector for Pepsi, in degrees?",
+      "answer": 48,
+      "tolerance": 0.0,
+      "explanation": "Total bottles = 8 + 9 + 20 + 21 + 2 = 60. Angle = (frequency ÷ total) × 360° = (8 ÷ 60) × 360° = 48°.",
+      "difficulty": "medium",
+      "unit": "degrees",
+      "id": "jhs-math-pie-033"
+    },
+    {
+      "type": "numeric",
+      "question": "Before drawing a pie chart of drinks sold (Asaana: 17, Sprite: 14, Malt: 11, Coca-Cola: 4, Pepsi: 74), you first find the total. What is the total?",
+      "answer": 120,
+      "tolerance": 0.0,
+      "explanation": "Add all the frequencies: 17 + 14 + 11 + 4 + 74 = 120.",
+      "difficulty": "easy",
+      "id": "jhs-math-pie-034"
+    },
+    {
+      "type": "mcq",
+      "question": "A canteen sold these drinks: Sprite: 7, Sobolo: 15, Pepsi: 8, Asaana: 4, Coca-Cola: 38. What fraction of the drinks sold were Asaana? (in its simplest form)",
+      "options": [
+        "4/76",
+        "1/18",
+        "19/36",
+        "4/360"
+      ],
+      "correct_index": 1,
+      "explanation": "Fraction = Asaana ÷ total = 4/72, which simplifies to 1/18.",
+      "difficulty": "medium",
+      "id": "jhs-math-pie-035"
+    },
+    {
+      "type": "numeric",
+      "question": "A pie chart shows how 45 pupils travel to school. The sector for 'walking' has an angle of 120°. How many pupils walk to school?",
+      "answer": 15,
+      "tolerance": 0.0,
+      "explanation": "Each pupil is 360° ÷ 45 = 8°. Pupils who walk = 120° ÷ 8° = 15.",
+      "difficulty": "hard",
+      "id": "jhs-math-pie-036"
+    }
+  ]
+}
