@@ -4,7 +4,6 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import DashboardModule from './DashboardModule';
 import { GamificationNotifyProvider } from '../../contexts/GamificationNotifyContext';
-import { OPEN_TUTOR_EVENT } from '../../components/ai/AIChat';
 import api from '../../services/api';
 
 vi.mock('../../services/api', async (importOriginal) => {
@@ -108,14 +107,12 @@ describe('Home (DashboardModule)', () => {
     expect(screen.getByTestId('path')).toHaveTextContent('/practice?quick=1');
   });
 
-  it('opens the AI tutor from Today', async () => {
+  it('does not offer the AI tutor on Home, which has no lesson or question to ask about', async () => {
     mockGets(summary({ kind: 'practice', level: 'university' }));
-    const listener = vi.fn();
-    window.addEventListener(OPEN_TUTOR_EVENT, listener);
     renderHome();
-    await userEvent.click(await screen.findByRole('button', { name: /ask the ai tutor/i }));
-    expect(listener).toHaveBeenCalledTimes(1);
-    window.removeEventListener(OPEN_TUTOR_EVENT, listener);
+    await screen.findByRole('button', { name: /start quick quiz/i });
+    expect(screen.queryByRole('button', { name: /ai tutor/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/career match/i)).not.toBeInTheDocument();
   });
 
   it('counts the active days this week instead of showing zeros', async () => {

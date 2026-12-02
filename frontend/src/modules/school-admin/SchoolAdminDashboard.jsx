@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Building2, Copy, Download } from 'lucide-react';
-import api from '../../services/api';
+import api, { extractErrorMessage } from '../../services/api';
 import { formatDate } from '../../utils/date';
 import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
 import StudentLogins from './StudentLogins';
 import StudentRowActions from './StudentRowActions';
+import AiConsentToggle from './AiConsentToggle';
+import TutorSafety from './TutorSafety';
 import LicenceCard from './LicenceCard';
 import './SchoolAdmin.css';
 
@@ -17,10 +19,25 @@ const SchoolAdminDashboard = () => {
   const [attesting, setAttesting] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState(null);
+  const [bulkConsentBusy, setBulkConsentBusy] = useState(false);
+  const [bulkConsentError, setBulkConsentError] = useState(null);
 
   useEffect(() => {
     fetchDashboard();
   }, []);
+
+  const consentForAll = async () => {
+    setBulkConsentBusy(true);
+    setBulkConsentError(null);
+    try {
+      await api.post('/api/school/students/ai-consent', { consent: true, all_students: true });
+      await fetchDashboard({ quiet: true });
+    } catch (err) {
+      setBulkConsentError(extractErrorMessage(err, 'Could not record consent.'));
+    } finally {
+      setBulkConsentBusy(false);
+    }
+  };
 
   const handleExport = async () => {
     setExporting(true);
@@ -158,6 +175,13 @@ const SchoolAdminDashboard = () => {
             )}
           </div>
           {exportError && <p className="licence-card__error" role="alert">{exportError}</p>}
+          <p style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', margin: '0 0 8px' }}>
+            The AI tutor stays off for each pupil until you record that their parent or guardian agrees.{' '}
+            <Button variant="secondary" size="sm" onClick={consentForAll} disabled={bulkConsentBusy}>
+              {bulkConsentBusy ? 'Saving…' : 'Parents agree for all pupils'}
+            </Button>
+          </p>
+          {bulkConsentError && <p className="licence-card__error" role="alert">{bulkConsentError}</p>}
         <div style={{ overflowX: 'auto' }}>
           <table className="card card--flush" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -166,6 +190,7 @@ const SchoolAdminDashboard = () => {
                 <th style={cellStyle}>Email</th>
                 <th style={cellStyle}>Grade</th>
                 <th style={cellStyle}>Level and login</th>
+                <th style={cellStyle}>AI tutor</th>
                 {detailed && (
                   <>
                     <th style={cellStyle}>Courses</th>
@@ -192,6 +217,9 @@ const SchoolAdminDashboard = () => {
                   <td style={cellStyle}>
                     {!student.is_school_admin && <StudentRowActions key={student.level} student={student} onChanged={() => fetchDashboard({ quiet: true })} />}
                   </td>
+                  <td style={cellStyle}>
+                    {!student.is_school_admin && <AiConsentToggle student={student} onChanged={() => fetchDashboard({ quiet: true })} />}
+                  </td>
                   {detailed && (
                     <>
                       <td style={cellStyle}>{student.courses_enrolled}</td>
@@ -207,6 +235,8 @@ const SchoolAdminDashboard = () => {
         </div>
         </>
       )}
+
+      <TutorSafety />
     </div>
   );
 };

@@ -33,22 +33,22 @@ Visit: http://localhost:5173
 
 ## Features
 
+Learning Hotspot is learning-only.
+
 - 🎬 **Learn** - Courses with video lessons (YouTube/Vimeo) and progress tracking
-- 🔍 **Explore** - Career search and university programme finder
-- 📊 **WASSCE Eligibility Checker**
 - 📝 **Practice** - Subject quizzes with scored history
-- 📅 **Plan** - Study plans and roadmaps
-- 👤 **Profile** - Student profiles with saved careers/universities/scholarships
-- 🏫 **School Admin** - Self-service school creation, join-code enrollment, per-class roster and completion reporting
-- 📈 **Impact Dashboard** - Platform-wide completion/quiz-score trends by school and country, exportable as CSV
-- 🤖 **AI Tutor** - Gemini-backed chat grounded in course content, with Socratic hints and deterministic math checking
+- 🃏 **Flashcards and Word of the Day**
+- 📈 **Progress** - XP, streaks and achievements
+- 👤 **Profile**
+- 🏫 **School Admin** - Self-service school creation, join-code enrollment, roster and completion reporting, AI tutor consent and flags
+- 🤖 **AI Tutor** - opened from a lesson or practice question ("Stuck? Ask for a hint"). Hint-first, grounded in course content, with deterministic maths checking. Off for a pupil until their school records parental consent; conversations are stored for the pupil's school staff, and risky messages are flagged (red flags never reach the AI provider). The provider is a setting: `AI_PROVIDER=gemini|anthropic`, `AI_MODEL` (see `backend/core/ai.py`).
 - 💬 **WhatsApp Digests** - Scheduled progress summaries sent to parents/guardians and school admins
 
 ## Architecture
 
 - **Backend**: FastAPI + SQLAlchemy + Alembic + Postgres, JWT auth (`backend/`)
 - **Frontend**: React 19 + Vite + react-router-dom (`frontend/`)
-- Twenty-one feature modules live under `backend/modules/`. Thirteen are real, backed by the database (or, for `explore`, curated JSON content): `auth`, `learn`, `practice`, `profile`, `plan`, `explore`, `admin`, `dashboard`, `impact`, `parent`, `school`, `tutor`. The remaining eight are still early scaffolding that return hardcoded placeholder data: `activity`, `analytics`, `community`, `knowledge_graph`, `live`, `paths`, `payment`, `recommendations`.
+- Feature modules live under `backend/modules/` and are listed in `backend/main.py`. Explore, Plan, Community, School Selection, Q&A, live sessions and Impact were removed in the learning-only rebuild; their database tables stay for one term and are dropped by a later migration.
 
 ## License
 MIT

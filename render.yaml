@@ -38,7 +38,15 @@ services:
         sync: false
       - key: SECRET_KEY
         sync: false
+      # AI provider: gemini (default, development only) or anthropic.
+      # Switching is a settings change: set AI_PROVIDER and the matching key.
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        sync: false
       - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
         sync: false
       - key: DIGEST_TRIGGER_SECRET
         sync: false

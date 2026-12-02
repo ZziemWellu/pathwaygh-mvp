@@ -1,14 +1,15 @@
 // Learning Hotspot - Progressive Web App Service Worker
 // Changing these names clears older caches when this worker activates. v3 and
-// before stored signed-in API responses, so moving on from them matters.
-const CACHE_NAME = 'learning-hotspot-v4';
-const STATIC_CACHE = 'learning-hotspot-static-v4';
-const DYNAMIC_CACHE = 'learning-hotspot-dynamic-v4';
+// before stored signed-in API responses; v4 kept the removed Explore pages'
+// public data. Moving on from both matters.
+const CACHE_NAME = 'learning-hotspot-v5';
+const STATIC_CACHE = 'learning-hotspot-static-v5';
+const DYNAMIC_CACHE = 'learning-hotspot-dynamic-v5';
 
-// The only API responses kept for offline use: public information that's the
-// same for everyone. Anything else may hold a child's details, and phones are
-// often shared, and a cache lookup by address can't tell whose data it holds.
-const OFFLINE_READABLE_API = ['/api/explore/'];
+// No API response is kept for offline use: any of them may hold a child's
+// details, phones are often shared, and a cache lookup by address can't tell
+// whose data it holds. (The one exception, Explore's public career and
+// university data, went with Explore.)
 
 // Assets to cache on install
 const STATIC_ASSETS = [
@@ -103,28 +104,14 @@ self.addEventListener('fetch', event => {
 
 // Handle API requests
 async function handleAPIRequest(request) {
-  const storable = OFFLINE_READABLE_API.some((prefix) => new URL(request.url).pathname.startsWith(prefix));
-  // Try network first for API
   try {
-    const response = await fetch(request);
     // A completed round trip - even a 4xx/5xx from the server - is not an
     // "offline" condition and must reach the caller unchanged, so real
     // errors (401 session expiry, 403 permission, 404, validation 400s)
-    // aren't misreported as connectivity loss. Only cache successful
-    // responses; only an actual fetch() failure below means offline.
-    if (storable && response.status === 200) {
-      const responseClone = response.clone();
-      caches.open(DYNAMIC_CACHE).then(cache => {
-        cache.put(request, responseClone);
-      });
-    }
-    return response;
+    // aren't misreported as connectivity loss. Only an actual fetch()
+    // failure below means offline.
+    return await fetch(request);
   } catch (error) {
-    // Return cached API response if available
-    const cached = storable ? await caches.match(request) : null;
-    if (cached) {
-      return cached;
-    }
     // Return offline API response
     return new Response(JSON.stringify({
       error: 'offline',

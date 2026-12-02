@@ -77,8 +77,15 @@ const PrivacyPolicy = ({ onBack }) => {
         <p style={bodyStyle}>
           <strong>Services that help us run the platform:</strong> Africa's Talking delivers our
           text messages, so it receives the phone number and the message. It includes your first
-          name and a code when it goes to your parent or guardian. Google's Gemini powers the AI
-          tutor, so it receives the questions you ask the tutor.
+          name and a code when it goes to your parent or guardian. An outside AI service powers the AI
+          tutor, so it receives the questions you ask the tutor. We never send it your name, email,
+          username or school.
+        </p>
+        <p style={bodyStyle}>
+          <strong>AI tutor conversations</strong> are only available once your school has recorded
+          that your parent or guardian agrees. We keep the conversations so that your own school&apos;s
+          staff, and our platform administrators, can check the tutor is being used safely. Messages
+          that look like someone may be at risk are flagged to your school&apos;s administrator.
         </p>
       </section>
 

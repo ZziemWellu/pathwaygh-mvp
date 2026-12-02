@@ -91,7 +91,20 @@ class User(Base):
     school_digest_whatsapp_opt_in = Column(Boolean, nullable=False, default=False)
     last_school_digest_sent_at = Column(DateTime, nullable=True)
 
-    # Draft of the student's CSSPS school choices (modules/school_choice).
+    # AI tutor consent (modules/tutor/safety.py). The tutor stays off for a
+    # pupil until their school admin records that a parent or guardian
+    # agrees; who recorded it and when are kept with it. ai_tutor_exempt is
+    # for test accounts, set by a platform admin. Staff accounts don't need
+    # either (see tutor_consent_needed).
+    ai_consent = Column(Boolean, nullable=False, default=False, server_default=false())
+    ai_consent_recorded_at = Column(DateTime, nullable=True)
+    ai_consent_recorded_by_id = Column(
+        Integer, ForeignKey("users.id", use_alter=True, name="fk_users_ai_consent_recorded_by_id"), nullable=True
+    )
+    ai_tutor_exempt = Column(Boolean, nullable=False, default=False, server_default=false())
+
+    # Draft of the student's CSSPS school choices. The School Selection
+    # feature was removed; the column is kept for one term, then dropped.
     school_choice_draft = Column(JSON, nullable=True)
 
     # Profile fields
@@ -120,3 +133,6 @@ class User(Base):
     peer_questions = relationship("PeerQuestion", back_populates="user", cascade="all, delete-orphan")
     peer_answers = relationship("PeerAnswer", back_populates="user", cascade="all, delete-orphan")
     peer_content_reports = relationship("PeerContentReport", back_populates="reporter", cascade="all, delete-orphan")
+    tutor_conversations = relationship(
+        "TutorConversation", cascade="all, delete-orphan", foreign_keys="TutorConversation.user_id"
+    )

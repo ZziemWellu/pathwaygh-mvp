@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, GraduationCap, HeartHandshake, Lightbulb, MapPin, Puzzle, ShieldCheck, Sprout, Users } from 'lucide-react';
+import { Compass, HeartHandshake, Lightbulb, MapPin, Puzzle, ShieldCheck, Sprout, Users } from 'lucide-react';
 import { BUSINESS } from '../../constants/business';
 import { TEAM } from '../../constants/team';
 import LegalPage, { P, Section } from '../legal/LegalPage';
@@ -15,7 +15,7 @@ const VALUES = [
   {
     icon: ShieldCheck,
     title: 'Children are safe here',
-    body: 'A parent or guardian confirms each student account. We never sell personal data, we don\'t keep signed-in data on shared phones, and young pupils don\'t post in the community.',
+    body: 'A parent or guardian confirms each student account. We never sell personal data, and we don\'t keep signed-in data on shared phones.',
   },
   {
     icon: Lightbulb,
@@ -51,11 +51,6 @@ const APPROACH = [
     body: 'The AI tutor gives hints before answers and checks its own maths with a calculator, so students learn to solve problems themselves.',
   },
   {
-    icon: GraduationCap,
-    title: 'From classroom to career',
-    body: 'Students explore careers, universities and scholarships, match careers to their interests, and in Ghana plan their SHS choices against the CSSPS rules.',
-  },
-  {
     icon: Users,
     title: 'Schools and parents in the loop',
     body: 'Teachers see each class\'s progress, schools can create logins for pupils without email, and parents can get regular progress updates.',
@@ -86,8 +81,8 @@ const AboutPage = ({ onBack }) => (
   <LegalPage icon={Users} title="About Us" subtitle={`${BUSINESS.tradingName} · ${BUSINESS.location}`} onBack={onBack}>
     <Section title="Who we are">
       <P>
-        {BUSINESS.tradingName} is an online learning and career guidance platform for primary, JHS and SHS students in
-        West Africa. We help students learn their syllabus, practise for their exams and plan what comes next, and we help
+        {BUSINESS.tradingName} is an online learning platform for primary, JHS and SHS students in West Africa. We help
+        students learn their syllabus and practise for their exams, and we help
         schools and parents support them.
       </P>
     </Section>

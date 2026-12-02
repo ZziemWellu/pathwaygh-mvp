@@ -72,6 +72,28 @@ def _subject_grounding(db: Session, subject_id: str, message: str) -> Optional[s
     return "\n".join(lines)
 
 
+def question_grounding(db: Session, question_id: str, include_answer: bool = True) -> Optional[str]:
+    """The practice question the pupil pressed "Ask for a hint" on. In
+    assignment mode the answer is left out entirely, so the tutor can't give
+    it away even if asked."""
+    data = load_questions(db)
+    for subject in data.get("subjects", []):
+        for topic in subject.get("topics", []):
+            for q in topic.get("questions", []):
+                if str(q.get("id")) != str(question_id):
+                    continue
+                lines = [f'The student is stuck on this practice question ({subject["name"]}, {topic["name"]}):', q.get("question", "")]
+                if q.get("options"):
+                    lines.append("Options: " + " | ".join(str(o) for o in q["options"]))
+                if include_answer:
+                    lines.append(
+                        f"Correct answer (for your reference only - do not reveal it unless the student is still "
+                        f"stuck after hints): {q.get('correct', '')}. Worked explanation: {q.get('explanation', '')}"
+                    )
+                return "\n".join(lines)
+    return None
+
+
 def build_grounding_context(
     db: Session, subject_id: Optional[str], lesson_id: Optional[str], message: str
 ) -> Optional[str]:

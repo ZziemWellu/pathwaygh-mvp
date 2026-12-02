@@ -45,10 +45,6 @@ class ProfileUpdateRequest(BaseModel):
     school_digest_whatsapp_opt_in: Optional[bool] = None
 
 
-class SavedItemRequest(BaseModel):
-    name: str
-
-
 def _profile_out(user: User) -> dict:
     return {
         "id": user.id,
@@ -222,31 +218,3 @@ def delete_avatar(current_user: User = Depends(get_current_user), db: Session = 
         db.commit()
     return {"success": True, "message": "Avatar deleted successfully"}
 
-
-@router.get("/saved/careers")
-def get_saved_careers(current_user: User = Depends(get_current_user)):
-    return {"success": True, "careers": current_user.saved_careers or []}
-
-
-@router.post("/saved/careers")
-def save_career(
-    item: SavedItemRequest,
-    current_user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    careers = list(current_user.saved_careers or [])
-    if item.name not in careers:
-        careers.append(item.name)
-    current_user.saved_careers = careers
-    db.commit()
-    return {"success": True}
-
-
-@router.get("/saved/universities")
-def get_saved_universities(current_user: User = Depends(get_current_user)):
-    return {"success": True, "universities": current_user.saved_universities or []}
-
-
-@router.get("/saved/scholarships")
-def get_saved_scholarships(current_user: User = Depends(get_current_user)):
-    return {"success": True, "scholarships": current_user.saved_scholarships or []}

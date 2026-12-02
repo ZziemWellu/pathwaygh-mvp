@@ -13,7 +13,7 @@ from models.school import School
 from models.school_licence import SchoolLicence
 from models.user import User
 from modules.school.digest import eligible_admins_for_digest
-from tests.conftest import register_user
+from tests.conftest import allow_tutor, register_user, use_fake_ai
 from tests.test_payment import _FakePaystackResponse, _fake_initialize_success, _fake_verify
 
 SECRET = "sk_test_fake"
@@ -369,14 +369,9 @@ def test_school_digest_goes_only_to_licensed_schools(client, db_session):
     assert db_admin not in eligible_admins_for_digest(db_session)
 
 
-class _FakeModels:
-    def generate_content(self, **kwargs):
-        return type("R", (), {"text": "ok"})()
-
-
 def _tutor_limit_calls(client, monkeypatch, headers):
     calls = []
-    monkeypatch.setattr(tutor_router, "get_gemini_client", lambda: type("C", (), {"models": _FakeModels()})())
+    use_fake_ai(monkeypatch)
     monkeypatch.setattr(tutor_router, "hit_per_account", lambda *a, **k: calls.append(a))
     assert client.post("/api/tutor/chat", json={"message": "hi"}, headers=headers).status_code == 200
     return calls
@@ -384,7 +379,8 @@ def _tutor_limit_calls(client, monkeypatch, headers):
 
 def test_licensed_school_students_skip_the_standard_tutor_allowance(client, db_session, monkeypatch):
     _, _, school = _create_school(client, "lic_tutor@test.com")
-    _, student_headers, _ = _join(client, "lic_tutor_student@test.com", school["join_code"])
+    _, student_headers, student = _join(client, "lic_tutor_student@test.com", school["join_code"])
+    allow_tutor(db_session, student["id"])
     assert _tutor_limit_calls(client, monkeypatch, student_headers) == []
 
     _end_trial(db_session, school["id"])

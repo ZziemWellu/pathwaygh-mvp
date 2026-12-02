@@ -16,7 +16,6 @@ import SchoolRegister from './components/auth/SchoolRegister';
 import ForgotPassword from './components/auth/ForgotPassword';
 import CountrySelector from './components/CountrySelector';
 import LanguageSwitcher from './components/LanguageSwitcher';
-import AIChat from './components/ai/AIChat';
 import ConsentBanner from './components/consent/ConsentBanner';
 import { useLanguage } from './contexts/LanguageContext';
 import PrivacyPolicy from './modules/legal/PrivacyPolicy';
@@ -50,16 +49,10 @@ const PolicyLinks = ({ onPrivacy }) => (
 import Button from './components/ui/Button';
 import MobileTabBar from './components/common/MobileTabBar';
 import Landing from './modules/landing/Landing';
+import { REMOVED_PATHS } from './constants/removedPaths';
 
 const COUNTRY_FLAGS = { GH: GhanaFlag, NG: NigeriaFlag, SL: SierraLeoneFlag, LR: LiberiaFlag, GM: GambiaFlag };
 const COUNTRY_NAMES = { GH: 'Ghana', NG: 'Nigeria', SL: 'Sierra Leone', LR: 'Liberia', GM: 'The Gambia' };
-
-// The countries that sit the WASSCE exam under WAEC (Ghana, Sierra Leone,
-// Liberia, The Gambia) - Nigeria uses WAEC/NECO differently in this app's
-// content model (see modules/plan/router.py's study-plan filter), so it's
-// deliberately excluded from WASSCE-specific features like Career Match.
-const WASSCE_COUNTRIES = ['GH', 'SL', 'LR', 'GM'];
-
 
 // Route-level code splitting: each of these becomes its own chunk instead of
 // bloating the single main bundle every visitor downloads up front.
@@ -67,26 +60,16 @@ const DashboardModule = lazy(() => import('./modules/dashboard/DashboardModule')
 const CourseGrid = lazy(() => import('./modules/learn/CourseGrid'));
 const CourseDetail = lazy(() => import('./modules/learn/CourseDetail'));
 const LessonView = lazy(() => import('./modules/learn/LessonView'));
-// OLD Explore (keep for now)
-// NEW Explore pages
-const ExploreLanding = lazy(() => import('./modules/explore-new/landing/ExploreLanding'));
-const CareersPage = lazy(() => import('./modules/explore-new/pages/CareersPage'));
-const UniversitiesPage = lazy(() => import('./modules/explore-new/pages/UniversitiesPage'));
-const ScholarshipsPage = lazy(() => import('./modules/explore-new/pages/ScholarshipsPage'));
-const CareerMatchPage = lazy(() => import('./modules/explore-new/pages/CareerMatchPage'));
 const PracticeModule = lazy(() => import('./modules/practice/PracticeModule'));
 const FlashcardsModule = lazy(() => import('./modules/flashcards/FlashcardsModule'));
-const SchoolChoiceModule = lazy(() => import('./modules/school-choice/SchoolChoiceModule'));
 const GamificationPage = lazy(() => import('./modules/gamification/GamificationPage'));
-const PlanModule = lazy(() => import('./modules/plan/PlanModule'));
 const ProfileModule = lazy(() => import('./modules/profile/ProfileModule'));
-const CommunityModule = lazy(() => import('./modules/community/CommunityModule'));
 const AdminCourseList = lazy(() => import('./modules/admin/AdminCourseList'));
 const AdminCourseEditor = lazy(() => import('./modules/admin/AdminCourseEditor'));
 const AdminLessonEditor = lazy(() => import('./modules/admin/AdminLessonEditor'));
 const ContentTools = lazy(() => import('./modules/content/ContentTools'));
+const TutorSafety = lazy(() => import('./modules/school-admin/TutorSafety'));
 const SchoolAdminDashboard = lazy(() => import('./modules/school-admin/SchoolAdminDashboard'));
-const ImpactDashboard = lazy(() => import('./modules/impact/ImpactDashboard'));
 
 const App = () => {
   const { t } = useLanguage();
@@ -325,44 +308,34 @@ const App = () => {
             <Route path="/learn/:courseId" element={<CourseDetail />} />
             <Route path="/learn/:courseId/lessons/:lessonId" element={<LessonView />} />
 
-            {/* NEW Explore Routes */}
-            <Route path="/explore" element={<ExploreLanding user={user} />} />
-            <Route path="/explore/careers" element={<CareersPage user={user} />} />
-            <Route path="/explore/universities" element={<UniversitiesPage user={user} />} />
-            <Route path="/explore/scholarships" element={<ScholarshipsPage />} />
-            <Route path="/explore/career-match" element={WASSCE_COUNTRIES.includes(user?.country) ? <CareerMatchPage /> : <Navigate to="/" />} />
-            
-            {/* OLD Explore (keep as fallback) */}
-            
             <Route path="/practice" element={<PracticeModule />} />
             <Route path="/flashcards" element={<FlashcardsModule />} />
-            <Route path="/explore/school-selection" element={<SchoolChoiceModule />} />
-            <Route path="/school-choice" element={<Navigate to="/explore/school-selection" replace />} />
             <Route path="/progress" element={<GamificationPage />} />
-            <Route path="/plan" element={<PlanModule />} />
             <Route path="/profile" element={<ProfileModule />} />
-            <Route path="/community" element={<CommunityModule />} />
 
             {/* Admin (content authoring) — client-side check is UX only, real
                 enforcement is server-side via require_admin on every /api/admin/* route */}
             <Route path="/admin" element={user?.is_admin ? <AdminCourseList /> : <Navigate to="/" />} />
             <Route path="/admin/courses/:courseId" element={user?.is_admin ? <AdminCourseEditor /> : <Navigate to="/" />} />
             <Route path="/admin/lessons/:lessonId" element={user?.is_admin ? <AdminLessonEditor /> : <Navigate to="/" />} />
+            <Route path="/admin/tutor" element={user?.is_admin ? <div style={{ maxWidth: '800px', margin: '0 auto' }}><TutorSafety title="AI tutor safety: all schools" /></div> : <Navigate to="/" />} />
             <Route path="/content" element={user?.is_admin || user?.is_contributor ? <ContentTools user={user} /> : <Navigate to="/" />} />
             <Route path="/school-admin" element={user?.is_school_admin ? <SchoolAdminDashboard /> : <Navigate to="/" />} />
-            <Route path="/impact" element={user?.is_admin ? <ImpactDashboard /> : <Navigate to="/" />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/refunds" element={<RefundPolicy />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/about" element={<AboutPage />} />
 
-            <Route path="*" element={<Navigate to="/" />} />
+            {REMOVED_PATHS.map((path) => (
+              <Route key={path} path={path} element={<Navigate to="/" replace />} />
+            ))}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           </Suspense>
         </main>
 
-        <footer className="app-footer-clear-fab" style={{ 
+        <footer className="app-footer-clear-tabbar" style={{ 
           textAlign: 'center', 
           padding: '16px 0', 
           color: 'var(--gray-500)', 
@@ -380,7 +353,6 @@ const App = () => {
           </nav>
         </footer>
 
-        <AIChat user={user} />
         <MobileTabBar user={user} onLogout={handleLogout} />
       </div>
     </BrowserRouter>

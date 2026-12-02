@@ -3,26 +3,21 @@
 // can't drift apart.
 import { useLocation } from 'react-router-dom';
 import {
-  BarChart3, BookOpen, Building2, Home, Layers, ListChecks, PencilLine, Search, Shield, Trophy, Users,
+  BookOpen, Building2, ClipboardCheck, Home, Layers, PencilLine, Shield, Trophy,
 } from 'lucide-react';
 
-// CSSPS is Ghana's SHS placement system, so School Selection (under Explore)
-// is for JHS students there.
-export const canUseSchoolSelection = (user) =>
-  user?.is_admin || user?.is_school_admin || (user?.country === 'GH' && (!user?.level || user?.level === 'jhs'));
-
-// `primary` items are the phone tab bar's direct tabs; the rest live under "More".
+// The learning menu every account sees, in this order. `primary` items are
+// the phone tab bar's direct tabs; staff tools live under "More" there.
 export const getNavItems = (user, t) => [
   { id: 'home', icon: Home, label: t('navHome'), path: '/', primary: true },
-  { id: 'plan', icon: ListChecks, label: t('navPlan'), path: '/plan', primary: true },
   { id: 'learn', icon: BookOpen, label: t('navLearn'), path: '/learn', primary: true },
   { id: 'practice', icon: PencilLine, label: t('navPractice'), path: '/practice', primary: true },
-  { id: 'flashcards', icon: Layers, label: t('navFlashcards'), path: '/flashcards' },
-  { id: 'progress', icon: Trophy, label: t('navProgress'), path: '/progress' },
-  { id: 'explore', icon: Search, label: t('navExplore'), path: '/explore' },
-  ...(user?.level === 'primary' ? [] : [{ id: 'community', icon: Users, label: t('navCommunity'), path: '/community' }]),
+  { id: 'flashcards', icon: Layers, label: t('navFlashcards'), path: '/flashcards', primary: true },
+  { id: 'progress', icon: Trophy, label: t('navProgress'), path: '/progress', primary: true },
   ...(user?.is_admin ? [{ id: 'admin', icon: Shield, label: t('navAdmin'), path: '/admin' }] : []),
-  ...(user?.is_admin ? [{ id: 'impact', icon: BarChart3, label: t('navImpact'), path: '/impact' }] : []),
+  ...(user?.is_admin || user?.is_contributor
+    ? [{ id: 'content', icon: ClipboardCheck, label: t('navContentTools'), path: '/content' }]
+    : []),
   ...(user?.is_school_admin ? [{ id: 'school-admin', icon: Building2, label: t('navSchoolAdmin'), path: '/school-admin' }] : []),
 ];
 

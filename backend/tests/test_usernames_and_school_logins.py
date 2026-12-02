@@ -416,8 +416,3 @@ def test_drafts_stay_away_from_students_by_default(monkeypatch):
     assert "english_primary" not in subject_ids
     assert "mathematics_primary" in subject_ids
 
-
-def test_primary_pupil_cannot_post_in_the_community(client):
-    headers = auth(signup(client).json()["token"])
-    response = client.post("/api/qa/questions", json={"subject_id": "mathematics", "title": "Help please", "body": "What is a fraction?"}, headers=headers)
-    assert response.status_code == 403
