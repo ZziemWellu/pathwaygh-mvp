@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useParams, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Check, Lock } from 'lucide-react';
 import api from '../../services/api';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -28,7 +28,6 @@ const LessonStatus = ({ lesson }) => {
 const CourseDetail = () => {
   const { t } = useLanguage();
   const { courseId } = useParams();
-  const navigate = useNavigate();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

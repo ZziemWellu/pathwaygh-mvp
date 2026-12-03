@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronRight, ClipboardCheck, Plus, Shield, ShieldAlert, Trash2 } from 'lucide-react';
+import { ChevronRight, ClipboardCheck, Plus, ShieldAlert, Trash2 } from 'lucide-react';
 import api from '../../services/api';
 import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
@@ -64,13 +64,12 @@ const AdminCourseList = () => {
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
       <PageHeader
-        icon={Shield}
-        title="Manage Courses"
+        title="Manage courses"
         actions={
           <>
             <Button variant="secondary" icon={ClipboardCheck} onClick={() => navigate('/content')}>Content tools</Button>
             <Button variant="secondary" icon={ShieldAlert} onClick={() => navigate('/admin/tutor')}>AI tutor safety</Button>
-            <Button icon={Plus} aria-expanded={showForm} onClick={() => setShowForm((s) => !s)}>New Course</Button>
+            <Button icon={Plus} aria-expanded={showForm} onClick={() => setShowForm((s) => !s)}>New course</Button>
           </>
         }
       />

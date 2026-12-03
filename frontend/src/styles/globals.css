@@ -557,8 +557,13 @@ svg.lucide {
   align-items: center;
   gap: 6px;
   min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
   color: var(--ink);
   text-decoration: none;
+  cursor: pointer;
 }
 
 .back-link:hover {
@@ -1814,4 +1819,41 @@ button.option:disabled {
 
 .consent-banner__code {
   width: 160px;
+}
+
+/* ---------- Policy and about pages ---------- */
+.prose {
+  max-width: 720px;
+}
+
+.prose p,
+.prose li {
+  line-height: 1.6;
+}
+
+.prose__section {
+  margin-bottom: 24px;
+}
+
+.about-row {
+  padding: 12px 0;
+}
+
+.about-row__title {
+  font-size: var(--text-base);
+  margin: 0 0 4px;
+}
+
+.about-person {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.about-person__photo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }

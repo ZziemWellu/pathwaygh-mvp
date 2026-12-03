@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ClipboardCheck } from 'lucide-react';
+
 import PageHeader from '../../components/ui/PageHeader';
 import '../practice/Practice.css';
 import CoveragePanel from './CoveragePanel';
@@ -44,7 +44,7 @@ const ContentTools = ({ user }) => {
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '20px' }}>
-      <PageHeader icon={ClipboardCheck} title="Content tools" subtitle="Lessons and practice questions: what exists, what still needs checking, and what's missing" />
+      <PageHeader title="Content tools" subtitle="Lessons and practice questions: what exists, what still needs checking, and what's missing" />
       <div role="tablist" aria-label="Content tools" className="practice-tabs" style={{ flexWrap: 'wrap' }}>
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`content-tab-${id}`} aria-selected={tab === id} aria-controls="content-panel" className={`practice-tab${tab === id ? ' is-active' : ''}`} onClick={() => setTab(id)}>

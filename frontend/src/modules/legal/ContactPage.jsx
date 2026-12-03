@@ -1,18 +1,17 @@
 import React from 'react';
-import { Mail } from 'lucide-react';
 import { BUSINESS } from '../../constants/business';
 import LegalPage, { P, Section } from './LegalPage';
 
 const ContactPage = ({ onBack }) => (
-  <LegalPage icon={Mail} title="Contact us" subtitle={`${BUSINESS.tradingName} · ${BUSINESS.location}`} onBack={onBack}>
+  <LegalPage title="Contact us" subtitle={`${BUSINESS.tradingName} · ${BUSINESS.location}`} onBack={onBack}>
     <Section title="Email">
       <P>
-        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--action)' }}>{BUSINESS.email}</a>
+        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
       </P>
     </Section>
     <Section title="Phone">
       <P>
-        <a href={`tel:${BUSINESS.phone.replace(/\s/g, '')}`} style={{ color: 'var(--action)' }}>{BUSINESS.phone}</a>
+        <a href={`tel:${BUSINESS.phone.replace(/\s/g, '')}`}>{BUSINESS.phone}</a>
       </P>
     </Section>
     <Section title="Schools">
