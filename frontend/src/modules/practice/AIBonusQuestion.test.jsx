@@ -2,11 +2,12 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import AIBonusQuestion from './AIBonusQuestion';
+import { resetAiStatus } from '../../components/ai/aiStatus';
 import api from '../../services/api';
 
 vi.mock('../../services/api', async (importOriginal) => {
   const actual = await importOriginal();
-  return { ...actual, default: { post: vi.fn() } };
+  return { ...actual, default: { post: vi.fn(), get: vi.fn() } };
 });
 
 const question = {
@@ -19,6 +20,15 @@ const question = {
 describe('AIBonusQuestion', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    resetAiStatus();
+    api.get.mockResolvedValue({ data: { available: true } });
+  });
+
+  it('is not shown while AI questions are not switched on for pupils', async () => {
+    api.get.mockResolvedValue({ data: { available: false } });
+    const { container } = render(<AIBonusQuestion />);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('generates a question and posts the chosen difficulty/topic', async () => {
@@ -26,8 +36,8 @@ describe('AIBonusQuestion', () => {
     api.post.mockResolvedValueOnce({ data: { success: true, question, tracked: false } });
 
     render(<AIBonusQuestion />);
-    await user.type(screen.getByPlaceholderText(/topic \(optional\)/i), 'algebra');
-    await user.click(screen.getByRole('button', { name: /generate/i }));
+    await user.type(await screen.findByPlaceholderText(/topic \(optional\)/i), 'algebra');
+    await user.click(await screen.findByRole('button', { name: /generate/i }));
 
     expect(await screen.findByText('What is 6 + 7?')).toBeInTheDocument();
     expect(api.post).toHaveBeenCalledWith('/api/ai-questions/generate', { topic: 'algebra', difficulty: 'medium' });
@@ -38,7 +48,7 @@ describe('AIBonusQuestion', () => {
     api.post.mockResolvedValueOnce({ data: { success: true, question, tracked: false } });
 
     render(<AIBonusQuestion />);
-    await user.click(screen.getByRole('button', { name: /generate/i }));
+    await user.click(await screen.findByRole('button', { name: /generate/i }));
     await screen.findByText('What is 6 + 7?');
 
     await user.click(screen.getByRole('button', { name: /C\. 13/ }));
@@ -52,7 +62,7 @@ describe('AIBonusQuestion', () => {
     api.post.mockResolvedValueOnce({ data: { success: true, question, tracked: false } });
 
     render(<AIBonusQuestion />);
-    await user.click(screen.getByRole('button', { name: /generate/i }));
+    await user.click(await screen.findByRole('button', { name: /generate/i }));
     await screen.findByText('What is 6 + 7?');
 
     await user.click(screen.getByRole('button', { name: /A\. 11/ }));
@@ -65,7 +75,7 @@ describe('AIBonusQuestion', () => {
     api.post.mockRejectedValueOnce({ response: { status: 502, data: { detail: 'Could not generate a verified question right now - please try again' } } });
 
     render(<AIBonusQuestion />);
-    await user.click(screen.getByRole('button', { name: /generate/i }));
+    await user.click(await screen.findByRole('button', { name: /generate/i }));
 
     expect(await screen.findByText(/could not generate a verified question/i)).toBeInTheDocument();
   });
@@ -75,7 +85,7 @@ describe('AIBonusQuestion', () => {
     api.post.mockResolvedValueOnce({ data: { success: true, question, tracked: false } });
 
     render(<AIBonusQuestion />);
-    await user.click(screen.getByRole('button', { name: /generate/i }));
+    await user.click(await screen.findByRole('button', { name: /generate/i }));
     await screen.findByText('What is 6 + 7?');
     await user.click(screen.getByRole('button', { name: /C\. 13/ }));
 

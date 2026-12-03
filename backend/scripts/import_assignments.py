@@ -33,6 +33,10 @@ def main() -> None:
         f"Assignments: {summary['added']} added, {summary['updated']} updated, {summary['unchanged']} unchanged, "
         f"{summary['kept_reviewed']} kept as a teacher left them, {summary['retired']} retired."
     )
+    print(
+        f"Templates: {summary['templates_added']} added, {summary['templates_retired']} retired. "
+        f"Lessons tagged with a syllabus topic: {summary['topics_tagged']}."
+    )
     if summary["missing_lessons"]:
         print("Skipped (no lesson with this slug yet): " + ", ".join(summary["missing_lessons"]))
 

@@ -1,6 +1,18 @@
+import pytest
 from models.skill_mastery import SkillMastery
 from modules.tutor.router import LANGUAGE_INSTRUCTION, SOCRATIC_INSTRUCTION, SYSTEM_PROMPT_BY_COUNTRY
 from tests.conftest import allow_tutor, register_user
+
+
+@pytest.fixture(autouse=True)
+def _ai_switched_on_for_pupils(monkeypatch):
+    """These tests cover the AI features as pupils get them once they are
+    switched on for pupils (a provider pupils may use). The fakes still speak
+    Gemini's protocol, so the guard is lifted here; pupils never reach Gemini
+    in the app - see tests/test_ai_pupil_guard.py."""
+    from core import ai as ai_module
+
+    monkeypatch.setattr(ai_module, "NOT_FOR_PUPILS", ())
 
 
 def test_gh_prompt_mentions_wassce():

@@ -553,13 +553,16 @@ def test_the_jhs_maths_pools_import_idempotently(db_session):
     db_session.commit()
 
     first = import_all(db_session)
-    assert first["added"] == 36 and first["lessons"] == ["jhs_math_stats_mean"]
+    # The multiple choice questions; typed numbers come from 5 templates.
+    assert first["added"] == 7 and first["lessons"] == ["jhs_math_stats_mean"]
+    assert first["templates_added"] == 5
     assert "jhs_math_stats_mode" in first["missing_lessons"]
-    row = db_session.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == "jhs-math-mean-003").one()
-    assert (row.type, row.answer, row.unit, row.review_status) == ("numeric", 21, "cedis", "pending_review")
+    row = db_session.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == "jhs-math-mean-007").one()
+    assert (row.type, row.review_status) == ("mcq", "pending_review")
+    assert row.question == "What is the mean of 6, 1, 6, 6, 6?"
 
     second = import_all(db_session)
-    assert (second["added"], second["updated"], second["unchanged"]) == (0, 0, 36)
+    assert (second["added"], second["updated"], second["unchanged"], second["templates_added"]) == (0, 0, 7, 0)
 
 
 def test_the_import_never_overwrites_a_reviewed_question(db_session, tmp_path):
@@ -714,3 +717,46 @@ def test_class_progress_shows_last_active_and_downloads_the_score_table(client, 
     assert ",20,," in lines[1]
     # Pupils can't download it.
     assert client.get("/api/school/class-progress/export.csv?course=maths", headers=pupil_headers).status_code == 403
+
+
+# --- issue #109, section 4: done before assignments is not a pass ---------------
+
+
+def test_lessons_done_before_assignments_stay_open_but_are_counted_apart(client, db_session):
+    _, lessons = seed_course(db_session)
+    headers, user = pupil(client)
+    client.post("/api/learn/courses/maths/enroll", headers=headers)
+    db_session.add(LessonProgress(user_id=user["id"], lesson_id=lessons[0].id, watched=True, grandfathered_pass=True))
+    db_session.commit()
+
+    course = client.get("/api/learn/courses/maths", headers=headers).json()
+    first = course["lessons"][0]
+    assert (first["status"], first["counts_as_passed"], first["opened_before_assignments"]) == ("passed", False, True)
+    assert course["lessons"][1]["open"] is True  # the access stays
+    home = client.get("/api/dashboard/summary", headers=headers).json()["current_courses"][0]
+    assert (home["lessons_passed"], home["lessons_opened_before_assignments"]) == (0, 1)
+
+    # The assignment is still there to take; passing it counts the lesson.
+    overview = client.get("/api/learn/lessons/maths-1/assignment", headers=headers).json()
+    assert overview["opened_before_assignments"] is True and overview["can_start"] is True
+    attempt = start(client, headers, "maths-1")
+    submit(client, headers, db_session, attempt["id"], correct=9)
+    home = client.get("/api/dashboard/summary", headers=headers).json()["current_courses"][0]
+    assert (home["lessons_passed"], home["lessons_opened_before_assignments"]) == (1, 0)
+
+
+def test_class_progress_and_the_spreadsheet_count_done_before_assignments_apart(client, db_session):
+    _, lessons = seed_course(db_session)
+    head, pupil_headers, pupil_user = school_with_pupil(client, db_session)
+    client.post("/api/learn/courses/maths/enroll", headers=pupil_headers)
+    db_session.add(LessonProgress(user_id=pupil_user["id"], lesson_id=lessons[0].id, watched=True, grandfathered_pass=True))
+    db_session.commit()
+
+    view = client.get("/api/school/class-progress", headers=head).json()
+    course = next(p for p in view["pupils"] if p["id"] == pupil_user["id"])["courses"][0]
+    assert (course["lessons_passed"], course["lessons_opened_before_assignments"]) == (0, 1)
+    assert course["lessons"][0]["opened_before_assignments"] is True
+
+    lines = client.get("/api/school/class-progress/export.csv?course=maths", headers=head).text.strip().splitlines()
+    assert lines[0].endswith("Lessons passed,Opened before assignments,Last active")
+    assert ",done,,,0 of 3,1," in lines[1]

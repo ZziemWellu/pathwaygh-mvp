@@ -72,7 +72,7 @@ def _subject_grounding(db: Session, subject_id: str, message: str) -> Optional[s
     return "\n".join(lines)
 
 
-def question_grounding(db: Session, question_id: str, include_answer: bool = True) -> Optional[str]:
+def question_grounding(db: Session, question_id: str, include_answer: bool = True, user=None) -> Optional[str]:
     """The practice question the pupil pressed "Ask for a hint" on. In
     assignment mode the answer is left out entirely, so the tutor can't give
     it away even if asked."""
@@ -91,19 +91,44 @@ def question_grounding(db: Session, question_id: str, include_answer: bool = Tru
                         f"stuck after hints): {q.get('correct', '')}. Worked explanation: {q.get('explanation', '')}"
                     )
                 return "\n".join(lines)
-    return _assignment_question_grounding(db, question_id)
+    return _assignment_question_grounding(db, question_id, user)
 
 
-def _assignment_question_grounding(db: Session, question_id: str) -> Optional[str]:
+def _template_question(db: Session, item_id: str, user):
+    """A question made from a template, as this pupil was served it: rebuilt
+    from the seed of their attempt that holds it."""
+    from models.assignment import AssignmentAttempt
+    from models.course import Lesson as LessonModel
+    from modules.assignments import templates
+
+    if user is None or templates.parse_item_id(item_id) is None:
+        return None, None
+    attempts = (
+        db.query(AssignmentAttempt)
+        .filter(AssignmentAttempt.user_id == user.id, AssignmentAttempt.seed.isnot(None))
+        .order_by(AssignmentAttempt.id.desc())
+        .limit(20)
+        .all()
+    )
+    attempt = next((a for a in attempts if item_id in (a.question_ids or [])), None)
+    if attempt is None:
+        return None, None
+    return templates.instance(attempt.seed, item_id), db.get(LessonModel, attempt.lesson_id)
+
+
+def _assignment_question_grounding(db: Session, question_id: str, user=None) -> Optional[str]:
     """A lesson assignment question. Its answer and worked solution are never
     given to the tutor: the assignment decides whether the next lesson opens,
     so hints only."""
     from models.assignment import AssignmentQuestion
 
     q = db.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == str(question_id)).first()
-    if q is None or q.lesson is None:
+    lesson = q.lesson if q is not None else None
+    if q is None:
+        q, lesson = _template_question(db, str(question_id), user)
+    if q is None or lesson is None:
         return None
-    lines = [f'The student is stuck on this assignment question for the lesson "{q.lesson.title}":', q.question]
+    lines = [f'The student is stuck on this assignment question for the lesson "{lesson.title}":', q.question]
     if q.type == "mcq" and q.options:
         lines.append("Options: " + " | ".join(str(o) for o in q.options))
     elif q.unit:

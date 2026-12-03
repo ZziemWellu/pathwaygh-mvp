@@ -1,10 +1,22 @@
 """AI tutor safeguards: consent gate, transcripts, flags, limits, prompts."""
 
+import pytest
 from models.tutor import TutorConversation, TutorMessage
 from models.user import User
 from modules.tutor import safety
 from modules.tutor.router import ASSIGNMENT_INSTRUCTION, SCOPE_INSTRUCTION
 from tests.conftest import allow_tutor, provider_text, register_user
+
+
+@pytest.fixture(autouse=True)
+def _ai_switched_on_for_pupils(monkeypatch):
+    """These tests cover the AI features as pupils get them once they are
+    switched on for pupils (a provider pupils may use). The fakes still speak
+    Gemini's protocol, so the guard is lifted here; pupils never reach Gemini
+    in the app - see tests/test_ai_pupil_guard.py."""
+    from core import ai as ai_module
+
+    monkeypatch.setattr(ai_module, "NOT_FOR_PUPILS", ())
 
 
 def _register(client, email, **kwargs):

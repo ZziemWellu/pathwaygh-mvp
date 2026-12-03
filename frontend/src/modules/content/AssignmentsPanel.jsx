@@ -7,6 +7,10 @@ import { badgeStyle, errorText, fieldStyle, statusLabel } from './shared';
 // and each lesson's questions to approve, fix or remove. Same review rules as
 // practice questions: an edit makes a question a draft again, and nobody
 // approves their own work. "Remove" rejects it, so pupils stop getting it.
+//
+// Typed-number questions mostly come from templates: each attempt gets new
+// numbers. A template is written in code, so it can't be edited here; a
+// reviewer reads three sample questions and approves or removes the template.
 
 const QuestionEditor = ({ q, onCancel, onSaved }) => {
   const [form, setForm] = useState({
@@ -140,6 +144,81 @@ const QuestionCard = ({ q, onChanged }) => {
   );
 };
 
+const TemplateCard = ({ t, onChanged }) => {
+  const [note, setNote] = useState('');
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const decide = async (decision) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await api.post(`/api/content/assignments/templates/${encodeURIComponent(t.id)}/review`, { decision, note: note.trim() || null });
+      onChanged();
+    } catch (err) {
+      setError(errorText(err, 'Could not save that decision.'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="card" style={{ padding: '14px 16px', marginBottom: '10px' }} data-testid={`template-${t.id}`}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--subtle)' }}>
+        <span>{t.id} · template: {t.title} · {t.difficulty}</span>
+        <span style={badgeStyle(t.review_status)}>{statusLabel(t.review_status)}</span>
+      </div>
+      {!t.in_code && <p style={{ margin: '8px 0' }}>This template is no longer in the code, so pupils can&apos;t get it.</p>}
+      <ol style={{ margin: '8px 0', paddingLeft: '20px' }}>
+        {t.samples.map((sample, i) => (
+          <li key={i} style={{ marginBottom: '8px' }}>
+            <p style={{ fontWeight: 'bold', margin: '0 0 4px' }}>{sample.question}</p>
+            <p style={{ margin: '0 0 4px' }}>Answer: <strong>{sample.answer}</strong>{sample.unit ? ` ${sample.unit}` : ''}{sample.tolerance ? ` (± ${sample.tolerance})` : ''}</p>
+            <p style={{ margin: 0, fontSize: '0.9375rem' }}>{sample.explanation}</p>
+          </li>
+        ))}
+      </ol>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+        <input aria-label="Review note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ ...fieldStyle, flex: '1 1 200px', width: 'auto' }} />
+        <Button size="sm" disabled={busy || !t.in_code || t.review_status === 'approved'} onClick={() => decide('approve')}>Approve template</Button>
+        <Button size="sm" variant="danger" disabled={busy || t.review_status === 'rejected'} onClick={() => decide('reject')}>Remove</Button>
+      </div>
+      {error && <span role="alert" style={{ color: 'var(--not-passed)', fontSize: '0.875rem' }}>{error}</span>}
+    </div>
+  );
+};
+
+const LessonTemplates = ({ lesson, onChanged }) => {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+
+  const load = useCallback(async () => {
+    try {
+      const response = await api.get(`/api/content/assignments/lessons/${lesson.id}/templates`);
+      setData(response.data);
+    } catch (err) {
+      setError(errorText(err, 'Could not load the templates.'));
+    }
+  }, [lesson.id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  if (error) return <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>;
+  if (!data) return null;
+  if (!data.templates.length) return null;
+  return (
+    <section style={{ marginBottom: '16px' }}>
+      <h4 style={{ margin: '8px 0 4px' }}>Templates</h4>
+      <p style={{ fontSize: '0.875rem', color: 'var(--subtle)', margin: '0 0 8px' }}>
+        Each attempt gets new numbers from these. Check the three samples, then approve or remove the template.
+      </p>
+      {data.templates.map((t) => <TemplateCard key={t.id} t={t} onChanged={() => { load(); onChanged(); }} />)}
+    </section>
+  );
+};
+
 const LessonQuestions = ({ lesson, onBack, onChanged }) => {
   const [status, setStatus] = useState('');
   const [data, setData] = useState(null);
@@ -167,6 +246,8 @@ const LessonQuestions = ({ lesson, onBack, onChanged }) => {
     <div>
       <Button size="sm" variant="secondary" onClick={onBack}>← All lessons</Button>
       <h3 style={{ margin: '12px 0 4px' }}>{lesson.title}</h3>
+      <LessonTemplates lesson={lesson} onChanged={onChanged} />
+      <h4 style={{ margin: '8px 0 4px' }}>Stored questions</h4>
       <div style={{ display: 'flex', gap: '8px', alignItems: 'center', margin: '8px 0 12px' }}>
         <label htmlFor="assignment-status">Show</label>
         <select id="assignment-status" value={status} onChange={(e) => setStatus(e.target.value)} style={{ ...fieldStyle, width: 'auto' }}>
@@ -248,7 +329,7 @@ const AssignmentsPanel = ({ user }) => {
         <summary style={{ cursor: 'pointer', fontWeight: 'bold' }}>Lessons with no assignment ({report.lessons_without_assignment.length})</summary>
         <ul style={{ margin: '8px 0 0', paddingLeft: '20px' }}>
           {report.lessons_without_assignment.map((l) => (
-            <li key={l.id}>{l.course.title}: {l.title}{l.questions.draft ? ` (${l.questions.draft} draft questions not served)` : ''}</li>
+            <li key={l.id}>{l.course.title}: {l.title}{l.questions.draft || l.templates?.draft ? ` (${l.questions.draft + (l.templates?.draft || 0)} drafts not served)` : ''}</li>
           ))}
         </ul>
       </details>
@@ -271,6 +352,7 @@ const AssignmentsPanel = ({ user }) => {
                 <th style={cell}>Approved</th>
                 <th style={cell}>Draft</th>
                 <th style={cell}>Removed</th>
+                <th style={cell}>Templates</th>
                 <th style={cell} />
               </tr>
             </thead>
@@ -281,6 +363,7 @@ const AssignmentsPanel = ({ user }) => {
                   <td style={cell}>{l.questions.approved}</td>
                   <td style={cell}>{l.questions.draft}</td>
                   <td style={cell}>{l.questions.rejected}</td>
+                  <td style={cell}>{l.templates ? `${l.templates.approved} approved, ${l.templates.draft} draft` : '0'}</td>
                   <td style={cell}>
                     <Button size="sm" variant="secondary" onClick={() => setLesson(l)}>Questions</Button>
                   </td>

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, CircleCheck, ClipboardCheck, Clock, PlayCircle, Unlock } from 'lucide-react';
 import api from '../../services/api';
 import { getUser, setUser as setCachedUser } from '../../constants/auth';
+import { passCountText } from '../learn/lessonStatus';
 
 const GRADES = ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6', 'JHS 1', 'JHS 2', 'JHS 3', 'SHS 1', 'SHS 2', 'SHS 3', 'University'];
 
@@ -159,6 +160,22 @@ const DashboardModule = () => {
       <h1 className="visually-hidden">Home</h1>
       {lead}
 
+      {summary.stuck_pupils > 0 && (
+        <ul className="rows" aria-label="Stuck pupils">
+          <li>
+            <Link to="/school-admin?view=progress" className="row__link" data-testid="home-stuck">
+              <span className="row__main">
+                <span className="row__title">
+                  {summary.stuck_pupils === 1 ? '1 pupil is stuck.' : `${summary.stuck_pupils} pupils are stuck.`}
+                </span>
+                <span className="row__meta">See class progress</span>
+              </span>
+              <ChevronRight size={20} aria-hidden="true" className="subtle" />
+            </Link>
+          </li>
+        </ul>
+      )}
+
       {courses.length > 0 && (
         <section aria-labelledby="home-courses">
           <h2 id="home-courses" className="section-title">Your courses</h2>
@@ -171,7 +188,7 @@ const DashboardModule = () => {
                   <Link to={`/learn/${course.id}`} className="row__link">
                     <span className="row__main">
                       <span className="row__title">{course.title}</span>
-                      <span className="row__meta">{passed} of {course.lessons_total} passed</span>
+                      <span className="row__meta">{passCountText(passed, course.lessons_total, course.lessons_opened_before_assignments, 'passed')}</span>
                       <span
                         className="bar"
                         style={{ display: 'block', marginTop: '8px' }}

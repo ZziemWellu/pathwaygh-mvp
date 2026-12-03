@@ -89,6 +89,26 @@
   min-width: 160px;
 }
 
+.units-line {
+  margin: -8px 0 20px;
+}
+
+.units-line p {
+  margin: 0 0 6px;
+}
+
+.units-line__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.units-line__form .form-select {
+  width: auto;
+  min-width: 160px;
+}
+
 .stuck-box {
   margin-bottom: 24px;
 }

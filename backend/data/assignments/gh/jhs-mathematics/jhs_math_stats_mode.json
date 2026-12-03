@@ -8,15 +8,6 @@
   "pass_mark_percent": 70,
   "questions": [
     {
-      "type": "numeric",
-      "question": "Find the mode of the following set of numbers: 9, 11, 6, 1, 6, 11, 2, 10, 6, 3, 12, 7",
-      "answer": 6,
-      "tolerance": 0.0,
-      "explanation": "The mode is the number that appears most often. 6 appears 3 times, more than any other number, so the mode is 6.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-001"
-    },
-    {
       "type": "mcq",
       "question": "Find the mode of the following set of numbers: 3, 5, 8, 7, 5, 6, 10, 6, 1, 2",
       "options": [
@@ -59,15 +50,6 @@
       "id": "jhs-math-mode-004"
     },
     {
-      "type": "numeric",
-      "question": "The shoe sizes of pupils in Form 1 are: 41, 42, 38, 37, 40, 41, 39, 44. What is the mode?",
-      "answer": 41,
-      "tolerance": 0.0,
-      "explanation": "41 occurs 2 times, more than any other value, so the mode is 41.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-005"
-    },
-    {
       "type": "mcq",
       "question": "Which statement about the mode is true?",
       "options": [
@@ -80,15 +62,6 @@
       "explanation": "The mode is the value that occurs most often (highest frequency). The middle value is the median, and total ÷ number of values is the mean.",
       "difficulty": "easy",
       "id": "jhs-math-mode-006"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the mode of the following set of numbers: 7, 5, 8, 6, 2, 11, 9, 10, 4, 6",
-      "answer": 6,
-      "tolerance": 0.0,
-      "explanation": "The mode is the number that appears most often. 6 appears 2 times, more than any other number, so the mode is 6.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-007"
     },
     {
       "type": "mcq",
@@ -133,24 +106,6 @@
       "id": "jhs-math-mode-010"
     },
     {
-      "type": "numeric",
-      "question": "The number of goals scored in inter-house matches are: 4, 3, 6, 0, 4, 2, 2, 3, 0, 0, 0. What is the mode?",
-      "answer": 0,
-      "tolerance": 0.0,
-      "explanation": "0 occurs 4 times, more than any other value, so the mode is 0.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-011"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the mode of the following set of numbers: 2, 7, 2, 1, 9, 9, 1, 1, 2, 3, 5, 1",
-      "answer": 1,
-      "tolerance": 0.0,
-      "explanation": "The mode is the number that appears most often. 1 appears 4 times, more than any other number, so the mode is 1.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-012"
-    },
-    {
       "type": "mcq",
       "question": "Find the mode of the following set of numbers: 10, 6, 7, 7, 3, 5, 2, 10",
       "options": [
@@ -191,24 +146,6 @@
       "explanation": "The modal mark is the mark with the highest frequency, not the frequency itself. The highest frequency is 9, which belongs to the mark 4.",
       "difficulty": "medium",
       "id": "jhs-math-mode-015"
-    },
-    {
-      "type": "numeric",
-      "question": "The number of goals scored in inter-house matches are: 4, 1, 2, 1, 4, 5, 6, 6, 5, 2, 1, 1. What is the mode?",
-      "answer": 1,
-      "tolerance": 0.0,
-      "explanation": "1 occurs 4 times, more than any other value, so the mode is 1.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-016"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the mode of the following set of numbers: 3, 5, 4, 3, 3, 8, 10",
-      "answer": 3,
-      "tolerance": 0.0,
-      "explanation": "The mode is the number that appears most often. 3 appears 3 times, more than any other number, so the mode is 3.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-017"
     },
     {
       "type": "mcq",
@@ -253,24 +190,6 @@
       "id": "jhs-math-mode-020"
     },
     {
-      "type": "numeric",
-      "question": "The number of people in the households of a class are: 4, 8, 8, 2, 7, 6, 7, 2, 7, 3. What is the mode?",
-      "answer": 7,
-      "tolerance": 0.0,
-      "explanation": "7 occurs 3 times, more than any other value, so the mode is 7.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-021"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the mode of the following set of numbers: 12, 1, 4, 2, 6, 2, 2, 12, 11",
-      "answer": 2,
-      "tolerance": 0.0,
-      "explanation": "The mode is the number that appears most often. 2 appears 3 times, more than any other number, so the mode is 2.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-022"
-    },
-    {
       "type": "mcq",
       "question": "Find the mode of the following set of numbers: 3, 9, 8, 1, 1, 7, 4, 8",
       "options": [
@@ -311,24 +230,6 @@
       "explanation": "The modal mark is the mark with the highest frequency, not the frequency itself. The highest frequency is 9, which belongs to the mark 5.",
       "difficulty": "medium",
       "id": "jhs-math-mode-025"
-    },
-    {
-      "type": "numeric",
-      "question": "The number of people in the households of a class are: 6, 8, 6, 7, 8, 5, 8, 8, 8, 4. What is the mode?",
-      "answer": 8,
-      "tolerance": 0.0,
-      "explanation": "8 occurs 5 times, more than any other value, so the mode is 8.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-026"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the mode of the following set of numbers: 6, 12, 5, 10, 10, 9, 1, 4",
-      "answer": 10,
-      "tolerance": 0.0,
-      "explanation": "The mode is the number that appears most often. 10 appears 2 times, more than any other number, so the mode is 10.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-027"
     },
     {
       "type": "mcq",
@@ -373,24 +274,6 @@
       "id": "jhs-math-mode-030"
     },
     {
-      "type": "numeric",
-      "question": "The shoe sizes of pupils in Form 1 are: 42, 40, 36, 40, 38, 39, 40, 42, 39. What is the mode?",
-      "answer": 40,
-      "tolerance": 0.0,
-      "explanation": "40 occurs 3 times, more than any other value, so the mode is 40.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-031"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the mode of the following set of numbers: 3, 1, 11, 5, 11, 6, 8, 7",
-      "answer": 11,
-      "tolerance": 0.0,
-      "explanation": "The mode is the number that appears most often. 11 appears 2 times, more than any other number, so the mode is 11.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-032"
-    },
-    {
       "type": "mcq",
       "question": "Find the mode of the following set of numbers: 2, 2, 4, 6, 1, 10, 7, 9, 10",
       "options": [
@@ -431,15 +314,6 @@
       "explanation": "The modal mark is the mark with the highest frequency, not the frequency itself. The highest frequency is 8, which belongs to the mark 2.",
       "difficulty": "medium",
       "id": "jhs-math-mode-035"
-    },
-    {
-      "type": "numeric",
-      "question": "The shoe sizes of pupils in Form 1 are: 44, 42, 39, 40, 40, 40, 40, 43, 37, 39, 36. What is the mode?",
-      "answer": 40,
-      "tolerance": 0.0,
-      "explanation": "40 occurs 4 times, more than any other value, so the mode is 40.",
-      "difficulty": "easy",
-      "id": "jhs-math-mode-036"
     }
   ]
 }

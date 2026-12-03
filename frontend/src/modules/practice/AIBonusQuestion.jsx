@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import api, { extractErrorMessage } from '../../services/api';
 import Button from '../../components/ui/Button';
+import { useAiQuestionsOff } from '../../components/ai/aiStatus';
 
 // On-demand, AI-generated bonus Mathematics practice - separate from the
 // tracked/adaptive quiz flow above (see backend/modules/ai_questions/
@@ -11,6 +12,7 @@ import Button from '../../components/ui/Button';
 // reveals whether it matches - selection is a self-check, not a graded
 // attempt.
 const AIBonusQuestion = () => {
+  const off = useAiQuestionsOff();
   const [difficulty, setDifficulty] = useState('medium');
   const [topic, setTopic] = useState('');
   const [question, setQuestion] = useState(null);
@@ -36,6 +38,7 @@ const AIBonusQuestion = () => {
     }
   };
 
+  if (off !== false) return null;
   return (
     <section className="box ai-bonus" aria-labelledby="ai-bonus-title">
       <h2 id="ai-bonus-title" className="section-title">Extra Mathematics questions</h2>

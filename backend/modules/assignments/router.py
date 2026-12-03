@@ -6,9 +6,13 @@
     POST /assignment-attempts/{id}/solutions-seen  opened the worked solutions
     POST /lessons/{slug}/opened                  went back to the lesson page
 
-The rules are in modules/assignments/service.py.
+The rules are in modules/assignments/service.py. Typed-number questions are
+made from templates with a seed stored on the attempt (issue #109): marking
+and the results page rebuild them from it, so their answers never leave the
+server before hand-in.
 """
 
+import random
 from typing import Dict, Optional, Union
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -18,7 +22,7 @@ from sqlalchemy.orm import Session
 from core.database import get_db
 from core.drafts import visible_lessons
 from core.security import get_current_user
-from models.assignment import AssignmentAttempt, AssignmentQuestion
+from models.assignment import AssignmentAttempt
 from models.course import Lesson
 from models.progress import LessonProgress
 from models.user import User
@@ -58,16 +62,8 @@ def _attempts(db: Session, user: User, lesson: Lesson) -> list:
     )
 
 
-def _questions_by_id(db: Session, ids) -> Dict[str, AssignmentQuestion]:
-    ids = list(ids)
-    if not ids:
-        return {}
-    rows = db.query(AssignmentQuestion).filter(AssignmentQuestion.question_id.in_(ids)).all()
-    return {q.question_id: q for q in rows}
-
-
 def _attempt_questions_out(db: Session, attempt: AssignmentAttempt) -> list:
-    by_id = _questions_by_id(db, attempt.question_ids)
+    by_id = service.attempt_items(db, attempt)
     return [
         service.served_question_out(by_id[qid], (attempt.option_orders or {}).get(qid))
         for qid in attempt.question_ids
@@ -85,13 +81,13 @@ def _attempt_out(db: Session, attempt: AssignmentAttempt) -> dict:
     }
 
 
-def _correct_answer_text(question: AssignmentQuestion) -> str:
+def _correct_answer_text(question) -> str:
     if question.type == "mcq":
         return question.options[question.correct_index]
     return service.format_number(question.answer, question.unit)
 
 
-def _given_text(question: AssignmentQuestion, given, order) -> Optional[str]:
+def _given_text(question, given, order) -> Optional[str]:
     if given is None or given == "":
         return None
     if question.type == "mcq":
@@ -105,7 +101,7 @@ def _given_text(question: AssignmentQuestion, given, order) -> Optional[str]:
 def _results_out(db: Session, attempt: AssignmentAttempt) -> dict:
     """A marked attempt: the score, and for each question whether it was
     right, the right answer and the worked solution."""
-    by_id = _questions_by_id(db, attempt.question_ids)
+    by_id = service.attempt_items(db, attempt)
     results = []
     for qid in attempt.question_ids:
         question = by_id.get(qid)
@@ -191,7 +187,9 @@ def _overview(db: Session, user: User, lesson: Lesson) -> dict:
         **state.out(),
         "watched": state.watched,
         "question_count": state.question_count,
-        "questions_per_attempt": min(service.QUESTIONS_PER_ATTEMPT, state.question_count),
+        "questions_per_attempt": service.attempt_size(
+            len(service.available_questions(db, lesson.id)), len(service.available_templates(db, lesson.id))
+        ),
         "pass_mark": service.PASS_MARK,
         "test_out": test_out and not state.watched,
         "can_start": blocked is None,
@@ -225,9 +223,14 @@ def start_attempt(lesson_slug: str, db: Session = Depends(get_db), current_user:
         raise HTTPException(status_code=status, detail=blocked)
 
     pool = service.available_questions(db, lesson.id)
+    template_rows = service.available_templates(db, lesson.id)
     attempts = _attempts(db, current_user, lesson)
-    previous_ids = attempts[-1].question_ids if attempts else []
-    questions = service.draw_questions(pool, previous_ids)
+    # Everything this pupil has seen on this lesson, so nothing repeats
+    # while there is something unseen.
+    seen_ids = {qid for a in attempts for qid in (a.question_ids or [])}
+    seen_texts = {q.question for a in attempts if a.seed is not None for q in service.attempt_items(db, a).values()}
+    seed = random.SystemRandom().getrandbits(62)
+    questions = service.draw_items(pool, template_rows, seen_ids, seen_texts, seed)
     orders = {q.question_id: service.option_order(q) for q in questions if q.type == "mcq"}
     attempt = AssignmentAttempt(
         user_id=current_user.id,
@@ -237,6 +240,7 @@ def start_attempt(lesson_slug: str, db: Session = Depends(get_db), current_user:
         total_questions=len(questions),
         test_out=not overview["watched"],
         started_at=service.utcnow(),
+        seed=seed if template_rows else None,
     )
     db.add(attempt)
     db.commit()
@@ -268,7 +272,7 @@ def submit_attempt(attempt_id: int, request: SubmitRequest, db: Session = Depend
     if unknown:
         raise HTTPException(status_code=400, detail="Some answers are for questions that weren't in this attempt")
 
-    by_id = _questions_by_id(db, attempt.question_ids)
+    by_id = service.attempt_items(db, attempt)
     results = {}
     for qid in attempt.question_ids:
         question = by_id.get(qid)

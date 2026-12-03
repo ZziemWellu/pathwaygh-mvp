@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import MobileTabBar from './MobileTabBar';
+
+vi.mock('../../services/api', () => ({ default: { get: vi.fn(() => Promise.resolve({ data: { stuck_pupils: 0 } })) } }));
 import { LanguageProvider } from '../../contexts/LanguageContext';
 
 const LocationProbe = () => <div data-testid="path">{useLocation().pathname}</div>;

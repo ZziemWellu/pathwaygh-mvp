@@ -45,6 +45,7 @@ describe('Landing', () => {
   it('shows real lessons from JHS Core Mathematics in the sample course', () => {
     renderLanding();
     const sample = screen.getByText('JHS Core Mathematics').closest('figure');
+    expect(within(sample).getByText('Example pupil')).toBeInTheDocument();
     const titles = within(sample).getAllByRole('listitem').map((li) => li.querySelector('.row__title').textContent);
     expect(titles).toEqual([
       'Introduction to Statistics',

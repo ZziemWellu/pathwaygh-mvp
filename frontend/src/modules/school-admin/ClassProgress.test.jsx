@@ -6,7 +6,7 @@ import api from '../../services/api';
 
 vi.mock('../../services/api', async (importOriginal) => {
   const actual = await importOriginal();
-  return { ...actual, default: { get: vi.fn(), post: vi.fn() } };
+  return { ...actual, default: { get: vi.fn(), post: vi.fn(), delete: vi.fn() } };
 });
 
 const PROGRESS = {
@@ -51,12 +51,16 @@ const PROGRESS = {
           stuck: [],
           lessons: [
             { id: 'm1', title: 'Mean', status: 'passed', has_assignment: true, best_score: 90, attempts: 1, passed: true },
-            { id: 'm2', title: 'Median', status: 'passed', has_assignment: true, best_score: null, attempts: 0, passed: true, grandfathered: true },
+            { id: 'm2', title: 'Median', status: 'passed', has_assignment: true, best_score: null, attempts: 0, passed: true, grandfathered: true, opened_before_assignments: true },
           ],
         },
       ],
     },
     { id: 7, full_name: 'Esi Owusu', grade: 'JHS 3', stuck_count: 0, last_active: null, courses: [] },
+  ],
+  units: { maths: [{ id: 'jhs3.maths.algebra', name: 'Algebra' }, { id: 'jhs3.maths.data', name: 'Statistics' }] },
+  unit_openings: [
+    { id: 4, grade: 'JHS 2', course: { id: 'maths', title: 'Maths' }, unit: { id: 'jhs3.maths.data', name: 'Statistics' }, by: 'Mrs Owusu', at: '2026-12-03T09:00:00Z' },
   ],
 };
 
@@ -127,5 +131,19 @@ describe('Class progress', () => {
     await waitFor(() =>
       expect(api.post).toHaveBeenCalledWith('/api/school/students/5/unlock', { lesson_id: 'm2', reason: 'Worked through it with me' }),
     );
+  });
+
+  it('says in one line which units are open for the class, and opens another', async () => {
+    api.post.mockResolvedValue({ data: { success: true } });
+    render(<ClassProgress />);
+    const line = await screen.findByTestId('units-line');
+    expect(line).toHaveTextContent('Units open for JHS 2: Statistics (opened by Mrs Owusu, 3 Dec)');
+    await userEvent.click(within(line).getByRole('button', { name: 'Open for JHS 2' }));
+    await waitFor(() =>
+      expect(api.post).toHaveBeenCalledWith('/api/school/unit-openings', { grade: 'JHS 2', course_id: 'maths', unit_id: 'jhs3.maths.algebra' }),
+    );
+    api.delete.mockResolvedValue({ data: { success: true } });
+    await userEvent.click(within(line).getByRole('button', { name: 'Close Statistics for JHS 2' }));
+    expect(api.delete).toHaveBeenCalledWith('/api/school/unit-openings/4');
   });
 });

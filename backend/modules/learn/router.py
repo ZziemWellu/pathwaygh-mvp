@@ -90,8 +90,9 @@ def _course_out(
         "enrolled": course.id in enrolled_ids,
         "duration_minutes": total_minutes,
         "lessons_completed": completed,
-        # Passed (or grandfathered) lessons: what "5 of 9 passed" counts.
-        "lessons_passed": sum(1 for lesson in lessons if states and states[lesson.id].passed),
+        # Passed by assignment; lessons done before assignments started are
+        # counted separately (they stay open, but weren't tested).
+        **(gating.pass_counts(lessons, states) if states else {"lessons_passed": 0, "lessons_opened_before_assignments": 0}),
         "progress": round(completed / len(lessons) * 100) if lessons else 0,
         "next_lesson": (
             {"id": next_lesson.slug, "title": next_lesson.title, "is_free_preview": next_lesson.is_free_preview}

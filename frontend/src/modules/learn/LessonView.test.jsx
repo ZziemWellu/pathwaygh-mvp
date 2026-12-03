@@ -54,7 +54,8 @@ describe('Lesson page', () => {
     const { container } = renderLesson();
     expect(await screen.findByText('Lesson 6 of 9')).toBeInTheDocument();
     expect(screen.getByText('Watch the video · 6 min')).toBeInTheDocument();
-    expect(screen.getByText('uses about 25 MB of data')).toBeInTheDocument();
+    expect(screen.getByText('uses at least about 25 MB of data')).toBeInTheDocument();
+    expect(screen.getByText("To save data, choose 144p in the video's settings.")).toBeInTheDocument();
     expect(container.querySelector('iframe')).toBeNull();
     expect(screen.getByRole('button', { name: 'Play the video: Ratio' })).toBeInTheDocument();
   });
@@ -79,7 +80,24 @@ describe('Lesson page', () => {
     api.post.mockResolvedValue({ data: {} });
     renderLesson();
     expect(await screen.findByTestId('start-assignment')).toHaveTextContent('Start assignment · 10 questions');
-    expect(screen.getByRole('button', { name: /stuck\? ask for a hint/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /stuck\? ask for a hint/i })).toBeInTheDocument();
+    localStorage.removeItem('pathwaygh_token');
+  });
+
+  it('offers the assignment as optional for a lesson done before assignments started', async () => {
+    api.get.mockImplementation((url) =>
+      Promise.resolve({
+        data: url.endsWith('/assignment')
+          ? { questions_per_attempt: 10, pass_mark: 70, attempts: 0, passed: true, opened_before_assignments: true, blocked: null, next_lesson: { id: 'l2', title: 'Next', open: true } }
+          : { ...LESSON, status: 'passed', watched: true },
+      }),
+    );
+    localStorage.setItem('pathwaygh_token', 't');
+    api.post.mockResolvedValue({ data: {} });
+    renderLesson();
+    expect(await screen.findByTestId('optional-assignment')).toHaveTextContent('Take the assignment to count this lesson.');
+    expect(screen.queryByText(/You passed this lesson/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Take the assignment' })).toBeInTheDocument();
     localStorage.removeItem('pathwaygh_token');
   });
 });

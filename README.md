@@ -41,7 +41,7 @@ Learning Hotspot is learning-only.
 - 📈 **Progress** - XP, streaks and achievements
 - 👤 **Profile**
 - 🏫 **School Admin** - Self-service school creation, join-code enrollment, roster and completion reporting, AI tutor consent and flags
-- 🤖 **AI Tutor** - opened from a lesson or practice question ("Stuck? Ask for a hint"). Hint-first, grounded in course content, with deterministic maths checking. Off for a pupil until their school records parental consent; conversations are stored for the pupil's school staff, and risky messages are flagged (red flags never reach the AI provider). The provider is a setting: `AI_PROVIDER=gemini|anthropic`, `AI_MODEL` (see `backend/core/ai.py`).
+- 🤖 **AI Tutor** - opened from a lesson or practice question ("Stuck? Ask for a hint"). Hint-first, grounded in course content, with deterministic maths checking. Off for a pupil until their school records parental consent; conversations are stored for the pupil's school staff, and risky messages are flagged (red flags never reach the AI provider). The provider is a setting: `AI_PROVIDER=gemini|anthropic`, `AI_MODEL` (see `backend/core/ai.py`). While the provider is Gemini, pupils never reach the tutor, its hints or AI practice questions (Google's Gemini API terms don't allow services aimed at under-18s); staff accounts can still use them for testing.
 - 💬 **WhatsApp Digests** - Scheduled progress summaries sent to parents/guardians and school admins
 
 ## Architecture

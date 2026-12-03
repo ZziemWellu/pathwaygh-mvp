@@ -5,11 +5,28 @@ import api from '../../services/api';
 import AdminExerciseEditor from './AdminExerciseEditor';
 import Button from '../../components/ui/Button';
 
+// The syllabus map (data/syllabus/gh.json) as dropdown groups: one group per
+// strand, which is the lesson's unit, e.g. "JHS 3 · Mathematics · Number".
+const topicGroups = (syllabus) =>
+  (syllabus?.levels || []).flatMap((level) =>
+    level.subjects.flatMap((subject) =>
+      subject.strands.map((strand) => ({
+        label: `${level.name} · ${subject.name} · ${strand.name}`,
+        topics: strand.topics.map((topic) => ({ id: topic.id, name: topic.name })),
+      }))
+    )
+  );
+
 const AdminLessonEditor = () => {
   const { lessonId } = useParams();
   const [lesson, setLesson] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [groups, setGroups] = useState([]);
+
+  useEffect(() => {
+    api.get('/api/content/syllabus').then((r) => setGroups(topicGroups(r.data))).catch(() => setGroups([]));
+  }, []);
 
   useEffect(() => {
     fetchLesson();
@@ -42,6 +59,7 @@ const AdminLessonEditor = () => {
         video_url: lesson.video_url,
         video_provider: lesson.video_provider,
         content: lesson.content,
+        syllabus_topic: lesson.syllabus_topic || null,
       });
       alert('Saved.');
     } catch (err) {
@@ -85,6 +103,27 @@ const AdminLessonEditor = () => {
             </label>
           </div>
         </div>
+
+        <label htmlFor="lesson-syllabus-topic" style={labelStyle}>Syllabus topic</label>
+        <select
+          id="lesson-syllabus-topic"
+          value={lesson.syllabus_topic || ''}
+          onChange={(e) => setLesson({ ...lesson, syllabus_topic: e.target.value || null })}
+          style={inputStyle}
+        >
+          <option value="">None</option>
+          {lesson.syllabus_topic && !groups.some((g) => g.topics.some((t) => t.id === lesson.syllabus_topic)) && (
+            <option value={lesson.syllabus_topic}>{lesson.syllabus_topic}</option>
+          )}
+          {groups.map((group) => (
+            <optgroup key={group.label} label={group.label}>
+              {group.topics.map((topic) => (
+                <option key={topic.id} value={topic.id}>{topic.name}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <p className="muted small" style={{ margin: 0 }}>Its strand is the lesson&apos;s unit. A school can open a unit for a class.</p>
 
         {lesson.lesson_type === 'video' && (
           <>

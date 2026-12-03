@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useModalA11y } from '../../hooks/useModalA11y';
-import { getNavItems, useActiveNavId } from './navItems';
+import { getNavItems, useActiveNavId, useStuckCount } from './navItems';
 
 // Phone navigation: a bottom tab bar with Home, Learn, Practice, Flashcards
 // and Progress. Staff and content editors also get "More", a sheet with
@@ -15,7 +15,8 @@ const MobileTabBar = ({ user, onLogout }) => {
   const [moreOpen, setMoreOpen] = useState(false);
   const sheetRef = useRef(null);
 
-  const items = getNavItems(user, t);
+  const stuck = useStuckCount(user);
+  const items = getNavItems(user, t, { stuck });
   const activeId = useActiveNavId(items);
   const primary = items.filter((item) => item.primary);
   const secondary = items.filter((item) => !item.primary);

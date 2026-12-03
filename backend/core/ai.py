@@ -9,6 +9,11 @@ setting rather than a code change:
     AI_PROVIDER=anthropic   - needs ANTHROPIC_API_KEY
     AI_MODEL=<model id>     optional; defaults per provider below
 
+Pupils never reach Gemini (issue #109): Google's Gemini API terms don't allow
+services aimed at under-18s, and free-tier inputs can be used by Google. While
+AI_PROVIDER=gemini the tutor, its hints and AI practice questions are for
+staff testing only; see closed_to_pupil().
+
 Pupils' names, emails, usernames and school names must never reach the
 provider. Callers pass them as `private_terms`; they are stripped from the
 system prompt and every message here, together with any email address or
@@ -74,6 +79,25 @@ class ChatResult:
     # prompt/candidate safety block, Claude's `refusal` stop reason). The
     # tutor treats this as a moderation signal, not an error.
     blocked: bool = False
+
+
+# Providers pupils may not use, whatever else is set.
+NOT_FOR_PUPILS = ("gemini",)
+TUTOR_OFF_MESSAGE = "The tutor isn't switched on yet."
+
+
+def is_staff(user) -> bool:
+    """Platform admins, school staff and content reviewers: they may use any
+    provider to test the AI features."""
+    return bool(user is not None and (user.is_admin or user.is_school_admin or getattr(user, "is_contributor", False)))
+
+
+def closed_to_pupil(user) -> bool:
+    """True when this account is a pupil and the provider is one pupils may
+    not use. Read on every request, so changing AI_PROVIDER takes effect at
+    once."""
+    name = (os.getenv("AI_PROVIDER") or "gemini").strip().lower()
+    return name in NOT_FOR_PUPILS and not is_staff(user)
 
 
 def provider_name() -> str:

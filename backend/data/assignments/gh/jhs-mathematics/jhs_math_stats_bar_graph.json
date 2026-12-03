@@ -22,25 +22,6 @@
       "id": "jhs-math-bar-graph-001"
     },
     {
-      "type": "numeric",
-      "question": "Your scale is 1 cm to 5 pupils. 30 pupils scored 7 marks. How tall should the bar for 7 marks be, in cm?",
-      "answer": 6,
-      "tolerance": 0.005,
-      "explanation": "Each cm stands for 5 pupils, so the height is 30 ÷ 5 = 6 cm.",
-      "difficulty": "medium",
-      "unit": "cm",
-      "id": "jhs-math-bar-graph-002"
-    },
-    {
-      "type": "numeric",
-      "question": "On your graph paper, 5 small squares stand for 1 pupil. 7 pupils scored 5 marks. How many small squares tall is the bar for 5 marks?",
-      "answer": 35,
-      "tolerance": 0.0,
-      "explanation": "Each pupil is 5 squares, so 7 pupils need 7 × 5 = 35 squares.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-003"
-    },
-    {
       "type": "mcq",
       "question": "The largest frequency in your table is 18. Your graph paper is 10 cm tall. Which scale fits the bars on the paper and makes them as tall as possible?",
       "options": [
@@ -111,25 +92,6 @@
       "id": "jhs-math-bar-graph-008"
     },
     {
-      "type": "numeric",
-      "question": "Your scale is 1 cm to 2 pupils. 8 pupils scored 7 marks. How tall should the bar for 7 marks be, in cm?",
-      "answer": 4,
-      "tolerance": 0.005,
-      "explanation": "Each cm stands for 2 pupils, so the height is 8 ÷ 2 = 4 cm.",
-      "difficulty": "medium",
-      "unit": "cm",
-      "id": "jhs-math-bar-graph-009"
-    },
-    {
-      "type": "numeric",
-      "question": "On your graph paper, 2 small squares stand for 1 pupil. 4 pupils scored 5 marks. How many small squares tall is the bar for 5 marks?",
-      "answer": 8,
-      "tolerance": 0.0,
-      "explanation": "Each pupil is 2 squares, so 4 pupils need 4 × 2 = 8 squares.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-010"
-    },
-    {
       "type": "mcq",
       "question": "The largest frequency in your table is 22. Your graph paper is 10 cm tall. Which scale fits the bars on the paper and makes them as tall as possible?",
       "options": [
@@ -156,52 +118,6 @@
       "explanation": "Check each bar against the table. 6 marks has a frequency of 6, but the bar is 7 units tall.",
       "difficulty": "medium",
       "id": "jhs-math-bar-graph-012"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks, the bar for 3 marks is 6 units tall, the bar for 4 marks is 3 units tall, the bar for 5 marks is 3 units tall, the bar for 6 marks is 2 units tall, the bar for 7 marks is 1 unit tall. What is the modal mark?",
-      "answer": 3,
-      "tolerance": 0.0,
-      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (6 units) is for 3 marks.",
-      "difficulty": "medium",
-      "id": "jhs-math-bar-graph-013"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 7 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 3 units tall. How many more pupils scored 4 marks than 5 marks?",
-      "answer": 3,
-      "tolerance": 0.0,
-      "explanation": "7 pupils scored 4 and 4 pupils scored 5. Difference = 7 − 4 = 3.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-014"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 4 marks is 2 units tall, the bar for 5 marks is 2 units tall, the bar for 6 marks is 5 units tall, the bar for 7 marks is 4 units tall, the bar for 8 marks is 3 units tall. Find the median mark.",
-      "answer": 6,
-      "tolerance": 0.001,
-      "explanation": "List the marks using the bar heights: 4, 4, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8. There are 16 pupils. The median is the average of the 8th and 9th marks = 6.",
-      "difficulty": "hard",
-      "id": "jhs-math-bar-graph-015"
-    },
-    {
-      "type": "numeric",
-      "question": "Your scale is 1 cm to 4 pupils. 24 pupils scored 7 marks. How tall should the bar for 7 marks be, in cm?",
-      "answer": 6,
-      "tolerance": 0.005,
-      "explanation": "Each cm stands for 4 pupils, so the height is 24 ÷ 4 = 6 cm.",
-      "difficulty": "medium",
-      "unit": "cm",
-      "id": "jhs-math-bar-graph-016"
-    },
-    {
-      "type": "numeric",
-      "question": "On your graph paper, 5 small squares stand for 1 pupil. 9 pupils scored 5 marks. How many small squares tall is the bar for 5 marks?",
-      "answer": 45,
-      "tolerance": 0.0,
-      "explanation": "Each pupil is 5 squares, so 9 pupils need 9 × 5 = 45 squares.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-017"
     },
     {
       "type": "mcq",
@@ -232,15 +148,6 @@
       "id": "jhs-math-bar-graph-019"
     },
     {
-      "type": "numeric",
-      "question": "On your graph paper, 5 small squares stand for 1 pupil. 2 pupils scored 5 marks. How many small squares tall is the bar for 5 marks?",
-      "answer": 10,
-      "tolerance": 0.0,
-      "explanation": "Each pupil is 5 squares, so 2 pupils need 2 × 5 = 10 squares.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-020"
-    },
-    {
       "type": "mcq",
       "question": "The largest frequency in your table is 28. Your graph paper is 10 cm tall. Which scale fits the bars on the paper and makes them as tall as possible?",
       "options": [
@@ -269,52 +176,6 @@
       "id": "jhs-math-bar-graph-022"
     },
     {
-      "type": "numeric",
-      "question": "On a bar graph of test marks, the bar for 3 marks is 5 units tall, the bar for 4 marks is 2 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 1 unit tall. What is the modal mark?",
-      "answer": 3,
-      "tolerance": 0.0,
-      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (5 units) is for 3 marks.",
-      "difficulty": "medium",
-      "id": "jhs-math-bar-graph-023"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 2 units tall, the bar for 3 marks is 1 unit tall, the bar for 4 marks is 7 units tall, the bar for 5 marks is 6 units tall, the bar for 6 marks is 3 units tall, the bar for 7 marks is 3 units tall, the bar for 8 marks is 1 unit tall. How many more pupils scored 6 marks than 2 marks?",
-      "answer": 1,
-      "tolerance": 0.0,
-      "explanation": "3 pupils scored 6 and 2 pupils scored 2. Difference = 3 − 2 = 1.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-024"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 2 marks is 6 units tall, the bar for 3 marks is 3 units tall, the bar for 4 marks is 7 units tall, the bar for 5 marks is 5 units tall, the bar for 6 marks is 4 units tall, the bar for 7 marks is 2 units tall, the bar for 8 marks is 2 units tall. Find the median mark.",
-      "answer": 4,
-      "tolerance": 0.001,
-      "explanation": "List the marks using the bar heights: 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 8, 8. There are 29 pupils. The median is the 15th mark = 4.",
-      "difficulty": "hard",
-      "id": "jhs-math-bar-graph-025"
-    },
-    {
-      "type": "numeric",
-      "question": "Your scale is 1 cm to 4 pupils. 20 pupils scored 7 marks. How tall should the bar for 7 marks be, in cm?",
-      "answer": 5,
-      "tolerance": 0.005,
-      "explanation": "Each cm stands for 4 pupils, so the height is 20 ÷ 4 = 5 cm.",
-      "difficulty": "medium",
-      "unit": "cm",
-      "id": "jhs-math-bar-graph-026"
-    },
-    {
-      "type": "numeric",
-      "question": "On your graph paper, 2 small squares stand for 1 pupil. 2 pupils scored 5 marks. How many small squares tall is the bar for 5 marks?",
-      "answer": 4,
-      "tolerance": 0.0,
-      "explanation": "Each pupil is 2 squares, so 2 pupils need 2 × 2 = 4 squares.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-027"
-    },
-    {
       "type": "mcq",
       "question": "The frequency table is: 4 marks: 6, 5 marks: 2, 6 marks: 3, 7 marks: 5. A pupil drew the bars (1 unit = 1 pupil): 4 marks → 8 units, 5 marks → 2 units, 6 marks → 3 units, 7 marks → 5 units. Which bar is drawn wrongly?",
       "options": [
@@ -329,25 +190,6 @@
       "id": "jhs-math-bar-graph-028"
     },
     {
-      "type": "numeric",
-      "question": "Your scale is 1 cm to 2 pupils. 5 pupils scored 7 marks. How tall should the bar for 7 marks be, in cm?",
-      "answer": 2.5,
-      "tolerance": 0.005,
-      "explanation": "Each cm stands for 2 pupils, so the height is 5 ÷ 2 = 2.5 cm.",
-      "difficulty": "medium",
-      "unit": "cm",
-      "id": "jhs-math-bar-graph-029"
-    },
-    {
-      "type": "numeric",
-      "question": "On your graph paper, 2 small squares stand for 1 pupil. 7 pupils scored 5 marks. How many small squares tall is the bar for 5 marks?",
-      "answer": 14,
-      "tolerance": 0.0,
-      "explanation": "Each pupil is 2 squares, so 7 pupils need 7 × 2 = 14 squares.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-030"
-    },
-    {
       "type": "mcq",
       "question": "The frequency table is: 4 marks: 7, 5 marks: 2, 6 marks: 3. A pupil drew the bars (1 unit = 1 pupil): 4 marks → 7 units, 5 marks → 3 units, 6 marks → 3 units. Which bar is drawn wrongly?",
       "options": [
@@ -360,43 +202,6 @@
       "explanation": "Check each bar against the table. 5 marks has a frequency of 2, but the bar is 3 units tall.",
       "difficulty": "medium",
       "id": "jhs-math-bar-graph-031"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks, the bar for 2 marks is 5 units tall, the bar for 3 marks is 2 units tall, the bar for 4 marks is 6 units tall, the bar for 5 marks is 3 units tall, the bar for 6 marks is 3 units tall, the bar for 7 marks is 1 unit tall. What is the modal mark?",
-      "answer": 4,
-      "tolerance": 0.0,
-      "explanation": "The modal mark is the mark with the tallest bar. The tallest bar (6 units) is for 4 marks.",
-      "difficulty": "medium",
-      "id": "jhs-math-bar-graph-032"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 6 units tall, the bar for 4 marks is 2 units tall, the bar for 5 marks is 2 units tall, the bar for 6 marks is 5 units tall. How many more pupils scored 3 marks than 5 marks?",
-      "answer": 4,
-      "tolerance": 0.0,
-      "explanation": "6 pupils scored 3 and 2 pupils scored 5. Difference = 6 − 2 = 4.",
-      "difficulty": "easy",
-      "id": "jhs-math-bar-graph-033"
-    },
-    {
-      "type": "numeric",
-      "question": "On a bar graph of test marks (1 unit = 1 pupil), the bar for 3 marks is 3 units tall, the bar for 4 marks is 3 units tall, the bar for 5 marks is 4 units tall, the bar for 6 marks is 4 units tall, the bar for 7 marks is 7 units tall. Find the median mark.",
-      "answer": 6,
-      "tolerance": 0.001,
-      "explanation": "List the marks using the bar heights: 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7. There are 21 pupils. The median is the 11th mark = 6.",
-      "difficulty": "hard",
-      "id": "jhs-math-bar-graph-034"
-    },
-    {
-      "type": "numeric",
-      "question": "Your scale is 1 cm to 5 pupils. 25 pupils scored 7 marks. How tall should the bar for 7 marks be, in cm?",
-      "answer": 5,
-      "tolerance": 0.005,
-      "explanation": "Each cm stands for 5 pupils, so the height is 25 ÷ 5 = 5 cm.",
-      "difficulty": "medium",
-      "unit": "cm",
-      "id": "jhs-math-bar-graph-035"
     },
     {
       "type": "mcq",
