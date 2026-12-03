@@ -283,7 +283,7 @@ def mode_table(p: Pool):
         if freqs.count(max(freqs)) == 1:
             break
     m = marks[freqs.index(max(freqs))]
-    table = "; ".join(f"mark {x}: {f} pupils" for x, f in zip(marks, freqs, strict=True))
+    table = "; ".join(f"mark {x}: {plural(f, 'pupil')}" for x, f in zip(marks, freqs, strict=True))
     biggest_mark = max(marks)
     p.mcq(f"A frequency table shows: {table}. What is the modal mark?",
           fmt(m),
@@ -582,7 +582,7 @@ def bg_read(p: Pool):
     i = p.rng.randrange(len(marks))
     p.numeric(f"On a bar graph of test marks (1 unit = 1 pupil), {_bar_text(marks, freqs)}. How many pupils scored {marks[i]} marks?",
               freqs[i],
-              f"The height of the bar for {marks[i]} marks is {freqs[i]} units, and 1 unit = 1 pupil, so {freqs[i]} pupils scored {marks[i]}.",
+              f"The height of the bar for {marks[i]} marks is {plural(freqs[i], 'unit')}, and 1 unit = 1 pupil, so {plural(freqs[i], 'pupil')} scored {marks[i]}.",
               "easy")
 
 
@@ -594,7 +594,7 @@ def bg_compare(p: Pool):
             break
     p.numeric(f"On a bar graph of test marks (1 unit = 1 pupil), {_bar_text(marks, freqs)}. How many more pupils scored {marks[i]} marks than {marks[j]} marks?",
               freqs[i] - freqs[j],
-              f"{freqs[i]} pupils scored {marks[i]} and {freqs[j]} pupils scored {marks[j]}. Difference = {freqs[i]} − {freqs[j]} = {freqs[i] - freqs[j]}.",
+              f"{plural(freqs[i], 'pupil')} scored {marks[i]} and {plural(freqs[j], 'pupil')} scored {marks[j]}. Difference = {freqs[i]} − {freqs[j]} = {freqs[i] - freqs[j]}.",
               "easy")
 
 
@@ -648,6 +648,78 @@ def bg_concept(p: Pool):
           "All bars have the same width, and the gaps between them are equal",
           ["Wider bars for bigger frequencies", "Bars must touch with no gaps", "Each bar has a different width"],
           "Bars must have equal width with equal gaps. Only the height (or length) of a bar shows the frequency.",
+          "easy")
+
+
+# Drawing the graph: choices a pupil makes on graph paper, which can be marked
+# without seeing the drawing (teacher review, Dec 2026: the lesson is about
+# drawing, so most items should be about drawing, not only reading).
+
+def bg_axis(p: Pool):
+    p.mcq("You are drawing a bar graph of test marks and the number of pupils who got each mark. What goes on the vertical axis?",
+          "The number of pupils (the frequency)",
+          ["The marks", "The names of the pupils", "The total of all the marks"],
+          "The marks go along the horizontal axis. The vertical axis shows the frequency: how many pupils got each mark. "
+          "The height of each bar is read from it.",
+          "easy")
+
+
+def bg_bar_height_cm(p: Pool):
+    per_cm = p.rng.choice([2, 4, 5])
+    cm = p.rng.choice([1.5, 2, 2.5, 3, 3.5, 4, 5, 6]) if per_cm == 2 else p.rng.randint(1, 6)
+    f = int(cm * per_cm)
+    p.numeric(f"Your scale is 1 cm to {per_cm} pupils. {f} pupils scored 7 marks. How tall should the bar for 7 marks be, in cm?",
+              Fraction(f, per_cm),
+              f"Each cm stands for {per_cm} pupils, so the height is {f} ÷ {per_cm} = {fmt(Fraction(f, per_cm))} cm.",
+              "medium", tolerance=0.005, unit="cm")
+
+
+def bg_squares(p: Pool):
+    sq = p.rng.choice([2, 5])
+    f = p.rng.randint(2, 9)
+    p.numeric(f"On your graph paper, {sq} small squares stand for 1 pupil. {plural(f, 'pupil')} scored 5 marks. How many small squares tall is the bar for 5 marks?",
+              sq * f,
+              f"Each pupil is {sq} squares, so {f} pupils need {f} × {sq} = {sq * f} squares.",
+              "easy")
+
+
+def bg_scale_choice(p: Pool):
+    biggest = p.rng.choice([18, 22, 24, 28, 36, 45])
+    height = 10
+    options = [1, 2, 3, 4, 5, 10]
+    fit = [k for k in options if biggest / k <= height]
+    best = fit[0]
+    correct = f"1 cm to {plural(best, 'pupil')}"
+    too_small = [f"1 cm to {plural(k, 'pupil')}" for k in options if k < best][-2:]
+    too_big = [f"1 cm to {plural(k, 'pupil')}" for k in options if k > best + 1][:2]
+    p.mcq(f"The largest frequency in your table is {biggest}. Your graph paper is {height} cm tall. Which scale fits the bars on the paper and makes them as tall as possible?",
+          correct, too_small + too_big + ["1 cm to 20 pupils"],
+          f"Divide the largest frequency by the height: {biggest} ÷ {height} = {fmt(Fraction(biggest, height))}. "
+          f"You need at least that many pupils per cm, so take the next easy scale up: 1 cm to {best} pupils. "
+          f"The tallest bar is then {fmt(Fraction(biggest, best))} cm.",
+          "hard")
+
+
+def bg_wrong_bar(p: Pool):
+    marks, freqs = _bar_data(p.rng)
+    i = p.rng.randrange(len(marks))
+    drawn = list(freqs)
+    drawn[i] = freqs[i] + p.rng.choice([-1, 1, 2]) if freqs[i] > 1 else freqs[i] + 2
+    table = ", ".join(f"{x} marks: {f}" for x, f in zip(marks, freqs, strict=True))
+    bars = ", ".join(f"{x} marks → {plural(d, 'unit')}" for x, d in zip(marks, drawn, strict=True))
+    p.mcq(f"The frequency table is: {table}. A pupil drew the bars (1 unit = 1 pupil): {bars}. Which bar is drawn wrongly?",
+          f"The bar for {marks[i]} marks",
+          [f"The bar for {x} marks" for x in marks if x != marks[i]][:3] + ["None of them"],
+          f"Check each bar against the table. {marks[i]} marks has a frequency of {freqs[i]}, but the bar is {plural(drawn[i], 'unit')} tall.",
+          "medium")
+
+
+def bg_first_step(p: Pool):
+    p.mcq("You have a frequency table and want to draw a bar graph. What should you decide before drawing any bar?",
+          "A scale for the vertical axis that fits the largest frequency",
+          ["The colour of each bar", "Which bar should be the widest", "The mean of the marks"],
+          "First draw and label the two axes and choose a scale that fits the largest frequency on the paper. "
+          "Then draw bars of equal width, with equal gaps, to the right heights.",
           "easy")
 
 
@@ -960,7 +1032,8 @@ LESSONS = [
     ("jhs_math_stats_central_tendency", "central", "Measures of Central Tendency",
      [ct_sum_f, ct_sum_fx, ct_mean, ct_mode, ct_median, ct_concept]),
     ("jhs_math_stats_bar_graph", "bar-graph", "Drawing a Bar Graph",
-     [bg_read, bg_compare, bg_total, bg_mode, bg_at_least, bg_median, bg_concept]),
+     [bg_axis, bg_bar_height_cm, bg_squares, bg_scale_choice, bg_wrong_bar, bg_first_step, bg_concept,
+      bg_bar_height_cm, bg_squares, bg_scale_choice, bg_wrong_bar, bg_mode, bg_compare, bg_median]),
     ("jhs_math_stats_bar_chart", "bar-chart", "Bar Chart Practice",
      [bc_concept, bc_read, bc_highest, bc_diff, bc_total, bc_mean, bc_scale]),
     ("jhs_math_stats_pie_chart", "pie", "Representing Data on a Pie Chart",

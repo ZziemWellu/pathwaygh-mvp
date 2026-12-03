@@ -240,7 +240,7 @@
     },
     {
       "type": "mcq",
-      "question": "A frequency table shows: mark 2: 1 pupils; mark 3: 8 pupils; mark 4: 2 pupils; mark 5: 3 pupils. What is the modal mark?",
+      "question": "A frequency table shows: mark 2: 1 pupil; mark 3: 8 pupils; mark 4: 2 pupils; mark 5: 3 pupils. What is the modal mark?",
       "options": [
         "3",
         "8",
@@ -420,7 +420,7 @@
     },
     {
       "type": "mcq",
-      "question": "A frequency table shows: mark 1: 5 pupils; mark 2: 8 pupils; mark 3: 7 pupils; mark 4: 1 pupils; mark 5: 5 pupils; mark 6: 4 pupils. What is the modal mark?",
+      "question": "A frequency table shows: mark 1: 5 pupils; mark 2: 8 pupils; mark 3: 7 pupils; mark 4: 1 pupil; mark 5: 5 pupils; mark 6: 4 pupils. What is the modal mark?",
       "options": [
         "2",
         "6",
