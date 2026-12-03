@@ -154,10 +154,10 @@ def test_draft_courses_stay_hidden_from_students_until_approved(client, db_sessi
     monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", "0")
     student = {"Authorization": f"Bearer {register_user(client, email='s@test.com', level='shs')['token']}"}
     assert "shs3-core-mathematics" not in [c["id"] for c in client.get("/api/learn/courses", headers=student).json()]
+    # The switch serves draft questions inside live courses, never a draft course.
     monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", "1")
-    assert "shs3-core-mathematics" in [c["id"] for c in client.get("/api/learn/courses", headers=student).json()]
-    lesson = client.get("/api/learn/lessons/shs3-maths-sets", headers=student).json()
-    assert lesson["is_draft"] is True
+    assert "shs3-core-mathematics" not in [c["id"] for c in client.get("/api/learn/courses", headers=student).json()]
+    assert client.get("/api/learn/lessons/shs3-maths-sets", headers=student).status_code == 404
 
     # Once a reviewer approves the course and a lesson, it is live without the switch.
     admin = register_user(client, email="a@test.com")

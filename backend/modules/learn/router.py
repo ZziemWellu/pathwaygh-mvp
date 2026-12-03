@@ -122,8 +122,9 @@ def _sees_every_course(user: Optional[User]) -> bool:
 
 
 def _require_shown(user: Optional[User], course: Course, lesson: Optional[Lesson] = None) -> None:
-    """Drafts are hidden from students unless SERVE_DRAFT_QUESTIONS=1 (see
-    core/drafts.py). Hidden content reads as missing, not forbidden."""
+    """Draft courses and lessons are hidden from visitors and pupils, whatever
+    SERVE_DRAFT_QUESTIONS says (see core/drafts.py). Hidden content reads as
+    missing, not forbidden."""
     if not course_is_shown(course, user) or (lesson is not None and not shown_to(lesson.review_status, user)):
         raise HTTPException(status_code=404, detail="Lesson not found" if lesson is not None else "Course not found")
 

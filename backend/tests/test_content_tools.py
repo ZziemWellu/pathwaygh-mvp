@@ -84,17 +84,15 @@ def test_draft_lessons_and_courses_are_hidden_from_students(client, db_session, 
     assert done["course_completed"] is True
 
 
-def test_reviewers_always_see_drafts_and_students_see_them_only_when_served(client, db_session, admin, monkeypatch):
+def test_reviewers_always_see_draft_lessons_and_students_never_do(client, db_session, admin, monkeypatch):
     _course(db_session, "draft-course", status="pending_review", lesson_status="pending_review")
     student = make_user(client, db_session, "s@test.com")
     lesson = client.get("/api/learn/lessons/draft-course-1", headers=admin).json()
-    assert lesson["is_draft"] is True
+    assert lesson["is_draft"] is True  # the page says a teacher hasn't checked it
 
-    monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", "0")
-    assert client.get("/api/learn/lessons/draft-course-1", headers=student).status_code == 404
-    monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", "1")
-    shown = client.get("/api/learn/lessons/draft-course-1", headers=student).json()
-    assert shown["is_draft"] is True  # the page says a teacher hasn't checked it
+    for switch in ("0", "1"):
+        monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", switch)
+        assert client.get("/api/learn/lessons/draft-course-1", headers=student).status_code == 404
 
 
 def test_home_never_suggests_a_draft_course(client, db_session, drafts_hidden):

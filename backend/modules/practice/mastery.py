@@ -83,7 +83,7 @@ def effective_mastery(mastery: SkillMastery, now: Optional[datetime] = None) -> 
 def serve_draft_questions() -> bool:
     """Questions no teacher has checked stay away from students unless this is
     deliberately switched on, because a wrong answer teaches something wrong.
-    The same switch covers draft lessons and courses: see core/drafts.py."""
+    It never shows pupils a whole draft course or lesson: see core/drafts.py."""
     return serve_drafts()
 
 
