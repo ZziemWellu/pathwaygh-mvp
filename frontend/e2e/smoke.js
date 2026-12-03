@@ -161,19 +161,18 @@ try {
     check(`${removed} goes to Home`, new URL(page.url()).pathname === '/');
   }
 
-  // --- The AI tutor opens from a lesson, and waits for consent
+  // --- Pupils never reach the AI tutor while the provider is Gemini (the
+  // default, as here): no hint button, and the API refuses.
   await page.goto(`${BASE}/learn`);
   await page.getByText('JHS Core Mathematics').first().click();
   await page.getByRole('button', { name: /enroll in course/i }).click();
   await page.getByText('One', { exact: true }).first().click();
   await page.waitForURL('**/lessons/**');
-  await page.getByRole('button', { name: /stuck\? ask for a hint/i }).click();
-  const tutor = page.getByRole('dialog', { name: 'AI tutor' });
-  await tutor.getByRole('note').waitFor();
-  check('the tutor panel always says it is an AI helper', /AI helper/.test(await tutor.getByRole('note').innerText()));
-  await tutor.getByRole('status').waitFor();
-  check('the tutor waits for consent with a plain message', /parent or guardian agrees/.test(await tutor.getByRole('status').innerText()));
-  await tutor.getByRole('button', { name: 'Close AI tutor' }).click();
+  await page.getByTestId('start-assignment').waitFor();
+  await page.waitForTimeout(1000);
+  check('a pupil gets no hint button while the tutor is on Gemini', (await page.getByRole('button', { name: /stuck\? ask for a hint/i }).count()) === 0);
+  const tutorApi = await desktop.request.post(`${API}/api/tutor/chat`, { headers: { Authorization: `Bearer ${jhs.token}` }, data: { message: 'How do I start?' } });
+  check('the tutor API refuses a pupil while the provider is Gemini', tutorApi.status() === 403 && /tutor isn't switched on yet/.test(await tutorApi.text()), `status ${tutorApi.status()}`);
 
   // --- Lesson gating: lesson Two opens only after One's assignment is passed
   const jhsAuth = { Authorization: `Bearer ${jhs.token}` };

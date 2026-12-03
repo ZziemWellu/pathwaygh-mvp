@@ -257,8 +257,11 @@ def tutor_root():
 @router.get("/status")
 def tutor_status(current_user: User = Depends(get_current_user)):
     """Whether this account can use the tutor right now, and the plain
-    message to show if not."""
-    if not safety.tutor_allowed(current_user):
+    message to show if not. reason "tutor_off" means the app hides the
+    tutor and hint buttons altogether."""
+    if ai.closed_to_pupil(current_user):
+        available, reason, message = False, "tutor_off", ai.TUTOR_OFF_MESSAGE
+    elif not safety.tutor_allowed(current_user):
         available, reason, message = False, "consent_required", safety.CONSENT_REQUIRED_MESSAGE
     elif not ai.is_configured():
         available, reason, message = False, "not_configured", "The AI tutor isn't available right now."
@@ -282,6 +285,9 @@ def chat(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    if ai.closed_to_pupil(current_user):
+        raise HTTPException(status_code=403, detail={"code": "tutor_off", "message": ai.TUTOR_OFF_MESSAGE})
+
     if not body.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty")
 

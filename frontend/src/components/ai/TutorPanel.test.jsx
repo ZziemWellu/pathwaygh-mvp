@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AskTutorButton from './AskTutorButton';
+import { resetAiStatus } from './aiStatus';
 import api from '../../services/api';
 
 vi.mock('../../services/api', () => ({
@@ -12,14 +13,23 @@ const NOTICE = 'This is an AI helper, not a person.';
 
 const openPanel = async (context = { lessonId: 7 }) => {
   render(<AskTutorButton context={context} />);
-  await userEvent.click(screen.getByRole('button', { name: /stuck\? ask for a hint/i }));
+  await userEvent.click(await screen.findByRole('button', { name: /stuck\? ask for a hint/i }));
   return screen.getByRole('dialog', { name: 'AI tutor' });
 };
 
 describe('AI tutor panel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    resetAiStatus();
     api.get.mockResolvedValue({ data: { available: true, notice: NOTICE } });
+  });
+
+  it('shows no hint button at all while the tutor is not switched on for pupils', async () => {
+    api.get.mockResolvedValue({ data: { available: false, reason: 'tutor_off', message: "The tutor isn't switched on yet.", notice: NOTICE } });
+    render(<AskTutorButton context={{ lessonId: 7 }} />);
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/tutor/status'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.queryByRole('button', { name: /stuck\? ask for a hint/i })).not.toBeInTheDocument();
   });
 
   it('opens only from the "Stuck? Ask for a hint" button and always shows the AI notice', async () => {

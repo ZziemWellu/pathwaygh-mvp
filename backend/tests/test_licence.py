@@ -378,6 +378,11 @@ def _tutor_limit_calls(client, monkeypatch, headers):
 
 
 def test_licensed_school_students_skip_the_standard_tutor_allowance(client, db_session, monkeypatch):
+    # The tutor as pupils get it once it is switched on for them (the fake
+    # speaks Gemini's protocol); see tests/test_ai_pupil_guard.py.
+    from core import ai as ai_module
+
+    monkeypatch.setattr(ai_module, "NOT_FOR_PUPILS", ())
     _, _, school = _create_school(client, "lic_tutor@test.com")
     _, student_headers, student = _join(client, "lic_tutor_student@test.com", school["join_code"])
     allow_tutor(db_session, student["id"])

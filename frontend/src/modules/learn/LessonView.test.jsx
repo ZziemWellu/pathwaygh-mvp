@@ -79,7 +79,7 @@ describe('Lesson page', () => {
     api.post.mockResolvedValue({ data: {} });
     renderLesson();
     expect(await screen.findByTestId('start-assignment')).toHaveTextContent('Start assignment · 10 questions');
-    expect(screen.getByRole('button', { name: /stuck\? ask for a hint/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /stuck\? ask for a hint/i })).toBeInTheDocument();
     localStorage.removeItem('pathwaygh_token');
   });
 });

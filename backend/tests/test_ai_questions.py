@@ -1,9 +1,21 @@
+import pytest
 import modules.ai_questions.generator as generator
 import modules.ai_questions.router as ai_questions_router
 from core import ai
 from core.ai import AIRequestFailed
 from modules.ai_questions.generator import GeneratedMathQuestion, _verify, generate_math_question
 from tests.conftest import register_user
+
+
+@pytest.fixture(autouse=True)
+def _ai_switched_on_for_pupils(monkeypatch):
+    """These tests cover the AI features as pupils get them once they are
+    switched on for pupils (a provider pupils may use). The fakes still speak
+    Gemini's protocol, so the guard is lifted here; pupils never reach Gemini
+    in the app - see tests/test_ai_pupil_guard.py."""
+    from core import ai as ai_module
+
+    monkeypatch.setattr(ai_module, "NOT_FOR_PUPILS", ())
 
 
 def _register(client, email):
