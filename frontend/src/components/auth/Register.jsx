@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import api, { extractErrorMessage } from '../../services/api';
 import { getCountry } from '../../constants/auth';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { CircleCheckIcon } from 'lucide-react';
+import { CircleCheck } from 'lucide-react';
 import Button from '../../components/ui/Button';
 
 const CLASSES = {
@@ -151,10 +151,10 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
   // Success state
   if (success) {
     return (
-      <div style={{ maxWidth: '400px', margin: '0 auto', textAlign: 'center' }}>
-        <h2 style={{ color: 'var(--action)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('registrationSuccessful')}</h2>
+      <div className="auth">
+        <h1 className="auth__title"><CircleCheck size={22} className="icon-inline text-action" aria-hidden="true" /> {t('registrationSuccessful')}</h1>
         <p>{t('registrationSuccessfulBody')}</p>
-        <Button onClick={onSuccess} style={{ marginTop: '16px' }}>
+        <Button onClick={onSuccess} block>
           {t('goToLoginNow')}
         </Button>
       </div>
@@ -162,26 +162,18 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
   }
 
   return (
-    <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2 style={{ color: 'var(--action)', textAlign: 'center' }}>{t('createAccount')}</h2>
+    <div className="auth">
+      <h1 className="auth__title">{t('createAccount')}</h1>
       
       {error && (
-        <div style={{ 
-          background: 'var(--surface)', 
-          color: 'var(--not-passed)', 
-          padding: '12px', 
-          borderRadius: '8px', 
-          marginBottom: '16px',
-          fontSize: '0.9375rem',
-          wordWrap: 'break-word'
-        }}>
+        <div role="alert" className="error-text">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: '16px' }}>
-          <label htmlFor="full_name" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('fullName')}</label>
+        <div className="field">
+          <label htmlFor="full_name" className="field__label">{t('fullName')}</label>
           <input
             id="full_name"
             type="text"
@@ -189,57 +181,39 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             value={formData.full_name}
             onChange={handleChange}
             required
-            style={{
-              width: '100%',
-              padding: '10px',
-              border: '1px solid var(--line)',
-              borderRadius: '8px',
-              fontSize: '0.9375rem'
-            }}
+            className="form-input"
             placeholder={t('fullNamePlaceholder')}
           />
         </div>
 
-        <div style={{ marginBottom: '16px' }}>
-          <label htmlFor="level" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('levelLabel')}</label>
+        <div className="field">
+          <label htmlFor="level" className="field__label">{t('levelLabel')}</label>
           <select
             id="level"
             name="level"
             value={formData.level}
             onChange={handleChange}
             required
-            style={{
-              width: '100%',
-              padding: '10px',
-              border: '1px solid var(--line)',
-              borderRadius: '8px',
-              fontSize: '0.9375rem'
-            }}
+            className="form-select"
           >
             <option value="">{t('levelPlaceholder')}</option>
             <option value="primary">{t('levelPrimary')}</option>
             <option value="jhs">{t('levelJhs')}</option>
             <option value="shs">{t('levelShs')}</option>
           </select>
-          <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('levelHelp')}</p>
+          <p className="field__help">{t('levelHelp')}</p>
         </div>
 
         {formData.level && (
-          <div style={{ marginBottom: '16px' }}>
-            <label htmlFor="grade" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('classLabel')}</label>
+          <div className="field">
+            <label htmlFor="grade" className="field__label">{t('classLabel')}</label>
             <select
               id="grade"
               name="grade"
               value={formData.grade}
               onChange={handleChange}
               required
-              style={{
-                width: '100%',
-                padding: '10px',
-                border: '1px solid var(--line)',
-                borderRadius: '8px',
-                fontSize: '0.9375rem'
-              }}
+              className="form-select"
             >
               <option value="">{t('classPlaceholder')}</option>
               {CLASSES[formData.level].map((grade) => <option key={grade} value={grade}>{grade}</option>)}
@@ -248,8 +222,8 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
         )}
 
         {usesUsername ? (
-          <div style={{ marginBottom: '16px' }}>
-            <label htmlFor="register-username" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('usernameLabel')}</label>
+          <div className="field">
+            <label htmlFor="register-username" className="field__label">{t('usernameLabel')}</label>
             <input
               id="register-username"
               type="text"
@@ -261,20 +235,14 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
               required
               minLength="3"
               maxLength="30"
-              style={{
-                width: '100%',
-                padding: '10px',
-                border: '1px solid var(--line)',
-                borderRadius: '8px',
-                fontSize: '0.9375rem'
-              }}
+              className="form-input"
               placeholder={t('usernamePlaceholder')}
             />
-            <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('usernameHelp')}</p>
+            <p className="field__help">{t('usernameHelp')}</p>
           </div>
         ) : (
-        <div style={{ marginBottom: '16px' }}>
-          <label htmlFor="register-email" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('email')}</label>
+        <div className="field">
+          <label htmlFor="register-email" className="field__label">{t('email')}</label>
           <input
             id="register-email"
             type="email"
@@ -282,29 +250,23 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             value={formData.email}
             onChange={handleChange}
             required
-            style={{
-              width: '100%',
-              padding: '10px',
-              border: '1px solid var(--line)',
-              borderRadius: '8px',
-              fontSize: '0.9375rem'
-            }}
+            className="form-input"
             placeholder={t('emailPlaceholder')}
           />
         </div>
         )}
-        <p style={{ margin: '-8px 0 16px', fontSize: '0.9375rem' }}>
+        <p className="auth__switch small">
           <button
             type="button"
             onClick={() => setLoginChoice(usesUsername ? 'email' : 'username')}
-            style={{ background: 'none', border: 'none', color: 'var(--action)', textDecoration: 'underline', cursor: 'pointer', padding: 0, font: 'inherit' }}
+            className="link-button"
           >
             {t(usesUsername ? 'useEmailInstead' : 'useUsernameInstead')}
           </button>
         </p>
 
-        <div style={{ marginBottom: '16px' }}>
-          <label htmlFor="register-password" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('password')}</label>
+        <div className="field">
+          <label htmlFor="register-password" className="field__label">{t('password')}</label>
           <input
             id="register-password"
             type="password"
@@ -313,19 +275,13 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             onChange={handleChange}
             required
             minLength="8"
-            style={{
-              width: '100%',
-              padding: '10px',
-              border: '1px solid var(--line)',
-              borderRadius: '8px',
-              fontSize: '0.9375rem'
-            }}
+            className="form-input"
             placeholder={t('passwordPlaceholder')}
           />
         </div>
 
-        <div style={{ marginBottom: '16px' }}>
-          <label htmlFor="confirm_password" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('confirmPassword')}</label>
+        <div className="field">
+          <label htmlFor="confirm_password" className="field__label">{t('confirmPassword')}</label>
           <input
             id="confirm_password"
             type="password"
@@ -333,20 +289,14 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             value={formData.confirm_password}
             onChange={handleChange}
             required
-            style={{
-              width: '100%',
-              padding: '10px',
-              border: '1px solid var(--line)',
-              borderRadius: '8px',
-              fontSize: '0.9375rem'
-            }}
+            className="form-input"
             placeholder={t('confirmPasswordPlaceholder')}
           />
         </div>
 
         {smsAvailable !== false && (
-          <div style={{ marginBottom: '16px' }}>
-            <label htmlFor="guardian_phone" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('guardianPhoneLabel')}</label>
+          <div className="field">
+            <label htmlFor="guardian_phone" className="field__label">{t('guardianPhoneLabel')}</label>
             <input
               id="guardian_phone"
               type="tel"
@@ -354,25 +304,19 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
               autoComplete="off"
               value={formData.guardian_phone}
               onChange={handleChange}
-              style={{
-                width: '100%',
-                padding: '10px',
-                border: '1px solid var(--line)',
-                borderRadius: '8px',
-                fontSize: '0.9375rem'
-              }}
+              className="form-input"
               placeholder={t('guardianPhonePlaceholder')}
             />
-            <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('guardianPhoneHelp')}</p>
+            <p className="field__help">{t('guardianPhoneHelp')}</p>
           </div>
         )}
 
-        <div style={{ marginBottom: '16px' }}>
-          <label htmlFor="guardian_email" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>
+        <div className="field">
+          <label htmlFor="guardian_email" className="field__label">
             {t(smsAvailable === false ? 'guardianEmailLabel' : 'guardianEmailOptionalLabel')}
           </label>
           {smsAvailable === false && (
-            <p style={{ margin: '0 0 4px', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('guardianSmsUnavailable')}</p>
+            <p className="field__help">{t('guardianSmsUnavailable')}</p>
           )}
           <input
             id="guardian_email"
@@ -381,32 +325,25 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             value={formData.guardian_email}
             onChange={handleChange}
             required={smsAvailable === false}
-            style={{
-              width: '100%',
-              padding: '10px',
-              border: '1px solid var(--line)',
-              borderRadius: '8px',
-              fontSize: '0.9375rem'
-            }}
+            className="form-input"
             placeholder={t('guardianEmailPlaceholder')}
           />
         </div>
 
-        <div style={{ marginBottom: '16px' }}>
-          <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.9375rem', cursor: 'pointer' }}>
+        <div className="field">
+          <label className="check">
             <input
               type="checkbox"
               name="consent_confirmed"
               checked={formData.consent_confirmed}
               onChange={handleChange}
-              style={{ marginTop: '3px' }}
             />
             <span>
               {t(formData.level === 'primary' ? 'consentStatementPrimaryBeforeLink' : 'consentStatementBeforeLink')}{' '}
               <button
                 type="button"
                 onClick={onShowPrivacy}
-                style={{ background: 'none', border: 'none', color: 'var(--action)', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }}
+                className="link-button"
               >
                 {t('privacyPolicyLinkText')}
               </button>
@@ -415,7 +352,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
           </label>
         </div>
 
-        <Button type="submit" disabled={loading} style={{ width: '100%' }}>
+        <Button type="submit" disabled={loading} block>
           {loading ? t('creatingAccount') : t('register')}
         </Button>
       </form>

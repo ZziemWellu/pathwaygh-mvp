@@ -176,7 +176,7 @@ const ClassProgress = () => {
     load();
   }, [load]);
 
-  const pupils = data?.pupils || [];
+  const pupils = useMemo(() => data?.pupils || [], [data]);
   const grades = useMemo(() => [...new Set(pupils.map((p) => p.grade).filter(Boolean))].sort(), [pupils]);
   const courses = useMemo(() => {
     const seen = new Map();

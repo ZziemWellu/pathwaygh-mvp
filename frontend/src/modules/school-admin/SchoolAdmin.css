@@ -54,21 +54,6 @@
   letter-spacing: 0.05em;
 }
 
-.check {
-  display: inline-flex;
-  align-items: flex-start;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.check input {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  flex-shrink: 0;
-  accent-color: var(--action);
-}
-
 .cell-stack {
   display: flex;
   flex-direction: column;

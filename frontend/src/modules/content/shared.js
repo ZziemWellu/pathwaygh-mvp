@@ -24,7 +24,7 @@ export const badgeStyle = (status) => ({
   display: 'inline-block',
   fontSize: '0.8125rem',
   padding: '2px 8px',
-  borderRadius: '999px',
+  borderRadius: '4px',
   border: '1px solid var(--line)',
   background: status === 'pending_review' ? 'var(--surface)' : status === 'rejected' ? 'var(--line)' : 'var(--action-tint)',
 });

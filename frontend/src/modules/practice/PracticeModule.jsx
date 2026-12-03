@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import api, { extractData } from '../../services/api';
+import api from '../../services/api';
 import { getUser } from '../../constants/auth';
 import { practiceLabel } from '../../utils/examNames';
 import { useGamificationNotify } from '../../contexts/GamificationNotifyContext';
