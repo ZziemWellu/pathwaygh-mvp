@@ -18,6 +18,7 @@ os.chdir(BACKEND)
 
 from main import app  # noqa: E402,F401  (registers every model)
 from core.database import Base, SessionLocal, engine  # noqa: E402
+from models.assignment import AssignmentQuestion  # noqa: E402
 from models.course import Course, Lesson  # noqa: E402
 
 Base.metadata.create_all(engine)
@@ -33,6 +34,22 @@ for slug, level in (("jhs-demo", "jhs"), ("shs-demo", "shs")):
     course = Course(slug=slug, title=f"{level.upper()} Core Mathematics", description="Demo", level=level, country="GH")
     db.add(course)
     db.flush()
-    db.add(Lesson(course_id=course.id, slug=f"{slug}-1", title="One", lesson_type="text", order_index=0, content="Hello"))
+    first = Lesson(course_id=course.id, slug=f"{slug}-1", title="One", lesson_type="text", order_index=0, content="Hello")
+    db.add(first)
+    db.add(Lesson(course_id=course.id, slug=f"{slug}-2", title="Two", lesson_type="text", order_index=1, content="Hello again"))
+    db.flush()
+    # Lesson One's assignment: 9 typed numbers and one multiple choice, all
+    # approved, so the smoke test can fail it and then pass it.
+    for n in range(1, 10):
+        level = "easy" if n <= 3 else "medium" if n <= 8 else "hard"
+        db.add(AssignmentQuestion(
+            question_id=f"{slug}-q{n}", lesson_id=first.id, type="numeric", question=f"Type the number {n}.",
+            answer=n, tolerance=0, explanation=f"The answer is {n}.", difficulty=level, order_index=n, review_status="approved",
+        ))
+    db.add(AssignmentQuestion(
+        question_id=f"{slug}-q10", lesson_id=first.id, type="mcq", question="Pick the word yes.",
+        options=["yes", "no", "maybe", "never"], correct_index=0, explanation="The word is yes.",
+        difficulty="hard", order_index=10, review_status="approved",
+    ))
 db.commit()
 print("seeded")

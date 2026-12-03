@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, Boolean, Column, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Column, ForeignKey, Integer, String, Text, false
 from sqlalchemy.orm import relationship
 
 from core.database import Base
@@ -15,6 +15,9 @@ class Course(Base):
     country = Column(String(2), nullable=False, default="GH")
     # See core/drafts.py. Courses made before drafts existed are "published".
     review_status = Column(String(20), nullable=False, default="published", server_default="published")
+    # Lets a pupil take a lesson's assignment before watching it; passing
+    # counts as passing the lesson (modules/assignments). Set by an admin.
+    test_out_enabled = Column(Boolean, nullable=False, default=False, server_default=false())
 
     lessons = relationship(
         "Lesson", back_populates="course", cascade="all, delete-orphan", order_by="Lesson.order_index"

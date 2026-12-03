@@ -42,4 +42,10 @@ describe('Lesson page', () => {
     expect(await screen.findByText(/adapted from: open maths/i)).toBeInTheDocument();
     expect(screen.queryByText(/a teacher hasn't checked/i)).not.toBeInTheDocument();
   });
+
+  it('explains a locked lesson instead of showing it', async () => {
+    api.get.mockRejectedValue({ response: { status: 403, data: { detail: { code: 'lesson_locked', message: 'Pass the assignment for Fractions to open this.' } } } });
+    renderLesson();
+    expect(await screen.findByTestId('lesson-locked')).toHaveTextContent('Pass the assignment for Fractions to open this.');
+  });
 });

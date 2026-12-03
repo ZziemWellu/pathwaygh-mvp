@@ -18,6 +18,7 @@ pip install --quiet -r requirements.txt
 echo "== running migrations"
 set -a; source /etc/pathwaygh/api.env; set +a
 alembic upgrade head
+python scripts/import_assignments.py
 
 echo "== restarting service"
 sudo systemctl restart pathwaygh-api

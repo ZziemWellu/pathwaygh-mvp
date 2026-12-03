@@ -35,10 +35,11 @@ from sqlalchemy.orm import Session
 
 from core.accounts import find_user
 from core.database import get_db
-from core.drafts import APPROVED, DRAFT, REJECTED, is_draft, is_live, user_reviews_content
+from core.drafts import APPROVED, DRAFT, REJECTED, is_draft, is_live, serve_drafts, user_reviews_content
 from core.levels import STUDENT_LEVELS
 from core.rate_limit import limiter
 from core.security import get_current_user, require_admin
+from models.assignment import AssignmentQuestion
 from models.content import ContentQuestion, ContentReport, ContentReview
 from models.course import Course, Lesson
 from models.user import User
@@ -50,6 +51,8 @@ from modules.content.importer import (
     parse_questions_csv,
     question_template,
 )
+from modules.assignments.importer import import_all as import_assignments
+from modules.assignments.service import question_available
 from modules.content.syllabus import is_topic, syllabus, topic_index
 from modules.practice.mastery import load_questions
 
@@ -905,3 +908,175 @@ def resolve_report(report_id: int, payload: ResolveIn, db: Session = Depends(get
     report.resolved_at = datetime.now(timezone.utc)
     db.commit()
     return {"success": True}
+
+
+# ============================================================
+# Lesson assignments: coverage, question review, import, test out
+# ============================================================
+# Assignment questions are reviewed like practice questions: an edit makes a
+# question a draft again, nobody approves their own work, and every change is
+# kept in content_reviews (item_type "assignment_question"). "Remove" is a
+# rejection, so past attempts that served the question still read correctly.
+
+
+def _assignment_question_out(q: AssignmentQuestion) -> dict:
+    return {
+        "id": q.question_id,
+        "lesson_id": q.lesson_id,
+        "type": q.type,
+        "question": q.question,
+        "options": q.options,
+        "correct_index": q.correct_index,
+        "answer": q.answer,
+        "tolerance": q.tolerance,
+        "unit": q.unit,
+        "explanation": q.explanation,
+        "difficulty": q.difficulty,
+        "review_status": q.review_status,
+        "source": q.source,
+        "reviewed_at": q.reviewed_at.isoformat() if q.reviewed_at else None,
+    }
+
+
+@router.get("/assignments/coverage")
+def assignment_coverage(db: Session = Depends(get_db), user: User = Depends(require_reviewer)):
+    """Every course's lessons with how many assignment questions each has.
+    A lesson with none available doesn't block pupils, so it's listed as a gap."""
+    counts = {}
+    for lesson_id, status, count in (
+        db.query(AssignmentQuestion.lesson_id, AssignmentQuestion.review_status, func.count(AssignmentQuestion.id))
+        .group_by(AssignmentQuestion.lesson_id, AssignmentQuestion.review_status)
+        .all()
+    ):
+        c = counts.setdefault(lesson_id, {"approved": 0, "draft": 0, "rejected": 0, "available": 0})
+        if status == REJECTED:
+            c["rejected"] += count
+        elif is_draft(status):
+            c["draft"] += count
+        else:
+            c["approved"] += count
+        if question_available(status):
+            c["available"] += count
+
+    courses = []
+    missing = []
+    for course in db.query(Course).order_by(Course.level, Course.title).all():
+        lessons = []
+        for lesson in sorted(course.lessons, key=lambda item: item.order_index):
+            c = counts.get(lesson.id, {"approved": 0, "draft": 0, "rejected": 0, "available": 0})
+            row = {"id": lesson.id, "slug": lesson.slug, "title": lesson.title, "review_status": lesson.review_status, "questions": c}
+            lessons.append(row)
+            if not c["available"] and lesson.review_status != REJECTED and course.review_status != REJECTED:
+                missing.append({**row, "course": {"id": course.id, "title": course.title}})
+        courses.append(
+            {
+                "id": course.id,
+                "slug": course.slug,
+                "title": course.title,
+                "level": course.level,
+                "review_status": course.review_status,
+                "test_out_enabled": bool(course.test_out_enabled),
+                "lessons": lessons,
+            }
+        )
+    return {"success": True, "serving_drafts": serve_drafts(), "courses": courses, "lessons_without_assignment": missing}
+
+
+@router.get("/assignments/lessons/{lesson_id}/questions")
+def assignment_questions(lesson_id: int, status: Optional[str] = None, db: Session = Depends(get_db), user: User = Depends(require_reviewer)):
+    lesson = _get_lesson(db, lesson_id)
+    query = db.query(AssignmentQuestion).filter(AssignmentQuestion.lesson_id == lesson.id)
+    if status in (DRAFT, REJECTED, APPROVED):
+        query = query.filter(AssignmentQuestion.review_status == status)
+    rows = query.order_by(AssignmentQuestion.order_index, AssignmentQuestion.id).all()
+    return {
+        "success": True,
+        "lesson": {"id": lesson.id, "slug": lesson.slug, "title": lesson.title, "course": lesson.course.title},
+        "questions": [_assignment_question_out(q) for q in rows],
+    }
+
+
+class AssignmentQuestionIn(BaseModel):
+    type: Literal["mcq", "numeric"]
+    question: str = Field(min_length=3, max_length=2000)
+    options: Optional[List[str]] = None
+    correct_index: Optional[int] = Field(default=None, ge=0, le=3)
+    answer: Optional[float] = None
+    tolerance: float = Field(default=0.0, ge=0, le=1)
+    unit: Optional[str] = Field(default=None, max_length=40)
+    explanation: str = Field(min_length=3, max_length=4000)
+    difficulty: Literal["easy", "medium", "hard"] = "medium"
+
+
+def _get_assignment_question(db: Session, question_id: str) -> AssignmentQuestion:
+    row = db.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == question_id).first()
+    if not row:
+        raise HTTPException(status_code=404, detail="Question not found")
+    return row
+
+
+@router.put("/assignments/questions/{question_id}")
+def update_assignment_question(
+    question_id: str, payload: AssignmentQuestionIn, db: Session = Depends(get_db), user: User = Depends(require_reviewer)
+):
+    row = _get_assignment_question(db, question_id)
+    if payload.type == "mcq":
+        options = [o.strip() for o in (payload.options or [])]
+        if len(options) != 4 or any(not o for o in options) or len(set(options)) != 4:
+            raise HTTPException(status_code=400, detail="A multiple choice question needs four different options")
+        if payload.correct_index is None:
+            raise HTTPException(status_code=400, detail="Choose the correct option")
+        row.options, row.correct_index, row.answer, row.tolerance = options, payload.correct_index, None, 0.0
+    else:
+        if payload.answer is None:
+            raise HTTPException(status_code=400, detail="A number question needs its answer")
+        row.options, row.correct_index, row.answer, row.tolerance = None, None, payload.answer, payload.tolerance
+    _check_wording(payload.question, payload.explanation, *(payload.options or []))
+    row.type = payload.type
+    row.question, row.explanation = payload.question.strip(), payload.explanation.strip()
+    row.unit = (payload.unit or "").strip() or None
+    row.difficulty = payload.difficulty
+    # Any change needs checking again, and the importer leaves it alone.
+    row.review_status = DRAFT
+    row.edited_by_id = user.id
+    _audit(db, "assignment_question", question_id, "edited", user)
+    db.commit()
+    return {"success": True, "question": _assignment_question_out(row), "history": _history(db, "assignment_question", question_id)}
+
+
+@router.post("/assignments/questions/{question_id}/review")
+def review_assignment_question(question_id: str, payload: ReviewIn, db: Session = Depends(get_db), user: User = Depends(require_reviewer)):
+    row = _get_assignment_question(db, question_id)
+    _check_not_own_work(db, user, "assignment_question", question_id)
+    row.review_status = APPROVED if payload.decision == "approve" else REJECTED
+    row.reviewed_by_id = user.id
+    row.reviewed_at = datetime.now(timezone.utc)
+    _audit(db, "assignment_question", question_id, "approved" if payload.decision == "approve" else "rejected", user, payload.note)
+    db.commit()
+    return {"success": True, "question": _assignment_question_out(row), "history": _history(db, "assignment_question", question_id)}
+
+
+@router.post("/assignments/import")
+def import_assignment_pools(db: Session = Depends(get_db), user: User = Depends(require_admin)):
+    """The same import that runs on deploy (scripts/import_assignments.py)."""
+    summary = import_assignments(db)
+    _audit(db, "assignment", "pools", "imported", user, f"{summary['added']} added, {summary['updated']} updated")
+    db.commit()
+    return {"success": True, **summary}
+
+
+class TestOutIn(BaseModel):
+    enabled: bool
+
+
+@router.patch("/assignments/courses/{course_id}/test-out")
+def set_test_out(course_id: int, payload: TestOutIn, db: Session = Depends(get_db), user: User = Depends(require_admin)):
+    """Lets pupils take a lesson's assignment before watching it. Passing
+    counts as passing the lesson."""
+    course = db.get(Course, course_id)
+    if not course:
+        raise HTTPException(status_code=404, detail="Course not found")
+    course.test_out_enabled = payload.enabled
+    _audit(db, "course", course.slug, "test_out_on" if payload.enabled else "test_out_off", user)
+    db.commit()
+    return {"success": True, "id": course.id, "test_out_enabled": course.test_out_enabled}

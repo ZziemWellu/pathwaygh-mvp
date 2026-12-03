@@ -91,7 +91,24 @@ def question_grounding(db: Session, question_id: str, include_answer: bool = Tru
                         f"stuck after hints): {q.get('correct', '')}. Worked explanation: {q.get('explanation', '')}"
                     )
                 return "\n".join(lines)
-    return None
+    return _assignment_question_grounding(db, question_id)
+
+
+def _assignment_question_grounding(db: Session, question_id: str) -> Optional[str]:
+    """A lesson assignment question. Its answer and worked solution are never
+    given to the tutor: the assignment decides whether the next lesson opens,
+    so hints only."""
+    from models.assignment import AssignmentQuestion
+
+    q = db.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == str(question_id)).first()
+    if q is None or q.lesson is None:
+        return None
+    lines = [f'The student is stuck on this assignment question for the lesson "{q.lesson.title}":', q.question]
+    if q.type == "mcq" and q.options:
+        lines.append("Options: " + " | ".join(str(o) for o in q.options))
+    elif q.unit:
+        lines.append(f"The answer is a number, in {q.unit}.")
+    return "\n".join(lines)
 
 
 def build_grounding_context(
