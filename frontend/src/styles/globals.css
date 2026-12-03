@@ -876,6 +876,10 @@ svg.lucide {
   color: var(--muted);
 }
 
+.badge--not-passed {
+  color: var(--not-passed);
+}
+
 /* ---------- AI tutor panel ---------- */
 .ai-chat-panel {
   bottom: 20px;
