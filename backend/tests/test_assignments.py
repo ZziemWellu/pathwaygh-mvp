@@ -139,7 +139,7 @@ def test_next_lesson_stays_locked_until_the_assignment_is_passed(client, db_sess
     attempt = start(client, headers, "maths-1")
     result = submit(client, headers, db_session, attempt["id"], correct=7)
     assert (result["score"], result["passed"]) == (70, True)
-    assert result["next_lesson"] == {"id": "maths-2", "title": "Lesson 2", "open": True}
+    assert result["next_lesson"] == {"id": "maths-2", "title": "Lesson 2", "open": True, "number": 2}
     assert statuses(client, headers) == ["passed", "open", "locked"]
     assert client.get("/api/learn/lessons/maths-2", headers=headers).status_code == 200
     lesson_one = client.get("/api/learn/courses/maths", headers=headers).json()["lessons"][0]
@@ -694,3 +694,23 @@ def test_the_migration_grandfathers_watched_lessons_and_rolls_back():
         migration.downgrade()
         assert "assignment_questions" not in inspect(conn).get_table_names()
         assert "grandfathered_pass" not in {c["name"] for c in inspect(conn).get_columns("lesson_progress")}
+
+
+def test_class_progress_shows_last_active_and_downloads_the_score_table(client, db_session):
+    seed_course(db_session)
+    head, pupil_headers, pupil_user = school_with_pupil(client, db_session)
+    client.post("/api/learn/courses/maths/enroll", headers=pupil_headers)
+    watch(client, pupil_headers, "maths-1")
+    fail_once(client, pupil_headers, db_session, "maths-1")
+
+    view = client.get("/api/school/class-progress", headers=head).json()
+    row = next(p for p in view["pupils"] if p["id"] == pupil_user["id"])
+    assert row["last_active"]
+
+    response = client.get("/api/school/class-progress/export.csv?course=maths", headers=head)
+    assert response.status_code == 200, response.text
+    lines = response.text.strip().splitlines()
+    assert lines[0].startswith("Pupil,Class,L1 Lesson 1,L2 Lesson 2,L3 Lesson 3")
+    assert ",20,," in lines[1]
+    # Pupils can't download it.
+    assert client.get("/api/school/class-progress/export.csv?course=maths", headers=pupil_headers).status_code == 403

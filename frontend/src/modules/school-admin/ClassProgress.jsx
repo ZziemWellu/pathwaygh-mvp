@@ -1,20 +1,25 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Download } from 'lucide-react';
 import api, { extractErrorMessage } from '../../services/api';
 import { formatDate } from '../../utils/date';
 import Button from '../../components/ui/Button';
-import { lessonStatusLabel, statusBadgeStyle } from '../learn/lessonStatus';
 
-// Lesson assignments, for school staff: each pupil's furthest lesson, best
-// scores, who is stuck (3 failed tries on a lesson), and unlocking the next
-// lesson with a reason. The server keeps who unlocked what, when and why.
+// Class progress, for school staff: one class and one course at a time.
+// Who is stuck (3 failed tries on a lesson) comes first, with unlocking the
+// next lesson for them; then each pupil's best score on each lesson. The
+// server decides who is stuck and keeps who unlocked what, when and why.
+
+const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
 const UnlockForm = ({ pupil, course, onDone }) => {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const inputId = `unlock-${pupil.id}-${course.id}`;
 
-  const save = async () => {
+  const save = async (event) => {
+    event.preventDefault();
     setBusy(true);
     setError(null);
     try {
@@ -29,6 +34,7 @@ const UnlockForm = ({ pupil, course, onDone }) => {
     }
   };
 
+  if (!course.next_locked) return <span className="muted small">Every lesson is open</span>;
   if (!open) {
     return (
       <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
@@ -37,26 +43,31 @@ const UnlockForm = ({ pupil, course, onDone }) => {
     );
   }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '180px' }}>
-      <span style={{ fontSize: '0.875rem' }}>Unlock “{course.next_locked.title}” for {pupil.full_name}</span>
+    <form className="unlock-form" onSubmit={save}>
+      <label className="field__label" htmlFor={inputId}>
+        Why are you unlocking {course.next_locked.title} for {pupil.full_name}?
+      </label>
       <input
+        id={inputId}
+        className="form-input"
         aria-label={`Reason for unlocking ${course.next_locked.title} for ${pupil.full_name}`}
-        placeholder="Reason (required)"
-        value={reason}
+        required
+        minLength={3}
         maxLength={255}
+        value={reason}
         onChange={(e) => setReason(e.target.value)}
-        style={{ padding: '6px', fontSize: '0.875rem' }}
       />
-      <div style={{ display: 'flex', gap: '6px' }}>
-        <Button size="sm" onClick={save} disabled={busy || reason.trim().length < 3}>
+      <p className="field__help">Required. The school can see who unlocked what and why.</p>
+      <div className="button-row">
+        <Button size="sm" type="submit" disabled={busy || reason.trim().length < 3}>
           {busy ? 'Saving…' : 'Unlock'}
         </Button>
         <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
           Cancel
         </Button>
       </div>
-      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--danger)' }}>{error}</span>}
-    </div>
+      {error && <p role="alert" className="error-text small">{error}</p>}
+    </form>
   );
 };
 
@@ -69,14 +80,14 @@ const History = ({ pupil }) => {
       .then((r) => setData(r.data))
       .catch((err) => setError(extractErrorMessage(err, 'Could not load the history.')));
   }, [pupil.id]);
-  if (error) return <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.875rem' }}>{error}</p>;
-  if (!data) return <p style={{ fontSize: '0.875rem' }}>Loading...</p>;
+  if (error) return <p role="alert" className="error-text small">{error}</p>;
+  if (!data) return <p className="muted small">Loading…</p>;
   return (
-    <div style={{ fontSize: '0.875rem' }}>
+    <div className="small history">
       {(data.unlocks || []).length > 0 && (
         <>
-          <strong>Unlocks</strong>
-          <ul style={{ margin: '4px 0 8px', paddingLeft: '18px' }}>
+          <p className="strong">Unlocks</p>
+          <ul>
             {data.unlocks.map((u) => (
               <li key={u.id}>
                 {u.lesson.title}: unlocked by {u.by || 'a staff member'} on {formatDate(u.at)}. Reason: {u.reason}
@@ -85,11 +96,11 @@ const History = ({ pupil }) => {
           </ul>
         </>
       )}
-      <strong>Assignment tries</strong>
+      <p className="strong">Assignment tries</p>
       {!data.attempts?.length ? (
-        <p style={{ margin: '4px 0' }}>None yet.</p>
+        <p>None yet.</p>
       ) : (
-        <ul style={{ margin: '4px 0', paddingLeft: '18px' }}>
+        <ul>
           {data.attempts.map((a, i) => (
             <li key={i}>
               {a.lesson.title}: {a.score}% ({a.passed ? 'passed' : 'not passed'}{a.test_out ? ', tested out' : ''}) on {formatDate(a.submitted_at)}
@@ -105,17 +116,51 @@ const History = ({ pupil }) => {
 const HistoryToggle = ({ pupil }) => {
   const [open, setOpen] = useState(false);
   return (
-    <details style={{ marginTop: '4px' }} onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary style={{ cursor: 'pointer', fontSize: '0.875rem' }}>History</summary>
+    <details className="history-toggle" onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>History</summary>
       {open && <History pupil={pupil} />}
     </details>
   );
 };
 
+// One cell of the score table. Colour is never the only signal: each cell
+// also says in words (for screen readers) what the number means.
+export const ScoreCell = ({ lesson }) => {
+  if (lesson.grandfathered) {
+    return <span className="muted">done<span className="visually-hidden"> before assignments</span></span>;
+  }
+  if (lesson.passed) {
+    return (
+      <span className="text-action strong">
+        {lesson.best_score ?? '✓'}
+        <span className="visually-hidden">{lesson.best_score !== null && lesson.best_score !== undefined ? '%' : ''}, passed</span>
+      </span>
+    );
+  }
+  if (lesson.attempts > 0) {
+    return (
+      <span className="text-not-passed strong">
+        {lesson.best_score ?? 0}
+        <span className="visually-hidden">%, not passed yet</span>
+      </span>
+    );
+  }
+  return (
+    <span className="subtle">
+      –<span className="visually-hidden">{lesson.status === 'locked' ? 'not reached' : 'not tried'}</span>
+    </span>
+  );
+};
+
+const lastActive = (value) => (value ? formatDate(value) : '–');
+
 const ClassProgress = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-  const [stuckOnly, setStuckOnly] = useState(false);
+  const [grade, setGrade] = useState('');
+  const [courseId, setCourseId] = useState('');
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(null);
 
   const load = useCallback(async () => {
     try {
@@ -131,101 +176,162 @@ const ClassProgress = () => {
     load();
   }, [load]);
 
-  if (error) return <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>;
-  if (!data?.pupils) return null;
+  const pupils = useMemo(() => data?.pupils || [], [data]);
+  const grades = useMemo(() => [...new Set(pupils.map((p) => p.grade).filter(Boolean))].sort(), [pupils]);
+  const courses = useMemo(() => {
+    const seen = new Map();
+    pupils.forEach((p) => p.courses.forEach((c) => !seen.has(c.id) && seen.set(c.id, c.title)));
+    return [...seen.entries()].map(([id, title]) => ({ id, title })).sort((a, b) => a.title.localeCompare(b.title));
+  }, [pupils]);
 
-  const pupils = data.pupils.filter((p) => !stuckOnly || p.stuck_count > 0);
-  const stuckTotal = data.pupils.filter((p) => p.stuck_count > 0).length;
+  const activeGrade = grade === '' ? grades[0] || 'all' : grade;
+  const activeCourse = courseId || courses[0]?.id || '';
+
+  if (error) return <p role="alert" className="error-text">{error}</p>;
+  if (!data) return <div className="loading" role="status">Loading…</div>;
+
+  const inClass = pupils.filter((p) => activeGrade === 'all' || p.grade === activeGrade);
+  const rows = inClass
+    .map((pupil) => ({ pupil, course: pupil.courses.find((c) => c.id === activeCourse) }))
+    .filter((row) => row.course);
+  const lessons = rows[0]?.course.lessons || [];
+  const stuck = rows.flatMap(({ pupil, course }) =>
+    course.stuck.map((s) => ({ pupil, course, lesson: course.lessons.find((l) => l.id === s.id) || s, number: course.lessons.findIndex((l) => l.id === s.id) + 1 })),
+  );
+  const stuckPupils = new Set(stuck.map((s) => s.pupil.id)).size;
+  const courseTitle = courses.find((c) => c.id === activeCourse)?.title;
+  const classLabel = activeGrade === 'all' ? 'All classes' : activeGrade;
+
+  const download = async () => {
+    setDownloading(true);
+    setDownloadError(null);
+    try {
+      const params = { course: activeCourse };
+      if (activeGrade !== 'all') params.grade = activeGrade;
+      const response = await api.get('/api/school/class-progress/export.csv', { params, responseType: 'blob' });
+      const url = window.URL.createObjectURL(new Blob([response.data], { type: 'text/csv' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${classLabel}-${courseTitle || activeCourse}.csv`.replace(/\s+/g, '-'));
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      setDownloadError(
+        err.response?.status === 402
+          ? 'Downloading the table is part of the school licence.'
+          : 'Could not download the spreadsheet. Please try again.',
+      );
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
-    <section style={{ marginBottom: '24px' }} aria-labelledby="class-progress-heading">
-      <div className="school-roster__bar">
-        <h3 id="class-progress-heading">Lessons and assignments</h3>
-        <label style={{ display: 'inline-flex', gap: '6px', alignItems: 'center', fontSize: '0.9375rem' }}>
-          <input type="checkbox" checked={stuckOnly} onChange={(e) => setStuckOnly(e.target.checked)} /> Only stuck pupils ({stuckTotal})
-        </label>
+    <section aria-labelledby="class-progress-heading" className="class-progress">
+      <div className="page-header">
+        <div>
+          <h1 id="class-progress-heading">{courseTitle ? `${classLabel} · ${courseTitle}` : 'Class progress'}</h1>
+          <p className="muted">
+            {plural(rows.length, 'pupil')} · {stuckPupils ? `${stuckPupils} stuck` : 'nobody stuck'} · pass mark 70%
+          </p>
+        </div>
       </div>
-      <p style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', margin: '0 0 8px' }}>
-        A pupil opens the next lesson by scoring 70% or more on the assignment. After {data.stuck_after} failed tries on a lesson they show as stuck. You can unlock the next lesson for them: it opens, but they still have to pass it to go further.
-      </p>
-      {pupils.length === 0 ? (
-        <div className="card" style={{ padding: '20px', color: 'var(--gray-500)' }}>
-          {stuckOnly ? 'No pupil is stuck.' : 'No pupils have started a course yet.'}
+
+      <div className="filters">
+        <div className="field">
+          <label className="field__label" htmlFor="cp-class">Class</label>
+          <select id="cp-class" className="form-select" value={activeGrade} onChange={(e) => setGrade(e.target.value)}>
+            {grades.map((g) => <option key={g} value={g}>{g}</option>)}
+            <option value="all">All classes</option>
+          </select>
         </div>
+        <div className="field">
+          <label className="field__label" htmlFor="cp-course">Course</label>
+          <select id="cp-course" className="form-select" value={activeCourse} onChange={(e) => setCourseId(e.target.value)} disabled={!courses.length}>
+            {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+          </select>
+        </div>
+        <Button variant="secondary" icon={Download} onClick={download} disabled={downloading || !rows.length}>
+          {downloading ? 'Preparing…' : 'Download spreadsheet'}
+        </Button>
+      </div>
+      {downloadError && <p role="alert" className="error-text small">{downloadError}</p>}
+
+      {!rows.length ? (
+        <p className="note">No pupil in {classLabel} has started {courseTitle || 'a course'} yet.</p>
       ) : (
-        <div style={{ overflowX: 'auto' }}>
-          <table className="card card--flush" style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr style={{ background: 'var(--surface-muted)', textAlign: 'left' }}>
-                <th style={cell}>Pupil</th>
-                <th style={cell}>Course</th>
-                <th style={cell}>Furthest lesson</th>
-                <th style={cell}>Best scores</th>
-                <th style={cell}>Unlock</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pupils.map((pupil) =>
-                (pupil.courses.length ? pupil.courses : [null]).map((course, index) => (
-                  <tr key={`${pupil.id}-${course?.id || 'none'}`} style={{ borderTop: '1px solid var(--surface-sunken)', verticalAlign: 'top' }}>
-                    <td style={cell}>
-                      {index === 0 && (
-                        <>
-                          {pupil.full_name}
-                          {pupil.grade && <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{pupil.grade}</div>}
-                          <HistoryToggle pupil={pupil} />
-                        </>
-                      )}
-                    </td>
-                    {course ? (
-                      <>
-                        <td style={cell}>
-                          {course.title}
-                          <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
-                            {course.lessons_passed} of {course.lessons_total} passed
-                          </div>
-                        </td>
-                        <td style={cell}>
-                          {course.furthest_lesson ? `${course.furthest_lesson.number}. ${course.furthest_lesson.title}` : '-'}
-                          {course.stuck.map((s) => (
-                            <div key={s.id}>
-                              <span style={{ ...statusBadgeStyle('assignment_due'), background: 'var(--danger-bg)' }}>Stuck</span>{' '}
-                              <span style={{ fontSize: '0.875rem' }}>{s.title} ({s.failed_attempts} failed tries)</span>
-                            </div>
-                          ))}
-                        </td>
-                        <td style={cell}>
-                          <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '0.875rem' }}>
-                            {course.lessons
-                              .filter((l) => l.status !== 'locked' && l.has_assignment)
-                              .map((l) => (
-                                <li key={l.id}>
-                                  {l.title}: {l.best_score !== null ? `${l.best_score}%` : lessonStatusLabel(l)}
-                                  {l.status === 'unlocked' && ' · Unlocked by teacher'}
-                                </li>
-                              ))}
-                          </ul>
-                        </td>
-                        <td style={cell}>
-                          {course.next_locked ? <UnlockForm pupil={pupil} course={course} onDone={load} /> : <span style={{ fontSize: '0.875rem' }}>All open</span>}
-                        </td>
-                      </>
-                    ) : (
-                      <td style={cell} colSpan={4}>
-                        <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Not enrolled in a course yet</span>
-                      </td>
-                    )}
+        <>
+          <section aria-labelledby="cp-stuck" className="box stuck-box">
+            <h2 id="cp-stuck" className="section-title">Stuck</h2>
+            <p className="muted small">
+              After {data.stuck_after} tries without passing, a pupil shows here. Unlocking opens the next lesson; they still have to pass it to go further.
+            </p>
+            {stuck.length === 0 ? (
+              <p className="muted">Nobody is stuck.</p>
+            ) : (
+              <ul className="rows">
+                {stuck.map(({ pupil, course, lesson, number }) => (
+                  <li key={`${pupil.id}-${lesson.id}`} className="row stuck-row">
+                    <div className="row__main">
+                      <span className="row__title">{pupil.full_name}</span>
+                      <span className="row__meta">Lesson {number}: {lesson.title}</span>
+                      <span className="row__meta text-not-passed">
+                        {plural(lesson.attempts ?? lesson.failed_attempts, 'attempt')} · best {lesson.best_score ?? 0}%
+                      </span>
+                    </div>
+                    <div className="row__end">
+                      <UnlockForm pupil={pupil} course={course} onDone={load} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="cp-table">
+            <h2 id="cp-table" className="section-title">Best score per lesson</h2>
+            <p className="muted small">
+              <span className="text-action strong">Green</span>: passed. <span className="text-not-passed strong">Brown</span>: tried, not passed yet. –: not reached. done: finished before assignments started.
+            </p>
+            <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="cp-table">
+              <table className="table score-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Pupil</th>
+                    {lessons.map((lesson, i) => (
+                      <th key={lesson.id} scope="col" className="num" title={lesson.title}>
+                        <span aria-hidden="true">L{i + 1}</span>
+                        <span className="visually-hidden">Lesson {i + 1}: {lesson.title}</span>
+                      </th>
+                    ))}
+                    <th scope="col">Last active</th>
                   </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
+                </thead>
+                <tbody>
+                  {rows.map(({ pupil, course }) => (
+                    <tr key={pupil.id}>
+                      <th scope="row">
+                        {pupil.full_name}
+                        <HistoryToggle pupil={pupil} />
+                      </th>
+                      {course.lessons.map((lesson) => (
+                        <td key={lesson.id} className="num">
+                          <ScoreCell lesson={lesson} />
+                        </td>
+                      ))}
+                      <td className="nowrap">{lastActive(pupil.last_active)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
       )}
     </section>
   );
 };
-
-const cell = { padding: '10px 14px', fontSize: '0.9375rem' };
 
 export default ClassProgress;

@@ -86,7 +86,7 @@ describe('Register', () => {
         expect.objectContaining({ email: 'student@test.com', country: 'GH', consent_confirmed: true })
       );
     });
-    expect(await screen.findByText(/registration successful/i)).toBeInTheDocument();
+    expect(await screen.findByText(/your account is ready/i)).toBeInTheDocument();
   });
 
   it('shows the server-side duplicate-email error inline', async () => {

@@ -4,7 +4,7 @@ progress, and quiz history. No fabricated numbers.
 """
 
 from core.drafts import course_is_shown, visible_lessons
-from datetime import timedelta
+from datetime import datetime, time, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends
@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from core.database import get_db
 from core.levels import STUDENT_LEVELS, level_from_grade
 from core.security import get_current_user
+from models.assignment import AssignmentAttempt
 from models.course import Course, Lesson
 from models.enrollment import Enrollment
 from models.gamification import GamificationProfile, today_utc
@@ -20,6 +21,7 @@ from models.progress import LessonProgress
 from models.quiz_attempt import QuizAttempt
 from models.skill_mastery import SkillMastery
 from models.user import User
+from modules.assignments import service as gating
 from modules.dashboard.aggregation import overview_for_users
 from modules.practice.mastery import effective_mastery, topic_names_by_id
 
@@ -43,6 +45,7 @@ def get_dashboard_summary(current_user: User = Depends(get_current_user), db: Se
 
     current_courses = []
     continue_learning = None
+    resume_candidates = []
     for enrollment in enrollments:
         course = db.query(Course).filter(Course.id == enrollment.course_id).first()
         if not course or not course_is_shown(course, current_user):
@@ -50,6 +53,7 @@ def get_dashboard_summary(current_user: User = Depends(get_current_user), db: Se
         lessons = visible_lessons(course, current_user)
         watched_count = sum(1 for l in lessons if l.id in watched_lesson_ids)
         progress_pct = round((watched_count / len(lessons)) * 100) if lessons else 0
+        states = gating.course_states(db, current_user, course, lessons)
         current_courses.append(
             {
                 "id": course.slug,
@@ -57,9 +61,13 @@ def get_dashboard_summary(current_user: User = Depends(get_current_user), db: Se
                 "level": course.level,
                 "progress": progress_pct,
                 "lessons_completed": watched_count,
+                "lessons_passed": sum(1 for l in lessons if states[l.id].passed),
                 "lessons_total": len(lessons),
             }
         )
+        resume = _resume_step(course, lessons, states)
+        if resume:
+            resume_candidates.append((_last_active(db, current_user, lessons), resume))
         if continue_learning is None:
             next_lesson = next((l for l in lessons if l.id not in watched_lesson_ids), None)
             if next_lesson:
@@ -134,7 +142,72 @@ def get_dashboard_summary(current_user: User = Depends(get_current_user), db: Se
         "recent_activity": recent_activity[:6],
         "next_step": _next_step(db, current_user, continue_learning, watched_lesson_ids),
         "week": _week_activity(profile),
+        # Home's "this is where you stopped": the first open lesson not yet
+        # passed, in the course the pupil worked in most recently.
+        "resume": max(resume_candidates, key=lambda c: c[0])[1] if resume_candidates else None,
+        "this_week": _this_week(db, current_user),
     }
+
+
+def _resume_step(course: Course, lessons: list, states: dict) -> Optional[dict]:
+    lesson = next((l for l in lessons if states[l.id].open and not states[l.id].passed), None)
+    if lesson is None:
+        return None
+    state = states[lesson.id]
+    return {
+        **_lesson_step(course, lessons, lesson),
+        "lesson_type": lesson.lesson_type,
+        "status": state.status,
+        "best_score": state.best_score,
+        "attempts": state.attempts,
+        "has_assignment": state.has_assignment,
+    }
+
+
+def _last_active(db: Session, user: User, lessons: list) -> str:
+    """When the pupil last did anything in these lessons, as an ISO string
+    ("" if never), so courses can be compared."""
+    ids = [l.id for l in lessons]
+    if not ids:
+        return ""
+    times = []
+    for opened, watched in (
+        db.query(LessonProgress.last_opened_at, LessonProgress.watched_at)
+        .filter(LessonProgress.user_id == user.id, LessonProgress.lesson_id.in_(ids))
+        .all()
+    ):
+        times.extend(t for t in (opened, watched) if t)
+    times.extend(
+        t
+        for (t,) in db.query(AssignmentAttempt.started_at)
+        .filter(AssignmentAttempt.user_id == user.id, AssignmentAttempt.lesson_id.in_(ids))
+        .all()
+        if t
+    )
+    return max((gating.as_utc(t).isoformat() for t in times), default="")
+
+
+def _this_week(db: Session, user: User) -> dict:
+    """Real counts since Monday (UTC): assignments passed and practice
+    questions answered. Home turns these into one plain sentence."""
+    today = today_utc()
+    monday = today - timedelta(days=today.weekday())
+    start = datetime.combine(monday, time.min, tzinfo=timezone.utc)
+    passed = {
+        lesson_id
+        for lesson_id, submitted in db.query(AssignmentAttempt.lesson_id, AssignmentAttempt.submitted_at)
+        .filter(AssignmentAttempt.user_id == user.id, AssignmentAttempt.passed.is_(True))
+        .all()
+        if submitted and gating.as_utc(submitted) >= start
+    }
+    answered = sum(
+        total or 0
+        for total, completed in db.query(QuizAttempt.total_questions, QuizAttempt.completed_at)
+        .filter(QuizAttempt.user_id == user.id)
+        .all()
+        if completed and gating.as_utc(completed) >= start
+    )
+    return {"since": monday.isoformat(), "assignments_passed": len(passed), "practice_questions": answered}
 
 
 def _lesson_step(course: Course, lessons: list, lesson: Lesson) -> dict:

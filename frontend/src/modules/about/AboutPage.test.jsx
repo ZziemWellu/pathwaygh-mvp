@@ -6,11 +6,11 @@ import AboutPage from './AboutPage';
 describe('AboutPage', () => {
   it('has the three sections, in order', () => {
     render(<AboutPage onBack={() => {}} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'About Us' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'About us' })).toBeInTheDocument();
     const sections = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(sections.indexOf('Our Core Values')).toBeGreaterThan(-1);
-    expect(sections.indexOf('Our Core Values')).toBeLessThan(sections.indexOf('Our Team'));
-    expect(sections.indexOf('Our Team')).toBeLessThan(sections.indexOf('Our Approach'));
+    expect(sections.indexOf('What we stand for')).toBeGreaterThan(-1);
+    expect(sections.indexOf('What we stand for')).toBeLessThan(sections.indexOf('Our team'));
+    expect(sections.indexOf('Our team')).toBeLessThan(sections.indexOf('How we teach'));
   });
 
   it('shows every team member with a role', () => {

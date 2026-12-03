@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import api, { extractErrorMessage } from '../../services/api';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { CircleCheckIcon } from 'lucide-react';
+import { CircleCheck } from 'lucide-react';
 import Button from '../../components/ui/Button';
 
 const ForgotPassword = ({ onBackToLogin }) => {
@@ -58,10 +58,10 @@ const ForgotPassword = ({ onBackToLogin }) => {
 
   if (step === 'done') {
     return (
-      <div style={{ maxWidth: '400px', margin: '0 auto', textAlign: 'center' }}>
-        <h2 style={{ color: 'var(--primary)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('resetPasswordSuccessTitle')}</h2>
+      <div className="auth">
+        <h1 className="auth__title"><CircleCheck size={22} className="icon-inline text-action" aria-hidden="true" /> {t('resetPasswordSuccessTitle')}</h1>
         <p>{t('resetPasswordSuccessBody')}</p>
-        <Button onClick={onBackToLogin} style={{ marginTop: '16px' }}>
+        <Button onClick={onBackToLogin} block>
           {t('goToLoginNow')}
         </Button>
       </div>
@@ -69,15 +69,15 @@ const ForgotPassword = ({ onBackToLogin }) => {
   }
 
   return (
-    <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2 style={{ color: 'var(--primary)', textAlign: 'center' }}>{t('forgotPasswordTitle')}</h2>
-      {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
-      {info && step === 'reset' && <p style={{ color: 'var(--primary)', textAlign: 'center', fontSize: '0.9375rem' }}>{info}</p>}
+    <div className="auth">
+      <h1 className="auth__title">{t('forgotPasswordTitle')}</h1>
+      {error && <p role="alert" className="error-text">{error}</p>}
+      {info && step === 'reset' && <p role="status" className="note">{info}</p>}
 
       {step === 'request' ? (
         <form onSubmit={handleRequestCode}>
-          <div style={{ marginBottom: '16px' }}>
-            <label htmlFor="forgot-email" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('emailOrUsername')}</label>
+          <div className="field">
+            <label htmlFor="forgot-email" className="field__label">{t('emailOrUsername')}</label>
             <input
               id="forgot-email"
               type="text"
@@ -85,30 +85,30 @@ const ForgotPassword = ({ onBackToLogin }) => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              className="form-input"
               placeholder={t('emailOrUsername')}
             />
           </div>
-          <Button type="submit" disabled={loading} style={{ width: '100%' }}>
+          <Button type="submit" disabled={loading} block>
             {loading ? t('forgotPasswordSending') : t('forgotPasswordSendCode')}
           </Button>
         </form>
       ) : (
         <form onSubmit={handleReset}>
-          <div style={{ marginBottom: '16px' }}>
-            <label htmlFor="reset-token" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('resetPasswordCodeLabel')}</label>
+          <div className="field">
+            <label htmlFor="reset-token" className="field__label">{t('resetPasswordCodeLabel')}</label>
             <input
               id="reset-token"
               type="text"
               value={token}
               onChange={(e) => setToken(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              className="form-input"
               placeholder={t('resetPasswordCodePlaceholder')}
             />
           </div>
-          <div style={{ marginBottom: '16px' }}>
-            <label htmlFor="reset-new-password" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('resetPasswordNewLabel')}</label>
+          <div className="field">
+            <label htmlFor="reset-new-password" className="field__label">{t('resetPasswordNewLabel')}</label>
             <input
               id="reset-new-password"
               type="password"
@@ -116,30 +116,30 @@ const ForgotPassword = ({ onBackToLogin }) => {
               onChange={(e) => setNewPassword(e.target.value)}
               required
               minLength="8"
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              className="form-input"
               placeholder={t('passwordPlaceholder')}
             />
           </div>
-          <div style={{ marginBottom: '16px' }}>
-            <label htmlFor="reset-confirm-password" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('confirmPassword')}</label>
+          <div className="field">
+            <label htmlFor="reset-confirm-password" className="field__label">{t('confirmPassword')}</label>
             <input
               id="reset-confirm-password"
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              className="form-input"
               placeholder={t('confirmPasswordPlaceholder')}
             />
           </div>
-          <Button type="submit" disabled={loading} style={{ width: '100%' }}>
+          <Button type="submit" disabled={loading} block>
             {loading ? t('resetPasswordSaving') : t('resetPasswordSubmit')}
           </Button>
         </form>
       )}
 
-      <p style={{ textAlign: 'center', marginTop: '16px' }}>
-        <button onClick={onBackToLogin} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }}>
+      <p className="auth__foot">
+        <button onClick={onBackToLogin} className="link-button">
           {t('backToLogin')}
         </button>
       </p>

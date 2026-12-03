@@ -1,23 +1,88 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import ReactPlayerModule from 'react-player';
 import ReactMarkdown from 'react-markdown';
+import { ArrowLeft, Check, Lock } from 'lucide-react';
 import api from '../../services/api';
 import ExerciseSection from './ExerciseSection';
+import VideoPoster from './VideoPoster';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useGamificationNotify } from '../../contexts/GamificationNotifyContext';
-import { CircleCheckIcon, CirclePlayIcon, FileTextIcon, LockIcon, PartyPopperIcon, TriangleAlertIcon } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import ReportProblem from '../../components/common/ReportProblem';
 import AskTutorButton from '../../components/ai/AskTutorButton';
 import { getToken } from '../../constants/auth';
-import AssignmentCard from './AssignmentCard';
+import { dataEstimateMb } from './lessonStatus';
 
-// react-player 2.x is CommonJS. In the production build (Vite 8) the default
-// import is the module object ({ default: ReactPlayer }), not the component,
-// so every video lesson crashed with React error #130 and showed a blank
-// page. Unwrap it so dev, tests and production all get the component.
-const ReactPlayer = ReactPlayerModule?.default ?? ReactPlayerModule;
+// The lesson's assignment, at the foot of the page: start it (or carry on
+// with it), then move on once it is passed. The server says where the pupil
+// stands; nothing here decides it.
+const LessonFooter = ({ courseId, lessonId, watched, tutorContext }) => {
+  const [info, setInfo] = useState(null);
+
+  useEffect(() => {
+    if (!getToken()) return undefined;
+    let cancelled = false;
+    api
+      .get(`/api/learn/lessons/${lessonId}/assignment`)
+      .then((response) => !cancelled && setInfo(response.data))
+      .catch(() => !cancelled && setInfo(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [lessonId, watched]);
+
+  const assignmentPath = `/learn/${courseId}/lessons/${lessonId}/assignment`;
+  const hint = <AskTutorButton context={tutorContext} block />;
+
+  if (!info || info.no_assignment) {
+    return (
+      <div className="sticky-footer" data-testid="assignment-card">
+        {info?.no_assignment && <p className="muted small">No assignment for this lesson yet.</p>}
+        {hint}
+      </div>
+    );
+  }
+
+  const resumable = Boolean(info.in_progress);
+  const needsWatching = info.blocked?.code === 'not_watched' && !resumable && !info.passed;
+  const count = info.questions_per_attempt;
+  const next = info.next_lesson;
+
+  let primary;
+  if (info.passed && next?.open) {
+    primary = <Link to={`/learn/${courseId}/lessons/${next.id}`} className="btn btn-primary btn-block" data-testid="next-lesson-link">Next lesson</Link>;
+  } else if (resumable) {
+    primary = <Link to={assignmentPath} className="btn btn-primary btn-block" data-testid="start-assignment">Continue assignment</Link>;
+  } else if (needsWatching) {
+    primary = <Button block disabled data-testid="start-assignment">Start assignment · {count} questions</Button>;
+  } else {
+    primary = (
+      <Link to={assignmentPath} className="btn btn-primary btn-block" data-testid="start-assignment">
+        {info.passed ? 'Do the assignment again' : `Start assignment · ${count} questions`}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="sticky-footer" data-testid="assignment-card">
+      {info.passed ? (
+        <p className="text-action small strong"><Check size={16} className="icon-inline" aria-hidden="true" /> You passed this lesson{info.best_score !== null && info.best_score !== undefined ? ` · best score ${info.best_score}%` : ''}</p>
+      ) : needsWatching ? (
+        <p className="muted small">{info.blocked.message}</p>
+      ) : info.test_out ? (
+        <p className="muted small">You can take the assignment before you watch. If you pass, the lesson counts as done.</p>
+      ) : info.attempts > 0 ? (
+        <p className="text-not-passed small">Not passed yet · best score {info.best_score ?? 0}% · you need {info.pass_mark}%</p>
+      ) : null}
+      {info.stuck && !info.passed && <p className="muted small">Your teacher can see this is hard for you and can help.</p>}
+      {primary}
+      {info.passed && next?.open && (
+        <Link to={assignmentPath} className="btn btn-secondary btn-block">Do the assignment again</Link>
+      )}
+      {hint}
+    </div>
+  );
+};
 
 const LessonView = () => {
   const { t } = useLanguage();
@@ -29,10 +94,6 @@ const LessonView = () => {
   const [marking, setMarking] = useState(false);
   const [justCompleted, setJustCompleted] = useState(null);
   const [locked, setLocked] = useState(null);
-
-  useEffect(() => {
-    fetchLesson();
-  }, [lessonId]);
 
   const fetchLesson = async () => {
     setLoading(true);
@@ -57,15 +118,17 @@ const LessonView = () => {
     }
   };
 
+  useEffect(() => {
+    fetchLesson();
+  }, [lessonId]);
+
   const markWatched = async () => {
     setMarking(true);
     try {
       const response = await api.post(`/api/learn/lessons/${lessonId}/progress`, { watched: true });
       setLesson((prev) => ({ ...prev, watched: true }));
       notify(response.data.gamification);
-      if (response.data.course_completed) {
-        setJustCompleted(true);
-      }
+      if (response.data.course_completed) setJustCompleted(true);
     } catch (err) {
       console.error('Progress update error:', err);
     } finally {
@@ -73,99 +136,104 @@ const LessonView = () => {
     }
   };
 
-  if (loading) return <div style={{ textAlign: 'center', padding: '40px' }}>{t('learnLoadingLesson')}</div>;
+  const back = (
+    <Link to={`/learn/${courseId}`} className="back-link" aria-label={t('learnBackToCourse')}>
+      <ArrowLeft size={20} aria-hidden="true" /> <span className="small">Course</span>
+    </Link>
+  );
+
+  if (loading) return <div className="loading" role="status">{t('learnLoadingLesson')}</div>;
   if (locked) {
     return (
-      <div style={{ textAlign: 'center', padding: '40px' }} data-testid="lesson-locked">
-        <p style={{ fontWeight: 'bold' }}><LockIcon className="icon-inline" size="1em" aria-hidden="true" /> This lesson is locked.</p>
-        <p>{locked}</p>
-        <Link to={`/learn/${courseId}`}>{t('learnBackToCourse')}</Link>
+      <div className="page" data-testid="lesson-locked">
+        {back}
+        <h1 style={{ marginTop: '4px' }}><Lock size={22} className="icon-inline" aria-hidden="true" /> This lesson is locked</h1>
+        <p className="muted" style={{ marginTop: '8px' }}>{locked}</p>
       </div>
     );
   }
   if (error || !lesson) {
     return (
-      <div style={{ textAlign: 'center', padding: '40px' }}>
-        <p style={{ color: 'red' }}><TriangleAlertIcon className="icon-inline" size="1em" aria-hidden="true" /> {error || t('learnLessonNotFound')}</p>
-        <Link to={`/learn/${courseId}`}>{t('learnBackToCourse')}</Link>
+      <div className="page">
+        {back}
+        <p role="alert" className="error-text">{error || t('learnLessonNotFound')}</p>
       </div>
     );
   }
 
-  const hasPlayableVideo = lesson.lesson_type === 'video' && lesson.video_url;
+  const isVideo = lesson.lesson_type === 'video';
+  const megabytes = dataEstimateMb(lesson.duration_minutes);
+  const tutorContext = { lessonId: lesson.id };
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
-      <Link to={`/learn/${courseId}`} style={{ color: 'var(--primary)', fontSize: '0.9375rem' }}>{t('learnBackToCourse')}</Link>
-
-      <h2 style={{ color: 'var(--primary)', margin: '12px 0 16px 0' }}>{lesson.title}</h2>
+    <div className="page lesson">
+      {back}
+      {lesson.lesson_number && <p className="muted small">Lesson {lesson.lesson_number} of {lesson.lessons_total}</p>}
+      <h1 className="lesson__title">{lesson.title}</h1>
 
       {lesson.is_draft && (
-        <p role="note" style={{ margin: '0 0 16px 0', padding: '10px 14px', background: 'var(--warning-bg)', borderRadius: '8px', fontSize: '0.9375rem' }}>
-          <TriangleAlertIcon className="icon-inline" size="1em" aria-hidden="true" /> A teacher hasn&apos;t checked this yet. If something looks wrong, ask your teacher or report it below.
-        </p>
+        <p role="note" className="note">A teacher hasn&apos;t checked this yet. If something looks wrong, ask your teacher or report it below.</p>
       )}
 
-      {lesson.lesson_type === 'video' ? (
-        hasPlayableVideo ? (
-          <div style={{ position: 'relative', paddingTop: '56.25%', borderRadius: '12px', overflow: 'hidden', background: '#000' }}>
-            <ReactPlayer
-              url={lesson.video_url}
-              controls
-              width="100%"
-              height="100%"
-              style={{ position: 'absolute', top: 0, left: 0 }}
-              onEnded={markWatched}
-            />
-          </div>
-        ) : (
-          <div style={{ padding: '60px 20px', textAlign: 'center', background: 'var(--surface-muted)', borderRadius: '12px', color: 'var(--gray-500)' }}>
-            <CirclePlayIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('learnVideoComingSoon')}
-          </div>
-        )
+      {isVideo && (
+        <section aria-label="Video" className="lesson__video">
+          {lesson.video_url ? (
+            <>
+              <VideoPoster url={lesson.video_url} title={lesson.title} onEnded={markWatched} />
+              <p className="lesson__video-meta">
+                <span className="strong">Watch the video{lesson.duration_minutes ? ` · ${lesson.duration_minutes} min` : ''}</span>
+                {megabytes && <span className="muted small">uses about {megabytes} MB of data</span>}
+              </p>
+            </>
+          ) : (
+            <p className="note">{t('learnVideoComingSoon')}</p>
+          )}
+        </section>
+      )}
+
+      {lesson.content ? (
+        <section aria-labelledby="lesson-idea" className="lesson__content">
+          <h2 id="lesson-idea" className="section-title">The idea</h2>
+          <ReactMarkdown>{lesson.content}</ReactMarkdown>
+        </section>
       ) : lesson.lesson_type === 'text' ? (
-        <div className="card" style={{ padding: '24px', lineHeight: 1.7 }}>
-          <ReactMarkdown>{lesson.content || t('learnContentComingSoon')}</ReactMarkdown>
-        </div>
-      ) : (
-        <div style={{ padding: '40px 20px', textAlign: 'center', background: 'var(--warning-bg)', borderRadius: '12px' }}>
-          <p style={{ margin: 0, color: 'var(--warning)' }}><FileTextIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('learnPracticeQuizLesson')}</p>
-          <Link to="/practice" style={{ display: 'inline-block', marginTop: '12px', color: 'var(--primary)', fontWeight: 'bold' }}>
-            {t('learnGoToPractice')}
-          </Link>
-        </div>
-      )}
+        <p className="note">{t('learnContentComingSoon')}</p>
+      ) : lesson.lesson_type === 'quiz' ? (
+        <p className="note">
+          {t('learnPracticeQuizLesson')} <Link to="/practice">{t('learnGoToPractice')}</Link>
+        </p>
+      ) : null}
 
-      {lesson.description && <p style={{ color: 'var(--text-muted)', margin: '16px 0' }}>{lesson.description}</p>}
+      {lesson.description && <p className="muted" style={{ marginTop: '16px' }}>{lesson.description}</p>}
+      {lesson.attribution && <p className="subtle small" style={{ marginTop: '8px' }}>Adapted from: {lesson.attribution}</p>}
 
-      {lesson.attribution && (
-        <p style={{ color: 'var(--text-subtle)', fontSize: '0.875rem', margin: '8px 0' }}>Adapted from: {lesson.attribution}</p>
-      )}
-
-      <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
+      <div style={{ marginTop: '20px' }}>
         {lesson.watched ? (
-          <span style={{ color: 'var(--primary)', fontWeight: 'bold' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {lesson.lesson_type === 'text' ? t('learnCompleted') : t('learnWatched')}</span>
+          <p className="text-action strong" data-testid="lesson-done">
+            {isVideo ? 'You watched this lesson' : 'You read this lesson'} <Check size={18} className="icon-inline" aria-hidden="true" />
+          </p>
         ) : (
-          <Button onClick={markWatched} disabled={marking}>
-            {marking ? t('learnMarking') : lesson.lesson_type === 'text' ? t('learnMarkAsRead') : t('learnMarkAsWatched')}
+          <Button variant="secondary" onClick={markWatched} disabled={marking}>
+            {marking ? t('learnMarking') : isVideo ? t('learnMarkAsWatched') : t('learnMarkAsRead')}
           </Button>
         )}
-        <AskTutorButton context={{ lessonId: lesson.id }} />
       </div>
 
-      {justCompleted && (
-        <div style={{ marginTop: '16px', padding: '16px', background: 'var(--primary-bg)', border: '1px solid var(--primary-border)', borderRadius: '12px', textAlign: 'center' }}>
-          <p style={{ margin: 0, fontWeight: 'bold', color: 'var(--primary)' }}><PartyPopperIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('learnCourseCompleteBanner')}</p>
+      {justCompleted && <p className="note" role="status">{t('learnCourseCompleteBanner')}</p>}
+
+      {lesson.has_exercises && <ExerciseSection lessonId={lessonId} exercises={lesson.exercises} bestScore={lesson.best_score} />}
+
+      <div style={{ marginTop: '16px' }}>
+        <ReportProblem key={lesson.id} itemType="lesson" itemId={lesson.id} />
+      </div>
+
+      {lesson.status && getToken() ? (
+        <LessonFooter courseId={courseId} lessonId={lessonId} watched={lesson.watched} tutorContext={tutorContext} />
+      ) : (
+        <div className="sticky-footer">
+          <AskTutorButton context={tutorContext} block />
         </div>
       )}
-
-      {lesson.status && getToken() && <AssignmentCard courseId={courseId} lessonId={lessonId} watched={lesson.watched} />}
-
-      {lesson.has_exercises && (
-        <ExerciseSection lessonId={lessonId} exercises={lesson.exercises} bestScore={lesson.best_score} />
-      )}
-
-      <ReportProblem key={lesson.id} itemType="lesson" itemId={lesson.id} />
     </div>
   );
 };

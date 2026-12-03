@@ -41,22 +41,22 @@ const StudentRowActions = ({ student, onChanged }) => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '150px' }}>
-      <select aria-label={`Level for ${student.full_name}`} value={level} onChange={(e) => setLevel(e.target.value)} style={{ padding: '4px', width: '100%', fontSize: '0.875rem' }}>
+    <div className="cell-stack">
+      <select aria-label={`Level for ${student.full_name}`} value={level} onChange={(e) => setLevel(e.target.value)} className="form-select form-select--sm">
         {!student.level && <option value="">Not set</option>}
         {LEVELS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
       </select>
       {changing && (
         <>
-          <input aria-label={`Reason for changing ${student.full_name}'s level`} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for the change" maxLength={255} style={{ padding: '4px', fontSize: '0.875rem' }} />
-          <button type="button" disabled={busy || reason.trim().length < 3} onClick={saveLevel} style={{ fontSize: '0.875rem', padding: '4px', cursor: 'pointer' }}>Save level</button>
+          <input aria-label={`Reason for changing ${student.full_name}'s level`} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for the change" maxLength={255} className="form-input form-input--sm" />
+          <button type="button" disabled={busy || reason.trim().length < 3} onClick={saveLevel} className="btn btn-secondary btn-sm">Save level</button>
         </>
       )}
       {!student.email && (
-        <button type="button" disabled={busy} onClick={resetPassword} style={{ fontSize: '0.875rem', padding: '4px', cursor: 'pointer' }}>Reset password</button>
+        <button type="button" disabled={busy} onClick={resetPassword} className="btn btn-ghost btn-sm">Reset password</button>
       )}
-      {temporary && <span style={{ fontSize: '0.875rem' }}>New password: <code>{temporary}</code></span>}
-      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--danger)' }}>{error}</span>}
+      {temporary && <span className="small">New password: <code>{temporary}</code></span>}
+      {error && <span role="alert" className="error-text small">{error}</span>}
     </div>
   );
 };

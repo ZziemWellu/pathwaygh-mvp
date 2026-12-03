@@ -1,20 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { BookOpenIcon, BotIcon, CalculatorIcon, InfoIcon } from 'lucide-react';
+import { BookOpen, Bot, Calculator, Info, X } from 'lucide-react';
 import ReadAloudButton from '../common/ReadAloudButton';
 import api from '../../services/api';
 import Button from '../ui/Button';
 
-const markdownComponents = {
-  p: ({ children }) => <p style={{ margin: '0 0 8px' }}>{children}</p>,
-  ul: ({ children }) => <ul style={{ margin: '0 0 8px', paddingLeft: '18px' }}>{children}</ul>,
-  ol: ({ children }) => <ol style={{ margin: '0 0 8px', paddingLeft: '18px' }}>{children}</ol>,
-  h1: ({ children }) => <div style={{ fontWeight: 'bold', fontSize: '0.9375rem', margin: '4px 0' }}>{children}</div>,
-  h2: ({ children }) => <div style={{ fontWeight: 'bold', fontSize: '0.9375rem', margin: '4px 0' }}>{children}</div>,
-  h3: ({ children }) => <div style={{ fontWeight: 'bold', fontSize: '0.9375rem', margin: '4px 0' }}>{children}</div>,
-  hr: () => <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '8px 0' }} />,
-  code: ({ children }) => <code style={{ background: 'var(--surface-sunken)', padding: '1px 4px', borderRadius: '4px', fontSize: '0.9375rem' }}>{children}</code>,
-};
+// Headings in a reply are just bold lines: the panel has its own heading.
+const Strong = ({ children }) => <p className="strong">{children}</p>;
+const markdownComponents = { h1: Strong, h2: Strong, h3: Strong };
 
 // Shown in the panel at all times, even before the server has answered.
 const AI_NOTICE_FALLBACK =
@@ -97,128 +90,66 @@ const TutorPanel = ({ context = {}, onClose }) => {
   const notice = status?.notice || AI_NOTICE_FALLBACK;
 
   return (
-    <div
-      className="ai-chat-panel"
-      role="dialog"
-      aria-label="AI tutor"
-      style={{
-        position: 'fixed',
-        background: 'white',
-        borderRadius: '16px',
-        boxShadow: '0 10px 40px rgba(0,0,0,0.2)',
-        display: 'flex',
-        flexDirection: 'column',
-        zIndex: 1000,
-        overflow: 'hidden',
-        border: '1px solid var(--border)',
-      }}
-    >
-      <div
-        style={{
-          padding: '16px 20px',
-          background: 'linear-gradient(135deg, var(--primary), var(--primary-light))',
-          color: 'white',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ fontSize: '1.5rem' }}><BotIcon className="icon-inline" size="1em" aria-hidden="true" /></span>
-          <div style={{ fontWeight: 'bold', fontSize: '1rem' }}>AI Tutor</div>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close AI tutor"
-          style={{ background: 'none', border: 'none', color: 'white', fontSize: '1.25rem', cursor: 'pointer' }}
-        >
-          ✕
+    <div className="ai-chat-panel tutor" role="dialog" aria-label="AI tutor">
+      <div className="tutor__head">
+        <h2 className="tutor__title"><Bot size={20} className="icon-inline" aria-hidden="true" /> AI tutor</h2>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close AI tutor">
+          <X size={20} aria-hidden="true" />
         </button>
       </div>
 
-      <p
-        role="note"
-        style={{ margin: 0, padding: '8px 16px', fontSize: '0.8125rem', background: 'var(--info-bg)', color: 'var(--text)', borderBottom: '1px solid var(--border)' }}
-      >
-        <InfoIcon className="icon-inline" size="1em" aria-hidden="true" /> {notice}
+      <p role="note" className="tutor__notice">
+        <Info size={14} className="icon-inline" aria-hidden="true" /> {notice}
       </p>
 
-      <div style={{ flex: 1, padding: '16px', overflowY: 'auto', background: 'var(--surface-muted)' }}>
+      <div className="tutor__messages">
         {messages.length === 0 && !blockedMessage && (
-          <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9375rem' }}>
-            Tell me which part you&apos;re stuck on, and I&apos;ll give you a hint.
-          </p>
+          <p className="muted">Tell me which part you&apos;re stuck on, and I&apos;ll give you a hint.</p>
         )}
         {messages.map((msg, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start', marginBottom: '12px' }}>
-            <div
-              style={{
-                maxWidth: '80%',
-                padding: '10px 14px',
-                borderRadius: '12px',
-                background: msg.role === 'user' ? 'var(--primary)' : msg.safeHelp ? 'var(--warning-bg)' : 'white',
-                color: msg.role === 'user' ? 'white' : 'var(--text)',
-                border: msg.role === 'assistant' ? '1px solid var(--border)' : 'none',
-                boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
-              }}
-            >
-              {msg.role === 'assistant' ? (
-                <>
-                  <ReactMarkdown components={markdownComponents}>{msg.content}</ReactMarkdown>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
-                    <ReadAloudButton text={msg.content} />
-                    {msg.grounded && (
-                      <span style={{ fontSize: '0.8125rem', color: 'var(--primary)', background: 'var(--primary-bg)', padding: '2px 8px', borderRadius: '10px' }}>
-                        <BookOpenIcon className="icon-inline" size="1em" aria-hidden="true" /> grounded in curriculum
-                      </span>
-                    )}
-                    {msg.computedMath && (
-                      <span style={{ fontSize: '0.8125rem', color: 'var(--primary)', background: 'var(--primary-bg)', padding: '2px 8px', borderRadius: '10px' }}>
-                        <CalculatorIcon className="icon-inline" size="1em" aria-hidden="true" /> verified: {msg.computedMath.expression} = {msg.computedMath.result}
-                      </span>
-                    )}
-                  </div>
-                </>
-              ) : (
-                msg.content
-              )}
-            </div>
+          <div key={i} className={`tutor__message tutor__message--${msg.role === 'user' ? 'pupil' : 'tutor'}${msg.safeHelp ? ' is-safe-help' : ''}`}>
+            {msg.role === 'assistant' ? (
+              <>
+                <ReactMarkdown components={markdownComponents}>{msg.content}</ReactMarkdown>
+                <div className="tutor__meta">
+                  <ReadAloudButton text={msg.content} />
+                  {msg.grounded && (
+                    <span className="badge"><BookOpen size={14} className="icon-inline" aria-hidden="true" /> From the course</span>
+                  )}
+                  {msg.computedMath && (
+                    <span className="badge"><Calculator size={14} className="icon-inline" aria-hidden="true" /> Checked: {msg.computedMath.expression} = {msg.computedMath.result}</span>
+                  )}
+                </div>
+              </>
+            ) : (
+              msg.content
+            )}
           </div>
         ))}
         {loading && (
-          <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '12px' }} aria-label="The tutor is typing">
-            <div style={{ padding: '10px 14px', borderRadius: '12px', background: 'white', border: '1px solid var(--border)', display: 'flex', gap: '4px' }}>
-              <span style={{ animation: 'pulse 1.2s infinite 0s' }}>•</span>
-              <span style={{ animation: 'pulse 1.2s infinite 0.2s' }}>•</span>
-              <span style={{ animation: 'pulse 1.2s infinite 0.4s' }}>•</span>
-            </div>
-          </div>
+          <p className="muted small" role="status">The tutor is writing…</p>
         )}
         {blockedMessage && (
-          <p role="status" style={{ margin: 0, padding: '12px', borderRadius: '8px', background: 'white', border: '1px solid var(--border)', fontSize: '0.9375rem' }}>
-            {blockedMessage}
-          </p>
+          <p role="status" className="note">{blockedMessage}</p>
         )}
         <div ref={messagesEndRef} />
       </div>
 
       {!blockedMessage && (
-        <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border)', display: 'flex', gap: '10px', background: 'white' }}>
+        <form className="tutor__form" onSubmit={(e) => { e.preventDefault(); sendMessage(); }}>
           <input
             type="text"
+            className="form-input"
             value={input}
             maxLength={2000}
             aria-label="Your question for the tutor"
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
             placeholder="What are you stuck on?"
-            style={{ flex: 1, padding: '10px 14px', border: '1px solid var(--border)', borderRadius: '8px', outline: 'none', fontSize: '0.9375rem' }}
           />
-          <Button onClick={sendMessage} disabled={loading || !input.trim() || !status}>
+          <Button type="submit" disabled={loading || !input.trim() || !status}>
             Send
           </Button>
-        </div>
+        </form>
       )}
     </div>
   );

@@ -141,9 +141,9 @@ const LicenceCard = ({ onLicenceChange }) => {
   const verb = licence && ['paid', 'grace'].includes(licence.plan) ? 'Renew' : 'Pay';
 
   return (
-    <section className="card licence-card" aria-labelledby="licence-heading">
+    <section className="licence-card" aria-labelledby="licence-heading">
       <div className="licence-card__head">
-        <h3 id="licence-heading">School licence</h3>
+        <h1 id="licence-heading">School licence</h1>
         {licence && <span className={`licence-card__badge licence-card__badge--${licence.plan}`}>{PLAN_BADGES[licence.plan]}</span>}
       </div>
 
@@ -200,6 +200,7 @@ const LicenceCard = ({ onLicenceChange }) => {
               <label htmlFor="extra-seats">Need more seats?</label>
               <input
                 id="extra-seats"
+                className="form-input"
                 type="number"
                 min="1"
                 max="5000"

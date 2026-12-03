@@ -12,10 +12,6 @@ const ROLES = [
   ['other', 'Other'],
 ];
 
-const field = { width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '1rem' };
-const label = { display: 'block', marginBottom: '4px', fontWeight: 'bold' };
-const row = { marginBottom: '16px' };
-const hint = { margin: '4px 0 0', fontSize: '0.8125rem', color: 'var(--text-subtle)' };
 
 // Sign-up for the adult who runs a school's account. Unlike the student form,
 // there's no class, level or parent consent: it creates the school and makes
@@ -75,56 +71,56 @@ const SchoolRegister = ({ onSuccess, onShowPrivacy }) => {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2 style={{ color: 'var(--primary)', textAlign: 'center', marginBottom: '4px' }}>Create a school account</h2>
-      <p style={{ textAlign: 'center', marginTop: 0, color: 'var(--text-muted)' }}>
+    <div className="auth">
+      <h1 className="auth__title">Create a school account</h1>
+      <p className="muted">
         For head teachers and school staff. Your first term is free.
       </p>
-      {error && <p role="alert" style={{ background: 'var(--danger-bg)', color: 'var(--danger)', padding: '12px', borderRadius: '8px' }}>{error}</p>}
+      {error && <p role="alert" className="error-text">{error}</p>}
       <form onSubmit={submit}>
-        <div style={row}>
-          <label htmlFor="school_name" style={label}>School name</label>
-          <input id="school_name" name="school_name" required maxLength={255} value={form.school_name} onChange={change} style={field} placeholder="For example, Accra Academy" />
+        <div className="field">
+          <label htmlFor="school_name" className="field__label">School name</label>
+          <input id="school_name" name="school_name" required maxLength={255} value={form.school_name} onChange={change} className="form-input" placeholder="For example, Accra Academy" />
         </div>
-        <div style={row}>
-          <label htmlFor="school_full_name" style={label}>Your full name</label>
-          <input id="school_full_name" name="full_name" required maxLength={255} autoComplete="name" value={form.full_name} onChange={change} style={field} />
+        <div className="field">
+          <label htmlFor="school_full_name" className="field__label">Your full name</label>
+          <input id="school_full_name" name="full_name" required maxLength={255} autoComplete="name" value={form.full_name} onChange={change} className="form-input" />
         </div>
-        <div style={row}>
-          <label htmlFor="school_role" style={label}>Your role at the school</label>
-          <select id="school_role" name="role" required value={form.role} onChange={change} style={field}>
+        <div className="field">
+          <label htmlFor="school_role" className="field__label">Your role at the school</label>
+          <select id="school_role" name="role" required value={form.role} onChange={change} className="form-select">
             <option value="">Choose your role</option>
             {ROLES.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
           </select>
         </div>
-        <div style={row}>
-          <label htmlFor="school_email" style={label}>Work email</label>
-          <input id="school_email" name="email" type="email" required autoComplete="email" value={form.email} onChange={change} style={field} />
-          <p style={hint}>You sign in with this, and payment receipts go here.</p>
+        <div className="field">
+          <label htmlFor="school_email" className="field__label">Work email</label>
+          <input id="school_email" name="email" type="email" required autoComplete="email" value={form.email} onChange={change} className="form-input" />
+          <p className="field__help">You sign in with this, and payment receipts go here.</p>
         </div>
-        <div style={row}>
-          <label htmlFor="school_phone" style={label}>Phone number</label>
-          <input id="school_phone" name="phone" type="tel" required autoComplete="tel" value={form.phone} onChange={change} style={field} placeholder="024 123 4567" />
+        <div className="field">
+          <label htmlFor="school_phone" className="field__label">Phone number</label>
+          <input id="school_phone" name="phone" type="tel" required autoComplete="tel" value={form.phone} onChange={change} className="form-input" placeholder="024 123 4567" />
         </div>
-        <div style={row}>
-          <label htmlFor="school_password" style={label}>Password</label>
-          <input id="school_password" name="password" type="password" required minLength={8} autoComplete="new-password" value={form.password} onChange={change} style={field} />
+        <div className="field">
+          <label htmlFor="school_password" className="field__label">Password</label>
+          <input id="school_password" name="password" type="password" required minLength={8} autoComplete="new-password" value={form.password} onChange={change} className="form-input" />
         </div>
-        <div style={row}>
-          <label htmlFor="school_confirm_password" style={label}>Confirm password</label>
-          <input id="school_confirm_password" name="confirm_password" type="password" required autoComplete="new-password" value={form.confirm_password} onChange={change} style={field} />
+        <div className="field">
+          <label htmlFor="school_confirm_password" className="field__label">Confirm password</label>
+          <input id="school_confirm_password" name="confirm_password" type="password" required autoComplete="new-password" value={form.confirm_password} onChange={change} className="form-input" />
         </div>
-        <div style={row}>
-          <label style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', fontSize: '0.9375rem', cursor: 'pointer' }}>
-            <input type="checkbox" name="authorised" checked={form.authorised} onChange={change} style={{ marginTop: '4px' }} />
+        <div className="field">
+          <label className="check">
+            <input type="checkbox" name="authorised" checked={form.authorised} onChange={change} />
             <span>
               I&apos;m 18 or older and authorised to register this school. I agree to the{' '}
-              <a href="/terms" style={{ color: 'var(--primary)' }}>Terms</a> and the{' '}
-              <button type="button" onClick={onShowPrivacy} style={{ background: 'none', border: 'none', color: 'var(--primary)', textDecoration: 'underline', padding: 0, font: 'inherit', cursor: 'pointer' }}>Privacy Policy</button>.
+              <a href="/terms">Terms</a> and the{' '}
+              <button type="button" onClick={onShowPrivacy} className="link-button">Privacy policy</button>.
             </span>
           </label>
         </div>
-        <Button type="submit" disabled={saving} style={{ width: '100%' }}>
+        <Button type="submit" disabled={saving} block>
           {saving ? 'Creating your school…' : 'Create school account'}
         </Button>
       </form>

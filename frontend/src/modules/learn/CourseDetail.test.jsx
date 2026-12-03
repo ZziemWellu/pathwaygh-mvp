@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,9 +20,10 @@ const COURSE = {
   description: 'd',
   enrolled: true,
   lessons: [
-    lesson('1', { status: 'passed', best_score: 80, watched: true }),
+    lesson('1', { status: 'passed', best_score: 80, watched: true, duration_minutes: 5 }),
+    lesson('0', { status: 'passed', best_score: null, grandfathered: true }),
     lesson('2', { status: 'assignment_due', watched: true }),
-    lesson('3', { status: 'locked', blocked_by: { id: '2', title: 'Lesson 2' } }),
+    lesson('3', { status: 'locked', blocked_by: { id: '2', title: 'Lesson 2' }, locked_message: 'Pass the assignment for Lesson 2 to open this.' }),
     lesson('4', { status: 'unlocked' }),
     lesson('5', { status: 'open', no_assignment: true }),
   ],
@@ -43,23 +44,35 @@ const renderCourse = () =>
 describe('Course page', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('shows where the pupil stands with each lesson', async () => {
-    api.get.mockResolvedValue({ data: COURSE });
+  it('shows the pass count and the pass mark', async () => {
+    api.get.mockResolvedValue({ data: { ...COURSE, pass_mark: 70 } });
     renderCourse();
-    expect(await screen.findByText('Passed (80%)')).toBeInTheDocument();
-    expect(screen.getByText('Assignment due')).toBeInTheDocument();
-    expect(screen.getByText('Unlocked by teacher')).toBeInTheDocument();
-    expect(screen.getByText('Open · No assignment yet')).toBeInTheDocument();
-    expect(screen.getByText('Locked')).toBeInTheDocument();
-    expect(screen.getByTestId('lesson-row-3')).toHaveTextContent('Pass the assignment for Lesson 2 to open this.');
+    expect(await screen.findByText('2 of 6 lessons passed · pass mark 70%')).toBeInTheDocument();
+    expect(screen.getByText(/Lessons open one at a time\. Score 70% or more/)).toBeInTheDocument();
   });
 
-  it('does not open a locked lesson', async () => {
+  it('shows where the pupil stands with each lesson, never by colour alone', async () => {
     api.get.mockResolvedValue({ data: COURSE });
     renderCourse();
-    await userEvent.click(await screen.findByTestId('lesson-row-3'));
+    expect(await screen.findByTestId('lesson-row-1')).toHaveTextContent('Passed, 80%');
+    expect(screen.getByTestId('lesson-row-1')).toHaveTextContent('Video · 5 min');
+    expect(screen.getByTestId('lesson-row-0')).toHaveTextContent('Passed, Done');
+    expect(screen.getByTestId('lesson-row-2')).toHaveTextContent('Assignment due');
+    expect(screen.getByTestId('lesson-row-2')).toHaveClass('is-current-row');
+    expect(screen.getByTestId('lesson-row-4')).toHaveTextContent('Unlocked by teacher');
+    expect(screen.getByTestId('lesson-row-5')).toHaveTextContent('Open · No assignment yet');
+    expect(screen.getByTestId('lesson-row-3')).toHaveTextContent('Locked');
+  });
+
+  it('explains a locked lesson where it is tapped, and does not open it', async () => {
+    api.get.mockResolvedValue({ data: COURSE });
+    renderCourse();
+    const row = await screen.findByTestId('lesson-row-3');
+    expect(row).not.toHaveTextContent('Pass the assignment for Lesson 2');
+    await userEvent.click(within(row).getByRole('button'));
+    expect(row).toHaveTextContent('Pass the assignment for Lesson 2 to open this.');
     expect(screen.queryByText('Lesson page')).not.toBeInTheDocument();
-    await userEvent.click(screen.getByTestId('lesson-row-2'));
+    await userEvent.click(within(screen.getByTestId('lesson-row-2')).getByRole('link'));
     expect(await screen.findByText('Lesson page')).toBeInTheDocument();
   });
 });

@@ -56,34 +56,67 @@ describe('Home (DashboardModule)', () => {
     localStorage.setItem('pathwaygh_user', JSON.stringify({ full_name: 'Ama Mensah', country: 'GH' }));
   });
 
-  it('leads with the lesson to start when the next step is a course', async () => {
+  const resume = {
+    course_id: 'jhs-maths', course_title: 'JHS Core Mathematics', lesson_id: 'mean', lesson_title: 'Finding the mean',
+    lesson_number: 6, lessons_total: 9, status: 'assignment_due', attempts: 2, best_score: 60, has_assignment: true,
+  };
+
+  it('shows where the pupil stopped, with the assignment status, and continues the lesson', async () => {
+    mockGets(summary({ kind: 'continue' }, { resume }));
+    renderHome();
+    expect(await screen.findByText('Ama, this is where you stopped')).toBeInTheDocument();
+    expect(screen.getByText('JHS Core Mathematics · Lesson 6 of 9')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Finding the mean' })).toBeInTheDocument();
+    expect(screen.getByText('Assignment not passed yet · best score 60%')).toHaveClass('text-not-passed');
+    await userEvent.click(screen.getByRole('link', { name: 'Continue lesson' }));
+    expect(screen.getByTestId('path')).toHaveTextContent('/learn/jhs-maths/lessons/mean');
+  });
+
+  it('greets nobody by time of day', async () => {
+    mockGets(summary({ kind: 'continue' }, { resume }));
+    renderHome();
+    await screen.findByText('Ama, this is where you stopped');
+    expect(screen.queryByText(/good (morning|afternoon|evening)/i)).not.toBeInTheDocument();
+  });
+
+  it('lists each course with how many lessons are passed', async () => {
+    mockGets(summary({ kind: 'continue' }, {
+      resume,
+      current_courses: [{ id: 'jhs-maths', title: 'JHS Core Mathematics', lessons_passed: 5, lessons_total: 9, progress: 60 }],
+    }));
+    renderHome();
+    expect(await screen.findByText('5 of 9 passed')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'JHS Core Mathematics: 5 of 9 lessons passed' })).toHaveAttribute('aria-valuenow', '56');
+  });
+
+  it('says what happened this week from real counts', async () => {
+    mockGets(summary({ kind: 'continue' }, { resume, this_week: { assignments_passed: 2, practice_questions: 1 } }));
+    renderHome();
+    expect(await screen.findByText('This week you passed 2 assignments and answered 1 practice question.')).toBeInTheDocument();
+  });
+
+  it('says nothing has happened yet instead of showing zeros', async () => {
+    mockGets(summary({ kind: 'practice', level: 'university' }, { this_week: { assignments_passed: 0, practice_questions: 0 } }));
+    renderHome();
+    expect(await screen.findByText(/Nothing yet this week/)).toBeInTheDocument();
+  });
+
+  it('suggests a first lesson when nothing is started', async () => {
     mockGets(summary({
       kind: 'start', level: 'shs', course_id: 'shs-mathematics', course_title: 'SHS Core Mathematics',
-      lesson_id: 'shs_math_alg_1', lesson_title: 'Introduction to Advanced Algebra',
-      lesson_number: 1, lessons_total: 6, duration_minutes: 35,
+      lesson_id: 'shs_math_alg_1', lesson_title: 'Introduction to Advanced Algebra', lesson_number: 1, lessons_total: 6,
     }));
     renderHome();
     expect(await screen.findByRole('heading', { name: 'Introduction to Advanced Algebra' })).toBeInTheDocument();
-    expect(screen.getByText('SHS Core Mathematics · Lesson 1 of 6 · 35 min')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /start lesson/i }));
+    await userEvent.click(screen.getByRole('link', { name: 'Start lesson' }));
     expect(screen.getByTestId('path')).toHaveTextContent('/learn/shs-mathematics/lessons/shs_math_alg_1');
-  });
-
-  it('says Resume for a course already in progress', async () => {
-    mockGets(summary({
-      kind: 'continue', course_id: 'c', course_title: 'Course', lesson_id: 'l2', lesson_title: 'Lesson Two',
-      lesson_number: 2, lessons_total: 4, duration_minutes: null,
-    }));
-    renderHome();
-    expect(await screen.findByText('Continue where you left off')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /resume lesson/i })).toBeInTheDocument();
   });
 
   it('asks for the class when the level is unknown, saves it, and refreshes', async () => {
     let step = { kind: 'choose_level' };
     mockGets(() => summary(step));
     api.put.mockImplementation(() => {
-      step = { kind: 'start', level: 'jhs', course_id: 'jhs-english', course_title: 'JHS English', lesson_id: 'e1', lesson_title: 'Nouns', lesson_number: 1, lessons_total: 6, duration_minutes: null };
+      step = { kind: 'start', level: 'jhs', course_id: 'jhs-english', course_title: 'JHS English', lesson_id: 'e1', lesson_title: 'Nouns', lesson_number: 1, lessons_total: 6 };
       return Promise.resolve({ data: { success: true } });
     });
     renderHome();
@@ -100,7 +133,7 @@ describe('Home (DashboardModule)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Server unavailable');
   });
 
-  it('offers the quick quiz when there is no course to take', async () => {
+  it('offers the quick quiz when there is no lesson to take', async () => {
     mockGets(summary({ kind: 'practice', level: 'university' }));
     renderHome();
     await userEvent.click(await screen.findByRole('button', { name: /start quick quiz/i }));
@@ -111,14 +144,7 @@ describe('Home (DashboardModule)', () => {
     mockGets(summary({ kind: 'practice', level: 'university' }));
     renderHome();
     await screen.findByRole('button', { name: /start quick quiz/i });
-    expect(screen.queryByRole('button', { name: /ai tutor/i })).not.toBeInTheDocument();
-    expect(screen.queryByText(/career match/i)).not.toBeInTheDocument();
-  });
-
-  it('counts the active days this week instead of showing zeros', async () => {
-    mockGets(summary({ kind: 'practice', level: 'university' }));
-    renderHome();
-    expect(await screen.findByRole('heading', { name: '1 active day this week' })).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByText(/0 XP/)).not.toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: /ai tutor|hint/i })).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText(/XP/)).not.toBeInTheDocument());
   });
 });

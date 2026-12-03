@@ -63,7 +63,7 @@ describe('SchoolAdminDashboard - licence', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    window.history.replaceState({}, '', '/school-admin');
+    window.history.replaceState({}, '', '/school-admin?view=licence');
   });
 
   afterEach(() => {
@@ -134,7 +134,23 @@ describe('SchoolAdminDashboard - licence', () => {
     expect(await screen.findByText(/didn't match the quote/i)).toBeInTheDocument();
   });
 
+  it('opens on class progress with the four staff views in the nav', async () => {
+    window.history.replaceState({}, '', '/school-admin');
+    mockApi('trial');
+    render(<SchoolAdminDashboard />);
+    const nav = await screen.findByRole('navigation', { name: 'School' });
+    expect(within(nav).getAllByRole('button').map((b) => b.textContent)).toEqual([
+      'Pupils and logins',
+      'Class progress',
+      'AI tutor safety',
+      'Licence',
+    ]);
+    expect(within(nav).getByRole('button', { name: 'Class progress' })).toHaveAttribute('aria-current', 'page');
+  });
+
   it('shows per-student progress and the download on a licence', async () => {
+    const user = userEvent.setup();
+    window.history.replaceState({}, '', '/school-admin?view=pupils');
     mockApi('paid');
     render(<SchoolAdminDashboard />);
 
@@ -142,10 +158,12 @@ describe('SchoolAdminDashboard - licence', () => {
     expect(within(table).getByText('Avg. Score')).toBeInTheDocument();
     expect(within(table).getByText('75%')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /download spreadsheet/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Licence' }));
     expect(await screen.findByLabelText(/need more seats/i)).toBeInTheDocument();
   });
 
   it('keeps the roster but hides per-student columns on the free plan', async () => {
+    window.history.replaceState({}, '', '/school-admin?view=pupils');
     mockApi('free');
     render(<SchoolAdminDashboard />);
 

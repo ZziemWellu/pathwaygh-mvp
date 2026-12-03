@@ -578,10 +578,65 @@ def class_progress(current_user: User = Depends(require_school_admin), db: Sessi
                 "full_name": pupil.full_name,
                 "grade": pupil.grade,
                 "stuck_count": sum(len(c["stuck"]) for c in courses_out),
+                "last_active": _last_active(data[pupil.id]),
                 "courses": courses_out,
             }
         )
     return {"success": True, "stuck_after": gating.STUCK_AFTER_FAILURES, "pupils": out}
+
+
+def _last_active(pupil: gating.PupilData) -> Optional[str]:
+    """The last time a pupil opened, finished or tried a lesson."""
+    times = [t for p in pupil.progress.values() for t in (p.last_opened_at, p.watched_at) if t]
+    times += [t for attempts in pupil.attempts.values() for a in attempts for t in (a.started_at, a.submitted_at) if t]
+    return max(gating.as_utc(t) for t in times).isoformat() if times else None
+
+
+@router.get("/class-progress/export.csv")
+def export_class_progress(
+    course: str,
+    grade: Optional[str] = None,
+    current_user: User = Depends(require_school_admin),
+    db: Session = Depends(get_db),
+):
+    """The best-score-per-lesson table as a spreadsheet: one row per pupil,
+    one column per lesson. Part of the school licence, like the roster export."""
+    school = db.query(School).filter(School.id == current_user.school_id).first()
+    if not school or not licence_status(db, school)["premium"]:
+        raise HTTPException(status_code=402, detail="Downloading reports is part of the school licence")
+    data = class_progress(current_user=current_user, db=db)
+    rows = [
+        (pupil, next((c for c in pupil["courses"] if c["id"] == course), None))
+        for pupil in data["pupils"]
+        if grade is None or pupil["grade"] == grade
+    ]
+    rows = [(pupil, c) for pupil, c in rows if c is not None]
+    lessons = rows[0][1]["lessons"] if rows else []
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["Pupil", "Class", *[f"L{i + 1} {csv_safe(lesson['title'])}" for i, lesson in enumerate(lessons)], "Lessons passed", "Last active"])
+    for pupil, c in rows:
+        cells = []
+        for lesson in c["lessons"]:
+            if lesson["grandfathered"]:
+                cells.append("done")
+            elif lesson["best_score"] is not None:
+                cells.append(lesson["best_score"])
+            else:
+                cells.append("")
+        writer.writerow([
+            csv_safe(pupil["full_name"]),
+            csv_safe(pupil["grade"] or ""),
+            *cells,
+            f"{c['lessons_passed']} of {c['lessons_total']}",
+            (pupil["last_active"] or "")[:10],
+        ])
+    filename = f"{school.join_code}-{course}-{datetime.now(timezone.utc):%Y-%m-%d}.csv"
+    return Response(
+        content=out.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @router.post("/students/{student_id}/unlock")

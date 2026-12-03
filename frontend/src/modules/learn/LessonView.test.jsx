@@ -48,4 +48,38 @@ describe('Lesson page', () => {
     renderLesson();
     expect(await screen.findByTestId('lesson-locked')).toHaveTextContent('Pass the assignment for Fractions to open this.');
   });
+
+  it('shows the video as a poster and loads no player until play is tapped', async () => {
+    api.get.mockResolvedValue({ data: { ...LESSON, lesson_type: 'video', content: null, video_url: 'https://www.youtube.com/watch?v=abc', duration_minutes: 6, lesson_number: 6, lessons_total: 9 } });
+    const { container } = renderLesson();
+    expect(await screen.findByText('Lesson 6 of 9')).toBeInTheDocument();
+    expect(screen.getByText('Watch the video · 6 min')).toBeInTheDocument();
+    expect(screen.getByText('uses about 25 MB of data')).toBeInTheDocument();
+    expect(container.querySelector('iframe')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Play the video: Ratio' })).toBeInTheDocument();
+  });
+
+  it('shows the lesson text under "The idea", and says when it is done', async () => {
+    api.get.mockResolvedValue({ data: { ...LESSON, content: 'Share in a ratio.\n\n> Worked example: 2:3', watched: true } });
+    renderLesson();
+    expect(await screen.findByRole('heading', { name: 'The idea' })).toBeInTheDocument();
+    expect(screen.getByText('Worked example: 2:3').closest('blockquote')).not.toBeNull();
+    expect(screen.getByTestId('lesson-done')).toHaveTextContent('You read this lesson');
+  });
+
+  it('offers the assignment and a hint in the footer', async () => {
+    api.get.mockImplementation((url) =>
+      Promise.resolve({
+        data: url.endsWith('/assignment')
+          ? { questions_per_attempt: 10, pass_mark: 70, attempts: 0, passed: false, blocked: null, next_lesson: null }
+          : { ...LESSON, status: 'assignment_due', watched: true },
+      }),
+    );
+    localStorage.setItem('pathwaygh_token', 't');
+    api.post.mockResolvedValue({ data: {} });
+    renderLesson();
+    expect(await screen.findByTestId('start-assignment')).toHaveTextContent('Start assignment · 10 questions');
+    expect(screen.getByRole('button', { name: /stuck\? ask for a hint/i })).toBeInTheDocument();
+    localStorage.removeItem('pathwaygh_token');
+  });
 });
