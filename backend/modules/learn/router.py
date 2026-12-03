@@ -222,6 +222,7 @@ def get_course(
     return {
         **_course_out(course, enrolled_ids, frozenset(watched_ids), current_user, states),
         "test_out_enabled": bool(course.test_out_enabled),
+        "pass_mark": gating.PASS_MARK,
         "lessons": [_lesson_out(lesson, watched_ids, states[lesson.id]) for lesson in visible_lessons(course, current_user)],
     }
 

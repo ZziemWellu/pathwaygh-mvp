@@ -39,6 +39,7 @@ def test_passing_moves_home_on_and_counts_this_week(client, db_session):
 
     course = client.get("/api/learn/courses/maths", headers=headers).json()
     assert course["lessons_passed"] == 1
+    assert course["pass_mark"] == 70
 
 
 def test_lesson_says_where_it_sits_in_the_course(client, db_session):
