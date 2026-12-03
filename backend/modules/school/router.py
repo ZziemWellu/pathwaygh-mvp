@@ -22,14 +22,19 @@ from sqlalchemy.orm import Session
 from core.csv_safe import csv_safe
 from core.accounts import correct_level, find_user, issue_username, temporary_password
 from core.database import get_db
+from core.drafts import course_is_shown, visible_lessons
 from core.levels import STUDENT_LEVELS, level_from_grade
 from core.phone import normalize_phone
 from core.secrets_compare import secrets_match
 from core.rate_limit import limiter
 from core.security import create_access_token, get_current_user, hash_password, require_school_admin
 from core.whatsapp import send_whatsapp_message
+from models.assignment import AssignmentAttempt, LessonUnlock
+from models.course import Course, Lesson
+from models.enrollment import Enrollment
 from models.school import School
 from models.user import User
+from modules.assignments import service as gating
 from modules.dashboard.aggregation import overview_for_users, summarize_overviews
 from modules.licence.service import grant_trial, join_block_reason, licence_status
 from modules.tutor.safety import record_ai_consent
@@ -485,3 +490,159 @@ def send_school_digests(x_digest_secret: str = Header(...), db: Session = Depend
             failed += 1
 
     return {"success": True, "sent": sent, "skipped": skipped, "failed": failed}
+
+
+# ============================================================
+# Lesson assignments: class progress, stuck pupils and unlocks
+# ============================================================
+# Unlocking is part of teaching, not of the paid licence, so it isn't gated
+# by plan. A school admin sees and unlocks only their own school's pupils;
+# a platform admin may unlock any pupil.
+
+
+class UnlockRequest(BaseModel):
+    lesson_id: str = Field(min_length=1, max_length=255)  # the lesson's slug
+    reason: str = Field(min_length=3, max_length=255)
+
+
+def require_unlock_staff(user: User = Depends(get_current_user)) -> User:
+    if user.is_admin or (user.is_school_admin and user.school_id):
+        return user
+    raise HTTPException(status_code=403, detail="Only school staff can unlock lessons")
+
+
+def _pupil_for_staff(db: Session, staff: User, student_id: int) -> User:
+    student = db.get(User, student_id)
+    if not student or student.is_school_admin:
+        raise HTTPException(status_code=404, detail="Pupil not found")
+    if not staff.is_admin and student.school_id != staff.school_id:
+        raise HTTPException(status_code=403, detail="This pupil isn't at your school")
+    return student
+
+
+def _course_progress(course, lessons, states) -> dict:
+    open_lessons = [lesson for lesson in lessons if states[lesson.id].open]
+    furthest = open_lessons[-1] if open_lessons else None
+    first_locked = next((lesson for lesson in lessons if states[lesson.id].status == gating.LOCKED), None)
+    return {
+        "id": course.slug,
+        "title": course.title,
+        "lessons_total": len(lessons),
+        "lessons_passed": sum(1 for lesson in lessons if states[lesson.id].passed),
+        "furthest_lesson": {"id": furthest.slug, "title": furthest.title, "number": lessons.index(furthest) + 1} if furthest else None,
+        "next_locked": {"id": first_locked.slug, "title": first_locked.title} if first_locked else None,
+        "stuck": [
+            {"id": lesson.slug, "title": lesson.title, "failed_attempts": states[lesson.id].failed_attempts}
+            for lesson in lessons
+            if states[lesson.id].stuck
+        ],
+        "lessons": [{"id": lesson.slug, "title": lesson.title, **states[lesson.id].out()} for lesson in lessons],
+    }
+
+
+@router.get("/class-progress")
+def class_progress(current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
+    """Each pupil's place in each course they're enrolled in: the furthest
+    lesson they can open, best scores, who is stuck, and what can be unlocked."""
+    pupils = (
+        db.query(User)
+        .filter(User.school_id == current_user.school_id, User.is_school_admin.is_(False))
+        .order_by(User.full_name)
+        .all()
+    )
+    pupil_ids = [p.id for p in pupils]
+    enrolments = db.query(Enrollment).filter(Enrollment.user_id.in_(pupil_ids)).all() if pupil_ids else []
+    course_ids = sorted({e.course_id for e in enrolments})
+    courses = {c.id: c for c in db.query(Course).filter(Course.id.in_(course_ids)).all()} if course_ids else {}
+    lessons_by_course = {cid: visible_lessons(course) for cid, course in courses.items()}
+    all_lesson_ids = [lesson.id for lessons in lessons_by_course.values() for lesson in lessons]
+    counts = gating.available_counts(db, all_lesson_ids)
+    data = gating.load_pupil_data(db, pupil_ids, all_lesson_ids)
+    enrolled = {}
+    for e in enrolments:
+        enrolled.setdefault(e.user_id, []).append(e.course_id)
+
+    out = []
+    for pupil in pupils:
+        courses_out = []
+        for cid in sorted(enrolled.get(pupil.id, []), key=lambda i: courses[i].title if i in courses else ""):
+            course = courses.get(cid)
+            if course is None or not course_is_shown(course):
+                continue
+            lessons = lessons_by_course[cid]
+            states = gating.compute_states(lessons, counts, data[pupil.id])
+            courses_out.append(_course_progress(course, lessons, states))
+        out.append(
+            {
+                "id": pupil.id,
+                "full_name": pupil.full_name,
+                "grade": pupil.grade,
+                "stuck_count": sum(len(c["stuck"]) for c in courses_out),
+                "courses": courses_out,
+            }
+        )
+    return {"success": True, "stuck_after": gating.STUCK_AFTER_FAILURES, "pupils": out}
+
+
+@router.post("/students/{student_id}/unlock")
+def unlock_lesson(
+    student_id: int,
+    request: UnlockRequest,
+    current_user: User = Depends(require_unlock_staff),
+    db: Session = Depends(get_db),
+):
+    """Opens the next locked lesson for a pupil who is stuck. It counts as
+    open, not passed: the pupil still has to pass it to go further. Who, when,
+    which lesson and why are kept."""
+    student = _pupil_for_staff(db, current_user, student_id)
+    lesson = db.query(Lesson).filter(Lesson.slug == request.lesson_id).first()
+    if not lesson or not course_is_shown(lesson.course) or lesson not in visible_lessons(lesson.course):
+        raise HTTPException(status_code=404, detail="Lesson not found")
+    lessons = visible_lessons(lesson.course)
+    states = gating.course_states(db, student, lesson.course, lessons)
+    if states[lesson.id].open:
+        raise HTTPException(status_code=400, detail="This lesson is already open for this pupil")
+    first_locked = next(item for item in lessons if states[item.id].status == gating.LOCKED)
+    if first_locked.id != lesson.id:
+        raise HTTPException(status_code=400, detail=f"Unlock the next lesson first: {first_locked.title}")
+    unlock = LessonUnlock(user_id=student.id, lesson_id=lesson.id, unlocked_by_id=current_user.id, reason=request.reason.strip())
+    db.add(unlock)
+    db.commit()
+    db.refresh(unlock)
+    return {"success": True, "unlock": gating.unlock_out(unlock, current_user.full_name, lesson)}
+
+
+@router.get("/students/{student_id}/assignment-history")
+def assignment_history(student_id: int, current_user: User = Depends(require_unlock_staff), db: Session = Depends(get_db)):
+    """Every assignment attempt and every unlock for one pupil, newest first."""
+    student = _pupil_for_staff(db, current_user, student_id)
+    attempts = (
+        db.query(AssignmentAttempt, Lesson)
+        .join(Lesson, Lesson.id == AssignmentAttempt.lesson_id)
+        .filter(AssignmentAttempt.user_id == student.id, AssignmentAttempt.submitted_at.isnot(None))
+        .order_by(AssignmentAttempt.id.desc())
+        .all()
+    )
+    unlocks = (
+        db.query(LessonUnlock, Lesson, User.full_name)
+        .join(Lesson, Lesson.id == LessonUnlock.lesson_id)
+        .outerjoin(User, User.id == LessonUnlock.unlocked_by_id)
+        .filter(LessonUnlock.user_id == student.id)
+        .order_by(LessonUnlock.id.desc())
+        .all()
+    )
+    return {
+        "success": True,
+        "pupil": {"id": student.id, "full_name": student.full_name},
+        "attempts": [
+            {
+                "lesson": {"id": lesson.slug, "title": lesson.title},
+                "score": attempt.score,
+                "passed": bool(attempt.passed),
+                "test_out": bool(attempt.test_out),
+                "submitted_at": gating.as_utc(attempt.submitted_at).isoformat(),
+            }
+            for attempt, lesson in attempts
+        ],
+        "unlocks": [gating.unlock_out(unlock, by_name, lesson) for unlock, lesson, by_name in unlocks],
+    }

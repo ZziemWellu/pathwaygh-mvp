@@ -1,0 +1,94 @@
+"""Loads the assignment pools in data/assignments/ into assignment_questions.
+
+Idempotent, and safe to run on every deploy (scripts/import_assignments.py):
+
+- Questions are matched by their `id`.
+- A new question is added with the file's review_status (drafts as
+  "pending_review").
+- An existing question is brought up to date with the file, unless a person
+  has edited or reviewed it in the app since: a teacher's work is never
+  overwritten.
+- A question that has disappeared from its file, and that nobody has touched
+  in the app, is set to "rejected" so pupils stop getting it.
+- A pool whose lesson isn't in the database yet is skipped and reported; the
+  next run picks it up once the lesson exists.
+"""
+
+import json
+from pathlib import Path
+from typing import Optional
+
+from sqlalchemy.orm import Session
+
+from core.drafts import DRAFT, REJECTED
+from models.assignment import AssignmentQuestion
+from models.course import Lesson
+
+DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "assignments"
+
+FIELDS = ("type", "question", "options", "correct_index", "answer", "tolerance", "unit", "explanation", "difficulty")
+
+
+def _values(q: dict, default_status: str) -> dict:
+    is_mcq = q["type"] == "mcq"
+    return {
+        "type": q["type"],
+        "question": q["question"],
+        "options": list(q["options"]) if is_mcq else None,
+        "correct_index": int(q["correct_index"]) if is_mcq else None,
+        "answer": None if is_mcq else float(q["answer"]),
+        "tolerance": 0.0 if is_mcq else float(q.get("tolerance") or 0),
+        "unit": q.get("unit") or None,
+        "explanation": q["explanation"],
+        "difficulty": q.get("difficulty") or "medium",
+        "review_status": q.get("review_status") or default_status,
+    }
+
+
+def _touched(row: AssignmentQuestion) -> bool:
+    return row.edited_by_id is not None or row.reviewed_by_id is not None or row.reviewed_at is not None
+
+
+def import_pool(db: Session, path: Path, summary: dict, data_dir: Path = DATA_DIR) -> None:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    source = path.relative_to(data_dir).as_posix()
+    lesson = db.query(Lesson).filter(Lesson.slug == doc["lesson_slug"]).first()
+    if lesson is None:
+        summary["missing_lessons"].append(doc["lesson_slug"])
+        return
+
+    default_status = doc.get("review_status") or DRAFT
+    in_file = set()
+    for index, q in enumerate(doc["questions"]):
+        in_file.add(q["id"])
+        values = _values(q, default_status)
+        row = db.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == q["id"]).first()
+        if row is None:
+            db.add(AssignmentQuestion(question_id=q["id"], lesson_id=lesson.id, order_index=index, source=source, **values))
+            summary["added"] += 1
+            continue
+        if _touched(row):
+            summary["kept_reviewed"] += 1
+            continue
+        changed = False
+        for name, value in {**values, "lesson_id": lesson.id, "order_index": index, "source": source}.items():
+            if getattr(row, name) != value:
+                setattr(row, name, value)
+                changed = True
+        summary["updated" if changed else "unchanged"] += 1
+
+    for row in db.query(AssignmentQuestion).filter(AssignmentQuestion.source == source).all():
+        if row.question_id not in in_file and not _touched(row) and row.review_status != REJECTED:
+            row.review_status = REJECTED
+            summary["retired"] += 1
+    summary["lessons"].append(lesson.slug)
+
+
+def import_all(db: Session, data_dir: Optional[Path] = None) -> dict:
+    data_dir = data_dir or DATA_DIR
+    summary = {"added": 0, "updated": 0, "unchanged": 0, "kept_reviewed": 0, "retired": 0, "lessons": [], "missing_lessons": []}
+    for path in sorted(data_dir.glob("*/*/*.json")):
+        import_pool(db, path, summary, data_dir)
+        db.flush()
+    db.commit()
+    return summary

@@ -19,13 +19,14 @@ from models.enrollment import Enrollment
 from models.exercise_result import ExerciseResult
 from models.progress import LessonProgress
 from models.user import User
+from modules.assignments import service as gating
 from modules.gamification.service import award_for_lesson_completed
 
 router = APIRouter()
 
 
-def _lesson_out(lesson: Lesson, watched_lesson_ids: set) -> dict:
-    return {
+def _lesson_out(lesson: Lesson, watched_lesson_ids: set, state: Optional[gating.LessonState] = None) -> dict:
+    out = {
         "id": lesson.slug,
         "title": lesson.title,
         "description": lesson.description,
@@ -43,6 +44,12 @@ def _lesson_out(lesson: Lesson, watched_lesson_ids: set) -> dict:
         "is_draft": is_draft(lesson.review_status),
         "attribution": lesson.attribution,
     }
+    if state is not None:
+        # Where the pupil stands with this lesson's assignment, and whether
+        # they may open it (modules/assignments/service.py).
+        out.update(state.out())
+        out["locked_message"] = gating.locked_message(state) if not state.open else None
+    return out
 
 
 def _exercise_out(exercise: Exercise) -> dict:
@@ -50,10 +57,24 @@ def _exercise_out(exercise: Exercise) -> dict:
     return {"id": exercise.id, "question": exercise.question, "options": exercise.options}
 
 
-def _course_out(course: Course, enrolled_ids: set, watched_ids: frozenset = frozenset(), user: Optional[User] = None) -> dict:
+def _course_out(
+    course: Course,
+    enrolled_ids: set,
+    watched_ids: frozenset = frozenset(),
+    user: Optional[User] = None,
+    states: Optional[dict] = None,
+) -> dict:
     lessons = visible_lessons(course, user)
     completed = sum(1 for lesson in lessons if lesson.id in watched_ids)
-    next_lesson = next((lesson for lesson in lessons if lesson.id not in watched_ids), None)
+    # The next lesson to do: the first not yet done that the pupil may open.
+    next_lesson = next(
+        (
+            lesson
+            for lesson in lessons
+            if lesson.id not in watched_ids and (states is None or states[lesson.id].open) and not (states and states[lesson.id].passed)
+        ),
+        None,
+    )
     # Total running time only when every lesson has a duration - a partial
     # sum would understate the course and read as fact.
     durations = [lesson.duration_minutes for lesson in lessons]
@@ -158,7 +179,15 @@ def get_courses(
 
     enrolled_ids = _enrolled_course_ids(db, current_user)
     watched_ids = frozenset(_watched_lesson_ids(db, current_user))
-    return [_course_out(c, enrolled_ids, watched_ids, current_user) for c in query.all() if course_is_shown(c, current_user)]
+    return [
+        _course_out(c, enrolled_ids, watched_ids, current_user, _states(db, current_user, c))
+        for c in query.all()
+        if course_is_shown(c, current_user)
+    ]
+
+
+def _states(db: Session, user: Optional[User], course: Course) -> dict:
+    return gating.course_states(db, user, course, visible_lessons(course, user))
 
 
 @router.get("/enrolled")
@@ -166,7 +195,11 @@ def get_enrolled_courses(db: Session = Depends(get_db), current_user: User = Dep
     enrolled_ids = _enrolled_course_ids(db, current_user)
     courses = db.query(Course).filter(Course.id.in_(enrolled_ids)).all() if enrolled_ids else []
     watched_ids = frozenset(_watched_lesson_ids(db, current_user))
-    return [_course_out(c, enrolled_ids, watched_ids, current_user) for c in courses if course_is_shown(c, current_user)]
+    return [
+        _course_out(c, enrolled_ids, watched_ids, current_user, _states(db, current_user, c))
+        for c in courses
+        if course_is_shown(c, current_user)
+    ]
 
 
 @router.get("/courses/{course_slug}")
@@ -183,10 +216,21 @@ def get_course(
 
     watched_ids = _watched_lesson_ids(db, current_user)
     enrolled_ids = _enrolled_course_ids(db, current_user)
+    states = _states(db, current_user, course)
     return {
-        **_course_out(course, enrolled_ids, frozenset(watched_ids), current_user),
-        "lessons": [_lesson_out(lesson, watched_ids) for lesson in visible_lessons(course, current_user)],
+        **_course_out(course, enrolled_ids, frozenset(watched_ids), current_user, states),
+        "test_out_enabled": bool(course.test_out_enabled),
+        "lessons": [_lesson_out(lesson, watched_ids, states[lesson.id]) for lesson in visible_lessons(course, current_user)],
     }
+
+
+def _require_lesson_open(db: Session, user: Optional[User], lesson: Lesson) -> gating.LessonState:
+    """A pupil opens a lesson only once the lesson before it is passed (or a
+    teacher unlocked it). Signed-out visitors may also open free previews."""
+    state = gating.lesson_state(db, user, lesson, visible_lessons(lesson.course, user))
+    if not state.open and not (user is None and lesson.is_free_preview):
+        raise HTTPException(status_code=403, detail={"code": "lesson_locked", "message": gating.locked_message(state)})
+    return state
 
 
 @router.post("/courses/{course_slug}/enroll")
@@ -216,8 +260,11 @@ def get_lesson(
         raise HTTPException(status_code=404, detail="Lesson not found")
     _require_shown(current_user, lesson.course, lesson)
     _require_course_access(db, current_user, lesson.course)
+    state = _require_lesson_open(db, current_user, lesson)
     watched_ids = _watched_lesson_ids(db, current_user)
-    out = _lesson_out(lesson, watched_ids)
+    out = _lesson_out(lesson, watched_ids, state)
+    out["course_id"] = lesson.course.slug
+    out["test_out_enabled"] = bool(lesson.course.test_out_enabled)
 
     if lesson.exercises:
         out["exercises"] = [_exercise_out(e) for e in lesson.exercises]
@@ -249,6 +296,7 @@ def submit_exercises(
     if not lesson or not lesson.exercises:
         raise HTTPException(status_code=404, detail="Lesson or exercises not found")
     _require_shown(current_user, lesson.course, lesson)
+    _require_lesson_open(db, current_user, lesson)
 
     correct_count = 0
     results = []
@@ -299,6 +347,7 @@ def update_lesson_progress(
     if not lesson:
         raise HTTPException(status_code=404, detail="Lesson not found")
     _require_shown(current_user, lesson.course, lesson)
+    _require_lesson_open(db, current_user, lesson)
 
     progress = (
         db.query(LessonProgress)

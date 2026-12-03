@@ -21,7 +21,9 @@ services:
     buildCommand: pip install -r requirements.txt
     # Migrations run once per deploy, before the new instance starts
     # (preDeployCommand requires a paid instance - the service is on one).
-    preDeployCommand: alembic upgrade head
+    # Then the lesson assignment pools load; that's idempotent and never
+    # changes a question a teacher has reviewed (scripts/import_assignments.py).
+    preDeployCommand: alembic upgrade head && python scripts/import_assignments.py
     # --proxy-headers/--forwarded-allow-ips: trust X-Forwarded-For from
     # Render's proxy (the only thing that can reach the service), so rate
     # limits see each student's IP instead of the proxy's one shared IP.

@@ -60,6 +60,7 @@ const DashboardModule = lazy(() => import('./modules/dashboard/DashboardModule')
 const CourseGrid = lazy(() => import('./modules/learn/CourseGrid'));
 const CourseDetail = lazy(() => import('./modules/learn/CourseDetail'));
 const LessonView = lazy(() => import('./modules/learn/LessonView'));
+const AssignmentView = lazy(() => import('./modules/learn/AssignmentView'));
 const PracticeModule = lazy(() => import('./modules/practice/PracticeModule'));
 const FlashcardsModule = lazy(() => import('./modules/flashcards/FlashcardsModule'));
 const GamificationPage = lazy(() => import('./modules/gamification/GamificationPage'));
@@ -307,6 +308,7 @@ const App = () => {
             <Route path="/learn" element={<CourseGrid user={user} />} />
             <Route path="/learn/:courseId" element={<CourseDetail />} />
             <Route path="/learn/:courseId/lessons/:lessonId" element={<LessonView />} />
+            <Route path="/learn/:courseId/lessons/:lessonId/assignment" element={<AssignmentView />} />
 
             <Route path="/practice" element={<PracticeModule />} />
             <Route path="/flashcards" element={<FlashcardsModule />} />

@@ -6,10 +6,12 @@ import api from '../../services/api';
 import ExerciseSection from './ExerciseSection';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useGamificationNotify } from '../../contexts/GamificationNotifyContext';
-import { CircleCheckIcon, CirclePlayIcon, FileTextIcon, PartyPopperIcon, TriangleAlertIcon } from 'lucide-react';
+import { CircleCheckIcon, CirclePlayIcon, FileTextIcon, LockIcon, PartyPopperIcon, TriangleAlertIcon } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import ReportProblem from '../../components/common/ReportProblem';
 import AskTutorButton from '../../components/ai/AskTutorButton';
+import { getToken } from '../../constants/auth';
+import AssignmentCard from './AssignmentCard';
 
 // react-player 2.x is CommonJS. In the production build (Vite 8) the default
 // import is the module object ({ default: ReactPlayer }), not the component,
@@ -26,6 +28,7 @@ const LessonView = () => {
   const [error, setError] = useState(null);
   const [marking, setMarking] = useState(false);
   const [justCompleted, setJustCompleted] = useState(null);
+  const [locked, setLocked] = useState(null);
 
   useEffect(() => {
     fetchLesson();
@@ -34,12 +37,21 @@ const LessonView = () => {
   const fetchLesson = async () => {
     setLoading(true);
     setError(null);
+    setLocked(null);
     try {
       const response = await api.get(`/api/learn/lessons/${lessonId}`);
       setLesson(response.data);
+      // Going back to a lesson counts: from the 4th failed assignment it
+      // lets the pupil try again without waiting.
+      if (getToken()) api.post(`/api/learn/lessons/${lessonId}/opened`).catch(() => {});
     } catch (err) {
-      console.error('Lesson error:', err);
-      setError(err.response?.status === 404 ? t('learnLessonNotFound') : t('learnFailedToLoadLesson'));
+      const detail = err.response?.data?.detail;
+      if (err.response?.status === 403 && detail?.code === 'lesson_locked') {
+        setLocked(detail.message);
+      } else {
+        console.error('Lesson error:', err);
+        setError(err.response?.status === 404 ? t('learnLessonNotFound') : t('learnFailedToLoadLesson'));
+      }
     } finally {
       setLoading(false);
     }
@@ -62,6 +74,15 @@ const LessonView = () => {
   };
 
   if (loading) return <div style={{ textAlign: 'center', padding: '40px' }}>{t('learnLoadingLesson')}</div>;
+  if (locked) {
+    return (
+      <div style={{ textAlign: 'center', padding: '40px' }} data-testid="lesson-locked">
+        <p style={{ fontWeight: 'bold' }}><LockIcon className="icon-inline" size="1em" aria-hidden="true" /> This lesson is locked.</p>
+        <p>{locked}</p>
+        <Link to={`/learn/${courseId}`}>{t('learnBackToCourse')}</Link>
+      </div>
+    );
+  }
   if (error || !lesson) {
     return (
       <div style={{ textAlign: 'center', padding: '40px' }}>
@@ -137,6 +158,8 @@ const LessonView = () => {
           <p style={{ margin: 0, fontWeight: 'bold', color: 'var(--primary)' }}><PartyPopperIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('learnCourseCompleteBanner')}</p>
         </div>
       )}
+
+      {lesson.status && getToken() && <AssignmentCard courseId={courseId} lessonId={lessonId} watched={lesson.watched} />}
 
       {lesson.has_exercises && (
         <ExerciseSection lessonId={lessonId} exercises={lesson.exercises} bestScore={lesson.best_score} />

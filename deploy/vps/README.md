@@ -57,6 +57,7 @@ Set `FRONTEND_URL` to the frontend's public address (see step 9). Until the fron
 cd /opt/pathwaygh/backend && source venv/bin/activate
 set -a && source /etc/pathwaygh/api.env && set +a
 alembic upgrade head
+python scripts/import_assignments.py   # lesson assignment pools; safe to re-run
 ```
 
 ## 5. Run as a service

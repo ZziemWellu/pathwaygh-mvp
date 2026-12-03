@@ -1,4 +1,5 @@
 from models.active_quiz import ActiveQuiz
+from models.assignment import AssignmentAttempt, AssignmentQuestion, LessonUnlock
 from models.content import ContentQuestion, ContentReport, ContentReview
 from models.course import Course, Exercise, Lesson
 from models.enrollment import Enrollment
@@ -24,6 +25,9 @@ from models.vocabulary_progress import VocabularyProgress
 
 __all__ = [
     "ActiveQuiz",
+    "AssignmentQuestion",
+    "AssignmentAttempt",
+    "LessonUnlock",
     "User",
     "Course",
     "Lesson",

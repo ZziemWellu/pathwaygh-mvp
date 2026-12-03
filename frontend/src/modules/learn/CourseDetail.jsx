@@ -5,6 +5,7 @@ import { BookOpenIcon, CircleCheck, Lock, TriangleAlertIcon } from 'lucide-react
 import { useLanguage } from '../../contexts/LanguageContext';
 import { LessonIcon } from '../../components/ui/icons';
 import Button from '../../components/ui/Button';
+import { lessonStatusLabel, statusBadgeStyle } from './lessonStatus';
 
 const CourseDetail = () => {
   const { t } = useLanguage();
@@ -90,11 +91,27 @@ const CourseDetail = () => {
       <h3 style={{ color: 'var(--text)' }}>{t('learnCurriculum')}</h3>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {course.lessons.map((lesson) => {
-          const locked = !course.enrolled && !lesson.is_free_preview;
+          // Not enrolled: only free previews open. Enrolled: a lesson opens
+          // once the one before it is passed (the server decides).
+          const notEnrolled = !course.enrolled && !lesson.is_free_preview;
+          const gated = lesson.status === 'locked';
+          const locked = notEnrolled || gated;
+          const label = course.enrolled ? lessonStatusLabel(lesson) : null;
+          const open = () => !locked && navigate(`/learn/${courseId}/lessons/${lesson.id}`);
           return (
             <div
               key={lesson.id}
-              onClick={() => !locked && navigate(`/learn/${courseId}/lessons/${lesson.id}`)}
+              role={locked ? undefined : 'link'}
+              tabIndex={locked ? undefined : 0}
+              aria-disabled={locked || undefined}
+              data-testid={`lesson-row-${lesson.id}`}
+              onClick={open}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  open();
+                }
+              }}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -104,24 +121,30 @@ const CourseDetail = () => {
                 borderRadius: '8px',
                 background: locked ? 'var(--surface-muted)' : 'white',
                 cursor: locked ? 'not-allowed' : 'pointer',
-                opacity: locked ? 0.6 : 1,
+                opacity: notEnrolled ? 0.6 : 1,
               }}
             >
               <span style={{ display: 'inline-flex' }}>
-                {lesson.watched ? (
+                {lesson.status === 'passed' || (!lesson.status && lesson.watched) ? (
                   <CircleCheck size={20} color="var(--success)" aria-label={t('learnWatched')} />
                 ) : (
                   <LessonIcon type={lesson.lesson_type} size={20} color="var(--primary)" />
                 )}
               </span>
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontWeight: 500 }}>{lesson.title}</div>
                 <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>
                   {lesson.duration_minutes ? t('learnMinutes').replace('{count}', lesson.duration_minutes) : ''}
                   {lesson.is_free_preview && ` ${t('learnFreePreview')}`}
                   {lesson.is_draft && ' · Draft: not yet checked by a teacher'}
                 </div>
+                {course.enrolled && gated && (
+                  <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                    {lesson.blocked_by ? <>Pass the assignment for <em>{lesson.blocked_by.title}</em> to open this.</> : lesson.locked_message}
+                  </div>
+                )}
               </div>
+              {label && <span style={statusBadgeStyle(lesson.status)}>{label}</span>}
               {locked && <Lock size={18} color="var(--text-subtle)" aria-label="Locked" />}
             </div>
           );

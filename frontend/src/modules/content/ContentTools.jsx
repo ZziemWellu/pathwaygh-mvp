@@ -7,6 +7,7 @@ import ReviewPanel from './ReviewPanel';
 import ImportPanel from './ImportPanel';
 import ReportsPanel from './ReportsPanel';
 import ContributorsPanel from './ContributorsPanel';
+import AssignmentsPanel from './AssignmentsPanel';
 import { LessonForm, QuestionForm } from './ContentForms';
 
 const WritePanel = () => {
@@ -33,6 +34,7 @@ const ContentTools = ({ user }) => {
   const tabs = [
     ['coverage', 'Coverage', CoveragePanel],
     ['review', 'Review', ReviewPanel],
+    ['assignments', 'Assignments', AssignmentsPanel],
     ['write', 'Write', WritePanel],
     ['reports', 'Reports', ReportsPanel],
     ...(user?.is_admin ? [['import', 'Import', ImportPanel], ['contributors', 'Contributors', ContributorsPanel]] : []),
@@ -51,7 +53,7 @@ const ContentTools = ({ user }) => {
         ))}
       </div>
       <div id="content-panel" role="tabpanel" aria-labelledby={`content-tab-${tab}`} style={{ marginTop: '16px' }}>
-        <Panel />
+        <Panel user={user} />
       </div>
     </div>
   );

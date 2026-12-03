@@ -129,6 +129,59 @@ try {
   check('the tutor waits for consent with a plain message', /parent or guardian agrees/.test(await tutor.getByRole('status').innerText()));
   await tutor.getByRole('button', { name: 'Close AI tutor' }).click();
 
+  // --- Lesson gating: lesson Two opens only after One's assignment is passed
+  const jhsAuth = { Authorization: `Bearer ${jhs.token}` };
+  const lockedApi = await desktop.request.get(`${API}/api/learn/lessons/jhs-demo-2`, { headers: jhsAuth });
+  check('the API refuses a locked lesson', lockedApi.status() === 403, `status ${lockedApi.status()}`);
+  await page.goto(`${BASE}/learn/jhs-demo`);
+  const rowTwo = page.getByTestId('lesson-row-jhs-demo-2');
+  await rowTwo.waitFor();
+  check('the course page shows lesson Two locked', /Locked/.test(await rowTwo.innerText()) && /Pass the assignment for One to open this/.test(await rowTwo.innerText()));
+  await rowTwo.click();
+  await page.waitForTimeout(500);
+  check('a locked lesson does not open', !page.url().includes('/lessons/'));
+  await page.goto(`${BASE}/learn/jhs-demo/lessons/jhs-demo-2`);
+  await page.getByTestId('lesson-locked').waitFor();
+  check('opening a locked lesson by its address explains why', true);
+
+  await page.goto(`${BASE}/learn/jhs-demo/lessons/jhs-demo-1`);
+  await page.getByRole('button', { name: /mark as read/i }).click();
+  await page.getByTestId('start-assignment').click();
+  await page.waitForURL('**/assignment');
+  await page.getByTestId('begin-assignment').click();
+
+  const answerAll = async (right) => {
+    for (let i = 0; i < 10; i += 1) {
+      const progress = await page.getByTestId('question-progress').innerText();
+      if (i === 0) check('the assignment shows "Question 1 of 10"', progress.trim() === 'Question 1 of 10', progress);
+      const legend = await page.locator('legend').innerText();
+      if (/Pick the word yes/.test(legend)) {
+        await page.getByLabel(right ? 'yes' : 'no', { exact: true }).check();
+      } else {
+        const box = page.getByLabel('Your answer');
+        if (i === 0) check('typed answers use a number keyboard', (await box.getAttribute('inputmode')) === 'decimal');
+        await box.fill(right ? legend.match(/\d+/)[0] : '0');
+      }
+      if (i < 9) await page.getByTestId('next-question').click();
+    }
+    await page.getByTestId('hand-in').click();
+    await page.getByTestId('assignment-verdict').waitFor();
+  };
+
+  await answerAll(false);
+  check('a wrong attempt fails', /Not yet/.test(await page.getByTestId('assignment-verdict').innerText()));
+  check('Try again waits for the worked solutions', await page.getByTestId('try-again').isDisabled());
+  await page.getByTestId('worked-solutions').locator('summary').click();
+  check('the worked solutions are shown', await page.getByText('The answer is 1.', { exact: false }).first().isVisible());
+  await page.waitForFunction(() => !document.querySelector('[data-testid="try-again"]').disabled);
+  await page.getByTestId('try-again').click();
+  await answerAll(true);
+  check('a right attempt passes', /You passed/.test(await page.getByTestId('assignment-verdict').innerText()));
+  await page.getByTestId('next-lesson').click();
+  await page.waitForURL('**/lessons/jhs-demo-2');
+  await page.getByRole('heading', { name: 'Two' }).waitFor();
+  check('after passing, the next lesson opens', true);
+
   // --- Privacy on a shared device: signed-in data must not be stored
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();

@@ -8,8 +8,11 @@ those assignments, one JSON file per lesson:
 data/assignments/<country>/<course-slug>/<lesson-slug>.json
 ```
 
-The files are not loaded by the app yet. Rebuild step 2 adds the import,
-the attempt records and the unlock rule.
+`scripts/import_assignments.py` loads them into the `assignment_questions`
+table on every deploy (after `alembic upgrade head`). It matches questions by
+`id`, never changes a question a teacher has edited or reviewed in Content
+tools → Assignments, and skips a pool whose lesson slug isn't in the database
+yet. The gating rules are in `modules/assignments/service.py`.
 
 ## File format
 

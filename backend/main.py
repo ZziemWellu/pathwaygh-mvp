@@ -152,6 +152,7 @@ print("=" * 60)
 modules = [
     ("auth", "modules.auth.router", "/api/auth"),
     ("learn", "modules.learn.router", "/api/learn"),
+    ("assignments", "modules.assignments.router", "/api/learn"),
     ("practice", "modules.practice.router", "/api/practice"),
     ("profile", "modules.profile.router", "/api/profile"),
     ("parent", "modules.parent.router", "/api/parent"),

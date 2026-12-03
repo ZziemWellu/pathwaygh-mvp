@@ -8,6 +8,7 @@ import StudentLogins from './StudentLogins';
 import StudentRowActions from './StudentRowActions';
 import AiConsentToggle from './AiConsentToggle';
 import TutorSafety from './TutorSafety';
+import ClassProgress from './ClassProgress';
 import LicenceCard from './LicenceCard';
 import './SchoolAdmin.css';
 
@@ -235,6 +236,8 @@ const SchoolAdminDashboard = () => {
         </div>
         </>
       )}
+
+      {roster.length > 0 && <ClassProgress />}
 
       <TutorSafety />
     </div>
