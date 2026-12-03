@@ -156,9 +156,9 @@ def get_dashboard_summary(current_user: User = Depends(get_current_user), db: Se
 def _stuck_pupils(db: Session, user: User) -> Optional[int]:
     if not (user.is_school_admin and user.school_id):
         return None
-    from modules.school.router import stuck_pupil_count
+    from modules.school.router import _drafts_viewer, stuck_pupil_count
 
-    return stuck_pupil_count(db, user.school_id)
+    return stuck_pupil_count(db, user.school_id, _drafts_viewer(user))
 
 
 def _resume_step(course: Course, lessons: list, states: dict) -> Optional[dict]:

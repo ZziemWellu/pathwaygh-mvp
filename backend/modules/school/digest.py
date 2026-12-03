@@ -10,6 +10,7 @@ from typing import List, Optional
 
 from sqlalchemy.orm import Session
 
+from core.demo import real_users
 from models.school import School
 from models.user import User
 from modules.licence.service import is_premium
@@ -52,6 +53,7 @@ def eligible_admins_for_digest(db: Session) -> List[User]:
             User.is_school_admin.is_(True),
             User.school_id.isnot(None),
             User.school_digest_whatsapp_opt_in.is_(True),
+            real_users(),
             User.phone.isnot(None),
             (User.last_school_digest_sent_at.is_(None)) | (User.last_school_digest_sent_at < cutoff),
         )

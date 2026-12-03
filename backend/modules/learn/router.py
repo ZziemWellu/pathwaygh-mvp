@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from core.availability import course_countries_for
 from core.database import get_db
+from core.demo import user_in_demo_school
 from core.drafts import course_is_shown, is_draft, shown_to, visible_lessons
 from core.levels import STUDENT_LEVELS
 from core.security import get_current_user, get_current_user_optional
@@ -118,8 +119,9 @@ def _enrolled_course_ids(db: Session, user: Optional[User]) -> set:
 
 
 def _sees_every_course(user: Optional[User]) -> bool:
-    # Anonymous visitors browse the public catalogue; staff manage all of it.
-    return user is None or user.is_admin or user.is_school_admin
+    # Anonymous visitors browse the public catalogue; staff manage all of it;
+    # a demo school's users see every country's content.
+    return user is None or user.is_admin or user.is_school_admin or user_in_demo_school(user)
 
 
 def _require_shown(user: Optional[User], course: Course, lesson: Optional[Lesson] = None) -> None:

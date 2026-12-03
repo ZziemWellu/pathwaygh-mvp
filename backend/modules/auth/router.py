@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from core.accounts import find_user, normalize_username, username_taken
 from core.database import get_db
+from core.demo import user_in_demo_school
 from core.levels import level_from_grade
 from core.phone import mask_phone, normalize_phone
 from core.rate_limit import hit_per_account, limiter, user_or_ip
@@ -102,6 +103,8 @@ def _user_out(user: User) -> dict:
         "guardian_email": user.guardian_email,
         "guardian_phone_masked": mask_phone(user.guardian_phone) if user.guardian_phone else None,
         "consent_verified": user.consent_given_at is not None,
+        # Shows the demo strip on every page (core/drafts.py).
+        "in_demo_school": user_in_demo_school(user),
     }
 
 

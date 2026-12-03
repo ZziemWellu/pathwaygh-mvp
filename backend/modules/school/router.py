@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 from core.csv_safe import csv_safe
 from core.accounts import correct_level, find_user, issue_username, temporary_password
 from core.database import get_db
+from core.demo import user_in_demo_school
 from core.drafts import course_is_shown, visible_lessons
 from core.levels import STUDENT_LEVELS, level_from_grade
 from core.phone import normalize_phone
@@ -88,6 +89,7 @@ def _school_out(school: School) -> dict:
         "join_code": school.join_code,
         "parent_consent_attested": school.parent_consent_attested,
         "parent_consent_attested_at": school.parent_consent_attested_at.isoformat() if school.parent_consent_attested_at else None,
+        "is_demo": bool(school.is_demo),
     }
 
 
@@ -190,7 +192,8 @@ def join_school(
 
     code = request.join_code.strip().upper()
     school = db.query(School).filter(School.join_code == code).first()
-    if not school:
+    # A demo school's code never adds a real pupil to it: it reads as unknown.
+    if not school or school.is_demo:
         raise HTTPException(status_code=404, detail="Invalid join code")
 
     blocked = join_block_reason(db, school)
@@ -540,7 +543,14 @@ def _course_progress(course, lessons, states) -> dict:
     }
 
 
-def _class_rows(db: Session, school_id: int):
+def _drafts_viewer(user: User) -> Optional[User]:
+    """Whose eyes a school's pages use for draft courses and lessons: a demo
+    school's staff see them, as its pupils do; a real school sees what its
+    pupils see, never a draft."""
+    return user if user_in_demo_school(user) else None
+
+
+def _class_rows(db: Session, school_id: int, viewer: Optional[User] = None):
     """Every pupil at the school with their progress in each course they're
     enrolled in. Returns (pupil rows, courses by id, lessons by course id)."""
     pupils = (
@@ -553,7 +563,7 @@ def _class_rows(db: Session, school_id: int):
     enrolments = db.query(Enrollment).filter(Enrollment.user_id.in_(pupil_ids)).all() if pupil_ids else []
     course_ids = sorted({e.course_id for e in enrolments})
     courses = {c.id: c for c in db.query(Course).filter(Course.id.in_(course_ids)).all()} if course_ids else {}
-    lessons_by_course = {cid: visible_lessons(course) for cid, course in courses.items()}
+    lessons_by_course = {cid: visible_lessons(course, viewer) for cid, course in courses.items()}
     all_lesson_ids = [lesson.id for lessons in lessons_by_course.values() for lesson in lessons]
     counts = gating.available_counts(db, all_lesson_ids)
     data = gating.load_pupil_data(db, pupil_ids, all_lesson_ids)
@@ -566,7 +576,7 @@ def _class_rows(db: Session, school_id: int):
         courses_out = []
         for cid in sorted(enrolled.get(pupil.id, []), key=lambda i: courses[i].title if i in courses else ""):
             course = courses.get(cid)
-            if course is None or not course_is_shown(course):
+            if course is None or not course_is_shown(course, viewer):
                 continue
             lessons = lessons_by_course[cid]
             states = gating.compute_states(lessons, counts, data[pupil.id])
@@ -584,11 +594,11 @@ def _class_rows(db: Session, school_id: int):
     return out, courses, lessons_by_course
 
 
-def stuck_pupil_count(db: Session, school_id: Optional[int]) -> int:
+def stuck_pupil_count(db: Session, school_id: Optional[int], viewer: Optional[User] = None) -> int:
     """How many pupils at the school are stuck on at least one lesson."""
     if not school_id:
         return 0
-    rows, _, _ = _class_rows(db, school_id)
+    rows, _, _ = _class_rows(db, school_id, viewer)
     return sum(1 for row in rows if row["stuck_count"])
 
 
@@ -596,7 +606,7 @@ def stuck_pupil_count(db: Session, school_id: Optional[int]) -> int:
 def class_progress(current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
     """Each pupil's place in each course they're enrolled in: the furthest
     lesson they can open, best scores, who is stuck, and what can be unlocked."""
-    out, courses, lessons_by_course = _class_rows(db, current_user.school_id)
+    out, courses, lessons_by_course = _class_rows(db, current_user.school_id, _drafts_viewer(current_user))
     return {
         "success": True,
         "stuck_after": gating.STUCK_AFTER_FAILURES,
@@ -609,7 +619,7 @@ def class_progress(current_user: User = Depends(require_school_admin), db: Sessi
 @router.get("/stuck-count")
 def stuck_count(current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
     """The number on the School tab: pupils stuck on at least one lesson."""
-    return {"success": True, "stuck_pupils": stuck_pupil_count(db, current_user.school_id)}
+    return {"success": True, "stuck_pupils": stuck_pupil_count(db, current_user.school_id, _drafts_viewer(current_user))}
 
 
 def _unit_openings(db: Session, school_id: int) -> list:
@@ -643,7 +653,7 @@ def export_class_progress(
     school = db.query(School).filter(School.id == current_user.school_id).first()
     if not school or not licence_status(db, school)["premium"]:
         raise HTTPException(status_code=402, detail="Downloading reports is part of the school licence")
-    pupils, courses, _ = _class_rows(db, current_user.school_id)
+    pupils, courses, _ = _class_rows(db, current_user.school_id, _drafts_viewer(current_user))
     # Only a course this school's pupils are on, and the filename uses the
     # slug as stored, never the raw query value.
     stored = next((c for c in courses.values() if c.slug == course), None)
@@ -702,9 +712,10 @@ def open_unit(request: UnitOpeningRequest, current_user: User = Depends(require_
     class are kept."""
     grade = request.grade.strip()
     course = db.query(Course).filter(Course.slug == request.course_id).first()
-    if not course or not course_is_shown(course):
+    viewer = _drafts_viewer(current_user)
+    if not course or not course_is_shown(course, viewer):
         raise HTTPException(status_code=404, detail="Course not found")
-    units = {unit["id"]: unit for unit in gating.course_units(visible_lessons(course))}
+    units = {unit["id"]: unit for unit in gating.course_units(visible_lessons(course, viewer))}
     if request.unit_id not in units:
         raise HTTPException(status_code=404, detail="That unit isn't in this course")
     in_class = (
@@ -761,9 +772,10 @@ def unlock_lesson(
     which lesson and why are kept."""
     student = _pupil_for_staff(db, current_user, student_id)
     lesson = db.query(Lesson).filter(Lesson.slug == request.lesson_id).first()
-    if not lesson or not course_is_shown(lesson.course) or lesson not in visible_lessons(lesson.course):
+    viewer = _drafts_viewer(student)
+    if not lesson or not course_is_shown(lesson.course, viewer) or lesson not in visible_lessons(lesson.course, viewer):
         raise HTTPException(status_code=404, detail="Lesson not found")
-    lessons = visible_lessons(lesson.course)
+    lessons = visible_lessons(lesson.course, viewer)
     states = gating.course_states(db, student, lesson.course, lessons)
     if states[lesson.id].open:
         raise HTTPException(status_code=400, detail="This lesson is already open for this pupil")

@@ -1095,3 +1095,33 @@ html[data-text-scale="larger"] {
     white-space: nowrap;
   }
 }
+
+/* Demo school strip (components/common/DemoStrip.jsx): full width under the
+   kente band, in the existing gold, with the kente beneath it. */
+.demo-strip {
+  margin: 0 -16px;
+  padding: 6px 16px 9px;
+  position: relative;
+  background: var(--accent-bg);
+  color: var(--gray-900);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.demo-strip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--kente);
+}
+
+@media print {
+  .demo-strip {
+    display: none;
+  }
+}

@@ -10,6 +10,7 @@ from typing import List, Optional
 
 from sqlalchemy.orm import Session
 
+from core.demo import real_users
 from models.skill_mastery import SkillMastery
 from models.user import User
 from modules.dashboard.aggregation import overview_for_users
@@ -53,6 +54,7 @@ def eligible_users_for_digest(db: Session) -> List[User]:
         db.query(User)
         .filter(
             User.guardian_phone.isnot(None),
+            real_users(),
             User.guardian_whatsapp_opt_in.is_(True),
             (User.last_digest_sent_at.is_(None)) | (User.last_digest_sent_at < cutoff),
         )

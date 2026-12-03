@@ -6,8 +6,9 @@ real pupils and signed-out visitors only get content a teacher has checked.
 Two kinds of draft, with different rules:
 
 - A whole draft course or lesson is shown only to admins and contributors
-  (who review it). Never to a signed-out visitor or a pupil, whatever
-  SERVE_DRAFT_QUESTIONS says.
+  (who review it), and to the users of a demo school (core/demo.py), who
+  show the app to investors. Never to a signed-out visitor or a real
+  school's pupil, whatever SERVE_DRAFT_QUESTIONS says.
 - Draft practice questions and assignment questions and templates inside a
   live course are served to pupils only while SERVE_DRAFT_QUESTIONS=1 (the
   pilot uses it for JHS Core Mathematics); pupils who get one are told no
@@ -53,7 +54,9 @@ def user_reviews_content(user) -> bool:
 def user_sees_draft_courses(user) -> bool:
     """Whether this viewer (None for a signed-out visitor) may see a whole
     draft course or lesson."""
-    return user_reviews_content(user)
+    from core.demo import user_in_demo_school
+
+    return user_reviews_content(user) or user_in_demo_school(user)
 
 
 def shown_to(review_status: Optional[str], user) -> bool:

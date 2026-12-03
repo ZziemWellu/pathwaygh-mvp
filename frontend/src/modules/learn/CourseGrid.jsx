@@ -41,14 +41,15 @@ const CourseGrid = ({ user }) => {
 
   useEffect(() => {
     fetchCourses();
-  }, [showEnrolledOnly, user?.country]);
+  }, [showEnrolledOnly, user?.country, user?.in_demo_school]);
 
   const fetchCourses = async () => {
     setLoading(true);
     setError(null);
     try {
       const endpoint = showEnrolledOnly ? '/api/learn/enrolled' : '/api/learn/courses';
-      const params = showEnrolledOnly ? {} : { country: user?.country };
+      // A demo school's users see every country's courses.
+      const params = showEnrolledOnly || user?.in_demo_school ? {} : { country: user?.country };
       const response = await api.get(endpoint, { params });
       setCourses(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
