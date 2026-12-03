@@ -7,7 +7,7 @@
   "orientation": "portrait",
   "background_color": "#1a5f2b",
   "theme_color": "#1a5f2b",
-  "categories": ["education", "career", "learning"],
+  "categories": ["education", "learning"],
   "scope": "/",
   "lang": "en",
   "dir": "ltr",
@@ -85,11 +85,6 @@
       "name": "Learn",
       "url": "/learn",
       "description": "Continue learning"
-    },
-    {
-      "name": "Explore",
-      "url": "/explore",
-      "description": "Explore careers"
     }
   ]
 }

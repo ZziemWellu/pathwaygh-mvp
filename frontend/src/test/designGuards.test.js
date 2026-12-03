@@ -74,6 +74,12 @@ describe('learning-only', () => {
     expect(hits).toEqual([]);
   });
 
+  it('keeps careers and Explore out of the page title, search description and installed app', () => {
+    const hits = ['index.html', 'public/manifest.json']
+      .filter((file) => /career|\/explore/i.test(readFileSync(resolve(process.cwd(), file), 'utf8')));
+    expect(hits).toEqual([]);
+  });
+
   it('has no floating AI tutor button', () => {
     const hits = files.filter((file) => /ai-chat-fab|OPEN_TUTOR_EVENT/.test(readFileSync(file, 'utf8')));
     expect(hits).toEqual([]);
