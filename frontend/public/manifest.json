@@ -1,16 +1,13 @@
 {
   "name": "Learning Hotspot",
   "short_name": "Learning Hotspot",
-  "description": "Short lessons and assignments for BECE and WASSCE, set by your school.",
+  "description": "Learning for African pupils",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFFFFF",
-  "theme_color": "#1D6B43",
-  "categories": [
-    "education",
-    "learning"
-  ],
+  "background_color": "#1a5f2b",
+  "theme_color": "#1a5f2b",
+  "categories": ["education", "learning"],
   "scope": "/",
   "lang": "en",
   "dir": "ltr",
@@ -80,19 +77,14 @@
   ],
   "shortcuts": [
     {
-      "name": "Home",
+      "name": "Dashboard",
       "url": "/",
-      "description": "Carry on where you stopped"
+      "description": "Go to your dashboard"
     },
     {
       "name": "Learn",
       "url": "/learn",
-      "description": "Your courses"
-    },
-    {
-      "name": "Practice",
-      "url": "/practice",
-      "description": "Practice questions"
+      "description": "Continue learning"
     }
   ]
 }

@@ -54,7 +54,7 @@ describe('Practice', () => {
 
   it('the quick quiz starts without a subject (mixed)', async () => {
     renderPractice();
-    await userEvent.click(await screen.findByRole('button', { name: 'Start quick quiz' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Go' }));
     const body = api.post.mock.calls[0][1];
     expect(body.subject_id).toBeUndefined();
     expect(await screen.findByRole('heading', { name: 'Quick quiz' })).toBeInTheDocument();

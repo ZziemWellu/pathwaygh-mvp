@@ -86,7 +86,7 @@ const QuestionEditor = ({ q, onCancel, onSaved }) => {
         <Button size="sm" onClick={save} disabled={busy}>Save as draft</Button>
         <Button size="sm" variant="secondary" onClick={onCancel}>Cancel</Button>
       </div>
-      {error && <span role="alert" style={{ color: 'var(--not-passed)', fontSize: '0.875rem' }}>{error}</span>}
+      {error && <span role="alert" style={{ color: 'var(--danger)', fontSize: '0.875rem' }}>{error}</span>}
     </div>
   );
 };
@@ -112,7 +112,7 @@ const QuestionCard = ({ q, onChanged }) => {
 
   return (
     <div className="card" style={{ padding: '14px 16px', marginBottom: '10px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--subtle)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
         <span>{q.id} · {q.type === 'mcq' ? 'multiple choice' : 'typed number'} · {q.difficulty}</span>
         <span style={badgeStyle(q.review_status)}>{statusLabel(q.review_status)}</span>
       </div>
@@ -137,7 +137,7 @@ const QuestionCard = ({ q, onChanged }) => {
             <Button size="sm" variant="secondary" disabled={busy} onClick={() => setEditing(true)}>Edit</Button>
             <Button size="sm" variant="danger" disabled={busy || q.review_status === 'rejected'} onClick={() => decide('reject')}>Remove</Button>
           </div>
-          {error && <span role="alert" style={{ color: 'var(--not-passed)', fontSize: '0.875rem' }}>{error}</span>}
+          {error && <span role="alert" style={{ color: 'var(--danger)', fontSize: '0.875rem' }}>{error}</span>}
         </>
       )}
     </div>
@@ -164,7 +164,7 @@ const TemplateCard = ({ t, onChanged }) => {
 
   return (
     <div className="card" style={{ padding: '14px 16px', marginBottom: '10px' }} data-testid={`template-${t.id}`}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--subtle)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
         <span>{t.id} · template: {t.title} · {t.difficulty}</span>
         <span style={badgeStyle(t.review_status)}>{statusLabel(t.review_status)}</span>
       </div>
@@ -183,7 +183,7 @@ const TemplateCard = ({ t, onChanged }) => {
         <Button size="sm" disabled={busy || !t.in_code || t.review_status === 'approved'} onClick={() => decide('approve')}>Approve template</Button>
         <Button size="sm" variant="danger" disabled={busy || t.review_status === 'rejected'} onClick={() => decide('reject')}>Remove</Button>
       </div>
-      {error && <span role="alert" style={{ color: 'var(--not-passed)', fontSize: '0.875rem' }}>{error}</span>}
+      {error && <span role="alert" style={{ color: 'var(--danger)', fontSize: '0.875rem' }}>{error}</span>}
     </div>
   );
 };
@@ -205,13 +205,13 @@ const LessonTemplates = ({ lesson, onChanged }) => {
     load();
   }, [load]);
 
-  if (error) return <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>;
+  if (error) return <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>;
   if (!data) return null;
   if (!data.templates.length) return null;
   return (
     <section style={{ marginBottom: '16px' }}>
       <h4 style={{ margin: '8px 0 4px' }}>Templates</h4>
-      <p style={{ fontSize: '0.875rem', color: 'var(--subtle)', margin: '0 0 8px' }}>
+      <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)', margin: '0 0 8px' }}>
         Each attempt gets new numbers from these. Check the three samples, then approve or remove the template.
       </p>
       {data.templates.map((t) => <TemplateCard key={t.id} t={t} onChanged={() => { load(); onChanged(); }} />)}
@@ -257,11 +257,11 @@ const LessonQuestions = ({ lesson, onBack, onChanged }) => {
           <option value="rejected">removed</option>
         </select>
       </div>
-      {error && <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>}
+      {error && <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>}
       {!data && !error && <p>Loading...</p>}
       {data && (
         <>
-          <p style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{data.questions.length} question(s). You can&apos;t approve your own edits.</p>
+          <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{data.questions.length} question(s). You can&apos;t approve your own edits.</p>
           {data.questions.map((q) => <QuestionCard key={q.id} q={q} onChanged={changed} />)}
         </>
       )}
@@ -309,12 +309,12 @@ const AssignmentsPanel = ({ user }) => {
   };
 
   if (lesson) return <LessonQuestions lesson={lesson} onBack={() => setLesson(null)} onChanged={load} />;
-  if (error) return <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>;
+  if (error) return <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>;
   if (!report) return <p>Loading...</p>;
 
   return (
     <div>
-      <p style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>
+      <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
         Pupils open the next lesson by scoring 70% on a lesson&apos;s assignment. A lesson with no questions pupils can get doesn&apos;t block them.{' '}
         {report.serving_drafts ? 'Draft questions are being served to pupils right now (SERVE_DRAFT_QUESTIONS is on).' : 'Only approved questions reach pupils.'}
       </p>
@@ -337,7 +337,7 @@ const AssignmentsPanel = ({ user }) => {
       {report.courses.map((course) => (
         <details key={course.id} className="card" style={{ padding: '12px 16px', marginBottom: '8px' }}>
           <summary style={{ cursor: 'pointer' }}>
-            <strong>{course.title}</strong> <span style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{course.level.toUpperCase()} · {course.lessons.length} lessons</span>
+            <strong>{course.title}</strong> <span style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{course.level.toUpperCase()} · {course.lessons.length} lessons</span>
           </summary>
           {user?.is_admin && (
             <label style={{ display: 'flex', gap: '8px', alignItems: 'center', margin: '8px 0', fontSize: '0.9375rem' }}>
@@ -377,6 +377,6 @@ const AssignmentsPanel = ({ user }) => {
   );
 };
 
-const cell = { padding: '6px 8px', borderBottom: '1px solid var(--line)', verticalAlign: 'top' };
+const cell = { padding: '6px 8px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' };
 
 export default AssignmentsPanel;

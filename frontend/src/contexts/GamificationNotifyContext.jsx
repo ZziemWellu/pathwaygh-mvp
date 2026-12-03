@@ -34,20 +34,47 @@ export const GamificationNotifyProvider = ({ children }) => {
 };
 
 const GamificationToast = ({ toast, onDismiss }) => (
-  <div role="status" className="toast">
-    <div className="toast__body">
-      {toast.achievements.map((a) => (
-        <p key={a.id}>
-          <AchievementIcon id={a.id} size={20} className="icon-inline text-action" />{' '}
-          <strong>Achievement unlocked: {a.name}</strong>
-          <span className="muted small toast__detail">{a.description}</span>
-        </p>
-      ))}
-      {toast.xp > 0 && <p className="text-action strong">+{toast.xp} XP</p>}
-    </div>
-    <button type="button" className="btn btn-ghost btn-sm" onClick={onDismiss} aria-label="Close">
+  <div
+    role="status"
+    style={{
+      position: 'fixed',
+      top: '20px',
+      left: '50%',
+      transform: 'translateX(-50%)',
+      zIndex: 2000,
+      background: 'white',
+      border: '1px solid var(--border)',
+      borderRadius: '12px',
+      boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
+      padding: '14px 44px 14px 20px',
+      minWidth: '220px',
+      maxWidth: '90vw',
+      textAlign: 'center',
+      cursor: 'pointer',
+    }}
+    onClick={onDismiss}
+  >
+    <button
+      type="button"
+      aria-label="Close"
+      onClick={(e) => {
+        e.stopPropagation();
+        onDismiss();
+      }}
+      style={{ position: 'absolute', top: '4px', right: '4px', width: '44px', height: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+    >
       <X size={18} aria-hidden="true" />
     </button>
+    {toast.achievements.map((a) => (
+      <div key={a.id} style={{ marginBottom: '6px' }}>
+        <AchievementIcon id={a.id} size={22} color="var(--accent-strong)" style={{ marginRight: '8px', verticalAlign: '-5px' }} />
+        <strong style={{ fontSize: '0.9375rem' }}>Achievement unlocked: {a.name}</strong>
+        <div style={{ fontSize: '0.875rem', color: 'var(--gray-500, var(--text-muted))' }}>{a.description}</div>
+      </div>
+    ))}
+    {toast.xp > 0 && (
+      <div style={{ fontSize: '0.9375rem', color: 'var(--primary)', fontWeight: 'bold' }}>+{toast.xp} XP</div>
+    )}
   </div>
 );
 

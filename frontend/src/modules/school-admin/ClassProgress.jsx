@@ -36,7 +36,7 @@ const UnlockForm = ({ pupil, course, onDone }) => {
     }
   };
 
-  if (!course.next_locked) return <span className="muted small">Every lesson is open</span>;
+  if (!course.next_locked) return <span className="cp-small cp-muted">Every lesson is open</span>;
   if (!open) {
     return (
       <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
@@ -45,8 +45,8 @@ const UnlockForm = ({ pupil, course, onDone }) => {
     );
   }
   return (
-    <form className="unlock-form" onSubmit={save}>
-      <label className="field__label" htmlFor={inputId}>
+    <form className="cp-unlock-form" onSubmit={save}>
+      <label className="cp-label" htmlFor={inputId}>
         Why are you unlocking {course.next_locked.title} for {pupil.full_name}?
       </label>
       <input
@@ -59,8 +59,8 @@ const UnlockForm = ({ pupil, course, onDone }) => {
         value={reason}
         onChange={(e) => setReason(e.target.value)}
       />
-      <p className="field__help">Required. The school can see who unlocked what and why.</p>
-      <div className="button-row">
+      <p className="cp-help">Required. The school can see who unlocked what and why.</p>
+      <div className="cp-buttons">
         <Button size="sm" type="submit" disabled={busy || reason.trim().length < 3}>
           {busy ? 'Saving…' : 'Unlock'}
         </Button>
@@ -68,7 +68,7 @@ const UnlockForm = ({ pupil, course, onDone }) => {
           Cancel
         </Button>
       </div>
-      {error && <p role="alert" className="error-text small">{error}</p>}
+      {error && <p role="alert" className="cp-error">{error}</p>}
     </form>
   );
 };
@@ -97,23 +97,23 @@ const UnitsLine = ({ grade, course, units, openings, onDone }) => {
   };
 
   return (
-    <div className="units-line small" data-testid="units-line">
+    <div className="card cp-units" data-testid="units-line">
       <p>
-        <span className="strong">Units open for {grade}:</span>{' '}
+        <strong>Units open for {grade}:</strong>{' '}
         {open.length === 0
           ? 'none. Lessons open in course order.'
           : open.map((o, i) => (
             <React.Fragment key={o.id}>
               {i > 0 && '; '}
               {o.unit.name} (opened by {o.by || 'a staff member'}, {formatDayMonth(o.at)}){' '}
-              <button type="button" className="link-button" disabled={busy} onClick={() => send(() => api.delete(`/api/school/unit-openings/${o.id}`))} aria-label={`Close ${o.unit.name} for ${grade}`}>
+              <button type="button" className="cp-link-button" disabled={busy} onClick={() => send(() => api.delete(`/api/school/unit-openings/${o.id}`))} aria-label={`Close ${o.unit.name} for ${grade}`}>
                 Close
               </button>
             </React.Fragment>
           ))}
       </p>
       {closed.length > 0 && (
-        <form className="units-line__form" onSubmit={(e) => { e.preventDefault(); send(() => api.post('/api/school/unit-openings', { grade, course_id: course.id, unit_id: chosen })); }}>
+        <form className="cp-units__form" onSubmit={(e) => { e.preventDefault(); send(() => api.post('/api/school/unit-openings', { grade, course_id: course.id, unit_id: chosen })); }}>
           <label className="visually-hidden" htmlFor="cp-unit">Unit to open for {grade}</label>
           <select id="cp-unit" className="form-select" value={chosen} onChange={(e) => setUnitId(e.target.value)}>
             {closed.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
@@ -123,7 +123,7 @@ const UnitsLine = ({ grade, course, units, openings, onDone }) => {
           </Button>
         </form>
       )}
-      {error && <p role="alert" className="error-text small">{error}</p>}
+      {error && <p role="alert" className="cp-error">{error}</p>}
     </div>
   );
 };
@@ -137,13 +137,13 @@ const History = ({ pupil }) => {
       .then((r) => setData(r.data))
       .catch((err) => setError(extractErrorMessage(err, 'Could not load the history.')));
   }, [pupil.id]);
-  if (error) return <p role="alert" className="error-text small">{error}</p>;
-  if (!data) return <p className="muted small">Loading…</p>;
+  if (error) return <p role="alert" className="cp-error">{error}</p>;
+  if (!data) return <p className="cp-small">Loading...</p>;
   return (
-    <div className="small history">
+    <div className="cp-history">
       {(data.unlocks || []).length > 0 && (
         <>
-          <p className="strong">Unlocks</p>
+          <strong>Unlocks</strong>
           <ul>
             {data.unlocks.map((u) => (
               <li key={u.id}>
@@ -153,7 +153,7 @@ const History = ({ pupil }) => {
           </ul>
         </>
       )}
-      <p className="strong">Assignment tries</p>
+      <strong>Assignment tries</strong>
       {!data.attempts?.length ? (
         <p>None yet.</p>
       ) : (
@@ -173,7 +173,7 @@ const History = ({ pupil }) => {
 const HistoryToggle = ({ pupil }) => {
   const [open, setOpen] = useState(false);
   return (
-    <details className="history-toggle" onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <details className="cp-history-toggle" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>History</summary>
       {open && <History pupil={pupil} />}
     </details>
@@ -185,11 +185,11 @@ const HistoryToggle = ({ pupil }) => {
 export const ScoreCell = ({ lesson }) => {
   // Done before assignments started: shown as "done", never as a pass.
   if (lesson.opened_before_assignments) {
-    return <span className="muted">done<span className="visually-hidden"> before assignments</span></span>;
+    return <span className="cp-score cp-score--before">done<span className="visually-hidden"> before assignments</span></span>;
   }
   if (lesson.passed) {
     return (
-      <span className="text-action strong">
+      <span className="cp-score cp-score--passed">
         {lesson.best_score ?? '✓'}
         <span className="visually-hidden">{lesson.best_score !== null && lesson.best_score !== undefined ? '%' : ''}, passed</span>
       </span>
@@ -197,14 +197,14 @@ export const ScoreCell = ({ lesson }) => {
   }
   if (lesson.attempts > 0) {
     return (
-      <span className="text-not-passed strong">
+      <span className="cp-score cp-score--tried">
         {lesson.best_score ?? 0}
         <span className="visually-hidden">%, not passed yet</span>
       </span>
     );
   }
   return (
-    <span className="subtle">
+    <span className="cp-score cp-score--none">
       –<span className="visually-hidden">{lesson.status === 'locked' ? 'not reached' : 'not tried'}</span>
     </span>
   );
@@ -245,8 +245,8 @@ const ClassProgress = () => {
   const activeGrade = grade === '' ? grades[0] || 'all' : grade;
   const activeCourse = courseId || courses[0]?.id || '';
 
-  if (error) return <p role="alert" className="error-text">{error}</p>;
-  if (!data) return <div className="loading" role="status">Loading…</div>;
+  if (error) return <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>;
+  if (!data) return <p className="cp-muted" role="status">Loading...</p>;
 
   const inClass = pupils.filter((p) => activeGrade === 'all' || p.grade === activeGrade);
   const rows = inClass
@@ -288,61 +288,63 @@ const ClassProgress = () => {
 
   return (
     <section aria-labelledby="class-progress-heading" className="class-progress">
-      <div className="page-header">
+      <div className="school-roster__bar">
         <div>
-          <h1 id="class-progress-heading">{courseTitle ? `${classLabel} · ${courseTitle}` : 'Class progress'}</h1>
-          <p className="muted">
+          <h3 id="class-progress-heading">Class progress{courseTitle ? `: ${classLabel} · ${courseTitle}` : ''}</h3>
+          <p className="cp-muted cp-small" style={{ margin: '2px 0 0' }}>
             {plural(rows.length, 'pupil')} · {stuckPupils ? `${stuckPupils} stuck` : 'nobody stuck'} · pass mark 70%
           </p>
         </div>
       </div>
 
-      <div className="filters">
-        <div className="field">
-          <label className="field__label" htmlFor="cp-class">Class</label>
+      <div className="card cp-filters">
+        <div className="cp-field">
+          <label className="cp-label" htmlFor="cp-class">Class</label>
           <select id="cp-class" className="form-select" value={activeGrade} onChange={(e) => setGrade(e.target.value)}>
             {grades.map((g) => <option key={g} value={g}>{g}</option>)}
             <option value="all">All classes</option>
           </select>
         </div>
-        <div className="field">
-          <label className="field__label" htmlFor="cp-course">Course</label>
+        <div className="cp-field">
+          <label className="cp-label" htmlFor="cp-course">Course</label>
           <select id="cp-course" className="form-select" value={activeCourse} onChange={(e) => setCourseId(e.target.value)} disabled={!courses.length}>
             {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
           </select>
         </div>
         <Button variant="secondary" icon={Download} onClick={download} disabled={downloading || !rows.length}>
-          {downloading ? 'Preparing…' : 'Download spreadsheet'}
+          {downloading ? 'Preparing…' : 'Download class progress'}
         </Button>
       </div>
-      {downloadError && <p role="alert" className="error-text small">{downloadError}</p>}
+      {downloadError && <p role="alert" className="cp-error">{downloadError}</p>}
       {activeGrade !== 'all' && activeCourse && (data.units?.[activeCourse] || []).length > 0 && (
         <UnitsLine grade={activeGrade} course={{ id: activeCourse }} units={data.units[activeCourse]} openings={data.unit_openings || []} onDone={load} />
       )}
 
       {!rows.length ? (
-        <p className="note">No pupil in {classLabel} has started {courseTitle || 'a course'} yet.</p>
+        <div className="card" style={{ padding: '20px', color: 'var(--text-muted)' }}>No pupil in {classLabel} has started {courseTitle || 'a course'} yet.</div>
       ) : (
         <>
-          <section aria-labelledby="cp-stuck" className="box stuck-box">
-            <h2 id="cp-stuck" className="section-title">Stuck</h2>
-            <p className="muted small">
+          <section aria-labelledby="cp-stuck" className="card cp-stuck">
+            <h4 id="cp-stuck" className="cp-section-title">Stuck</h4>
+            <p className="cp-muted cp-small">
               After {data.stuck_after} tries without passing, a pupil shows here. Unlocking opens the next lesson; they still have to pass it to go further.
             </p>
             {stuck.length === 0 ? (
-              <p className="muted">Nobody is stuck.</p>
+              <p className="cp-muted">Nobody is stuck.</p>
             ) : (
-              <ul className="rows">
+              <ul className="cp-stuck-list">
                 {stuck.map(({ pupil, course, lesson, number }) => (
-                  <li key={`${pupil.id}-${lesson.id}`} className="row stuck-row">
-                    <div className="row__main">
-                      <span className="row__title">{pupil.full_name}</span>
-                      <span className="row__meta">Lesson {number}: {lesson.title}</span>
-                      <span className="row__meta text-not-passed">
+                  <li key={`${pupil.id}-${lesson.id}`} className="cp-stuck-row">
+                    <div className="cp-stuck-row__main">
+                      <span className="cp-stuck-row__name">
+                        {pupil.full_name} <span className="cp-stuck-badge">Stuck</span>
+                      </span>
+                      <span className="cp-small">Lesson {number}: {lesson.title}</span>
+                      <span className="cp-small cp-stuck-row__tries">
                         {plural(lesson.attempts ?? lesson.failed_attempts, 'attempt')} · best {lesson.best_score ?? 0}%
                       </span>
                     </div>
-                    <div className="row__end">
+                    <div className="cp-stuck-row__end">
                       <UnlockForm pupil={pupil} course={course} onDone={load} />
                     </div>
                   </li>
@@ -352,17 +354,17 @@ const ClassProgress = () => {
           </section>
 
           <section aria-labelledby="cp-table">
-            <h2 id="cp-table" className="section-title">Best score per lesson</h2>
-            <p className="muted small">
-              <span className="text-action strong">Green</span>: passed. <span className="text-not-passed strong">Brown</span>: tried, not passed yet. –: not reached. done: finished before assignments started.
+            <h4 id="cp-table" className="cp-section-title">Best score per lesson</h4>
+            <p className="cp-muted cp-small">
+              <span className="cp-score cp-score--passed">Green</span>: passed. <span className="cp-score cp-score--tried">Orange</span>: tried, not passed yet. –: not reached. done: finished before assignments started.
             </p>
-            <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="cp-table">
-              <table className="table score-table">
+            <div className="cp-table-wrap" tabIndex={0} role="region" aria-labelledby="cp-table">
+              <table className="card card--flush cp-table">
                 <thead>
                   <tr>
                     <th scope="col">Pupil</th>
                     {lessons.map((lesson, i) => (
-                      <th key={lesson.id} scope="col" className="num" title={lesson.title}>
+                      <th key={lesson.id} scope="col" className="cp-num" title={lesson.title}>
                         <span aria-hidden="true">L{i + 1}</span>
                         <span className="visually-hidden">Lesson {i + 1}: {lesson.title}</span>
                       </th>
@@ -378,11 +380,11 @@ const ClassProgress = () => {
                         <HistoryToggle pupil={pupil} />
                       </th>
                       {course.lessons.map((lesson) => (
-                        <td key={lesson.id} className="num">
+                        <td key={lesson.id} className="cp-num">
                           <ScoreCell lesson={lesson} />
                         </td>
                       ))}
-                      <td className="nowrap">{lastActive(pupil.last_active)}</td>
+                      <td className="cp-nowrap">{lastActive(pupil.last_active)}</td>
                     </tr>
                   ))}
                 </tbody>

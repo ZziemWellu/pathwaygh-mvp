@@ -53,7 +53,7 @@ describe('AIBonusQuestion', () => {
 
     await user.click(screen.getByRole('button', { name: /C\. 13/ }));
 
-    expect(await screen.findByText(/✓ Correct\./)).toBeInTheDocument();
+    expect(await screen.findByText(/correct!/i)).toBeInTheDocument();
     expect(screen.getByText('6 + 7 = 13')).toBeInTheDocument();
   });
 

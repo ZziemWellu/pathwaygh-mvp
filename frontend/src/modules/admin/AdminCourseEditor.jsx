@@ -76,7 +76,7 @@ const AdminCourseEditor = () => {
 
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
-      <Link to="/admin" style={{ color: 'var(--action)', fontSize: '0.9375rem' }}>← All courses</Link>
+      <Link to="/admin" style={{ color: 'var(--primary)', fontSize: '0.9375rem' }}>← All courses</Link>
 
       <div className="card" style={{ padding: '18px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <label htmlFor="course-title" style={labelStyle}>Title</label>
@@ -99,7 +99,7 @@ const AdminCourseEditor = () => {
           <option value="GM">The Gambia</option>
         </select>
         <Button onClick={handleSave} disabled={saving}>
-          {saving ? 'Saving...' : 'Save course'}
+          {saving ? 'Saving...' : 'Save Course'}
         </Button>
       </div>
 
@@ -129,23 +129,23 @@ const AdminCourseEditor = () => {
         <div
           key={lesson.id}
           onClick={() => navigate(`/admin/lessons/${lesson.id}`)}
-          style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'var(--page)', border: '1px solid var(--line)', borderRadius: '10px', marginBottom: '8px', cursor: 'pointer' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', background: 'white', border: '1px solid var(--border)', borderRadius: '10px', marginBottom: '8px', cursor: 'pointer' }}
         >
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 'bold' }}>{lesson.title}</div>
-            <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{lesson.lesson_type} · {lesson.exercise_count} exercises</div>
+            <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>{lesson.lesson_type} · {lesson.exercise_count} exercises</div>
           </div>
-          <button onClick={(e) => { e.stopPropagation(); handleDeleteLesson(lesson); }} style={{ background: 'none', border: 'none', color: 'var(--not-passed)', cursor: 'pointer', padding: '6px' }}>
+          <button onClick={(e) => { e.stopPropagation(); handleDeleteLesson(lesson); }} style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer', padding: '6px' }}>
             <Trash2 size={16} />
           </button>
-          <ChevronRight size={18} color="var(--subtle)" />
+          <ChevronRight size={18} color="var(--gray-500)" />
         </div>
       ))}
     </div>
   );
 };
 
-const inputStyle = { padding: '10px 12px', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '0.9375rem', fontFamily: 'inherit' };
-const labelStyle = { fontSize: '0.875rem', fontWeight: 'bold', color: 'var(--muted)' };
+const inputStyle = { padding: '10px 12px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem', fontFamily: 'inherit' };
+const labelStyle = { fontSize: '0.875rem', fontWeight: 'bold', color: 'var(--text-muted)' };
 
 export default AdminCourseEditor;

@@ -33,12 +33,12 @@ const Login = ({ onSuccess }) => {
   };
 
   return (
-    <div className="auth">
-      <h1 className="auth__title">{t('welcomeBack')}</h1>
-      {error && <p role="alert" className="error-text">{error}</p>}
+    <div style={{ maxWidth: '400px', margin: '0 auto' }}>
+      <h2 style={{ color: 'var(--primary)', textAlign: 'center' }}>{t('welcomeBack')}</h2>
+      {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
       <form onSubmit={handleSubmit}>
-        <div className="field">
-          <label htmlFor="login-email" className="field__label">{t('emailOrUsername')}</label>
+        <div style={{ marginBottom: '16px' }}>
+          <label htmlFor="login-email" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('emailOrUsername')}</label>
           <input
             id="login-email"
             type="text"
@@ -47,23 +47,23 @@ const Login = ({ onSuccess }) => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="form-input"
+            style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
             placeholder={t('emailOrUsername')}
           />
         </div>
-        <div className="field">
-          <label htmlFor="login-password" className="field__label">{t('password')}</label>
+        <div style={{ marginBottom: '16px' }}>
+          <label htmlFor="login-password" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('password')}</label>
           <input
             id="login-password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="form-input"
+            style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
             placeholder="••••••••"
           />
         </div>
-        <Button type="submit" disabled={loading} block>
+        <Button type="submit" disabled={loading} style={{ width: '100%' }}>
           {loading ? t('loggingIn') : t('login')}
         </Button>
       </form>

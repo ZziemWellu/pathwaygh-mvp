@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { Flame, Star, Trophy, Users } from 'lucide-react';
 import api, { extractErrorMessage } from '../../services/api';
 import { AchievementIcon } from '../../components/ui/icons';
+import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
 
 const GamificationPage = () => {
@@ -50,99 +52,112 @@ const GamificationPage = () => {
   };
 
   if (loading) {
-    return <div className="loading" role="status">Loading your progress…</div>;
+    return <div style={{ textAlign: 'center', padding: '40px' }}>Loading your progress...</div>;
   }
   if (!profile) {
-    return <div className="page"><p role="alert" className="error-text">Could not load your progress.</p></div>;
+    return <div style={{ textAlign: 'center', padding: '40px', color: 'var(--danger)' }}>Could not load your progress.</div>;
   }
 
-  const days = (n) => `${n} day${n === 1 ? '' : 's'}`;
-
   return (
-    <div className="page progress-page">
-      <h1>Your progress</h1>
+    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
+      <PageHeader icon={Trophy} title="Your Progress" />
 
-      <table className="table progress-page__stats">
-        <caption className="visually-hidden">Your numbers</caption>
-        <tbody>
-          <tr><th scope="row">Total XP</th><td className="num">{profile.xp_points}</td></tr>
-          <tr><th scope="row">Current streak</th><td className="num">{days(profile.current_streak_days)}</td></tr>
-          <tr><th scope="row">Longest streak</th><td className="num">{days(profile.longest_streak_days)}</td></tr>
-          <tr><th scope="row">Achievements</th><td className="num">{profile.achievements_earned} of {profile.achievements_total}</td></tr>
-        </tbody>
-      </table>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px', marginBottom: '28px' }}>
+        <StatCard icon={Star} label="Total XP" value={profile.xp_points} color="var(--primary)" />
+        <StatCard icon={Flame} label="Current streak" value={`${profile.current_streak_days} day${profile.current_streak_days === 1 ? '' : 's'}`} color="var(--warning)" />
+        <StatCard icon={Trophy} label="Longest streak" value={`${profile.longest_streak_days} day${profile.longest_streak_days === 1 ? '' : 's'}`} color="var(--accent-strong)" />
+        <StatCard icon={Users} label="Achievements" value={`${profile.achievements_earned}/${profile.achievements_total}`} color="var(--violet)" />
+      </div>
 
-      <section aria-labelledby="achievements-title">
-        <h2 id="achievements-title" className="section-title">Achievements</h2>
-        <ul className="rows">
-          {achievements.map((a) => (
-            <li key={a.id} className={`achievement${a.earned ? '' : ' is-locked'}`}>
-              <AchievementIcon id={a.id} size={24} strokeWidth={1.75} aria-hidden="true" />
-              <span className="row__main">
-                <span className="row__title">{a.name}</span>
-                <span className="row__meta">{a.description}</span>
-              </span>
-              <span className={a.earned ? 'text-action small strong' : 'locked-text small'}>{a.earned ? '✓ Earned' : 'Not yet'}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <h3 style={{ color: 'var(--primary)', fontSize: '1rem', marginBottom: '12px' }}>Achievements</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '12px', marginBottom: '32px' }}>
+        {achievements.map((a) => (
+          <div
+            key={a.id}
+            style={{
+              padding: '16px',
+              textAlign: 'center',
+              background: a.earned ? 'white' : 'var(--surface-muted)',
+              border: a.earned ? '1px solid var(--border)' : '1px dashed var(--border-strong)',
+              borderRadius: '12px',
+              opacity: a.earned ? 1 : 0.55,
+            }}
+          >
+            <div style={{ marginBottom: '6px' }}>
+              <AchievementIcon id={a.id} size={32} strokeWidth={1.75} color={a.earned ? 'var(--accent-strong)' : 'var(--text-subtle)'} />
+            </div>
+            <div style={{ fontSize: '0.9375rem', fontWeight: 'bold' }}>{a.name}</div>
+            <div style={{ fontSize: '0.8125rem', color: 'var(--gray-500)', marginTop: '4px' }}>{a.description}</div>
+          </div>
+        ))}
+      </div>
 
-      <section aria-labelledby="leaderboard-title">
-        <h2 id="leaderboard-title" className="section-title">School leaderboard</h2>
+      <h3 style={{ color: 'var(--primary)', fontSize: '1rem', marginBottom: '12px' }}>School Leaderboard</h3>
+      <div className="card" style={{ padding: '20px' }}>
         {leaderboard?.reason ? (
-          <p className="muted">{leaderboard.reason}</p>
+          <p style={{ color: 'var(--gray-500)', margin: 0 }}>{leaderboard.reason}</p>
         ) : !profile.leaderboard_opt_in ? (
           <div>
-            <p className="muted">
-              Join with a nickname to see how you compare with other pupils at your school. Your real name is never shown, and only pupils at your own school can see it.
+            <p style={{ fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '10px' }}>
+              Join with a nickname to see how you compare with other students at your school. Your real name is never shown, and this is nationwide-invisible - only students at your own school can see it.
             </p>
-            <div className="inline-form">
-              <div className="field">
-                <label className="field__label" htmlFor="leaderboard-name">Nickname</label>
-                <input
-                  id="leaderboard-name"
-                  type="text"
-                  className="form-input"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Choose a nickname"
-                  maxLength={50}
-                />
-              </div>
-              <Button onClick={joinLeaderboard} disabled={!displayName.trim()}>Join</Button>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <input
+                type="text"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="Choose a nickname"
+                maxLength={50}
+                style={{ flex: 1, minWidth: '160px', padding: '8px 12px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem' }}
+              />
+              <Button size="sm" onClick={joinLeaderboard} disabled={!displayName.trim()}>
+                Join
+              </Button>
             </div>
-            {optInError && <p role="alert" className="error-text">{optInError}</p>}
+            {optInError && <p style={{ color: 'var(--danger)', fontSize: '0.9375rem', marginTop: '8px' }}>{optInError}</p>}
           </div>
         ) : (
           <div>
-            <div className="leaderboard__head">
-              <span className="muted">Playing as <strong>{profile.leaderboard_display_name}</strong></span>
-              <Button variant="ghost" size="sm" onClick={leaveLeaderboard}>Leave</Button>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <span style={{ fontSize: '0.9375rem', color: 'var(--gray-500)' }}>Playing as <strong>{profile.leaderboard_display_name}</strong></span>
+              <button onClick={leaveLeaderboard} style={{ padding: '4px 12px', background: 'none', border: '1px solid var(--border)', borderRadius: '6px', cursor: 'pointer', fontSize: '0.875rem' }}>Leave</button>
             </div>
             {leaderboard.leaderboard.length === 0 ? (
-              <p className="muted">No one else at your school has joined yet.</p>
+              <p style={{ color: 'var(--gray-500)', margin: 0 }}>No one else at your school has joined yet.</p>
             ) : (
-              <table className="table">
-                <thead>
-                  <tr><th scope="col" className="num">Place</th><th scope="col">Nickname</th><th scope="col" className="num">XP</th></tr>
-                </thead>
-                <tbody>
-                  {leaderboard.leaderboard.map((row) => (
-                    <tr key={row.rank} className={row.is_you ? 'is-current-row strong' : ''}>
-                      <td className="num">{row.rank}</td>
-                      <td>{row.display_name}{row.is_you ? ' (you)' : ''}</td>
-                      <td className="num">{row.xp_points}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                {leaderboard.leaderboard.map((row) => (
+                  <div
+                    key={row.rank}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      padding: '8px 12px',
+                      background: row.is_you ? 'var(--primary-bg)' : 'var(--surface-muted)',
+                      borderRadius: '8px',
+                      fontWeight: row.is_you ? 'bold' : 'normal',
+                      fontSize: '0.9375rem',
+                    }}
+                  >
+                    <span>#{row.rank} {row.display_name}{row.is_you ? ' (you)' : ''}</span>
+                    <span>{row.xp_points} XP</span>
+                  </div>
+                ))}
+              </div>
             )}
           </div>
         )}
-      </section>
+      </div>
     </div>
   );
 };
+
+const StatCard = ({ icon: Icon, label, value, color }) => (
+  <div className="card" style={{ padding: '16px', textAlign: 'center' }}>
+    <Icon size={22} color={color} style={{ marginBottom: '6px' }} />
+    <div style={{ fontSize: '1.375rem', fontWeight: 'bold', color }}>{value}</div>
+    <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>{label}</div>
+  </div>
+);
 
 export default GamificationPage;

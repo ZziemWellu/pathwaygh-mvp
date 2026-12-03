@@ -74,7 +74,7 @@ const AdminLessonEditor = () => {
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '20px' }}>
-      <Link to={`/admin/courses/${lesson.course_id}`} style={{ color: 'var(--action)', fontSize: '0.9375rem' }}>← Back to course</Link>
+      <Link to={`/admin/courses/${lesson.course_id}`} style={{ color: 'var(--primary)', fontSize: '0.9375rem' }}>← Back to course</Link>
 
       <div className="card" style={{ padding: '18px', margin: '16px 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <label style={labelStyle}>Title</label>
@@ -123,7 +123,7 @@ const AdminLessonEditor = () => {
             </optgroup>
           ))}
         </select>
-        <p className="muted small" style={{ margin: 0 }}>Its strand is the lesson&apos;s unit. A school can open a unit for a class.</p>
+        <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--text-muted)' }}>Its strand is the lesson&apos;s unit. A school can open a unit for a class.</p>
 
         {lesson.lesson_type === 'video' && (
           <>
@@ -147,7 +147,7 @@ const AdminLessonEditor = () => {
                 style={{ ...inputStyle, minHeight: '300px', fontFamily: 'monospace', fontSize: '0.9375rem' }}
                 placeholder="## Heading\n\nWrite lesson content in Markdown..."
               />
-              <div style={{ border: '1px solid var(--line)', borderRadius: '8px', padding: '12px', overflowY: 'auto', maxHeight: '300px', background: 'var(--surface)' }}>
+              <div style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '12px', overflowY: 'auto', maxHeight: '300px', background: 'var(--surface-muted)' }}>
                 <ReactMarkdown>{lesson.content || '*Preview will appear here*'}</ReactMarkdown>
               </div>
             </div>
@@ -155,7 +155,7 @@ const AdminLessonEditor = () => {
         )}
 
         <Button onClick={handleSave} disabled={saving}>
-          {saving ? 'Saving...' : 'Save lesson'}
+          {saving ? 'Saving...' : 'Save Lesson'}
         </Button>
       </div>
 
@@ -166,7 +166,7 @@ const AdminLessonEditor = () => {
   );
 };
 
-const inputStyle = { padding: '10px 12px', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '0.9375rem', fontFamily: 'inherit', width: '100%' };
-const labelStyle = { fontSize: '0.875rem', fontWeight: 'bold', color: 'var(--muted)' };
+const inputStyle = { padding: '10px 12px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem', fontFamily: 'inherit', width: '100%' };
+const labelStyle = { fontSize: '0.875rem', fontWeight: 'bold', color: 'var(--text-muted)' };
 
 export default AdminLessonEditor;

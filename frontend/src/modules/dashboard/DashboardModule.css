@@ -1,0 +1,540 @@
+.dash {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+/* ---------- Greeting ---------- */
+.dash-greeting {
+  margin-bottom: 18px;
+}
+
+.dash-greeting h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 4vw, 30px);
+  line-height: 1.15;
+  color: var(--gray-900);
+}
+
+.dash-greeting p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Next step (one clear action) ---------- */
+.dash-next {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--primary);
+  color: white;
+  padding: 22px 22px 28px;
+  margin-bottom: 28px;
+}
+
+.dash-next::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--kente);
+}
+
+.dash-next-eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-border);
+}
+
+.dash-next h2 {
+  margin: 10px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 3vw, 24px);
+  line-height: 1.25;
+  color: white;
+}
+
+.dash-next-meta {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--primary-bg);
+}
+
+.dash-next-cta {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--gray-900);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.dash-next-cta:hover {
+  background: var(--accent-border);
+}
+
+.dash-next-cta:focus-visible,
+.dash-grade:focus-visible,
+.dash-next-link:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.dash-next-note {
+  margin: 14px 0 0;
+  font-size: 0.9375rem;
+  color: var(--primary-bg);
+}
+
+.dash-next-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: white;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9375rem;
+}
+
+.dash-next-error {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.9375rem;
+}
+
+.dash-grade-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.dash-grade {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.dash-grade:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--gray-900);
+}
+
+.dash-grade:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ---------- Today ---------- */
+.dash-today {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.dash-today-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash-today-row:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-md);
+}
+
+.dash-today-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dash-today-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-today-text strong {
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.dash-today-text span {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Week streak ---------- */
+.dash-week {
+  margin-top: 20px;
+}
+
+.dash-week-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dash-week h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.dash-week > p {
+  margin: 6px 0 14px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.dash-week-days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  max-width: 420px;
+}
+
+.dash-week-days li > span[aria-hidden] {
+  display: block;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-sunken);
+  margin-bottom: 4px;
+}
+
+.dash-week-days li.is-active > span[aria-hidden] {
+  background: var(--accent);
+}
+
+.dash-week-days li.is-today {
+  color: var(--primary);
+}
+
+.dash-week-days li.is-today > span[aria-hidden] {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+/* ---------- Cards ---------- */
+.dash-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.dash-section-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+/* ---------- Overview ---------- */
+.dash-overview {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .dash-overview { grid-template-columns: 1fr; text-align: center; }
+  .dash-ring-wrap { margin: 0 auto; }
+}
+
+.dash-ring-wrap {
+  position: relative;
+  width: 168px;
+  height: 168px;
+}
+
+.dash-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-ring-pct {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.dash-ring-caption {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+  margin-top: 4px;
+}
+
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.dash-stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--gray-50);
+  border-radius: 12px;
+}
+
+.dash-stat-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-glow);
+  color: var(--primary);
+}
+
+.dash-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  line-height: 1.1;
+}
+
+.dash-stat-label {
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+}
+
+.dash-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.dash-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* ---------- Course rows ---------- */
+.dash-course-row {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--gray-200);
+  border-left: 4px solid var(--primary-light);
+  background: white;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dash-course-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(20, 77, 33, 0.1);
+}
+
+.dash-course-row.level-jhs { border-left-color: var(--secondary); }
+
+.dash-course-info { flex: 1; min-width: 0; }
+
+.dash-course-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--gray-900);
+}
+
+.dash-course-track {
+  height: 6px;
+  background: var(--gray-100);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.dash-course-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-light), var(--primary));
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.dash-course-badge {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-bg);
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+/* ---------- Focus areas ---------- */
+.dash-focus {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-left: 4px solid var(--accent);
+}
+
+/* ---------- Activity timeline ---------- */
+.dash-timeline {
+  position: relative;
+  padding-left: 4px;
+}
+
+.dash-timeline-item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 10px 0 22px 0;
+}
+
+.dash-timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 34px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--gray-200);
+}
+
+.dash-timeline-dot {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.dash-timeline-title { font-size: 0.9375rem; color: var(--gray-800); }
+.dash-timeline-time { font-size: 0.875rem; color: var(--gray-500); margin-top: 2px; }
+
+/* ---------- Skeleton ---------- */
+.dash-skeleton {
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-50) 37%, var(--gray-100) 63%);
+  background-size: 400% 100%;
+  animation: dash-shimmer 1.4s ease infinite;
+  border-radius: 16px;
+}
+
+@keyframes dash-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-skeleton { animation: none; }
+  .dash-course-row, .dash-btn, .dash-today-row { transition: none; }
+}
+
+/* ---------- Added with the assignment rules ---------- */
+a.dash-next-cta,
+a.dash-today-row,
+a.dash-course-row {
+  text-decoration: none;
+}
+
+.dash-next-status {
+  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: white;
+}
+
+.dash-week-sentence {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dash-course-meta {
+  margin: 2px 0 6px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}

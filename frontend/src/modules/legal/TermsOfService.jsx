@@ -1,9 +1,10 @@
 import React from 'react';
+import { FileText } from 'lucide-react';
 import { BUSINESS } from '../../constants/business';
 import LegalPage, { P, Section } from './LegalPage';
 
 const TermsOfService = ({ onBack }) => (
-  <LegalPage title="Terms of service" subtitle="Last updated November 2026" onBack={onBack}>
+  <LegalPage icon={FileText} title="Terms of Service" subtitle="Last updated November 2026" onBack={onBack}>
     <Section title="Who we are">
       <P>
         {BUSINESS.tradingName} ({BUSINESS.website}) is operated by {BUSINESS.operator}, {BUSINESS.location}. By using
@@ -71,7 +72,7 @@ const TermsOfService = ({ onBack }) => (
     <Section title="Contact">
       <P>
         Email{' '}
-        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--primary)' }}>{BUSINESS.email}</a>
         {' '}or call {BUSINESS.phone}.
       </P>
     </Section>

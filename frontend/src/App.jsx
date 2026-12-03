@@ -1,29 +1,61 @@
+import ChangePassword from './components/auth/ChangePassword';
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import './App.css';
 import { getUser, isAuthenticated, login as authLogin, logout as authLogout, getCountry, setCountry as persistCountry, removeCountry } from './constants/auth';
-import AppHeader from './components/common/AppHeader';
-import MobileTabBar from './components/common/MobileTabBar';
-import ConsentBanner from './components/consent/ConsentBanner';
+import EcosystemNavigation from './components/common/EcosystemNavigation';
+import GhanaFlag from './components/common/GhanaFlag';
+import NigeriaFlag from './components/common/NigeriaFlag';
+import SierraLeoneFlag from './components/common/SierraLeoneFlag';
+import LiberiaFlag from './components/common/LiberiaFlag';
+import GambiaFlag from './components/common/GambiaFlag';
+import { ArrowLeft, LogOut, User } from 'lucide-react';
+import Login from './components/auth/Login';
+import Register from './components/auth/Register';
+import SchoolRegister from './components/auth/SchoolRegister';
+import ForgotPassword from './components/auth/ForgotPassword';
+import CountrySelector from './components/CountrySelector';
 import LanguageSwitcher from './components/LanguageSwitcher';
+import ConsentBanner from './components/consent/ConsentBanner';
 import { useLanguage } from './contexts/LanguageContext';
+import PrivacyPolicy from './modules/legal/PrivacyPolicy';
+import TermsOfService from './modules/legal/TermsOfService';
+import RefundPolicy from './modules/legal/RefundPolicy';
+import ContactPage from './modules/legal/ContactPage';
+import AboutPage from './modules/about/AboutPage';
+
+// Pages anyone can open by address, signed in or not - Paystack's reviewers,
+// parents and schools need them before they have an account.
+const PUBLIC_PAGES = {
+  '/terms': TermsOfService,
+  '/refunds': RefundPolicy,
+  '/contact': ContactPage,
+  '/about': AboutPage,
+  '/privacy': PrivacyPolicy,
+};
+
+const footerLink = { color: 'var(--gray-500)', fontSize: '0.875rem', textDecoration: 'underline', margin: '0 6px' };
+
+// Plain links: signed out, a full page load is what shows these pages.
+const PolicyLinks = ({ onPrivacy }) => (
+  <nav aria-label="Policies" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px' }}>
+    <a href="/about" style={footerLink}>About Us</a>
+    <a href="/terms" style={footerLink}>Terms</a>
+    <a href="/refunds" style={footerLink}>Refunds</a>
+    <a href="/contact" style={footerLink}>Contact</a>
+    <button type="button" onClick={onPrivacy} style={{ ...footerLink, background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>Privacy Policy</button>
+  </nav>
+);
+import Button from './components/ui/Button';
+import MobileTabBar from './components/common/MobileTabBar';
+import Landing from './modules/landing/Landing';
 import { REMOVED_PATHS } from './constants/removedPaths';
 
-// Route-level code splitting: each screen is its own chunk, so a pupil's
-// phone downloads only the screens it opens. Staff, admin and content tools
-// never load for a pupil.
-const ChangePassword = lazy(() => import('./components/auth/ChangePassword'));
-const Login = lazy(() => import('./components/auth/Login'));
-const Register = lazy(() => import('./components/auth/Register'));
-const SchoolRegister = lazy(() => import('./components/auth/SchoolRegister'));
-const ForgotPassword = lazy(() => import('./components/auth/ForgotPassword'));
-const CountrySelector = lazy(() => import('./components/CountrySelector'));
-const Landing = lazy(() => import('./modules/landing/Landing'));
-const PrivacyPolicy = lazy(() => import('./modules/legal/PrivacyPolicy'));
-const TermsOfService = lazy(() => import('./modules/legal/TermsOfService'));
-const RefundPolicy = lazy(() => import('./modules/legal/RefundPolicy'));
-const ContactPage = lazy(() => import('./modules/legal/ContactPage'));
-const AboutPage = lazy(() => import('./modules/about/AboutPage'));
+const COUNTRY_FLAGS = { GH: GhanaFlag, NG: NigeriaFlag, SL: SierraLeoneFlag, LR: LiberiaFlag, GM: GambiaFlag };
+const COUNTRY_NAMES = { GH: 'Ghana', NG: 'Nigeria', SL: 'Sierra Leone', LR: 'Liberia', GM: 'The Gambia' };
+
+// Route-level code splitting: each of these becomes its own chunk instead of
+// bloating the single main bundle every visitor downloads up front.
 const DashboardModule = lazy(() => import('./modules/dashboard/DashboardModule'));
 const CourseGrid = lazy(() => import('./modules/learn/CourseGrid'));
 const CourseDetail = lazy(() => import('./modules/learn/CourseDetail'));
@@ -39,38 +71,6 @@ const AdminLessonEditor = lazy(() => import('./modules/admin/AdminLessonEditor')
 const ContentTools = lazy(() => import('./modules/content/ContentTools'));
 const TutorSafety = lazy(() => import('./modules/school-admin/TutorSafety'));
 const SchoolAdminDashboard = lazy(() => import('./modules/school-admin/SchoolAdminDashboard'));
-
-// Pages anyone can open by address, signed in or not - Paystack's reviewers,
-// parents and schools need them before they have an account.
-const PUBLIC_PAGES = {
-  '/terms': TermsOfService,
-  '/refunds': RefundPolicy,
-  '/contact': ContactPage,
-  '/about': AboutPage,
-  '/privacy': PrivacyPolicy,
-};
-
-const Loading = () => {
-  const { t } = useLanguage();
-  return <div className="loading" role="status">{t('loading')}</div>;
-};
-
-// Plain links: signed out, a full page load is what shows these pages.
-const SignedOutFooter = ({ onPrivacy }) => {
-  const { t } = useLanguage();
-  return (
-    <footer className="app-footer">
-      <span>{t('copyright')}</span>
-      <nav aria-label="Policies">
-        <a href="/about">About</a>
-        <a href="/terms">Terms</a>
-        <a href="/refunds">Refunds</a>
-        <a href="/contact">Contact</a>
-        <button type="button" className="link-button" onClick={onPrivacy}>Privacy</button>
-      </nav>
-    </footer>
-  );
-};
 
 const App = () => {
   const { t } = useLanguage();
@@ -97,13 +97,6 @@ const App = () => {
     setLoading(false);
   }, []);
 
-  // Primary pupils get the same screens with larger text and buttons.
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isAuth && user?.level === 'primary') root.setAttribute('data-level', 'primary');
-    else root.removeAttribute('data-level');
-  }, [isAuth, user?.level]);
-
   const handleCountrySelect = (code) => {
     persistCountry(code);
     setCountryState(code);
@@ -129,7 +122,9 @@ const App = () => {
 
   const handleLogin = (userData, token) => {
     authLogin(userData, token);
-    // The account's real country is the source of truth once logged in.
+    // The account's real country is the source of truth once logged in - a
+    // user who registered as GH but is logging in on a device where NG was
+    // previously selected should see GH content.
     persistCountry(userData.country);
     setCountryState(userData.country);
     setUser(userData);
@@ -142,124 +137,171 @@ const App = () => {
     setIsAuth(false);
   };
 
-  if (loading) return <Loading />;
+
+  if (loading) {
+    return <div style={{ textAlign: 'center', padding: '40px' }}>{t('loading')}</div>;
+  }
 
   if (!isAuth) {
     const PublicPage = PUBLIC_PAGES[window.location.pathname.replace(/\/+$/, '')];
     if (PublicPage) {
-      return (
-        <Suspense fallback={<Loading />}>
-          <PublicPage onBack={() => window.location.assign('/')} />
-        </Suspense>
-      );
+      return <PublicPage onBack={() => window.location.assign('/')} />;
     }
 
     if (showPrivacy) {
-      return (
-        <Suspense fallback={<Loading />}>
-          <PrivacyPolicy onBack={() => setShowPrivacy(false)} />
-        </Suspense>
-      );
+      return <PrivacyPolicy onBack={() => setShowPrivacy(false)} />;
     }
 
     if (showLanding) {
-      return (
-        <Suspense fallback={<Loading />}>
-          <Landing onGetStarted={() => startRegistration('student')} onRegisterSchool={() => startRegistration('school')} onSignIn={startSignIn} onShowPrivacy={() => setShowPrivacy(true)} />
-        </Suspense>
-      );
+      return <Landing onGetStarted={() => startRegistration('student')} onRegisterSchool={() => startRegistration('school')} onSignIn={startSignIn} onShowPrivacy={() => setShowPrivacy(true)} />;
     }
 
     // Registering needs a country (it scopes courses and questions); signing
     // in doesn't - the account already has one - so login skips the picker.
-    const needsCountry = !country && !showLogin;
+    if (!country && !showLogin) {
+      return (
+        <div style={{ maxWidth: '400px', margin: '40px auto', padding: '20px' }}>
+          <Button variant="ghost" size="sm" icon={ArrowLeft} onClick={() => setShowLanding(true)}>Back</Button>
+          <header style={{ textAlign: 'center', marginBottom: '30px' }}>
+            <h1 style={{ color: 'var(--primary)' }}>Learning Hotspot</h1>
+            <p style={{ color: 'var(--text-subtle)' }}>{t('tagline')}</p>
+          </header>
+          <main>
+            <div style={{ textAlign: 'center', marginBottom: '16px' }}>
+              <LanguageSwitcher />
+            </div>
+            <CountrySelector onSelect={handleCountrySelect} />
+          </main>
+          <footer style={{ textAlign: 'center', marginTop: '24px' }}>
+            <p style={{ color: 'var(--gray-500)', fontSize: '0.9375rem', margin: '0 0 4px 0' }}>{t('copyright')}</p>
+            <p style={{ color: 'var(--gray-500)', fontSize: '0.875rem', margin: '0 0 8px 0' }}>{t('poweredBy')}</p>
+            <PolicyLinks onPrivacy={() => setShowPrivacy(true)} />
+          </footer>
+        </div>
+      );
+    }
+
+    const CountryFlag = country ? COUNTRY_FLAGS[country] : null;
     return (
-      <>
-        <header className="app-header">
-          <a className="app-header__brand" href="/">Learning Hotspot</a>
-          <LanguageSwitcher />
+      <div style={{ maxWidth: '400px', margin: '40px auto', padding: '20px' }}>
+        <Button variant="ghost" size="sm" icon={ArrowLeft} onClick={() => setShowLanding(true)}>Back</Button>
+        <header style={{ textAlign: 'center', marginBottom: '30px' }}>
+          <h1 style={{ color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }}>{CountryFlag && <CountryFlag size={24} />} Learning Hotspot</h1>
+          <p style={{ color: 'var(--text-subtle)' }}>{t('tagline')}{country ? ` • ${COUNTRY_NAMES[country]}` : ''}</p>
         </header>
-        <main id="main-content" className="app-main">
-          <div style={{ maxWidth: '420px', margin: '0 auto' }}>
-            <button type="button" className="back-link link-button" onClick={() => setShowLanding(true)}>
-              <ArrowLeft size={20} aria-hidden="true" /> Back
-            </button>
-            <Suspense fallback={<Loading />}>
-              {needsCountry ? (
-                <CountrySelector onSelect={handleCountrySelect} />
-              ) : showForgotPassword ? (
-                <ForgotPassword onBackToLogin={() => setShowForgotPassword(false)} />
-              ) : showLogin ? (
-                <Login onSuccess={handleLogin} />
-              ) : registerAs === 'school' ? (
-                <SchoolRegister
-                  onShowPrivacy={() => setShowPrivacy(true)}
-                  onSuccess={(newUser, token) => {
-                    // Open straight on the school dashboard once signed in.
-                    window.history.replaceState({}, '', '/school-admin');
-                    handleLogin(newUser, token);
-                  }}
-                />
-              ) : (
-                <Register onSuccess={() => setShowLogin(true)} onShowPrivacy={() => setShowPrivacy(true)} />
-              )}
-            </Suspense>
-            {!needsCountry && (
-              <ul className="rows" style={{ marginTop: '24px' }}>
-                {!showLogin && !showForgotPassword && (
-                  <li>
-                    <button type="button" className="link-button" onClick={() => setRegisterAs(registerAs === 'school' ? 'student' : 'school')}>
-                      {registerAs === 'school' ? "I'm a pupil. Create a pupil account" : 'Registering a school? Create a school account'}
-                    </button>
-                  </li>
-                )}
-                {!showForgotPassword && (
-                  <li>
-                    <button type="button" className="link-button" onClick={() => setShowLogin(!showLogin)}>
-                      {showLogin ? t('needAccountRegister') : t('alreadyHaveAccountLogin')}
-                    </button>
-                  </li>
-                )}
-                {showLogin && !showForgotPassword && (
-                  <li>
-                    <button type="button" className="link-button" onClick={() => setShowForgotPassword(true)}>
-                      {t('forgotPasswordLink')}
-                    </button>
-                  </li>
-                )}
-                {country && (
-                  <li>
-                    <button type="button" className="link-button" onClick={handleChangeCountry}>
-                      {t('changeCountry')}
-                    </button>
-                  </li>
-                )}
-              </ul>
-            )}
-          </div>
+        <main>
+          {showForgotPassword ? (
+            <ForgotPassword onBackToLogin={() => setShowForgotPassword(false)} />
+          ) : showLogin ? (
+            <Login onSuccess={handleLogin} />
+          ) : registerAs === 'school' ? (
+            <SchoolRegister
+              onShowPrivacy={() => setShowPrivacy(true)}
+              onSuccess={(newUser, token) => {
+                // Open straight on the school dashboard once signed in.
+                window.history.replaceState({}, '', '/school-admin');
+                handleLogin(newUser, token);
+              }}
+            />
+          ) : (
+            <Register onSuccess={() => setShowLogin(true)} onShowPrivacy={() => setShowPrivacy(true)} />
+          )}
+          {!showLogin && !showForgotPassword && (
+            <p style={{ textAlign: 'center', marginTop: '16px' }}>
+              <button onClick={() => setRegisterAs(registerAs === 'school' ? 'student' : 'school')} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }}>
+                {registerAs === 'school' ? "I'm a student - create a student account" : 'Registering a school? Create a school account'}
+              </button>
+            </p>
+          )}
+          {!showForgotPassword && (
+            <p style={{ textAlign: 'center', marginTop: '16px' }}>
+              <button onClick={() => setShowLogin(!showLogin)} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }}>
+                {showLogin ? t('needAccountRegister') : t('alreadyHaveAccountLogin')}
+              </button>
+            </p>
+          )}
+          {showLogin && !showForgotPassword && (
+            <p style={{ textAlign: 'center', marginTop: '8px' }}>
+              <button onClick={() => setShowForgotPassword(true)} style={{ background: 'none', border: 'none', color: 'var(--gray-500)', cursor: 'pointer', textDecoration: 'underline', fontSize: '0.9375rem' }}>
+                {t('forgotPasswordLink')}
+              </button>
+            </p>
+          )}
+          {country && (
+            <p style={{ textAlign: 'center', marginTop: '8px' }}>
+              <button onClick={handleChangeCountry} style={{ background: 'none', border: 'none', color: 'var(--text-subtle)', cursor: 'pointer', textDecoration: 'underline', fontSize: '0.9375rem' }}>
+                {t('changeCountry')}
+              </button>
+            </p>
+          )}
+          <p style={{ textAlign: 'center', marginTop: '8px' }}>
+            <LanguageSwitcher />
+          </p>
         </main>
-        <SignedOutFooter onPrivacy={() => setShowPrivacy(true)} />
-      </>
+        <footer style={{ textAlign: 'center', marginTop: '40px', padding: '20px', color: 'var(--gray-500)', borderTop: '1px solid var(--border)' }}>
+          <p>{t('copyright')}</p>
+          <p style={{ fontSize: '0.875rem', margin: '4px 0 8px 0' }}>{t('poweredBy')}</p>
+          <PolicyLinks onPrivacy={() => setShowPrivacy(true)} />
+        </footer>
+      </div>
     );
   }
 
   // A school-issued password has to be replaced before anything else.
   if (user?.must_change_password) {
     return (
-      <Suspense fallback={<Loading />}>
-        <ChangePassword user={user} onChanged={(updatedUser, token) => handleLogin(updatedUser, token)} onLogout={handleLogout} />
-      </Suspense>
+      <ChangePassword
+        user={user}
+        onChanged={(updatedUser, token) => handleLogin(updatedUser, token)}
+        onLogout={handleLogout}
+      />
     );
   }
 
+  const UserCountryFlag = COUNTRY_FLAGS[user?.country] || GhanaFlag;
   return (
     <BrowserRouter>
-      <a href="#main-content" className="skip-link">Skip to main content</a>
-      <AppHeader user={user} />
-      <ConsentBanner user={user} onVerified={(updatedUser) => setUser(updatedUser)} />
+      <div style={{
+        fontFamily: 'var(--font-family)',
+        maxWidth: '100%',
+        padding: '0 16px',
+        margin: '0 auto',
+        width: '100%'
+      }}>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <header className="app-header">
+          <div>
+            <h1 style={{ color: 'var(--primary)', fontSize: '1.375rem', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}><UserCountryFlag size={22} /> Learning Hotspot</h1>
+            <span className="app-header__tagline" style={{ fontSize: '0.8125rem', color: 'var(--text-subtle)' }}>{t('tagline')} • {COUNTRY_NAMES[user?.country] || ''}</span>
+          </div>
+          <Link to="/profile" className="app-header__phone-profile" aria-label={`${user?.full_name || user?.name || t('student')}: ${t('navProfile')}`}>
+            <User size={18} aria-hidden="true" />
+            <span>{(user?.full_name || user?.name || t('student')).split(' ')[0]}</span>
+          </Link>
+          {/* On phones these move into the tab bar's "More" sheet (MobileTabBar). */}
+          <div className="app-header__account" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <Link to="/profile" aria-label={`${user?.full_name || user?.name || t('student')}: ${t('navProfile')}`} style={{ color: 'var(--text-muted)', fontSize: '0.9375rem', display: 'inline-flex', alignItems: 'center', gap: '6px', textDecoration: 'underline' }}>
+              <User size={16} aria-hidden="true" /> {user?.full_name || user?.name || t('student')}
+            </Link>
+            {user?.is_admin && (
+              <span style={{ fontSize: '0.8125rem', fontWeight: 'bold', color: 'var(--primary)', background: 'var(--primary-bg)', border: '1px solid var(--primary-border)', borderRadius: '999px', padding: '3px 10px' }}>
+                {t('admin')}
+              </span>
+            )}
+            {(user?.is_admin || user?.is_contributor) && (
+              <Link to="/content" style={{ color: 'var(--primary)', fontSize: '0.9375rem', textDecoration: 'underline' }}>Content tools</Link>
+            )}
+            <LanguageSwitcher />
+            <Button variant="secondary" size="sm" onClick={handleLogout}><LogOut size={14} aria-hidden="true" /> {t('logout')}</Button>
+          </div>
+        </header>
 
-      <main id="main-content" className="app-main">
-        <Suspense fallback={<Loading />}>
+        <ConsentBanner user={user} onVerified={(updatedUser) => setUser(updatedUser)} />
+
+        <EcosystemNavigation user={user} />
+
+        <main id="main-content" style={{ padding: '16px 0', width: '100%' }}>
+          <Suspense fallback={<div style={{ textAlign: 'center', padding: '40px' }}>{t('loading')}</div>}>
           <Routes>
             <Route path="/" element={<DashboardModule />} />
             <Route path="/home" element={<DashboardModule />} />
@@ -271,14 +313,14 @@ const App = () => {
             <Route path="/practice" element={<PracticeModule />} />
             <Route path="/flashcards" element={<FlashcardsModule />} />
             <Route path="/progress" element={<GamificationPage />} />
-            <Route path="/profile" element={<ProfileModule onLogout={handleLogout} />} />
+            <Route path="/profile" element={<ProfileModule />} />
 
             {/* Admin (content authoring) — client-side check is UX only, real
                 enforcement is server-side via require_admin on every /api/admin/* route */}
             <Route path="/admin" element={user?.is_admin ? <AdminCourseList /> : <Navigate to="/" />} />
             <Route path="/admin/courses/:courseId" element={user?.is_admin ? <AdminCourseEditor /> : <Navigate to="/" />} />
             <Route path="/admin/lessons/:lessonId" element={user?.is_admin ? <AdminLessonEditor /> : <Navigate to="/" />} />
-            <Route path="/admin/tutor" element={user?.is_admin ? <div className="page"><TutorSafety title="AI tutor safety: all schools" /></div> : <Navigate to="/" />} />
+            <Route path="/admin/tutor" element={user?.is_admin ? <div style={{ maxWidth: '800px', margin: '0 auto' }}><TutorSafety title="AI tutor safety: all schools" /></div> : <Navigate to="/" />} />
             <Route path="/content" element={user?.is_admin || user?.is_contributor ? <ContentTools user={user} /> : <Navigate to="/" />} />
             <Route path="/school-admin" element={user?.is_school_admin ? <SchoolAdminDashboard /> : <Navigate to="/" />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
@@ -292,23 +334,29 @@ const App = () => {
             ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Suspense>
-      </main>
+          </Suspense>
+        </main>
 
-      <footer className="app-footer">
-        <span>{t('copyright')}</span>
-        <nav aria-label="Policies">
-          <Link to="/about">About</Link>
-          <Link to="/terms">Terms</Link>
-          <Link to="/refunds">Refunds</Link>
-          <Link to="/contact">Contact</Link>
-          <Link to="/privacy">{t('footerPrivacyPolicy')}</Link>
-          <button type="button" className="link-button" onClick={handleLogout}>{t('logout')}</button>
-        </nav>
-        <LanguageSwitcher />
-      </footer>
+        <footer className="app-footer-clear-tabbar" style={{ 
+          textAlign: 'center', 
+          padding: '16px 0', 
+          color: 'var(--gray-500)', 
+          borderTop: '1px solid var(--border)', 
+          fontSize: '0.9375rem' 
+        }}>
+          <p>{t('copyright')}</p>
+          <p style={{ fontSize: '0.875rem', margin: '4px 0 8px 0' }}>{t('poweredBy')}</p>
+          <nav aria-label="Policies" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '4px' }}>
+            <Link to="/about" style={footerLink}>About Us</Link>
+            <Link to="/terms" style={footerLink}>Terms</Link>
+            <Link to="/refunds" style={footerLink}>Refunds</Link>
+            <Link to="/contact" style={footerLink}>Contact</Link>
+            <Link to="/privacy" style={footerLink}>{t('footerPrivacyPolicy')}</Link>
+          </nav>
+        </footer>
 
-      <MobileTabBar user={user} onLogout={handleLogout} />
+        <MobileTabBar user={user} onLogout={handleLogout} />
+      </div>
     </BrowserRouter>
   );
 };

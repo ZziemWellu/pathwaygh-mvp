@@ -50,8 +50,17 @@ const ConsentBanner = ({ user, onVerified }) => {
   };
 
   return (
-    <div className="note consent-banner" role="region" aria-label="Parent or guardian consent">
-      <div className="consent-banner__row">
+    <div
+      style={{
+        background: 'var(--warning-bg)',
+        border: '1px solid var(--accent-border)',
+        borderRadius: '8px',
+        padding: '12px 16px',
+        margin: '12px 0',
+        fontSize: '0.9375rem',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px', justifyContent: 'space-between' }}>
         <span>{t('consentBannerMessage').replace('{email}', guardianContact)}</span>
         {!showForm && (
           <Button size="sm" onClick={() => setShowForm(true)}>
@@ -61,7 +70,7 @@ const ConsentBanner = ({ user, onVerified }) => {
       </div>
 
       {showForm && (
-        <form onSubmit={handleVerify} className="consent-banner__form">
+        <form onSubmit={handleVerify} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '10px', alignItems: 'center' }}>
           <input
             type="text"
             inputMode="numeric"
@@ -69,8 +78,7 @@ const ConsentBanner = ({ user, onVerified }) => {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder={t('consentBannerCodePlaceholder')}
-            aria-label={t('consentBannerCodePlaceholder')}
-            className="form-input consent-banner__code"
+            style={{ padding: '8px 10px', border: '1px solid var(--border)', borderRadius: '6px', width: '140px' }}
           />
           <Button size="sm" type="submit" disabled={loading || code.trim().length !== 6}>
             {t('consentBannerVerify')}
@@ -79,15 +87,15 @@ const ConsentBanner = ({ user, onVerified }) => {
             type="button"
             onClick={handleResend}
             disabled={resending}
-            className="btn btn-ghost btn-sm"
+            style={{ padding: '8px 14px', background: 'none', border: '1px solid var(--border-strong)', borderRadius: '6px', cursor: resending ? 'not-allowed' : 'pointer' }}
           >
             {t('consentBannerResend')}
           </button>
         </form>
       )}
 
-      {error && <p role="alert" className="error-text">{error}</p>}
-      {message && !error && <p role="status" className="text-action">{message}</p>}
+      {error && <p style={{ color: 'var(--danger)', marginTop: '8px', marginBottom: 0 }}>{error}</p>}
+      {message && !error && <p style={{ color: 'var(--primary)', marginTop: '8px', marginBottom: 0 }}>{message}</p>}
     </div>
   );
 };

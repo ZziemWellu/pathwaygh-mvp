@@ -37,38 +37,40 @@ const ReportProblem = ({ itemType, itemId, note }) => {
   };
 
   if (state === 'sent') {
-    return <p role="status" className="subtle small" style={{ marginTop: '12px' }}>Thank you. We&apos;ll check it.</p>;
+    return <p role="status" style={{ margin: '12px 0 0', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>Thank you. We&apos;ll check it.</p>;
   }
 
   if (!open) {
     return (
-      <button type="button" className="link-button small subtle-link" onClick={() => setOpen(true)}>
-        <FlagIcon size={14} className="icon-inline" aria-hidden="true" /> Report a problem
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        style={{ marginTop: '12px', background: 'none', border: 'none', padding: 0, color: 'var(--text-subtle)', fontSize: '0.875rem', textDecoration: 'underline', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+      >
+        <FlagIcon size={14} aria-hidden="true" /> Report a problem
       </button>
     );
   }
 
   return (
-    <form onSubmit={submit} aria-label="Report a problem" className="frame" style={{ marginTop: '12px' }}>
-      <div className="field">
-        <label htmlFor={`${formId}-reason`} className="field__label">What&apos;s wrong?</label>
-        <select id={`${formId}-reason`} className="form-select" value={reason} onChange={(e) => setReason(e.target.value)}>
-          {REPORT_REASONS.map(([value, label]) => (
-            <option key={value} value={value}>{label}</option>
-          ))}
-        </select>
-      </div>
-      <div className="field">
-        <label htmlFor={`${formId}-details`} className="field__label">Tell us more (optional)</label>
-        <textarea id={`${formId}-details`} className="form-textarea" value={details} maxLength={1000} onChange={(e) => setDetails(e.target.value)} />
-      </div>
-      {error && <p role="alert" className="error-text small">{error}</p>}
-      <div className="button-row">
-        <Button type="submit" size="sm" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send report'}</Button>
+    <form onSubmit={submit} aria-label="Report a problem" style={{ marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '8px', padding: '12px', border: '1px solid var(--border)', borderRadius: '8px' }}>
+      <label htmlFor={`${formId}-reason`} style={{ fontSize: '0.875rem', fontWeight: 'bold' }}>What&apos;s wrong?</label>
+      <select id={`${formId}-reason`} value={reason} onChange={(e) => setReason(e.target.value)} style={fieldStyle}>
+        {REPORT_REASONS.map(([value, label]) => (
+          <option key={value} value={value}>{label}</option>
+        ))}
+      </select>
+      <label htmlFor={`${formId}-details`} style={{ fontSize: '0.875rem' }}>Tell us more (optional)</label>
+      <textarea id={`${formId}-details`} value={details} maxLength={1000} onChange={(e) => setDetails(e.target.value)} style={{ ...fieldStyle, minHeight: '60px' }} />
+      {error && <p role="alert" style={{ margin: 0, color: 'var(--danger)', fontSize: '0.875rem' }}>{error}</p>}
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <Button type="submit" size="sm" disabled={state === 'sending'}>{state === 'sending' ? 'Sending...' : 'Send report'}</Button>
         <Button variant="secondary" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
       </div>
     </form>
   );
 };
+
+const fieldStyle = { padding: '8px 10px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem', fontFamily: 'inherit' };
 
 export default ReportProblem;

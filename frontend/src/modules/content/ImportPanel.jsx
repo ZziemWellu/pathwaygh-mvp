@@ -47,7 +47,7 @@ const ImportForm = ({ kind }) => {
   return (
     <section className="card" style={{ padding: '16px', marginBottom: '16px' }}>
       <h3 style={{ margin: '0 0 8px' }}>{label}</h3>
-      <p style={{ margin: '0 0 10px', fontSize: '0.875rem', color: 'var(--subtle)' }}>
+      <p style={{ margin: '0 0 10px', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
         Everything imported starts as a draft and stays hidden from students until approved. If any row has a problem, nothing is imported.
       </p>
       <Button size="sm" variant="secondary" onClick={() => downloadTemplate(template)}>Download template</Button>
@@ -58,13 +58,13 @@ const ImportForm = ({ kind }) => {
         <Button size="sm" disabled={!file || busy} onClick={() => send(false)}>Import as drafts</Button>
       </div>
       {result && (
-        <p role="status" style={{ margin: '10px 0 0', color: 'var(--action)' }}>
+        <p role="status" style={{ margin: '10px 0 0', color: 'var(--primary)' }}>
           {result.dry_run ? `The file is fine: ${result.count} item(s) ready to import.` : `Imported ${result.count} draft(s).`}
           {result.new_courses ? ` ${result.new_courses} new draft course(s).` : ''}
         </p>
       )}
       {problems && (
-        <div role="alert" style={{ marginTop: '10px', color: 'var(--not-passed)' }}>
+        <div role="alert" style={{ marginTop: '10px', color: 'var(--danger)' }}>
           <p style={{ margin: '0 0 6px' }}>{problems.message}</p>
           <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '0.875rem' }}>
             {problems.errors.map((e, i) => <li key={i}>{e.line ? `Line ${e.line}: ` : ''}{e.message}</li>)}

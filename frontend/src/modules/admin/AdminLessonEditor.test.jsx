@@ -43,7 +43,7 @@ describe('AdminLessonEditor syllabus topic', () => {
     const select = await screen.findByLabelText('Syllabus topic');
     expect(await within(select).findByRole('group', { name: 'JHS 3 · Mathematics · Handling Data' })).toBeInTheDocument();
     await userEvent.selectOptions(select, 'jhs3.maths.data.averages');
-    await userEvent.click(screen.getByRole('button', { name: 'Save lesson' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save Lesson' }));
     expect(api.put).toHaveBeenCalledWith('/api/admin/lessons/7', expect.objectContaining({ syllabus_topic: 'jhs3.maths.data.averages' }));
   });
 
@@ -56,7 +56,7 @@ describe('AdminLessonEditor syllabus topic', () => {
     await within(select).findByRole('option', { name: 'Averages' });
     expect(select).toHaveValue('jhs3.maths.data.averages');
     await userEvent.selectOptions(select, '');
-    await userEvent.click(screen.getByRole('button', { name: 'Save lesson' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save Lesson' }));
     expect(api.put).toHaveBeenCalledWith('/api/admin/lessons/7', expect.objectContaining({ syllabus_topic: null }));
   });
 });

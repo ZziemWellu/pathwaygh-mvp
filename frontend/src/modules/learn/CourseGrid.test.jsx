@@ -12,7 +12,7 @@ vi.mock('../../services/api', async (importOriginal) => {
 });
 
 const COURSES = [
-  { id: 'shs-mathematics', title: 'SHS Core Mathematics', description: 'Algebra', level: 'shs', lesson_count: 6, enrolled: true, duration_minutes: 230, lessons_completed: 2, lessons_passed: 2, progress: 33, next_lesson: { id: 'shs_math_3', title: 'Functions', is_free_preview: false } },
+  { id: 'shs-mathematics', title: 'SHS Core Mathematics', description: 'Algebra', level: 'shs', lesson_count: 6, enrolled: true, duration_minutes: 230, lessons_completed: 3, lessons_passed: 2, progress: 50, next_lesson: { id: 'shs_math_3', title: 'Functions', is_free_preview: false } },
   { id: 'jhs-english', title: 'JHS English Language', description: 'Grammar', level: 'jhs', lesson_count: 6, enrolled: false, duration_minutes: null, lessons_completed: 0, progress: 0, next_lesson: { id: 'e1', title: 'Nouns', is_free_preview: true } },
 ];
 
@@ -38,10 +38,10 @@ describe('Learn (CourseGrid)', () => {
 
   it('shows course length, free first lesson and progress', async () => {
     renderLearn();
-    expect(await screen.findByText('SHS · 6 lessons · 3 h 50 min')).toBeInTheDocument();
-    expect(screen.getByText('JHS · 6 lessons · first lesson free')).toBeInTheDocument();
-    expect(screen.getByRole('progressbar', { name: 'SHS Core Mathematics progress' })).toHaveAttribute('aria-valuenow', '33');
-    expect(screen.getByText('2 of 6 passed')).toBeInTheDocument();
+    expect(await screen.findByText('6 lessons · 3 h 50 min')).toBeInTheDocument();
+    expect(screen.getByText('6 lessons · first lesson free')).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: 'SHS Core Mathematics: 2 of 6 lessons passed' })).toHaveAttribute('aria-valuenow', '33');
+    expect(screen.getByText('2/6 passed')).toBeInTheDocument();
   });
 
   it('filters by level without refetching', async () => {
@@ -65,7 +65,7 @@ describe('Learn (CourseGrid)', () => {
   it('Continue goes straight to the next lesson of an enrolled course', async () => {
     renderLearn();
     const card = (await screen.findByText('SHS Core Mathematics')).closest('li');
-    await userEvent.click(within(card).getByRole('link', { name: 'Continue SHS Core Mathematics' }));
+    await userEvent.click(within(card).getByRole('button', { name: 'Continue' }));
     expect(screen.getByTestId('path')).toHaveTextContent('/learn/shs-mathematics/lessons/shs_math_3');
   });
 });
