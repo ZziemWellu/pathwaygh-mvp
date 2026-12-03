@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { CheckCircle2, XCircle, Award } from 'lucide-react';
 import api from '../../services/api';
 import { useLanguage } from '../../contexts/LanguageContext';
 import Button from '../../components/ui/Button';
@@ -39,94 +38,54 @@ const ExerciseSection = ({ lessonId, exercises, bestScore }) => {
   const allAnswered = exercises.every((ex) => answers[ex.id] !== undefined);
 
   return (
-    <div className="card" style={{ marginTop: '32px', padding: '24px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: '1.0625rem' }}>{t('learnPracticeExercises')}</h3>
+    <section className="exercises" aria-labelledby="exercises-title">
+      <div className="exercises__head">
+        <h2 id="exercises-title" className="section-title">{t('learnPracticeExercises')}</h2>
         {bestScore !== null && bestScore !== undefined && !result && (
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.9375rem', color: 'var(--action)', fontWeight: 'bold' }}>
-            <Award size={15} /> {t('learnBestScore').replace('{pct}', bestScore)}
-          </span>
+          <span className="text-action small strong">{t('learnBestScore').replace('{pct}', bestScore)}</span>
         )}
       </div>
 
       {result && (
-        <div
-          style={{
-            padding: '16px',
-            marginBottom: '20px',
-            borderRadius: '12px',
-            background: result.score >= 70 ? 'var(--action-tint)' : 'var(--surface)',
-            border: `1px solid ${result.score >= 70 ? 'var(--action-tint-strong)' : 'var(--line)'}`,
-            textAlign: 'center',
-          }}
-        >
-          <div style={{ fontSize: '1.625rem', fontWeight: 'bold', color: result.score >= 70 ? 'var(--action)' : 'var(--not-passed)' }}>{result.score}%</div>
-          <div style={{ fontSize: '0.9375rem', color: 'var(--muted)' }}>
-            {t('learnCorrectCount').replace('{correct}', result.correct_count).replace('{total}', result.total_questions)}
-          </div>
-        </div>
+        <p className={`note strong ${result.score >= 70 ? 'text-action' : 'text-not-passed'}`} role="status">
+          {result.score}% · {t('learnCorrectCount').replace('{correct}', result.correct_count).replace('{total}', result.total_questions)}
+        </p>
       )}
 
       {exercises.map((exercise, qi) => {
         const graded = resultsById[exercise.id];
         return (
-          <div key={exercise.id} style={{ marginBottom: '20px' }}>
-            <div style={{ fontWeight: 600, marginBottom: '10px' }}>
-              {qi + 1}. {exercise.question}
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <fieldset key={exercise.id} className="question exercises__question">
+            <legend className="exercises__text">{qi + 1}. {exercise.question}</legend>
+            <div className="options">
               {exercise.options.map((option, oi) => {
                 const isSelected = answers[exercise.id] === oi;
-                let bg = 'var(--page)';
-                let border = 'var(--line)';
-                if (graded) {
-                  if (oi === graded.correct_index) {
-                    bg = 'var(--action-tint)';
-                    border = 'var(--action-tint-strong)';
-                  } else if (oi === graded.selected && !graded.is_correct) {
-                    bg = 'var(--surface)';
-                    border = 'var(--line)';
-                  }
-                } else if (isSelected) {
-                  bg = 'var(--action-tint)';
-                  border = 'var(--action)';
-                }
+                const right = graded && oi === graded.correct_index;
+                const wrong = graded && oi === graded.selected && !graded.is_correct;
+                const state = right ? ' is-correct' : wrong ? ' is-wrong' : !graded && isSelected ? ' is-selected' : '';
                 return (
                   <button
                     key={oi}
+                    type="button"
+                    className={`option${state}`}
+                    aria-pressed={!graded ? isSelected : undefined}
                     data-testid={`exercise-${exercise.id}-option-${oi}`}
                     onClick={() => selectAnswer(exercise.id, oi)}
                     disabled={!!result}
-                    style={{
-                      textAlign: 'left',
-                      padding: '10px 14px',
-                      borderRadius: '8px',
-                      border: `2px solid ${border}`,
-                      background: bg,
-                      cursor: result ? 'default' : 'pointer',
-                      fontSize: '0.9375rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                    }}
                   >
-                    <span>{option}</span>
-                    {graded && oi === graded.correct_index && <CheckCircle2 size={16} color="var(--action)" />}
-                    {graded && oi === graded.selected && !graded.is_correct && <XCircle size={16} color="var(--not-passed)" />}
+                    <span className="option__label">{option}</span>
+                    {right && <span className="text-action small strong">✓ Correct</span>}
+                    {wrong && <span className="text-not-passed small strong">✗ Wrong</span>}
                   </button>
                 );
               })}
             </div>
-            {graded?.explanation && (
-              <div style={{ marginTop: '8px', fontSize: '0.9375rem', color: 'var(--muted)', background: 'var(--surface)', padding: '10px 12px', borderRadius: '8px' }}>
-                {graded.explanation}
-              </div>
-            )}
-          </div>
+            {graded?.explanation && <p className="box exercises__explanation">{graded.explanation}</p>}
+          </fieldset>
         );
       })}
 
-      {error && <p style={{ color: 'var(--not-passed)', fontSize: '0.9375rem' }}>{error}</p>}
+      {error && <p role="alert" className="error-text">{error}</p>}
 
       {result ? (
         <Button variant="secondary" onClick={handleRetry}>
@@ -137,7 +96,7 @@ const ExerciseSection = ({ lessonId, exercises, bestScore }) => {
           {submitting ? t('learnGrading') : t('learnSubmitAnswers')}
         </Button>
       )}
-    </div>
+    </section>
   );
 };
 

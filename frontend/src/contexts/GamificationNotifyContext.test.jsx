@@ -52,13 +52,13 @@ describe('GamificationNotifyContext', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
-  it('dismisses the toast on click', async () => {
+  it('dismisses the toast with its close button', async () => {
     const user = userEvent.setup();
     render(<GamificationNotifyProvider><Probe /></GamificationNotifyProvider>);
 
     await user.click(screen.getByText('Award XP only'));
-    const toast = await screen.findByRole('status');
-    await user.click(toast);
+    await screen.findByRole('status');
+    await user.click(screen.getByRole('button', { name: 'Close' }));
 
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   });
