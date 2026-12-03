@@ -17,6 +17,10 @@ It also keeps assignment_templates in step with the question templates in
 code (modules/assignments/templates): a new template is added as a draft for
 review, and a template that has left the code is retired. A template's review
 status is only ever changed by a reviewer.
+
+Finally it tags the live JHS Core Mathematics lessons with a syllabus topic
+(LESSON_TOPICS), so their units can be opened for a class. Only a lesson
+with no topic yet is tagged: one set in the lesson editor is kept.
 """
 
 import json
@@ -31,6 +35,14 @@ from models.course import Lesson
 from modules.assignments import templates
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "assignments"
+
+# Syllabus topics for lessons that went live untagged: an exact slug, or a
+# slug prefix ending in "*". The topic's strand is the lesson's unit.
+LESSON_TOPICS = (
+    ("jhs_math_numbers_numerals", "jhs3.maths.number.number-numeration"),
+    ("jhs_math_algebra_add_subtract", "jhs3.maths.algebra.expressions"),
+    ("jhs_math_stats_*", "jhs3.maths.data.averages"),
+)
 
 FIELDS = ("type", "question", "options", "correct_index", "answer", "tolerance", "unit", "explanation", "difficulty")
 
@@ -111,13 +123,26 @@ def sync_templates(db: Session, summary: dict) -> None:
             summary["templates_retired"] += 1
 
 
+def tag_syllabus_topics(db: Session, summary: dict) -> None:
+    for pattern, topic in LESSON_TOPICS:
+        query = db.query(Lesson).filter((Lesson.syllabus_topic.is_(None)) | (Lesson.syllabus_topic == ""))
+        if pattern.endswith("*"):
+            query = query.filter(Lesson.slug.startswith(pattern[:-1], autoescape=True))
+        else:
+            query = query.filter(Lesson.slug == pattern)
+        for lesson in query.all():
+            lesson.syllabus_topic = topic
+            summary["topics_tagged"] += 1
+
+
 def import_all(db: Session, data_dir: Optional[Path] = None) -> dict:
     data_dir = data_dir or DATA_DIR
     summary = {"added": 0, "updated": 0, "unchanged": 0, "kept_reviewed": 0, "retired": 0, "lessons": [], "missing_lessons": [],
-               "templates_added": 0, "templates_retired": 0}
+               "templates_added": 0, "templates_retired": 0, "topics_tagged": 0}
     for path in sorted(data_dir.glob("*/*/*.json")):
         import_pool(db, path, summary, data_dir)
         db.flush()
     sync_templates(db, summary)
+    tag_syllabus_topics(db, summary)
     db.commit()
     return summary

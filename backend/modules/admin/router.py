@@ -16,6 +16,7 @@ from core.database import get_db
 from core.security import require_admin
 from models.course import Course, Exercise, Lesson
 from models.user import User
+from modules.content.syllabus import is_topic
 from modules.tutor.safety import record_ai_consent
 
 logger = logging.getLogger(__name__)
@@ -52,6 +53,7 @@ def _lesson_out(lesson: Lesson) -> dict:
         "video_url": lesson.video_url,
         "video_provider": lesson.video_provider,
         "content": lesson.content,
+        "syllabus_topic": lesson.syllabus_topic,
         "exercise_count": len(lesson.exercises),
     }
 
@@ -149,6 +151,19 @@ class LessonIn(BaseModel):
     video_url: Optional[str] = None
     video_provider: Optional[str] = None
     content: Optional[str] = None
+    # A topic id from data/syllabus/gh.json. Its strand is the lesson's unit,
+    # which a school can open for a class. Left as it is when not sent.
+    syllabus_topic: Optional[str] = None
+
+
+def _lesson_fields(payload: LessonIn) -> dict:
+    fields = payload.model_dump(exclude={"syllabus_topic"})
+    if "syllabus_topic" in payload.model_fields_set:
+        topic = payload.syllabus_topic or None
+        if topic and not is_topic(topic):
+            raise HTTPException(status_code=400, detail=f'"{topic}" isn\'t a topic in the syllabus map')
+        fields["syllabus_topic"] = topic
+    return fields
 
 
 @router.get("/courses/{course_id}/lessons")
@@ -163,7 +178,7 @@ def list_lessons(course_id: int, db: Session = Depends(get_db), admin: User = De
 def create_lesson(payload: LessonIn, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
     if not db.query(Course).filter(Course.id == payload.course_id).first():
         raise HTTPException(status_code=404, detail="Course not found")
-    lesson = Lesson(**payload.model_dump())
+    lesson = Lesson(**_lesson_fields(payload))
     db.add(lesson)
     db.commit()
     db.refresh(lesson)
@@ -183,7 +198,7 @@ def update_lesson(lesson_id: int, payload: LessonIn, db: Session = Depends(get_d
     lesson = db.query(Lesson).filter(Lesson.id == lesson_id).first()
     if not lesson:
         raise HTTPException(status_code=404, detail="Lesson not found")
-    for field, value in payload.model_dump().items():
+    for field, value in _lesson_fields(payload).items():
         setattr(lesson, field, value)
     db.commit()
     db.refresh(lesson)
