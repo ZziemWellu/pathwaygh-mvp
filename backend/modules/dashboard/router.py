@@ -61,7 +61,7 @@ def get_dashboard_summary(current_user: User = Depends(get_current_user), db: Se
                 "level": course.level,
                 "progress": progress_pct,
                 "lessons_completed": watched_count,
-                "lessons_passed": sum(1 for l in lessons if states[l.id].passed),
+                **gating.pass_counts(lessons, states),
                 "lessons_total": len(lessons),
             }
         )

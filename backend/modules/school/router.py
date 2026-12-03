@@ -528,7 +528,7 @@ def _course_progress(course, lessons, states) -> dict:
         "id": course.slug,
         "title": course.title,
         "lessons_total": len(lessons),
-        "lessons_passed": sum(1 for lesson in lessons if states[lesson.id].passed),
+        **gating.pass_counts(lessons, states),
         "furthest_lesson": {"id": furthest.slug, "title": furthest.title, "number": lessons.index(furthest) + 1} if furthest else None,
         "next_locked": {"id": first_locked.slug, "title": first_locked.title} if first_locked else None,
         "stuck": [
@@ -632,11 +632,15 @@ def export_class_progress(
     lessons = rows[0][1]["lessons"] if rows else []
     out = io.StringIO()
     writer = csv.writer(out)
-    writer.writerow(["Pupil", "Class", *[f"L{i + 1} {csv_safe(lesson['title'])}" for i, lesson in enumerate(lessons)], "Lessons passed", "Last active"])
+    writer.writerow([
+        "Pupil", "Class", *[f"L{i + 1} {csv_safe(lesson['title'])}" for i, lesson in enumerate(lessons)],
+        "Lessons passed", "Opened before assignments", "Last active",
+    ])
     for pupil, c in rows:
         cells = []
         for lesson in c["lessons"]:
-            if lesson["grandfathered"]:
+            # "done": finished before assignments started. Not a pass.
+            if lesson["opened_before_assignments"]:
                 cells.append("done")
             elif lesson["best_score"] is not None:
                 cells.append(lesson["best_score"])
@@ -647,6 +651,7 @@ def export_class_progress(
             csv_safe(pupil["grade"] or ""),
             *cells,
             f"{c['lessons_passed']} of {c['lessons_total']}",
+            c["lessons_opened_before_assignments"],
             (pupil["last_active"] or "")[:10],
         ])
     filename = f"{school.join_code}-{course}-{datetime.now(timezone.utc):%Y-%m-%d}.csv"

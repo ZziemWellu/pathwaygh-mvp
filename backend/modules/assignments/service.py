@@ -17,8 +17,10 @@ The rules (issue #102, decided 2 Dec 2026; units from issue #109):
   Question templates (issue #109) count the same way.
 - A teacher can unlock a lesson for a stuck pupil. That makes it open, not
   passed.
-- Lessons watched before this release count as passed (grandfathered by the
-  migration that added assignments).
+- Lessons watched before this release stay open, and open the next lesson,
+  as if passed (grandfathered by the migration that added assignments). They
+  are not counted as passed (issue #109): every count shows them separately
+  as "opened before assignments", until the pupil passes the assignment.
 - Already-passed lessons always stay open, whatever happens before them.
 
 Everything here is decided on the server. The client is told the outcome.
@@ -144,6 +146,8 @@ class LessonState:
     failed_attempts: int
     grandfathered: bool
     unlock: Optional[dict]
+    # Passed by an assignment attempt (not just grandfathered).
+    assessed: bool = False
     # The lesson that has to be passed to open this one, when it's locked.
     blocked_by: Optional[Lesson] = None
     stuck: bool = False
@@ -152,11 +156,23 @@ class LessonState:
     unit_opening: Optional[dict] = None
     extra: dict = field(default_factory=dict)
 
+    @property
+    def opened_before_assignments(self) -> bool:
+        """Open only because it was done before assignments started: the
+        access stays, but it isn't counted as passed."""
+        return self.grandfathered and not self.assessed
+
+    @property
+    def counts_as_passed(self) -> bool:
+        return self.passed and not self.opened_before_assignments
+
     def out(self) -> dict:
         return {
             "status": self.status,
             "open": self.open,
             "passed": self.passed,
+            "counts_as_passed": self.counts_as_passed,
+            "opened_before_assignments": self.opened_before_assignments,
             "has_assignment": self.has_assignment,
             "no_assignment": not self.has_assignment,
             "best_score": self.best_score,
@@ -301,7 +317,8 @@ def compute_states(lessons: List[Lesson], counts: Dict[int, int], pupil: PupilDa
         progress = pupil.progress.get(lesson.id)
         watched = bool(progress and progress.watched)
         grandfathered = bool(progress and progress.grandfathered_pass)
-        passed = grandfathered or any(a.passed for a in submitted)
+        assessed = any(a.passed for a in submitted)
+        passed = grandfathered or assessed
         unlocks = pupil.unlocks.get(lesson.id) or []
         count = counts.get(lesson.id, 0)
         has_assignment = count > 0
@@ -339,6 +356,7 @@ def compute_states(lessons: List[Lesson], counts: Dict[int, int], pupil: PupilDa
             failed_attempts=failed,
             grandfathered=grandfathered,
             unlock=unlocks[-1] if unlocks else None,
+            assessed=assessed,
             blocked_by=previous if status == LOCKED else None,
             stuck=not passed and failed >= STUCK_AFTER_FAILURES,
             unit=unit,
@@ -361,6 +379,14 @@ def compute_states(lessons: List[Lesson], counts: Dict[int, int], pupil: PupilDa
         elif state.passed:
             last_blocker = None
     return states
+
+
+def pass_counts(lessons: List[Lesson], states: Dict[int, LessonState]) -> dict:
+    """What "4 of 9 passed · 1 opened before assignments" counts."""
+    return {
+        "lessons_passed": sum(1 for lesson in lessons if states[lesson.id].counts_as_passed),
+        "lessons_opened_before_assignments": sum(1 for lesson in lessons if states[lesson.id].opened_before_assignments),
+    }
 
 
 def course_states(db: Session, user: Optional[User], course: Course, lessons: List[Lesson]) -> Dict[int, LessonState]:

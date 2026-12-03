@@ -51,7 +51,7 @@ const PROGRESS = {
           stuck: [],
           lessons: [
             { id: 'm1', title: 'Mean', status: 'passed', has_assignment: true, best_score: 90, attempts: 1, passed: true },
-            { id: 'm2', title: 'Median', status: 'passed', has_assignment: true, best_score: null, attempts: 0, passed: true, grandfathered: true },
+            { id: 'm2', title: 'Median', status: 'passed', has_assignment: true, best_score: null, attempts: 0, passed: true, grandfathered: true, opened_before_assignments: true },
           ],
         },
       ],

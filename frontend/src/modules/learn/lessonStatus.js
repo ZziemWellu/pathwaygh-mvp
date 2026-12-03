@@ -11,7 +11,8 @@ export const lessonStatusLabel = (lesson) => {
     case 'locked':
       return 'Locked';
     case 'passed':
-      return `Passed · ${passedLabel(lesson)}`;
+      // Done before assignments started: open, but not tested.
+      return lesson.opened_before_assignments ? 'Opened before assignments' : `Passed · ${passedLabel(lesson)}`;
     case 'assignment_due':
       return 'Assignment due';
     case 'unlocked':
@@ -25,8 +26,8 @@ export const lessonStatusLabel = (lesson) => {
 
 // The colour class for a status. Colour is never the only signal: every
 // status also has its words, and passed and not passed have an icon.
-export const lessonStatusTone = (status) => {
-  if (status === 'passed') return 'text-action';
+export const lessonStatusTone = (status, lesson) => {
+  if (status === 'passed') return lesson?.opened_before_assignments ? 'muted' : 'text-action';
   if (status === 'assignment_due') return 'text-not-passed';
   if (status === 'locked') return 'locked-text';
   return 'muted';
@@ -40,3 +41,8 @@ export const lessonMeta = (lesson) =>
 // About how much mobile data a video lesson uses: 4 MB a minute, rounded to
 // the nearest 5. It is an estimate, so the page says "about".
 export const dataEstimateMb = (minutes) => (minutes ? Math.max(5, Math.round((minutes * 4) / 5) * 5) : null);
+
+// "4 of 9 lessons passed · 1 opened before assignments": lessons done before
+// assignments started stay open but are never counted as passed.
+export const passCountText = (passed, total, openedBefore, noun = 'lessons passed') =>
+  `${passed} of ${total} ${noun}${openedBefore ? ` · ${openedBefore} opened before assignments` : ''}`;

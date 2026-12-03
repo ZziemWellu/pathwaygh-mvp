@@ -4,9 +4,12 @@ import { ArrowLeft, Check, Lock } from 'lucide-react';
 import api from '../../services/api';
 import { useLanguage } from '../../contexts/LanguageContext';
 import Button from '../../components/ui/Button';
-import { lessonMeta, lessonStatusLabel, lessonStatusTone, passedLabel } from './lessonStatus';
+import { lessonMeta, lessonStatusLabel, lessonStatusTone, passCountText, passedLabel } from './lessonStatus';
 
 const LessonStatus = ({ lesson }) => {
+  if (lesson.status === 'passed' && lesson.opened_before_assignments) {
+    return <span className="muted">Opened before assignments</span>;
+  }
   if (lesson.status === 'passed') {
     return (
       <span className="text-action strong">
@@ -22,7 +25,7 @@ const LessonStatus = ({ lesson }) => {
     );
   }
   const label = lessonStatusLabel(lesson);
-  return label ? <span className={lessonStatusTone(lesson.status)}>{label}</span> : null;
+  return label ? <span className={lessonStatusTone(lesson.status, lesson)}>{label}</span> : null;
 };
 
 const CourseDetail = () => {
@@ -76,7 +79,9 @@ const CourseDetail = () => {
   }
 
   const total = course.lessons.length;
-  const passed = course.lessons.filter((l) => l.status === 'passed').length;
+  // Lessons done before assignments started stay open but aren't counted.
+  const openedBefore = course.lessons.filter((l) => l.status === 'passed' && l.opened_before_assignments).length;
+  const passed = course.lessons.filter((l) => l.status === 'passed').length - openedBefore;
   const pct = total ? Math.round((passed / total) * 100) : 0;
   const passMark = course.pass_mark ?? 70;
   // The lesson to do now: the first open one not yet passed.
@@ -91,7 +96,7 @@ const CourseDetail = () => {
 
       {course.enrolled ? (
         <div style={{ margin: '8px 0 20px' }}>
-          <p className="muted">{passed} of {total} lessons passed · pass mark {passMark}%</p>
+          <p className="muted" data-testid="course-pass-count">{passCountText(passed, total, openedBefore)} · pass mark {passMark}%</p>
           <div className="bar" style={{ marginTop: '8px' }} role="progressbar" aria-label={`${passed} of ${total} lessons passed`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
             <div className="bar__fill" style={{ width: `${pct}%` }} />
           </div>

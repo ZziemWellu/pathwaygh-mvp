@@ -21,7 +21,7 @@ const COURSE = {
   enrolled: true,
   lessons: [
     lesson('1', { status: 'passed', best_score: 80, watched: true, duration_minutes: 5 }),
-    lesson('0', { status: 'passed', best_score: null, grandfathered: true }),
+    lesson('0', { status: 'passed', best_score: null, grandfathered: true, opened_before_assignments: true }),
     lesson('2', { status: 'assignment_due', watched: true }),
     lesson('3', { status: 'locked', blocked_by: { id: '2', title: 'Lesson 2' }, locked_message: 'Pass the assignment for Lesson 2 to open this.' }),
     lesson('4', { status: 'unlocked' }),
@@ -47,7 +47,8 @@ describe('Course page', () => {
   it('shows the pass count and the pass mark', async () => {
     api.get.mockResolvedValue({ data: { ...COURSE, pass_mark: 70 } });
     renderCourse();
-    expect(await screen.findByText('2 of 6 lessons passed · pass mark 70%')).toBeInTheDocument();
+    // Done before assignments started is counted apart, never as a pass.
+    expect(await screen.findByText('1 of 6 lessons passed · 1 opened before assignments · pass mark 70%')).toBeInTheDocument();
     expect(screen.getByText(/Lessons open one at a time\. Score 70% or more/)).toBeInTheDocument();
   });
 
@@ -56,7 +57,8 @@ describe('Course page', () => {
     renderCourse();
     expect(await screen.findByTestId('lesson-row-1')).toHaveTextContent('Passed, 80%');
     expect(screen.getByTestId('lesson-row-1')).toHaveTextContent('Video · 5 min');
-    expect(screen.getByTestId('lesson-row-0')).toHaveTextContent('Passed, Done');
+    expect(screen.getByTestId('lesson-row-0')).toHaveTextContent('Opened before assignments');
+    expect(screen.getByTestId('lesson-row-0')).not.toHaveTextContent('Passed');
     expect(screen.getByTestId('lesson-row-2')).toHaveTextContent('Assignment due');
     expect(screen.getByTestId('lesson-row-2')).toHaveClass('is-current-row');
     expect(screen.getByTestId('lesson-row-4')).toHaveTextContent('Unlocked by teacher');

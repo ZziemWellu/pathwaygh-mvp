@@ -47,6 +47,10 @@ const LessonFooter = ({ courseId, lessonId, watched, tutorContext }) => {
   const needsWatching = info.blocked?.code === 'not_watched' && !resumable && !info.passed;
   const count = info.questions_per_attempt;
   const next = info.next_lesson;
+  // Done before assignments started: it stays open, but isn't counted as
+  // passed. The assignment is optional and counts the lesson.
+  const optional = Boolean(info.opened_before_assignments);
+  const againLabel = optional ? 'Take the assignment' : 'Do the assignment again';
 
   let primary;
   if (info.passed && next?.open) {
@@ -58,14 +62,16 @@ const LessonFooter = ({ courseId, lessonId, watched, tutorContext }) => {
   } else {
     primary = (
       <Link to={assignmentPath} className="btn btn-primary btn-block" data-testid="start-assignment">
-        {info.passed ? 'Do the assignment again' : `Start assignment · ${count} questions`}
+        {info.passed ? againLabel : `Start assignment · ${count} questions`}
       </Link>
     );
   }
 
   return (
     <div className="sticky-footer" data-testid="assignment-card">
-      {info.passed ? (
+      {optional ? (
+        <p className="muted small" data-testid="optional-assignment">Take the assignment to count this lesson.</p>
+      ) : info.passed ? (
         <p className="text-action small strong"><Check size={16} className="icon-inline" aria-hidden="true" /> You passed this lesson{info.best_score !== null && info.best_score !== undefined ? ` · best score ${info.best_score}%` : ''}</p>
       ) : needsWatching ? (
         <p className="muted small">{info.blocked.message}</p>
@@ -77,7 +83,7 @@ const LessonFooter = ({ courseId, lessonId, watched, tutorContext }) => {
       {info.stuck && !info.passed && <p className="muted small">Your teacher can see this is hard for you and can help.</p>}
       {primary}
       {info.passed && next?.open && (
-        <Link to={assignmentPath} className="btn btn-secondary btn-block">Do the assignment again</Link>
+        <Link to={assignmentPath} className="btn btn-secondary btn-block">{againLabel}</Link>
       )}
       {hint}
     </div>

@@ -82,10 +82,10 @@ describe('Home (DashboardModule)', () => {
   it('lists each course with how many lessons are passed', async () => {
     mockGets(summary({ kind: 'continue' }, {
       resume,
-      current_courses: [{ id: 'jhs-maths', title: 'JHS Core Mathematics', lessons_passed: 5, lessons_total: 9, progress: 60 }],
+      current_courses: [{ id: 'jhs-maths', title: 'JHS Core Mathematics', lessons_passed: 5, lessons_opened_before_assignments: 1, lessons_total: 9, progress: 60 }],
     }));
     renderHome();
-    expect(await screen.findByText('5 of 9 passed')).toBeInTheDocument();
+    expect(await screen.findByText('5 of 9 passed · 1 opened before assignments')).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: 'JHS Core Mathematics: 5 of 9 lessons passed' })).toHaveAttribute('aria-valuenow', '56');
   });
 

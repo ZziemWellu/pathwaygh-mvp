@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, CircleCheck, ClipboardCheck, Clock, PlayCircle, Unlock } from 'lucide-react';
 import api from '../../services/api';
 import { getUser, setUser as setCachedUser } from '../../constants/auth';
+import { passCountText } from '../learn/lessonStatus';
 
 const GRADES = ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6', 'JHS 1', 'JHS 2', 'JHS 3', 'SHS 1', 'SHS 2', 'SHS 3', 'University'];
 
@@ -171,7 +172,7 @@ const DashboardModule = () => {
                   <Link to={`/learn/${course.id}`} className="row__link">
                     <span className="row__main">
                       <span className="row__title">{course.title}</span>
-                      <span className="row__meta">{passed} of {course.lessons_total} passed</span>
+                      <span className="row__meta">{passCountText(passed, course.lessons_total, course.lessons_opened_before_assignments, 'passed')}</span>
                       <span
                         className="bar"
                         style={{ display: 'block', marginTop: '8px' }}

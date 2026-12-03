@@ -183,7 +183,8 @@ const HistoryToggle = ({ pupil }) => {
 // One cell of the score table. Colour is never the only signal: each cell
 // also says in words (for screen readers) what the number means.
 export const ScoreCell = ({ lesson }) => {
-  if (lesson.grandfathered) {
+  // Done before assignments started: shown as "done", never as a pass.
+  if (lesson.opened_before_assignments) {
     return <span className="muted">done<span className="visually-hidden"> before assignments</span></span>;
   }
   if (lesson.passed) {
