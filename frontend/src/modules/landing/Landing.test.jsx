@@ -53,6 +53,9 @@ describe('Landing', () => {
       'Measures of Central Tendency',
       'Drawing a Bar Graph',
     ]);
+    expect(within(sample).getAllByText(/^Video · \d+ min$/).map((m) => m.textContent)).toEqual([
+      'Video · 8 min', 'Video · 4 min', 'Video · 5 min', 'Video · 12 min', 'Video · 9 min',
+    ]);
     expect(within(sample).getByText('100%')).toBeInTheDocument();
     expect(within(sample).getByText(/Assignment due/)).toBeInTheDocument();
   });

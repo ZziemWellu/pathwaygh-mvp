@@ -10,11 +10,11 @@ export const formatPrice = (minor, currency) => `${SYMBOLS[currency] || `${curre
 
 // An excerpt of the real JHS Core Mathematics course page, with each lesson status.
 const SAMPLE = [
-  { n: 1, title: 'Introduction to Statistics', meta: 'Video', status: 'passed', end: '80%' },
-  { n: 2, title: 'Finding the Mode', meta: 'Video', status: 'passed', end: '100%' },
-  { n: 3, title: 'Finding the Mean', meta: 'Video', status: 'due', end: 'Assignment due' },
-  { n: 4, title: 'Measures of Central Tendency', meta: 'Video', status: 'locked', end: 'Locked' },
-  { n: 5, title: 'Drawing a Bar Graph', meta: 'Video', status: 'locked', end: 'Locked' },
+  { n: 1, title: 'Introduction to Statistics', meta: 'Video · 8 min', status: 'passed', end: '80%' },
+  { n: 2, title: 'Finding the Mode', meta: 'Video · 4 min', status: 'passed', end: '100%' },
+  { n: 3, title: 'Finding the Mean', meta: 'Video · 5 min', status: 'due', end: 'Assignment due' },
+  { n: 4, title: 'Measures of Central Tendency', meta: 'Video · 12 min', status: 'locked', end: 'Locked' },
+  { n: 5, title: 'Drawing a Bar Graph', meta: 'Video · 9 min', status: 'locked', end: 'Locked' },
 ];
 
 const STEPS = [
