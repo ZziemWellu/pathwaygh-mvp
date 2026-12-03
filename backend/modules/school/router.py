@@ -643,14 +643,19 @@ def export_class_progress(
     school = db.query(School).filter(School.id == current_user.school_id).first()
     if not school or not licence_status(db, school)["premium"]:
         raise HTTPException(status_code=402, detail="Downloading reports is part of the school licence")
-    data = class_progress(current_user=current_user, db=db)
+    pupils, courses, _ = _class_rows(db, current_user.school_id)
+    # Only a course this school's pupils are on, and the filename uses the
+    # slug as stored, never the raw query value.
+    stored = next((c for c in courses.values() if c.slug == course), None)
     rows = [
         (pupil, next((c for c in pupil["courses"] if c["id"] == course), None))
-        for pupil in data["pupils"]
-        if grade is None or pupil["grade"] == grade
+        for pupil in pupils
     ]
     rows = [(pupil, c) for pupil, c in rows if c is not None]
-    lessons = rows[0][1]["lessons"] if rows else []
+    if stored is None or not rows:
+        raise HTTPException(status_code=404, detail="No pupils at your school are on this course")
+    lessons = rows[0][1]["lessons"]
+    rows = [(pupil, c) for pupil, c in rows if grade is None or pupil["grade"] == grade]
     out = io.StringIO()
     writer = csv.writer(out)
     writer.writerow([
@@ -675,7 +680,7 @@ def export_class_progress(
             c["lessons_opened_before_assignments"],
             (pupil["last_active"] or "")[:10],
         ])
-    filename = f"{school.join_code}-{course}-{datetime.now(timezone.utc):%Y-%m-%d}.csv"
+    filename = f"{school.join_code}-{stored.slug}-{datetime.now(timezone.utc):%Y-%m-%d}.csv"
     return Response(
         content=out.getvalue(),
         media_type="text/csv",

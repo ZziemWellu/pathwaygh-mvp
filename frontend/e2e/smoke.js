@@ -249,7 +249,7 @@ try {
   await page.goto(`${BASE}/learn/jhs-video-demo/lessons/jhs-video-demo-1`);
   const play = page.getByTestId('play-video');
   await play.waitFor();
-  check('a video lesson says how much data it uses', /uses about \d+ MB of data/.test(await page.locator('main').innerText()));
+  check('a video lesson says how much data it uses', /uses at least about \d+ MB of data/.test(await page.locator('main').innerText()));
   check('no video player loads before the pupil taps play', (await page.locator('iframe').count()) === 0);
   await play.click();
   await play.waitFor({ state: 'detached' });

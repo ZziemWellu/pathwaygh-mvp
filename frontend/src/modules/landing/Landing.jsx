@@ -26,6 +26,7 @@ const STEPS = [
 const CourseExcerpt = () => (
   <figure className="landing__excerpt">
     <figcaption className="landing__excerpt-head">
+      <span className="subtle small" data-testid="sample-caption">Example pupil</span>
       <span className="strong">JHS Core Mathematics</span>
       <span className="muted small">2 of 9 lessons passed · pass mark 70%</span>
       <span className="bar" style={{ display: 'block', marginTop: '8px' }}><span className="bar__fill" style={{ display: 'block', width: '22%' }} /></span>

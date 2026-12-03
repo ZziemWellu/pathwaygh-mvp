@@ -54,7 +54,8 @@ describe('Lesson page', () => {
     const { container } = renderLesson();
     expect(await screen.findByText('Lesson 6 of 9')).toBeInTheDocument();
     expect(screen.getByText('Watch the video · 6 min')).toBeInTheDocument();
-    expect(screen.getByText('uses about 25 MB of data')).toBeInTheDocument();
+    expect(screen.getByText('uses at least about 25 MB of data')).toBeInTheDocument();
+    expect(screen.getByText("To save data, choose 144p in the video's settings.")).toBeInTheDocument();
     expect(container.querySelector('iframe')).toBeNull();
     expect(screen.getByRole('button', { name: 'Play the video: Ratio' })).toBeInTheDocument();
   });

@@ -188,8 +188,9 @@ const LessonView = () => {
               <VideoPoster url={lesson.video_url} title={lesson.title} onEnded={markWatched} />
               <p className="lesson__video-meta">
                 <span className="strong">Watch the video{lesson.duration_minutes ? ` · ${lesson.duration_minutes} min` : ''}</span>
-                {megabytes && <span className="muted small">uses about {megabytes} MB of data</span>}
+                {megabytes && <span className="muted small">uses at least about {megabytes} MB of data</span>}
               </p>
+              {megabytes && <p className="muted small">To save data, choose 144p in the video&apos;s settings.</p>}
             </>
           ) : (
             <p className="note">{t('learnVideoComingSoon')}</p>

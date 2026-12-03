@@ -4,10 +4,11 @@ progress, and quiz history. No fabricated numbers.
 """
 
 from core.drafts import course_is_shown, visible_lessons
-from datetime import datetime, time, timedelta, timezone
+from datetime import datetime, time, timedelta
 from typing import Optional
 
 from fastapi import APIRouter, Depends
+from sqlalchemy import distinct, func
 from sqlalchemy.orm import Session
 
 from core.database import get_db
@@ -176,48 +177,48 @@ def _resume_step(course: Course, lessons: list, states: dict) -> Optional[dict]:
 
 def _last_active(db: Session, user: User, lessons: list) -> str:
     """When the pupil last did anything in these lessons, as an ISO string
-    ("" if never), so courses can be compared."""
+    ("" if never), so courses can be compared. Filtered and reduced in SQL:
+    only the latest times come back, not every row."""
     ids = [l.id for l in lessons]
     if not ids:
         return ""
-    times = []
-    for opened, watched in (
-        db.query(LessonProgress.last_opened_at, LessonProgress.watched_at)
+    opened, watched = (
+        db.query(func.max(LessonProgress.last_opened_at), func.max(LessonProgress.watched_at))
         .filter(LessonProgress.user_id == user.id, LessonProgress.lesson_id.in_(ids))
-        .all()
-    ):
-        times.extend(t for t in (opened, watched) if t)
-    times.extend(
-        t
-        for (t,) in db.query(AssignmentAttempt.started_at)
-        .filter(AssignmentAttempt.user_id == user.id, AssignmentAttempt.lesson_id.in_(ids))
-        .all()
-        if t
+        .one()
     )
-    return max((gating.as_utc(t).isoformat() for t in times), default="")
+    started = (
+        db.query(func.max(AssignmentAttempt.started_at))
+        .filter(AssignmentAttempt.user_id == user.id, AssignmentAttempt.lesson_id.in_(ids))
+        .scalar()
+    )
+    times = [gating.as_utc(t) for t in (opened, watched, started) if t]
+    return max(times).isoformat() if times else ""
 
 
 def _this_week(db: Session, user: User) -> dict:
     """Real counts since Monday (UTC): assignments passed and practice
-    questions answered. Home turns these into one plain sentence."""
+    questions answered. Home turns these into one plain sentence. Counted in
+    SQL, from this week's rows only."""
     today = today_utc()
     monday = today - timedelta(days=today.weekday())
-    start = datetime.combine(monday, time.min, tzinfo=timezone.utc)
-    passed = {
-        lesson_id
-        for lesson_id, submitted in db.query(AssignmentAttempt.lesson_id, AssignmentAttempt.submitted_at)
-        .filter(AssignmentAttempt.user_id == user.id, AssignmentAttempt.passed.is_(True))
-        .all()
-        if submitted and gating.as_utc(submitted) >= start
-    }
-    answered = sum(
-        total or 0
-        for total, completed in db.query(QuizAttempt.total_questions, QuizAttempt.completed_at)
-        .filter(QuizAttempt.user_id == user.id)
-        .all()
-        if completed and gating.as_utc(completed) >= start
+    # Times are stored as UTC without a zone, so compare with a naive start.
+    start = datetime.combine(monday, time.min)
+    passed = (
+        db.query(func.count(distinct(AssignmentAttempt.lesson_id)))
+        .filter(
+            AssignmentAttempt.user_id == user.id,
+            AssignmentAttempt.passed.is_(True),
+            AssignmentAttempt.submitted_at >= start,
+        )
+        .scalar()
     )
-    return {"since": monday.isoformat(), "assignments_passed": len(passed), "practice_questions": answered}
+    answered = (
+        db.query(func.coalesce(func.sum(QuizAttempt.total_questions), 0))
+        .filter(QuizAttempt.user_id == user.id, QuizAttempt.completed_at >= start)
+        .scalar()
+    )
+    return {"since": monday.isoformat(), "assignments_passed": passed or 0, "practice_questions": int(answered or 0)}
 
 
 def _lesson_step(course: Course, lessons: list, lesson: Lesson) -> dict:
