@@ -1,7 +1,7 @@
 {
-  "name": "Learning Hotspot - Education & Career Ecosystem",
+  "name": "Learning Hotspot",
   "short_name": "Learning Hotspot",
-  "description": "AI-powered learning and career guidance for students in Ghana and across Africa",
+  "description": "Learning for African pupils",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
