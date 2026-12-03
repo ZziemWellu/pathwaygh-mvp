@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { Play } from 'lucide-react';
+import './Learn.css';
 
 // react-player 2.x is CommonJS. In the production build the default import is
 // the module object ({ default: ReactPlayer }), not the component, so unwrap
@@ -19,7 +20,7 @@ const VideoPoster = ({ url, title, onEnded }) => {
         </Suspense>
       ) : (
         <button type="button" className="video__poster" onClick={() => setPlaying(true)} data-testid="play-video">
-          <span className="video__play" aria-hidden="true"><Play size={28} fill="currentColor" /></span>
+          <span className="video__play" aria-hidden="true"><Play size={30} fill="currentColor" /></span>
           <span className="visually-hidden">Play the video: {title}</span>
         </button>
       )}

@@ -24,14 +24,26 @@ export const lessonStatusLabel = (lesson) => {
   }
 };
 
-// The colour class for a status. Colour is never the only signal: every
-// status also has its words, and passed and not passed have an icon.
+// The badge colours for a status. Colour is never the only signal: every
+// status also has its words.
 export const lessonStatusTone = (status, lesson) => {
-  if (status === 'passed') return lesson?.opened_before_assignments ? 'muted' : 'text-action';
-  if (status === 'assignment_due') return 'text-not-passed';
-  if (status === 'locked') return 'locked-text';
-  return 'muted';
+  if (status === 'passed' && lesson?.opened_before_assignments) return { background: 'var(--surface-muted)', color: 'var(--text)' };
+  if (status === 'passed') return { background: 'var(--primary-bg)', color: 'var(--primary)' };
+  if (status === 'assignment_due') return { background: 'var(--warning-bg)', color: 'var(--text)' };
+  if (status === 'locked') return { background: 'var(--surface-sunken)', color: 'var(--text-muted)' };
+  return { background: 'var(--surface-muted)', color: 'var(--text)' };
 };
+
+export const statusBadgeStyle = (status, lesson) => ({
+  display: 'inline-block',
+  fontSize: '0.8125rem',
+  fontWeight: 600,
+  padding: '2px 8px',
+  borderRadius: '999px',
+  border: '1px solid var(--border)',
+  whiteSpace: 'nowrap',
+  ...lessonStatusTone(status, lesson),
+});
 
 const TYPE_NAMES = { video: 'Video', text: 'Reading', quiz: 'Quiz' };
 

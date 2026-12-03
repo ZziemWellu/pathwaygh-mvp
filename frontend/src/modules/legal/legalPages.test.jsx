@@ -14,8 +14,8 @@ describe('public policy pages', () => {
   });
 
   it.each([
-    ['Terms of service', TermsOfService],
-    ['Refund policy', RefundPolicy],
+    ['Terms of Service', TermsOfService],
+    ['Refund Policy', RefundPolicy],
     ['Contact us', ContactPage],
   ])('%s shows the support email', (title, Page) => {
     render(<Page onBack={() => {}} />);

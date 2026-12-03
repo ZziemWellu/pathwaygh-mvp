@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import AppHeader from './AppHeader';
+import EcosystemNavigation from './EcosystemNavigation';
 import MobileTabBar from './MobileTabBar';
 import { resetStuckCount } from './navItems';
 import { LanguageProvider } from '../../contexts/LanguageContext';
@@ -26,19 +26,19 @@ describe('School tab stuck count', () => {
 
   it('shows how many pupils are stuck on the School tab', async () => {
     api.get.mockResolvedValue({ data: { stuck_pupils: 3 } });
-    renderWith(<AppHeader user={head} />);
-    expect(await screen.findByRole('link', { name: 'School · 3 stuck' })).toHaveAttribute('href', '/school-admin');
+    renderWith(<EcosystemNavigation user={head} />);
+    expect(await screen.findByRole('button', { name: 'School · 3 stuck' })).toBeInTheDocument();
     expect(api.get).toHaveBeenCalledWith('/api/school/stuck-count');
   });
 
   it('shows the plain label when nobody is stuck', async () => {
     api.get.mockResolvedValue({ data: { stuck_pupils: 0 } });
-    renderWith(<AppHeader user={head} />);
-    expect(await screen.findByRole('link', { name: 'School' })).toBeInTheDocument();
+    renderWith(<EcosystemNavigation user={head} />);
+    expect(await screen.findByRole('button', { name: 'School' })).toBeInTheDocument();
   });
 
   it('never asks for pupils', () => {
-    renderWith(<AppHeader user={{ full_name: 'Ama' }} />);
+    renderWith(<EcosystemNavigation user={{ full_name: 'Ama' }} />);
     expect(api.get).not.toHaveBeenCalled();
   });
 

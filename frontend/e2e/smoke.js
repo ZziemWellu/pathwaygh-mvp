@@ -52,18 +52,6 @@ const axeCheck = async (page, name) => {
   check(`${name} has no serious accessibility problems`, found.length === 0, found.join(' | ').slice(0, 400));
 };
 
-// Exactly one 4px kente band, at the top, and no other gradient on the page.
-const kenteCheck = async (page, name) => {
-  const result = await page.evaluate(() => {
-    const band = getComputedStyle(document.body, '::before');
-    const gradient = (el, pseudo) => /gradient/.test(getComputedStyle(el, pseudo).backgroundImage);
-    const others = [...document.querySelectorAll('*')].filter((el) =>
-      gradient(el) || gradient(el, '::after') || (el !== document.body && gradient(el, '::before')));
-    return { height: band.height, image: band.backgroundImage, others: others.map((el) => el.tagName + (el.className ? `.${el.className}` : '')) };
-  });
-  check(`${name} has one 4px kente band and no other gradient`, result.height === '4px' && /repeating-linear-gradient/.test(result.image) && result.others.length === 0, JSON.stringify(result).slice(0, 300));
-};
-
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
@@ -80,20 +68,21 @@ try {
   const landing = await desktop.newPage();
   landing.on('pageerror', (e) => errors.push(String(e)));
   await landing.goto(BASE);
-  await landing.getByRole('button', { name: 'Pupils: sign in' }).waitFor();
-  await kenteCheck(landing, 'the landing page');
+  await landing.getByRole('button', { name: 'Start learning' }).waitFor();
   await axeCheck(landing, 'the landing page');
+  check('the landing page shows an example pupil', await landing.getByTestId('sample-caption').isVisible());
+  await landing.getByText(/Per pupil, per term/).waitFor();
+  check('the landing page shows prices from the server', true);
   const narrow = await browser.newPage({ viewport: { width: 360, height: 780 } });
   await narrow.goto(BASE);
-  await narrow.getByRole('button', { name: 'Pupils: sign in' }).waitFor();
+  await narrow.getByRole('button', { name: 'Start learning' }).waitFor();
   const landingExtra = await overflow(narrow);
   check('the landing page fits a 360px phone', landingExtra <= 0, `${landingExtra}px too wide`);
   await narrow.close();
-  check('the landing page has no old tagline', !/AI-Powered|Ecosystem/i.test(await landing.locator('body').innerText()));
   check('landing page never mentions certificates', !/certificate/i.test(await landing.locator('body').innerText()));
 
   // --- Policy pages open for anyone, signed out, straight from their address
-  for (const [path, heading] of [['/terms', 'Terms of service'], ['/refunds', 'Refund policy'], ['/contact', 'Contact us'], ['/privacy', 'Privacy policy'], ['/about', 'About us']]) {
+  for (const [path, heading] of [['/terms', 'Terms of Service'], ['/refunds', 'Refund Policy'], ['/contact', 'Contact us'], ['/privacy', 'Privacy Policy'], ['/about', 'About Us']]) {
     await landing.goto(`${BASE}${path}`);
     const shown = await landing.getByRole('heading', { level: 1, name: heading }).isVisible().catch(() => false)
       || await landing.getByRole('heading', { level: 1, name: heading }).waitFor({ timeout: 8000 }).then(() => true, () => false);
@@ -101,7 +90,7 @@ try {
   }
   await landing.goto(BASE);
   await landing.getByRole('link', { name: 'Refunds' }).click();
-  await landing.getByRole('heading', { level: 1, name: 'Refund policy' }).waitFor();
+  await landing.getByRole('heading', { level: 1, name: 'Refund Policy' }).waitFor();
   check('the landing page links to the refund policy', true);
 
   // --- A school signs up with its own form and lands on its dashboard
@@ -111,7 +100,7 @@ try {
   // No saved country, so the landing page shows, as for a new visitor.
   await school.evaluate(() => localStorage.clear());
   await school.goto(BASE);
-  await school.getByRole('button', { name: 'Set up my school' }).first().click();
+  await school.getByRole('button', { name: "I'm a school" }).click();
   await school.getByRole('button', { name: /Ghana/ }).click();
   await school.getByRole('heading', { name: 'Create a school account' }).waitFor();
   check('the school form asks no class or parent questions', !(await school.getByLabel(/class|guardian/i).count()));
@@ -125,13 +114,9 @@ try {
   await school.getByRole('checkbox').check();
   await school.getByRole('button', { name: 'Create school account' }).click();
   await school.waitForURL('**/school-admin');
-  const schoolNav = school.getByRole('navigation', { name: 'School' });
-  await schoolNav.waitFor();
-  await axeCheck(school, 'Class progress');
-  check('the school area opens on Class progress', (await schoolNav.getByRole('button', { name: 'Class progress' }).getAttribute('aria-current')) === 'page');
-  await schoolNav.getByRole('button', { name: 'Pupils and logins' }).click();
   await school.getByText(/Join code/).first().waitFor();
-  check('a new school finds its join code under Pupils and logins', true);
+  check('a new school lands on its dashboard with a join code', true);
+  await axeCheck(school, 'the school dashboard');
   await school.close();
 
   // --- Desktop menu and Profile
@@ -141,13 +126,12 @@ try {
   await page.goto(`${BASE}/`);
   const nameLink = page.getByRole('link', { name: /Ama Mensah/ }).first();
   await nameLink.waitFor();
-  const nav = page.locator('nav').first();
+  const nav = page.getByRole('navigation', { name: 'Main' });
   const labels = (await nav.getByRole('button').allInnerTexts()).concat(await nav.getByRole('link').allInnerTexts()).map((t) => t.trim()).filter(Boolean);
   check('menu is the learning-only menu', labels.join() === 'Home,Learn,Practice,Flashcards,Progress', labels.join());
-  await page.getByText(/this is (where you stopped|a good place to start)|Which class are you in|Practise what you know/).first().waitFor();
-  await kenteCheck(page, 'Home');
+  await page.getByText(/Continue where you left off|Your next step|Which class are you in/).first().waitFor();
   await axeCheck(page, 'Home');
-  check('Home has no time-of-day greeting', !/good (morning|afternoon|evening)/i.test(await page.locator('main').innerText()));
+  check('Home greets the pupil by name', /good (morning|afternoon|evening), Ama/i.test(await page.locator('.dash-greeting h1').innerText()));
   check('Home has no floating AI tutor button', (await page.locator('.ai-chat-fab').count()) === 0);
   check('Home offers no AI tutor', (await page.getByRole('button', { name: /ai tutor|ask for a hint/i }).count()) === 0);
   await nameLink.click();
@@ -183,9 +167,9 @@ try {
   await rowTwo.waitFor();
   await axeCheck(page, 'the course page');
   check('the course page shows lesson Two locked', /Locked/.test(await rowTwo.innerText()));
-  await rowTwo.getByRole('button').click();
-  await page.getByText(/Pass the assignment for One to open this/).waitFor();
-  check('tapping a locked lesson says why it is locked', true);
+  check('a locked lesson says why it is locked', /Pass the assignment for One to open this/.test(await rowTwo.innerText()));
+  await rowTwo.click();
+  await page.waitForTimeout(300);
   check('a locked lesson does not open', !page.url().includes('/lessons/'));
   await page.goto(`${BASE}/learn/jhs-demo/lessons/jhs-demo-2`);
   await page.getByTestId('lesson-locked').waitFor();
@@ -229,7 +213,7 @@ try {
   check('the score shows right answers out of 10', /\/10/.test(await page.getByTestId('assignment-score').innerText()));
   check('Try again waits for the worked solutions', await page.getByTestId('try-again').isDisabled());
   check('the worked solutions are shown', await page.getByText('Add the tens, then the ones', { exact: false }).first().isVisible());
-  const firstWrong = page.getByTestId('worked-solutions').locator('.missed .text-not-passed').first();
+  const firstWrong = page.getByTestId('worked-solutions').locator('.missed .missed__wrong').first();
   check('wrong answers are marked with a cross icon and words', (await firstWrong.locator('svg').count()) === 1 && /You wrote/.test(await firstWrong.innerText()));
   await page.getByTestId('solutions-end').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => !document.querySelector('[data-testid="try-again"]').disabled);
@@ -288,7 +272,8 @@ try {
   check('JHS practice says BECE practice questions', true);
   await axeCheck(page, 'Practice');
   await page.goto(`${BASE}/profile`);
-  await page.getByRole('heading', { level: 1, name: 'Ama Mensah' }).waitFor();
+  await page.getByText('Ama Mensah').first().waitFor();
+  await page.waitForTimeout(500);
   await axeCheck(page, 'Profile');
 
   // --- Phone
@@ -306,10 +291,9 @@ try {
   await mobile.goto(`${BASE}/practice`);
   await mobile.getByText(/WASSCE practice questions/).waitFor();
   check('SHS practice in Ghana says WASSCE practice questions', true);
-  const tabs = (await mobile.locator('.tabbar').getByRole('link').allInnerTexts()).map((text) => text.trim());
-  check('phone bar is Home, Learn, Practice, Flashcards, Progress', tabs.join() === 'Home,Learn,Practice,Flashcards,Progress', tabs.join());
-  check('pupils get no More menu on a phone', (await mobile.locator('.tabbar').getByRole('button', { name: 'More' }).count()) === 0);
-  const tabHeights = await mobile.locator('.tabbar a').evaluateAll((links) => links.map((a) => a.getBoundingClientRect().height));
+  const tabs = (await mobile.locator('.mobile-tabbar button').allInnerTexts()).map((text) => text.trim());
+  check('phone bar is Home, Learn, Practice, Flashcards, Progress, More', tabs.join() === 'Home,Learn,Practice,Flashcards,Progress,More', tabs.join());
+  const tabHeights = await mobile.locator('.mobile-tabbar button').evaluateAll((buttons) => buttons.map((b) => b.getBoundingClientRect().height));
   check('phone tabs are at least 44px tall', tabHeights.every((h) => h >= 44), tabHeights.join());
 
   const nigeria = await phone.newPage();

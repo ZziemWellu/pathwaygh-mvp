@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-
+import { ClipboardCheck } from 'lucide-react';
 import PageHeader from '../../components/ui/PageHeader';
 import '../practice/Practice.css';
 import CoveragePanel from './CoveragePanel';
@@ -14,7 +14,7 @@ const WritePanel = () => {
   const [saved, setSaved] = useState(null);
   return (
     <div>
-      {saved && <p role="status" style={{ color: 'var(--action)' }}>Saved as a draft. Someone else needs to approve it in Review.</p>}
+      {saved && <p role="status" style={{ color: 'var(--primary)' }}>Saved as a draft. Someone else needs to approve it in Review.</p>}
       <details className="card" style={{ padding: '14px 16px', marginBottom: '12px' }} open>
         <summary style={{ cursor: 'pointer', fontWeight: 'bold' }}>New practice question</summary>
         <div style={{ marginTop: '12px' }}><QuestionForm onSaved={() => setSaved(Date.now())} /></div>
@@ -44,7 +44,7 @@ const ContentTools = ({ user }) => {
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '20px' }}>
-      <PageHeader title="Content tools" subtitle="Lessons and practice questions: what exists, what still needs checking, and what's missing" />
+      <PageHeader icon={ClipboardCheck} title="Content tools" subtitle="Lessons and practice questions: what exists, what still needs checking, and what's missing" />
       <div role="tablist" aria-label="Content tools" className="practice-tabs" style={{ flexWrap: 'wrap' }}>
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" id={`content-tab-${id}`} aria-selected={tab === id} aria-controls="content-panel" className={`practice-tab${tab === id ? ' is-active' : ''}`} onClick={() => setTab(id)}>

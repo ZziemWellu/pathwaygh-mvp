@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import api, { extractErrorMessage } from '../../services/api';
+import { BotIcon } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import { useAiQuestionsOff } from '../../components/ai/aiStatus';
 
@@ -32,7 +33,7 @@ const AIBonusQuestion = () => {
       });
       setQuestion(response.data.question);
     } catch (err) {
-      setError(extractErrorMessage(err, 'Could not make a question right now. Please try again.'));
+      setError(extractErrorMessage(err, 'Could not generate a question right now - please try again.'));
     } finally {
       setLoading(false);
     }
@@ -40,71 +41,80 @@ const AIBonusQuestion = () => {
 
   if (off !== false) return null;
   return (
-    <section className="box ai-bonus" aria-labelledby="ai-bonus-title">
-      <h2 id="ai-bonus-title" className="section-title">Extra Mathematics questions</h2>
-      <p className="muted small">
-        Made on demand by the AI and checked by a calculator before you see it. These don&apos;t count toward your stats.
+    <div className="card" style={{ padding: '20px', marginBottom: '24px' }}>
+      <h3 style={{ color: 'var(--primary)', margin: '0 0 4px 0' }}><BotIcon className="icon-inline" size="1em" aria-hidden="true" /> AI Bonus Question</h3>
+      <p style={{ fontSize: '0.9375rem', color: 'var(--gray-500)', margin: '0 0 16px 0' }}>
+        Unlimited extra Mathematics practice, generated on demand and checked by a calculator before you see it.
+        Doesn't count toward your tracked stats above.
       </p>
 
-      <div className="ai-bonus__controls">
-        <div className="field">
-          <label className="field__label" htmlFor="ai-bonus-topic">Topic (optional)</label>
-          <input
-            id="ai-bonus-topic"
-            type="text"
-            className="form-input"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder="Topic (optional), e.g. algebra"
-          />
-        </div>
-        <div className="field">
-          <label className="field__label" htmlFor="ai-bonus-difficulty">How hard</label>
-          <select id="ai-bonus-difficulty" className="form-select" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </div>
-        <Button variant="secondary" onClick={generate} disabled={loading}>
-          {loading ? 'Making a question…' : question ? 'New question' : 'Generate'}
+      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '16px' }}>
+        <input
+          type="text"
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+          placeholder="Topic (optional), e.g. algebra"
+          style={{ flex: 1, minWidth: '160px', padding: '8px 12px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem' }}
+        />
+        <select
+          value={difficulty}
+          onChange={(e) => setDifficulty(e.target.value)}
+          style={{ padding: '8px 12px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem' }}
+        >
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <Button size="sm" onClick={generate} disabled={loading}>
+          {loading ? 'Generating...' : question ? 'New Question' : 'Generate'}
         </Button>
       </div>
 
-      {error && <p role="alert" className="error-text">{error}</p>}
+      {error && <p style={{ color: 'var(--danger)', fontSize: '0.9375rem' }}>{error}</p>}
 
       {question && (
-        <div className="ai-bonus__question">
-          <p className="question__text">{question.question}</p>
-          <div className="options">
+        <div style={{ padding: '16px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+          <p style={{ margin: '0 0 12px 0', fontWeight: 'bold' }}>{question.question}</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: selected ? '12px' : 0 }}>
             {question.options.map((option, i) => {
               const isSelected = selected === option;
               const isCorrect = option === question.correct;
-              const mark = selected && (isCorrect ? ' ✓' : isSelected ? ' ✗' : '');
+              let background = 'white';
+              if (selected) {
+                if (isCorrect) background = 'var(--primary-bg)';
+                else if (isSelected) background = 'var(--danger-bg)';
+              }
               return (
                 <button
                   key={i}
-                  type="button"
-                  className={`option${isSelected ? ' is-selected' : ''}${selected && isCorrect ? ' is-correct' : ''}`}
                   onClick={() => setSelected(option)}
                   disabled={Boolean(selected)}
+                  style={{
+                    padding: '10px 14px',
+                    textAlign: 'left',
+                    borderRadius: '8px',
+                    border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border)',
+                    background,
+                    cursor: selected ? 'default' : 'pointer',
+                    fontSize: '0.9375rem',
+                  }}
                 >
-                  {String.fromCharCode(65 + i)}. {option}{mark}
+                  {String.fromCharCode(65 + i)}. {option}
                 </button>
               );
             })}
           </div>
           {selected && (
-            <div className="ai-bonus__answer" role="status">
-              <p className={`strong ${selected === question.correct ? 'text-action' : 'text-not-passed'}`}>
-                {selected === question.correct ? '✓ Correct.' : `✗ Wrong. The answer is ${question.correct}.`}
+            <div style={{ fontSize: '0.9375rem' }}>
+              <p style={{ fontWeight: 'bold', color: selected === question.correct ? 'var(--primary)' : 'var(--danger)', margin: '0 0 6px 0' }}>
+                {selected === question.correct ? 'Correct!' : `Not quite - the answer is ${question.correct}`}
               </p>
-              <p className="muted">{question.explanation}</p>
+              <p style={{ color: 'var(--text-muted)', margin: 0 }}>{question.explanation}</p>
             </div>
           )}
         </div>
       )}
-    </section>
+    </div>
   );
 };
 

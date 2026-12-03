@@ -26,7 +26,7 @@ const Decision = ({ path, onDone }) => {
       <input aria-label="Review note" placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} style={{ ...fieldStyle, flex: '1 1 200px', width: 'auto' }} />
       <Button size="sm" disabled={busy} onClick={() => decide('approve')}>Approve</Button>
       <Button size="sm" variant="danger" disabled={busy} onClick={() => decide('reject')}>Reject</Button>
-      {error && <span role="alert" style={{ color: 'var(--not-passed)', fontSize: '0.875rem' }}>{error}</span>}
+      {error && <span role="alert" style={{ color: 'var(--danger)', fontSize: '0.875rem' }}>{error}</span>}
     </div>
   );
 };
@@ -42,7 +42,7 @@ const QuestionCard = ({ q, onChanged }) => {
   }
   return (
     <div className="card" style={cardStyle}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--subtle)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
         <span>{q.subject_name} · {q.topic_name} · {q.difficulty} · {q.id}{q.syllabus_topic ? ` · ${q.syllabus_topic}` : ''}</span>
         <span style={badgeStyle(q.review_status)}>{statusLabel(q.review_status)}</span>
       </div>
@@ -70,7 +70,7 @@ const LessonCard = ({ lesson, onChanged }) => {
   }
   return (
     <div className="card" style={cardStyle}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--subtle)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
         <span>{lesson.course.title} ({statusLabel(lesson.course.review_status)}) · {lesson.slug}{lesson.syllabus_topic ? ` · ${lesson.syllabus_topic}` : ''}</span>
         <span style={badgeStyle(lesson.review_status)}>{statusLabel(lesson.review_status)}</span>
       </div>
@@ -123,17 +123,17 @@ const ReviewPanel = () => {
         </select>
         {kind === 'questions' && <input aria-label="Search questions" placeholder="Search" value={search} onChange={(e) => setSearch(e.target.value)} style={{ ...fieldStyle, width: 'auto', flex: '1 1 160px' }} />}
       </div>
-      {error && <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>}
+      {error && <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>}
       {!data && !error && <p>Loading...</p>}
       {data && kind === 'questions' && (
         <>
-          <p style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{data.total} question(s){data.total > (data.questions?.length || 0) ? `, showing the first ${data.questions.length}` : ''}. You can&apos;t approve your own work.</p>
+          <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{data.total} question(s){data.total > (data.questions?.length || 0) ? `, showing the first ${data.questions.length}` : ''}. You can&apos;t approve your own work.</p>
           {data.questions?.map((q) => <QuestionCard key={q.id} q={q} onChanged={load} />)}
         </>
       )}
       {data && kind === 'lessons' && (
         <>
-          <p style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{data.total} lesson(s).</p>
+          <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{data.total} lesson(s).</p>
           {data.lessons?.map((lesson) => <LessonCard key={lesson.id} lesson={lesson} onChanged={load} />)}
         </>
       )}
@@ -143,7 +143,7 @@ const ReviewPanel = () => {
             <strong>{course.title}</strong>
             <span style={badgeStyle(course.review_status)}>{statusLabel(course.review_status)}</span>
           </div>
-          <p style={{ margin: '6px 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{course.slug} · {course.level.toUpperCase()} · {course.lessons} lessons ({course.lessons_live} live, {course.lessons_draft} draft)</p>
+          <p style={{ margin: '6px 0', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{course.slug} · {course.level.toUpperCase()} · {course.lessons} lessons ({course.lessons_live} live, {course.lessons_draft} draft)</p>
           {course.description && <p style={{ margin: 0 }}>{course.description}</p>}
           <Decision path={`/api/content/courses/${course.id}/review`} onDone={load} />
         </div>

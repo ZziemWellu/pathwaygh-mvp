@@ -60,12 +60,12 @@ describe('Lesson page', () => {
     expect(screen.getByRole('button', { name: 'Play the video: Ratio' })).toBeInTheDocument();
   });
 
-  it('shows the lesson text under "The idea", and says when it is done', async () => {
+  it('shows the lesson text, and says when it is done', async () => {
     api.get.mockResolvedValue({ data: { ...LESSON, content: 'Share in a ratio.\n\n> Worked example: 2:3', watched: true } });
     renderLesson();
-    expect(await screen.findByRole('heading', { name: 'The idea' })).toBeInTheDocument();
+    expect(await screen.findByText('Worked example: 2:3')).toBeInTheDocument();
     expect(screen.getByText('Worked example: 2:3').closest('blockquote')).not.toBeNull();
-    expect(screen.getByTestId('lesson-done')).toHaveTextContent('You read this lesson');
+    expect(screen.getByTestId('lesson-done')).toHaveTextContent('Completed');
   });
 
   it('offers the assignment and a hint in the footer', async () => {
@@ -97,7 +97,7 @@ describe('Lesson page', () => {
     renderLesson();
     expect(await screen.findByTestId('optional-assignment')).toHaveTextContent('Take the assignment to count this lesson.');
     expect(screen.queryByText(/You passed this lesson/)).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Take the assignment' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Take the assignment' })).toBeInTheDocument();
     localStorage.removeItem('pathwaygh_token');
   });
 });

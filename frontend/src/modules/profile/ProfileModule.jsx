@@ -6,8 +6,8 @@ import { seniorExamName } from '../../utils/examNames';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 import { useAccessibility } from '../../contexts/AccessibilityContext';
 import { formatDate } from '../../utils/date';
-import { Camera, Copy, LogOut, Pencil, X } from 'lucide-react';
-import { initialsOf } from '../../components/common/AppHeader';
+import { BookOpen, BookOpenIcon, BookOpenTextIcon, CameraIcon, ClipboardList, ClipboardListIcon, FileTextIcon, FlameIcon, HourglassIcon, Pencil, School, SchoolIcon, Settings, SettingsIcon, StarIcon, Target, TargetIcon, User } from 'lucide-react';
+import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
 
 // A student's level only moves up, so earlier classes aren't offered.
@@ -22,19 +22,13 @@ const gradesFrom = (level) => {
   return [...levels.slice(from).flatMap((l) => GRADES_BY_LEVEL[l]), 'University'];
 };
 
-const Fact = ({ label, children }) => (
-  <div className="facts__row">
-    <dt>{label}</dt>
-    <dd>{children}</dd>
-  </div>
-);
-
-const ProfileModule = ({ onLogout }) => {
+const ProfileModule = () => {
   const { dyslexiaFont, setDyslexiaFont, textScale, setTextScale, textScales } = useAccessibility();
   const [user, setUserState] = useState(getUser());
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -143,10 +137,10 @@ const ProfileModule = ({ onLogout }) => {
       const updatedUser = { ...user, avatar_url: avatarUrl };
       setUser(updatedUser);
       setUserState(updatedUser);
-      showNotification('Your photo is updated.');
+      showNotification('Profile photo updated successfully!');
     } catch (err) {
       console.error('Upload error:', err);
-      showNotification('Could not upload the photo. Please try again.', 'error');
+      showNotification('Failed to upload photo. Please try again.', 'error');
       setTempAvatar(null);
     } finally {
       setUploading(false);
@@ -168,7 +162,7 @@ const ProfileModule = ({ onLogout }) => {
       showNotification('Profile photo removed.');
     } catch (err) {
       console.error('Remove avatar error:', err);
-      showNotification('Could not remove the photo.', 'error');
+      showNotification('Failed to remove photo.', 'error');
     }
   };
 
@@ -192,10 +186,10 @@ const ProfileModule = ({ onLogout }) => {
       setUser(updatedUser);
       setUserState(updatedUser);
       setEditing(false);
-      showNotification('Your profile is saved.');
+      showNotification('Profile updated successfully!');
     } catch (err) {
       console.error('Save error:', err);
-      showNotification(err.response?.data?.detail || 'Could not save your profile.', 'error');
+      showNotification(err.response?.data?.detail || 'Failed to save profile.', 'error');
     } finally {
       setSaving(false);
     }
@@ -216,6 +210,14 @@ const ProfileModule = ({ onLogout }) => {
     return null;
   };
 
+  const tabs = [
+    { id: 'overview', icon: ClipboardList, label: 'Overview' },
+    { id: 'academic', icon: BookOpen, label: 'Academic' },
+    { id: 'goals', icon: Target, label: 'Goals' },
+    { id: 'school', icon: School, label: 'School' },
+    { id: 'settings', icon: Settings, label: 'Settings' },
+  ];
+
   // App.jsx's user state (and everything gated on user.is_school_admin, like
   // the nav item and the /school-admin route) is read from the cached
   // localStorage user object, not re-fetched on its own - creating/joining a
@@ -232,9 +234,9 @@ const ProfileModule = ({ onLogout }) => {
     try {
       const response = await api.put('/api/profile/me', { guardian_email: guardianEmailValue.trim() || null });
       setProfile(response.data.profile);
-      showNotification('Parent or guardian email saved.');
+      showNotification('Parent/Guardian email saved.');
     } catch (err) {
-      showNotification(err.response?.data?.detail || 'Could not save the email.', 'error');
+      showNotification(err.response?.data?.detail || 'Failed to save parent/guardian email.', 'error');
     } finally {
       setGuardianEmailSaving(false);
     }
@@ -250,7 +252,7 @@ const ProfileModule = ({ onLogout }) => {
       setProfile(response.data.profile);
       showNotification('Guardian WhatsApp number saved.');
     } catch (err) {
-      showNotification(err.response?.data?.detail || 'Could not save the WhatsApp number.', 'error');
+      showNotification(err.response?.data?.detail || 'Failed to save guardian WhatsApp number.', 'error');
     } finally {
       setGuardianPhoneSaving(false);
     }
@@ -262,10 +264,10 @@ const ProfileModule = ({ onLogout }) => {
     try {
       await api.post('/api/school/create', { name: schoolFormValue.trim() });
       await refreshCachedUser();
-      showNotification('Your school is set up. Reloading…', 'success');
+      showNotification('School created! Reloading...', 'success');
       setTimeout(() => window.location.reload(), 1000);
     } catch (err) {
-      showNotification(err.response?.data?.detail || 'Could not set up the school.', 'error');
+      showNotification(err.response?.data?.detail || 'Failed to create school.', 'error');
       setSchoolSaving(false);
     }
   };
@@ -276,202 +278,499 @@ const ProfileModule = ({ onLogout }) => {
     try {
       await api.post('/api/school/join', { join_code: schoolFormValue.trim() });
       await refreshCachedUser();
-      showNotification('You joined the school. Reloading…', 'success');
+      showNotification('Joined school! Reloading...', 'success');
       setTimeout(() => window.location.reload(), 1000);
     } catch (err) {
-      showNotification(err.response?.data?.detail || 'Could not join the school.', 'error');
+      showNotification(err.response?.data?.detail || 'Failed to join school.', 'error');
       setSchoolSaving(false);
     }
   };
 
   const copySchoolCode = () => {
     if (!schoolInfo?.school?.join_code) return;
-    navigator.clipboard?.writeText(schoolInfo.school.join_code);
-    showNotification('Join code copied.');
+    navigator.clipboard.writeText(schoolInfo.school.join_code);
+    showNotification('Join code copied!', 'success');
   };
 
   if (loading) {
-    return <div className="loading" role="status">Loading your profile…</div>;
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
+        <div style={{ textAlign: 'center' }}>
+          <div style={{ fontSize: '1.5rem', marginBottom: '12px' }}><HourglassIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
+          <p style={{ color: 'var(--gray-500)' }}>Loading profile...</p>
+        </div>
+      </div>
+    );
   }
 
-  const name = profile?.full_name || user?.full_name || 'Pupil';
-  const account = profile?.email || user?.email || profile?.username || user?.username;
-  const avatar = getAvatarUrl();
-  const field = (id, label, input) => (
-    <div className="field">
-      <label className="field__label" htmlFor={id}>{label}</label>
-      {input}
-    </div>
-  );
-
   return (
-    <div className="page profile">
+    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
       {notification && (
-        <div className={`note profile__notice${notification.type === 'error' ? ' profile__notice--error' : ''}`} role={notification.type === 'error' ? 'alert' : 'status'}>
+        <div style={{
+          padding: '12px 20px',
+          borderRadius: '8px',
+          marginBottom: '16px',
+          background: notification.type === 'error' ? 'var(--danger-bg)' : 'var(--primary-bg)',
+          color: notification.type === 'error' ? 'var(--danger)' : 'var(--primary)',
+          border: `1px solid ${notification.type === 'error' ? 'var(--danger-border)' : 'var(--primary-border)'}`,
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}>
           <span>{notification.message}</span>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setNotification(null)} aria-label="Close message">
-            <X size={18} aria-hidden="true" />
-          </button>
+          <button onClick={() => setNotification(null)} style={{ background: 'none', border: 'none', fontSize: '1.125rem', cursor: 'pointer', color: 'inherit' }}>✕</button>
         </div>
       )}
 
-      <div className="profile__head">
-        <button
-          type="button"
-          className="profile__avatar"
-          onClick={handleAvatarClick}
-          disabled={editing || uploading}
-          aria-label={avatar ? 'Change your photo' : 'Add a photo'}
-        >
-          {avatar ? <img src={avatar} alt="" /> : <span aria-hidden="true">{initialsOf(name)}</span>}
-        </button>
-        <div className="profile__who">
-          <h1>{name}</h1>
-          <p className="muted small">
-            {[account, profile?.grade, `member since ${formatDate(profile?.created_at, { fallback: 'recently' })}`].filter(Boolean).join(' · ')}
-          </p>
-          {uploading && <p className="muted small" role="status">Uploading {uploadProgress}%</p>}
-          {!editing && (
-            <div className="button-row">
-              <Button variant="secondary" size="sm" icon={Pencil} onClick={handleEdit}>Edit profile</Button>
-              <Button variant="ghost" size="sm" icon={Camera} onClick={handleAvatarClick} disabled={uploading}>
-                {avatar ? 'Change photo' : 'Add photo'}
+      <PageHeader
+        icon={User}
+        title="Profile"
+        actions={!editing && <Button icon={Pencil} onClick={handleEdit}>Edit Profile</Button>}
+      />
+
+      <div className="card card--flush" style={{ overflow: 'hidden', marginBottom: '24px' }}>
+        <div style={{
+          height: '120px',
+          background: 'linear-gradient(135deg, var(--primary), var(--primary-light))',
+          position: 'relative'
+        }}>
+          <div style={{
+            position: 'absolute',
+            bottom: '-50px',
+            left: '30px',
+            display: 'flex',
+            alignItems: 'flex-end',
+            gap: '20px'
+          }}>
+            <div style={{ position: 'relative' }}>
+              <div
+                onClick={!editing ? handleAvatarClick : undefined}
+                style={{
+                  width: '100px',
+                  height: '100px',
+                  borderRadius: '50%',
+                  background: 'var(--surface-sunken)',
+                  border: '4px solid white',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '3rem',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+                  cursor: !editing ? 'pointer' : 'default',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  transition: 'all 0.3s ease'
+                }}
+                onMouseEnter={(e) => { if (!editing) e.currentTarget.style.opacity = '0.8'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
+              >
+                {getAvatarUrl() ? (
+                  <img src={getAvatarUrl()} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                ) : (
+                  <User size={48} color="var(--text-subtle)" aria-hidden="true" />
+                )}
+                {!editing && !uploading && (
+                  <div style={{
+                    position: 'absolute',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    background: 'rgba(0,0,0,0.6)',
+                    color: 'white',
+                    fontSize: '0.8125rem',
+                    textAlign: 'center',
+                    padding: '4px 0',
+                    opacity: 0,
+                    transition: 'opacity 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+                  onMouseLeave={(e) => e.currentTarget.style.opacity = '0'}>
+                    <CameraIcon className="icon-inline" size="1em" aria-hidden="true" /> Change
+                  </div>
+                )}
+              </div>
+              {uploading && (
+                <div style={{
+                  position: 'absolute',
+                  bottom: '-10px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  background: 'rgba(0,0,0,0.8)',
+                  color: 'white',
+                  padding: '4px 12px',
+                  borderRadius: '12px',
+                  fontSize: '0.8125rem',
+                  whiteSpace: 'nowrap'
+                }}>
+                  Uploading {uploadProgress}%
+                </div>
+              )}
+              <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleFileSelect} style={{ display: 'none' }} disabled={uploading} />
+            </div>
+
+          </div>
+        </div>
+
+        <div style={{ padding: '16px 30px 30px 30px' }}>
+          {/* Name block sits on the white card beside the avatar. It used to
+              hang off the bottom of the green cover in white text, so the
+              "Member since" line was cut in half by the cover's edge and the
+              white "Change Photo" button vanished on the white card - only
+              its camera emoji stayed visible, looking like a stray icon. */}
+          <div style={{ marginLeft: '120px', minHeight: '54px', marginBottom: '24px' }}>
+            <h3 style={{ color: 'var(--gray-900)', margin: 0, fontSize: '1.375rem' }}>
+              {profile?.full_name || user?.full_name || 'Student'}
+            </h3>
+            <p style={{ color: 'var(--gray-600)', margin: '2px 0 0 0', fontSize: '0.9375rem' }}>
+              {profile?.role || 'Student'} • Member since {formatDate(profile?.created_at, { fallback: 'N/A' })}
+            </p>
+            {!editing && (
+              <Button variant="outline" size="sm" onClick={handleAvatarClick} style={{ marginTop: '8px' }}>
+                <CameraIcon className="icon-inline" size="1em" aria-hidden="true" /> Change Photo
               </Button>
-              {profile?.avatar_url && <Button variant="ghost" size="sm" onClick={handleRemoveAvatar}>Remove photo</Button>}
+            )}
+          </div>
+          {editing ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Full Name</label>
+                  <input name="full_name" value={formData.full_name || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Email</label>
+                  <input name="email" value={formData.email || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} disabled />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>School</label>
+                  <input name="school" value={formData.school || ''} onChange={handleChange} placeholder="Your school name" style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Grade/Level</label>
+                  <select name="grade" value={formData.grade || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}>
+                    <option value="">Select Grade</option>
+                    {gradesFrom(profile?.level).map((grade) => <option key={grade} value={grade}>{grade}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Bio / About Me</label>
+                  <textarea name="bio" value={formData.bio || ''} onChange={handleChange} placeholder="Tell us about yourself..." rows="3" style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px', resize: 'vertical' }} />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Phone Number</label>
+                  <input name="phone" value={formData.phone || ''} onChange={handleChange} placeholder="+233 XX XXX XXXX" style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Location</label>
+                  <input name="location" value={formData.location || ''} onChange={handleChange} placeholder="Accra, Kumasi, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Interests (comma separated)</label>
+                  <input name="interests" value={formData.interests?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'interests')} placeholder="Engineering, Medicine, Technology, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Learning Goals (comma separated)</label>
+                  <input name="goals" value={formData.goals?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'goals')} placeholder={`Pass ${seniorExamName(user?.country)}, Study Engineering, ...`} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+                <Button variant="secondary" onClick={handleCancel}>Cancel</Button>
+                <Button onClick={handleSave} disabled={saving}>{saving ? 'Saving...' : 'Save Changes'}</Button>
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '16px' }}>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+                <div style={{ fontSize: '1.5rem' }}><BookOpenIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.coursesCompleted || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Courses</div>
+              </div>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+                <div style={{ fontSize: '1.5rem' }}><BookOpenTextIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.totalLessons || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Lessons</div>
+              </div>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+                <div style={{ fontSize: '1.5rem' }}><FileTextIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.quizzesTaken || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Quizzes</div>
+              </div>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+                <div style={{ fontSize: '1.5rem' }}><FlameIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.studyStreak || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Day Streak</div>
+              </div>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+                <div style={{ fontSize: '1.5rem' }}><StarIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.xp || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>XP</div>
+              </div>
             </div>
           )}
         </div>
-        <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleFileSelect} hidden disabled={uploading} />
       </div>
 
-      {editing ? (
-        <form className="profile__form" onSubmit={(e) => { e.preventDefault(); handleSave(); }}>
-          {field('p-name', 'Full name', <input id="p-name" className="form-input" name="full_name" value={formData.full_name || ''} onChange={handleChange} />)}
-          {field('p-email', 'Email', <input id="p-email" className="form-input" name="email" value={formData.email || ''} onChange={handleChange} disabled />)}
-          {field('p-school', 'School', <input id="p-school" className="form-input" name="school" value={formData.school || ''} onChange={handleChange} placeholder="Your school name" />)}
-          {field('p-grade', 'Class', (
-            <select id="p-grade" className="form-select" name="grade" value={formData.grade || ''} onChange={handleChange}>
-              <option value="">Choose your class</option>
-              {gradesFrom(profile?.level).map((grade) => <option key={grade} value={grade}>{grade}</option>)}
-            </select>
-          ))}
-          {field('p-bio', 'About you', <textarea id="p-bio" className="form-textarea" name="bio" value={formData.bio || ''} onChange={handleChange} rows="3" />)}
-          {field('p-phone', 'Phone number', <input id="p-phone" className="form-input" type="tel" name="phone" value={formData.phone || ''} onChange={handleChange} placeholder="+233 XX XXX XXXX" />)}
-          {field('p-location', 'Town', <input id="p-location" className="form-input" name="location" value={formData.location || ''} onChange={handleChange} placeholder="Accra, Kumasi, …" />)}
-          {field('p-interests', 'Interests (separate with commas)', <input id="p-interests" className="form-input" name="interests" value={formData.interests?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'interests')} placeholder="Engineering, Medicine, …" />)}
-          {field('p-goals', 'Goals (separate with commas)', <input id="p-goals" className="form-input" name="goals" value={formData.goals?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'goals')} placeholder={`Pass ${seniorExamName(user?.country)}, …`} />)}
-          <div className="button-row">
-            <Button type="submit" className="stack-on-phone" disabled={saving}>{saving ? 'Saving…' : 'Save changes'}</Button>
-            <Button variant="secondary" className="stack-on-phone" onClick={handleCancel}>Cancel</Button>
-          </div>
-        </form>
-      ) : (
-        <section aria-labelledby="profile-about">
-          <h2 id="profile-about" className="section-title">About you</h2>
-          <dl className="facts">
-            <Fact label="Class">{profile?.grade || 'Not set'}</Fact>
-            <Fact label="School">{schoolInfo?.school?.name || profile?.school || 'Not set'}</Fact>
-            <Fact label="Courses finished">{stats.coursesCompleted || 0}</Fact>
-            <Fact label="Lessons done">{stats.totalLessons || 0}</Fact>
-            <Fact label="Quizzes">{stats.quizzesTaken || 0}{stats.quizzesTaken ? ` · average ${stats.quizAverage || 0}%` : ''}</Fact>
-            <Fact label="Study streak">{stats.studyStreak || 0} days · {stats.xp || 0} XP</Fact>
-            {profile?.phone && <Fact label="Phone">{profile.phone}</Fact>}
-            {profile?.location && <Fact label="Town">{profile.location}</Fact>}
-            {profile?.subjects?.length > 0 && <Fact label="Subjects">{profile.subjects.join(', ')}</Fact>}
-            {profile?.interests?.length > 0 && <Fact label="Interests">{profile.interests.join(', ')}</Fact>}
-            {profile?.goals?.length > 0 && <Fact label="Goals">{profile.goals.join(', ')}</Fact>}
-            {profile?.bio && <Fact label="About">{profile.bio}</Fact>}
-          </dl>
-        </section>
-      )}
+      <div style={{
+        display: 'flex',
+        gap: '4px',
+        borderBottom: '2px solid var(--border)',
+        marginBottom: '24px',
+        paddingBottom: '0',
+        overflowX: 'auto'
+      }}>
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            style={{
+              padding: '12px 20px',
+              background: 'transparent',
+              border: 'none',
+              borderBottom: activeTab === tab.id ? '3px solid var(--primary)' : '3px solid transparent',
+              cursor: 'pointer',
+              fontSize: '0.9375rem',
+              fontWeight: activeTab === tab.id ? 'bold' : 'normal',
+              color: activeTab === tab.id ? 'var(--primary)' : 'var(--text-muted)',
+              transition: 'all 0.2s ease',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <tab.icon size={16} aria-hidden="true" /> {tab.label}
+          </button>
+        ))}
+      </div>
 
-      <section aria-labelledby="profile-school">
-        <h2 id="profile-school" className="section-title">School</h2>
-        {schoolInfo?.school ? (
-          <>
-            <dl className="facts">
-              <Fact label="School">{schoolInfo.school.name}</Fact>
-              <Fact label="Join code">
-                <span className="join-code strong">{schoolInfo.school.join_code}</span>{' '}
-                <Button variant="ghost" size="sm" icon={Copy} onClick={copySchoolCode} aria-label={`Copy join code ${schoolInfo.school.join_code}`}>Copy</Button>
-              </Fact>
-            </dl>
-            {schoolInfo.is_school_admin && (
-              <Link to="/school-admin" className="btn btn-primary stack-on-phone">Open school dashboard</Link>
-            )}
-          </>
-        ) : (
-          <>
-            <p className="muted">You&apos;re not linked to a school yet.</p>
-            <div className="button-row">
-              <Button variant="secondary" aria-pressed={schoolFormMode === 'join'} onClick={() => { setSchoolFormMode('join'); setSchoolFormValue(''); }}>Join a school</Button>
-              <Button variant="secondary" aria-pressed={schoolFormMode === 'create'} onClick={() => { setSchoolFormMode('create'); setSchoolFormValue(''); }}>Set up a school</Button>
+      <div className="card" style={{ padding: '24px' }}>
+        {activeTab === 'overview' && (
+          <div>
+            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><ClipboardListIcon className="icon-inline" size="1em" aria-hidden="true" /> Overview</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Name:</strong> {profile?.full_name || user?.full_name || 'Not set'}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>{profile?.email || user?.email ? 'Email' : 'Username'}:</strong> {profile?.email || user?.email || profile?.username || user?.username || 'Not set'}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Role:</strong> {profile?.role || 'Student'}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>School:</strong> {profile?.school || 'Not specified'}</p>
+              </div>
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Grade:</strong> {profile?.grade || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Member since:</strong> {formatDate(profile?.created_at, { fallback: 'N/A' })}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Study Streak:</strong> <FlameIcon className="icon-inline" size="1em" aria-hidden="true" /> {stats.studyStreak || 0} days</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>XP:</strong> <StarIcon className="icon-inline" size="1em" aria-hidden="true" /> {stats.xp || 0}</p>
+              </div>
             </div>
-            {schoolFormMode && (
-              <form
-                className="inline-form profile__school-form"
-                onSubmit={(e) => { e.preventDefault(); (schoolFormMode === 'join' ? handleJoinSchool : handleCreateSchool)(); }}
-              >
-                {field('p-school-value', schoolFormMode === 'join' ? 'Join code' : 'School name', (
-                  <input id="p-school-value" className="form-input" value={schoolFormValue} onChange={(e) => setSchoolFormValue(e.target.value)} />
-                ))}
-                <Button type="submit" disabled={schoolSaving || !schoolFormValue.trim()}>
-                  {schoolFormMode === 'join' ? (schoolSaving ? 'Joining…' : 'Join') : (schoolSaving ? 'Setting up…' : 'Set up')}
-                </Button>
-              </form>
+            {profile?.bio && (
+              <div style={{ marginTop: '12px' }}>
+                <p><strong style={{ color: 'var(--text-muted)' }}><FileTextIcon className="icon-inline" size="1em" aria-hidden="true" /> Bio:</strong></p>
+                <p style={{ color: 'var(--text-muted)' }}>{profile.bio}</p>
+              </div>
             )}
-          </>
+          </div>
         )}
-      </section>
 
-      <section aria-labelledby="profile-guardian">
-        <h2 id="profile-guardian" className="section-title">Parent or guardian</h2>
-        <form className="inline-form" onSubmit={(e) => { e.preventDefault(); handleSaveGuardianEmail(); }}>
-          {field('p-guardian-email', 'Email', (
-            <input id="p-guardian-email" className="form-input" type="email" value={guardianEmailValue} onChange={(e) => setGuardianEmailValue(e.target.value)} placeholder="parent@email.com" />
-          ))}
-          <Button type="submit" variant="secondary" disabled={guardianEmailSaving}>{guardianEmailSaving ? 'Saving…' : 'Save email'}</Button>
-        </form>
-        <p className="muted small">
-          Consent given: {profile?.consent_given_at ? formatDate(profile.consent_given_at) : 'not recorded (your account is older than consent tracking)'}
-          {profile?.consent_version && ` · version ${profile.consent_version}`} · <Link to="/privacy">Privacy policy</Link>
-        </p>
+        {activeTab === 'academic' && (
+          <div>
+            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><BookOpenIcon className="icon-inline" size="1em" aria-hidden="true" /> Academic Information</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>School/Institution:</strong> {profile?.school || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Grade/Level:</strong> {profile?.grade || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Courses Completed:</strong> {stats.coursesCompleted || 0}</p>
+              </div>
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Quiz Average:</strong> {stats.quizAverage || 0}%</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Subjects:</strong> {profile?.subjects?.length > 0 ? profile.subjects.join(', ') : 'No subjects added yet'}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
-        <form className="profile__whatsapp" onSubmit={(e) => { e.preventDefault(); handleSaveGuardianWhatsapp(); }}>
-          {field('p-guardian-phone', 'WhatsApp number for study updates', (
-            <input id="p-guardian-phone" className="form-input" type="tel" value={guardianPhoneValue} onChange={(e) => setGuardianPhoneValue(e.target.value)} placeholder="+233241234567" />
-          ))}
-          <label className="check">
-            <input type="checkbox" checked={guardianWhatsappOptIn} onChange={(e) => setGuardianWhatsappOptIn(e.target.checked)} />
-            <span>My guardian has agreed to receive a periodic WhatsApp study update at this number.</span>
-          </label>
-          <Button type="submit" variant="secondary" className="stack-on-phone" disabled={guardianPhoneSaving}>{guardianPhoneSaving ? 'Saving…' : 'Save WhatsApp number'}</Button>
-        </form>
-      </section>
+        {activeTab === 'goals' && (
+          <div>
+            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><TargetIcon className="icon-inline" size="1em" aria-hidden="true" /> Goals & Interests</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Interests:</strong></p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
+                  {profile?.interests?.length > 0 ? (
+                    profile.interests.map((interest, i) => (
+                      <span key={i} style={{ background: 'var(--primary-bg)', padding: '4px 12px', borderRadius: '12px', fontSize: '0.9375rem', color: 'var(--primary)' }}>{interest}</span>
+                    ))
+                  ) : (
+                    <span style={{ color: 'var(--gray-500)' }}>No interests added yet</span>
+                  )}
+                </div>
+              </div>
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Goals:</strong></p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
+                  {profile?.goals?.length > 0 ? (
+                    profile.goals.map((goal, i) => (
+                      <span key={i} style={{ background: 'var(--warning-bg)', padding: '4px 12px', borderRadius: '12px', fontSize: '0.9375rem', color: 'var(--warning)' }}>{goal}</span>
+                    ))
+                  ) : (
+                    <span style={{ color: 'var(--gray-500)' }}>No goals added yet</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
-      <section aria-labelledby="profile-reading">
-        <h2 id="profile-reading" className="section-title">Reading and language</h2>
-        <label className="check">
-          <input type="checkbox" checked={dyslexiaFont} onChange={(e) => setDyslexiaFont(e.target.checked)} />
-          <span>Use a dyslexia-friendly font</span>
-        </label>
-        <p className="field__label profile__label">Text size</p>
-        <div className="segmented" role="group" aria-label="Text size">
-          {textScales.map((scale) => (
-            <button key={scale} type="button" className="segmented__item" aria-pressed={textScale === scale} onClick={() => setTextScale(scale)}>
-              {scale.charAt(0).toUpperCase() + scale.slice(1)}
-            </button>
-          ))}
-        </div>
-        <p className="field__label profile__label">Language</p>
-        <LanguageSwitcher />
-      </section>
+        {activeTab === 'school' && (
+          <div>
+            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><SchoolIcon className="icon-inline" size="1em" aria-hidden="true" /> School</h3>
+            {schoolInfo?.school ? (
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>School:</strong> {schoolInfo.school.name}</p>
+                <p>
+                  <strong style={{ color: 'var(--text-muted)' }}>Join code:</strong> {schoolInfo.school.join_code}{' '}
+                  <Button variant="secondary" size="sm" onClick={copySchoolCode} style={{ marginLeft: '8px' }}>
+                    Copy
+                  </Button>
+                </p>
+                {schoolInfo.is_school_admin && (
+                  <a href="/school-admin" style={{ display: 'inline-block', marginTop: '12px', padding: '10px 20px', background: 'var(--primary)', color: 'white', borderRadius: '8px', textDecoration: 'none' }}>
+                    Open School Admin Dashboard →
+                  </a>
+                )}
+              </div>
+            ) : (
+              <div>
+                <p style={{ color: 'var(--gray-500)', marginBottom: '16px' }}>You're not linked to a school yet.</p>
+                <div style={{ display: 'flex', gap: '12px', marginBottom: '16px' }}>
+                  <Button size="sm" onClick={() => { setSchoolFormMode('join'); setSchoolFormValue(''); }}>
+                    Join a School
+                  </Button>
+                  <Button size="sm" onClick={() => { setSchoolFormMode('create'); setSchoolFormValue(''); }}>
+                    Create a School
+                  </Button>
+                </div>
+                {schoolFormMode === 'join' && (
+                  <div style={{ display: 'flex', gap: '8px', maxWidth: '400px' }}>
+                    <input
+                      value={schoolFormValue}
+                      onChange={(e) => setSchoolFormValue(e.target.value)}
+                      placeholder="Enter join code"
+                      style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                    />
+                    <Button onClick={handleJoinSchool} disabled={schoolSaving}>
+                      {schoolSaving ? 'Joining...' : 'Join'}
+                    </Button>
+                  </div>
+                )}
+                {schoolFormMode === 'create' && (
+                  <div style={{ display: 'flex', gap: '8px', maxWidth: '400px' }}>
+                    <input
+                      value={schoolFormValue}
+                      onChange={(e) => setSchoolFormValue(e.target.value)}
+                      placeholder="School name"
+                      style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                    />
+                    <Button onClick={handleCreateSchool} disabled={schoolSaving}>
+                      {schoolSaving ? 'Creating...' : 'Create'}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
 
-      {onLogout && (
-        <section aria-label="Sign out" className="profile__signout">
-          <Button variant="secondary" className="stack-on-phone" icon={LogOut} onClick={onLogout}>Sign out</Button>
-        </section>
-      )}
+        {activeTab === 'settings' && (
+          <div>
+            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><SettingsIcon className="icon-inline" size="1em" aria-hidden="true" /> Settings</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+              <div>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Phone Number:</strong> {profile?.phone || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--text-muted)' }}>Location:</strong> {profile?.location || 'Not specified'}</p>
+              </div>
+              <div>
+                <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Language:</strong></p>
+                <LanguageSwitcher style={{ marginBottom: '16px' }} />
+              </div>
+            </div>
+
+            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Parent/Guardian Email:</strong></p>
+              <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', maxWidth: '400px' }}>
+                <input
+                  type="email"
+                  value={guardianEmailValue}
+                  onChange={(e) => setGuardianEmailValue(e.target.value)}
+                  placeholder="parent@email.com"
+                  style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                />
+                <Button onClick={handleSaveGuardianEmail} disabled={guardianEmailSaving}>
+                  {guardianEmailSaving ? 'Saving...' : 'Save'}
+                </Button>
+              </div>
+              <p style={{ color: 'var(--gray-500)', fontSize: '0.9375rem' }}>
+                Consent given: {profile?.consent_given_at ? formatDate(profile.consent_given_at) : 'Not recorded (account predates consent tracking)'}
+                {profile?.consent_version && ` · version ${profile.consent_version}`}
+              </p>
+              <Link to="/privacy" style={{ color: 'var(--primary)', fontSize: '0.9375rem' }}>View Privacy Policy</Link>
+            </div>
+
+            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Guardian WhatsApp Updates:</strong></p>
+              <div style={{ display: 'flex', gap: '8px', marginBottom: '8px', maxWidth: '400px' }}>
+                <input
+                  type="tel"
+                  value={guardianPhoneValue}
+                  onChange={(e) => setGuardianPhoneValue(e.target.value)}
+                  placeholder="+233241234567"
+                  style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                />
+              </div>
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.9375rem', cursor: 'pointer', marginBottom: '12px' }}>
+                <input
+                  type="checkbox"
+                  checked={guardianWhatsappOptIn}
+                  onChange={(e) => setGuardianWhatsappOptIn(e.target.checked)}
+                  style={{ marginTop: '3px' }}
+                />
+                <span>My guardian has agreed to receive a periodic WhatsApp study update at this number.</span>
+              </label>
+              <Button onClick={handleSaveGuardianWhatsapp} disabled={guardianPhoneSaving}>
+                {guardianPhoneSaving ? 'Saving...' : 'Save'}
+              </Button>
+            </div>
+
+            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Accessibility:</strong></p>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9375rem', cursor: 'pointer', marginBottom: '12px' }}>
+                <input
+                  type="checkbox"
+                  checked={dyslexiaFont}
+                  onChange={(e) => setDyslexiaFont(e.target.checked)}
+                />
+                <span>Use a dyslexia-friendly font</span>
+              </label>
+              <p style={{ marginBottom: '8px', fontSize: '0.9375rem', color: 'var(--text-muted)' }}>Text size:</p>
+              <div style={{ display: 'flex', gap: '8px' }}>
+                {textScales.map((scale) => (
+                  <button
+                    key={scale}
+                    onClick={() => setTextScale(scale)}
+                    style={{
+                      padding: '8px 16px',
+                      borderRadius: '8px',
+                      border: textScale === scale ? '2px solid var(--primary)' : '1px solid var(--border)',
+                      background: textScale === scale ? 'var(--primary-bg, var(--primary-bg))' : 'white',
+                      color: 'var(--text)',
+                      cursor: 'pointer',
+                      fontWeight: textScale === scale ? 'bold' : 'normal',
+                      textTransform: 'capitalize',
+                    }}
+                  >
+                    {scale}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

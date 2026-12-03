@@ -33,7 +33,7 @@ describe('Login', () => {
     renderLogin(onSuccess);
     await user.type(screen.getByLabelText(/email or username/i), 'a@test.com');
     await user.type(screen.getByLabelText(/password/i), 'secret123');
-    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
+    await user.click(screen.getByRole('button', { name: /login/i }));
 
     await waitFor(() => {
       expect(onSuccess).toHaveBeenCalledWith({ id: 1, email: 'a@test.com' }, 'tok_123');
@@ -48,7 +48,7 @@ describe('Login', () => {
     renderLogin();
     await user.type(screen.getByLabelText(/email or username/i), 'a@test.com');
     await user.type(screen.getByLabelText(/password/i), 'wrongpass');
-    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
+    await user.click(screen.getByRole('button', { name: /login/i }));
 
     expect(await screen.findByText('Invalid credentials')).toBeInTheDocument();
   });
@@ -66,7 +66,7 @@ describe('Login', () => {
     renderLogin();
     await user.type(screen.getByLabelText(/email or username/i), 'a@test.com');
     await user.type(screen.getByLabelText(/password/i), 'secret123');
-    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
+    await user.click(screen.getByRole('button', { name: /login/i }));
 
     expect(await screen.findByText(/field required/i)).toBeInTheDocument();
   });
@@ -78,7 +78,7 @@ describe('Login', () => {
     renderLogin();
     await user.type(screen.getByLabelText(/email or username/i), 'a@test.com');
     await user.type(screen.getByLabelText(/password/i), 'secret123');
-    await user.click(screen.getByRole('button', { name: /^sign in$/i }));
+    await user.click(screen.getByRole('button', { name: /login/i }));
 
     expect(await screen.findByText(/server is starting up/i)).toBeInTheDocument();
   });

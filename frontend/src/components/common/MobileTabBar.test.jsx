@@ -22,42 +22,42 @@ const renderAt = (path, user = { full_name: 'Ama Mensah', email: 'ama@example.co
   );
 
 const tabBar = () => screen.getByRole('navigation', { name: 'Main' });
-const staff = { full_name: 'Admin', is_admin: true, is_school_admin: true };
 
 describe('MobileTabBar', () => {
-  it('shows a pupil the five learning tabs, as links, and nothing else', () => {
+  it('shows the five learning tabs plus More', () => {
     renderAt('/');
-    expect(within(tabBar()).getAllByRole('link').map((link) => link.textContent)).toEqual(['Home', 'Learn', 'Practice', 'Flashcards', 'Progress']);
-    expect(within(tabBar()).queryByRole('button')).not.toBeInTheDocument();
+    const labels = within(tabBar()).getAllByRole('button').map((b) => b.textContent);
+    expect(labels).toEqual(['Home', 'Learn', 'Practice', 'Flashcards', 'Progress', 'More']);
   });
 
   it('marks the tab for the current URL as the current page, including nested routes', () => {
     renderAt('/learn/shs-mathematics/lessons/1');
-    expect(within(tabBar()).getByRole('link', { name: 'Learn' })).toHaveAttribute('aria-current', 'page');
-    expect(within(tabBar()).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+    expect(within(tabBar()).getByRole('button', { name: 'Learn' })).toHaveAttribute('aria-current', 'page');
+    expect(within(tabBar()).getByRole('button', { name: 'Home' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('highlights More when the current page lives in the More sheet', () => {
+    renderAt('/profile');
+    expect(within(tabBar()).getByRole('button', { name: 'More' }).className).toContain('is-active');
   });
 
   it('navigates when a tab is pressed', async () => {
     renderAt('/');
-    await userEvent.click(within(tabBar()).getByRole('link', { name: 'Practice' }));
+    await userEvent.click(within(tabBar()).getByRole('button', { name: 'Practice' }));
     expect(screen.getByTestId('path')).toHaveTextContent('/practice');
   });
 
-  it('gives staff a More sheet with their tools', async () => {
-    renderAt('/', staff);
+  it('opens the More sheet with account controls, and no removed features', async () => {
+    renderAt('/');
     await userEvent.click(within(tabBar()).getByRole('button', { name: 'More' }));
     const sheet = screen.getByRole('dialog', { name: 'More' });
-    for (const label of ['Admin', 'Content tools', 'School']) {
-      expect(within(sheet).getByRole('button', { name: label })).toBeInTheDocument();
-    }
     for (const label of ['Explore', 'Community', 'Plan', 'Impact']) {
       expect(within(sheet).queryByRole('button', { name: label })).not.toBeInTheDocument();
     }
-  });
-
-  it('highlights More when the current page lives in the More sheet', () => {
-    renderAt('/admin', staff);
-    expect(within(tabBar()).getByRole('button', { name: 'More' }).className).toContain('is-active');
+    // Profile is reached from the name, not from the list.
+    expect(within(sheet).getByRole('button', { name: /Ama Mensah/ })).toBeInTheDocument();
+    expect(within(sheet).queryByRole('button', { name: 'Profile' })).not.toBeInTheDocument();
+    expect(within(sheet).getByRole('combobox', { name: /language/i })).toBeInTheDocument();
   });
 
   it('closes the sheet and navigates when an item is chosen', async () => {
@@ -69,7 +69,7 @@ describe('MobileTabBar', () => {
   });
 
   it('closes the sheet on Escape', async () => {
-    renderAt('/', staff);
+    renderAt('/');
     await userEvent.click(within(tabBar()).getByRole('button', { name: 'More' }));
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -77,9 +77,27 @@ describe('MobileTabBar', () => {
 
   it('logs out from the sheet', async () => {
     const onLogout = vi.fn();
-    renderAt('/', staff, onLogout);
+    renderAt('/', undefined, onLogout);
     await userEvent.click(within(tabBar()).getByRole('button', { name: 'More' }));
-    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /log ?out|sign out/i }));
+    await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /log ?out/i }));
     expect(onLogout).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows staff pages in More only for staff', async () => {
+    renderAt('/', { full_name: 'Admin', is_admin: true, is_school_admin: true });
+    await userEvent.click(within(tabBar()).getByRole('button', { name: 'More' }));
+    const sheet = screen.getByRole('dialog');
+    for (const label of ['Admin', 'Content tools', 'School']) {
+      expect(within(sheet).getByRole('button', { name: label })).toBeInTheDocument();
+    }
+  });
+
+  it('hides staff pages from pupils', async () => {
+    renderAt('/');
+    await userEvent.click(within(tabBar()).getByRole('button', { name: 'More' }));
+    const sheet = screen.getByRole('dialog');
+    for (const label of ['Admin', 'Content tools', 'School']) {
+      expect(within(sheet).queryByRole('button', { name: label })).not.toBeInTheDocument();
+    }
   });
 });

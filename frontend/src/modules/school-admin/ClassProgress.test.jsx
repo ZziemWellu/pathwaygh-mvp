@@ -74,7 +74,7 @@ describe('Class progress', () => {
 
   it('shows one class and course with a summary line and who is stuck', async () => {
     render(<ClassProgress />);
-    expect(await screen.findByRole('heading', { level: 1, name: 'JHS 2 · Maths' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 3, name: 'Class progress: JHS 2 · Maths' })).toBeInTheDocument();
     expect(screen.getByText(/2 pupils · 1 stuck/)).toBeInTheDocument();
     const stuckBox = screen.getByRole('region', { name: 'Stuck' });
     expect(within(stuckBox).getByText('Ama Mensah')).toBeInTheDocument();
@@ -91,9 +91,9 @@ describe('Class progress', () => {
     const table = await screen.findByRole('table');
     expect(within(table).getByRole('columnheader', { name: 'Lesson 1: Mean' })).toHaveAttribute('title', 'Mean');
     const [, ama, kofi] = within(table).getAllByRole('row');
-    expect(within(ama).getByText('40')).toHaveClass('text-not-passed');
+    expect(within(ama).getByText('40')).toHaveClass('cp-score--tried');
     expect(ama).toHaveTextContent('not reached');
-    expect(within(kofi).getByText('90')).toHaveClass('text-action');
+    expect(within(kofi).getByText('90')).toHaveClass('cp-score--passed');
     expect(kofi).toHaveTextContent('done');
     expect(kofi).toHaveTextContent('–');
   });
@@ -109,14 +109,14 @@ describe('Class progress', () => {
     window.URL.revokeObjectURL = vi.fn();
     render(<ClassProgress />);
     api.get.mockResolvedValueOnce({ data: 'Pupil' });
-    await userEvent.click(await screen.findByRole('button', { name: 'Download spreadsheet' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Download class progress' }));
     expect(api.get).toHaveBeenLastCalledWith('/api/school/class-progress/export.csv', { params: { course: 'maths', grade: 'JHS 2' }, responseType: 'blob' });
   });
 
   it('says the download needs the licence when the server refuses it', async () => {
     render(<ClassProgress />);
     api.get.mockRejectedValueOnce({ response: { status: 402 } });
-    await userEvent.click(await screen.findByRole('button', { name: 'Download spreadsheet' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Download class progress' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('part of the school licence');
   });
 

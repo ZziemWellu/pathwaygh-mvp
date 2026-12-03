@@ -1,230 +1,10 @@
-/* School staff area: sub-nav, pupils and logins, class progress, AI tutor
-   safety and the licence. Rows and tables, no card grids. */
+/* School licence card + roster header on the school admin dashboard. */
 
-.school-nav {
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 20px;
-}
-
-.school-nav__item {
-  min-height: 44px;
-  padding: 0 12px;
-  border: none;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: var(--text-sm);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.school-nav__item:hover {
-  color: var(--ink);
-}
-
-.school-nav__item[aria-current='page'] {
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom-color: var(--action);
-}
-
-.school-section {
-  margin-bottom: 32px;
-}
-
-.school-section > p {
-  margin-bottom: 12px;
-}
-
-.school-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.join-code {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.05em;
-}
-
-.cell-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 150px;
-}
-
-.form-select--sm,
-.form-input--sm {
-  min-height: 36px;
-  font-size: var(--text-sm);
-}
-
-.issued {
-  margin-top: 16px;
-}
-
-.issued .btn {
-  margin-top: 8px;
-}
-
-/* ---------- Class progress ---------- */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.filters .field {
-  margin: 0;
-  min-width: 160px;
-}
-
-.units-line {
-  margin: -8px 0 20px;
-}
-
-.units-line p {
-  margin: 0 0 6px;
-}
-
-.units-line__form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.units-line__form .form-select {
-  width: auto;
-  min-width: 160px;
-}
-
-.stuck-box {
+.licence-card {
+  padding: 20px;
   margin-bottom: 24px;
 }
 
-.stuck-box .rows {
-  margin-top: 8px;
-}
-
-.stuck-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-}
-
-.stuck-row .row__main {
-  flex: 1 1 200px;
-}
-
-.stuck-row .row__end {
-  flex: 0 1 auto;
-  min-width: 0;
-  color: var(--ink);
-  text-align: left;
-}
-
-.stuck-row .row__end:has(.unlock-form) {
-  flex: 1 1 260px;
-}
-
-.unlock-form {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.score-table th[scope='row'] {
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.score-table .num {
-  min-width: 44px;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-.history-toggle summary {
-  min-height: 32px;
-  font-size: var(--text-sm);
-  font-weight: 400;
-  color: var(--action);
-  cursor: pointer;
-}
-
-.history {
-  white-space: normal;
-  max-width: 360px;
-  font-weight: 400;
-}
-
-.history ul {
-  margin: 4px 0 8px;
-  padding-left: 18px;
-}
-
-/* ---------- AI tutor safety ---------- */
-.page-title-sm {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.row--stack {
-  padding: 12px 0;
-}
-
-.row--stack > p {
-  margin-bottom: 8px;
-}
-
-.flag__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.tutor-safety .rows > .row:not(.row--stack) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-}
-
-.conversation {
-  margin-top: 16px;
-}
-
-.conversation__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.conversation__message {
-  margin: 8px 0;
-}
-
-/* ---------- Licence ---------- */
 .licence-card__head {
   display: flex;
   align-items: center;
@@ -234,102 +14,114 @@
   margin-bottom: 8px;
 }
 
-.licence-card__head h1 {
+.licence-card__head h3 {
   margin: 0;
+  font-size: 1rem;
 }
 
 .licence-card__badge {
-  display: inline-block;
-  font-size: var(--text-sm);
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--ink);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text);
 }
 
 .licence-card__badge--trial,
 .licence-card__badge--paid {
-  background: var(--action-tint);
-  color: var(--action-hover);
+  background: var(--success-bg);
+  color: var(--success-dark);
 }
 
 .licence-card__badge--grace {
-  color: var(--not-passed);
+  background: var(--warning-bg);
+  color: var(--warning);
 }
 
 .licence-card__status p {
   margin: 0 0 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .licence-card__notice {
-  padding: 12px 16px;
-  border-radius: var(--radius);
+  padding: 10px 14px;
+  border-radius: 8px;
   margin-bottom: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .licence-card__notice--ok {
-  background: var(--action-tint);
-  color: var(--action-hover);
+  background: var(--success-bg);
+  color: var(--success-dark);
 }
 
 .licence-card__notice--warn {
-  background: var(--surface);
-  color: var(--not-passed);
+  background: var(--warning-bg);
+  color: var(--warning);
 }
 
 .licence-card__error {
-  color: var(--not-passed);
+  color: var(--danger);
+  font-size: 0.9375rem;
   margin: 0 0 12px;
 }
 
 .licence-card__muted {
-  color: var(--muted);
-  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
   margin: 0 0 12px;
 }
 
 .licence-card__options {
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
   margin-bottom: 12px;
 }
 
 .licence-option {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--surface-sunken);
+  border-radius: 12px;
 }
 
 .licence-option--best {
-  background: var(--action-row);
-  padding-left: 12px;
-  padding-right: 12px;
+  border-color: var(--primary-border);
+  background: var(--primary-bg);
 }
 
 .licence-option__name {
   font-weight: 600;
-  flex: 1 1 160px;
+  font-size: 0.9375rem;
 }
 
 .licence-option__save {
   margin-left: 6px;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--action-hover);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--primary-dark);
 }
 
 .licence-option__price {
-  font-size: var(--text-md);
+  font-size: 1.5rem;
   font-weight: 700;
+  color: var(--primary);
 }
 
 .licence-option__detail {
-  flex-basis: 100%;
-  font-size: var(--text-sm);
-  color: var(--muted);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.licence-option .btn {
+  margin-top: auto;
 }
 
 .licence-card__topup {
@@ -338,10 +130,15 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 8px;
+  font-size: 0.9375rem;
 }
 
 .licence-card__topup input {
-  width: 96px;
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid var(--surface-sunken);
+  border-radius: 6px;
+  font: inherit;
 }
 
 .licence-card__topup .licence-card__muted {
@@ -355,6 +152,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 6px 16px;
+  font-size: 0.9375rem;
 }
 
 .licence-card__included li {
@@ -364,7 +162,7 @@
 }
 
 .licence-card__included svg {
-  color: var(--action);
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -377,7 +175,252 @@
   margin-bottom: 10px;
 }
 
+.school-roster__bar h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
 .school-roster__note {
-  font-size: var(--text-sm);
-  color: var(--muted);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Class progress ----------
+   Class and course filters, units open for the class, the stuck list and
+   the best score per lesson. Same cards and table as the roster above. */
+.class-progress {
+  margin-bottom: 24px;
+}
+
+.cp-muted {
+  color: var(--text-muted);
+}
+
+.cp-small {
+  font-size: 0.875rem;
+}
+
+.cp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  flex: 1 1 160px;
+}
+
+.cp-filters .btn {
+  min-height: 44px;
+}
+
+.cp-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cp-help {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.cp-error {
+  margin: 6px 0;
+  font-size: 0.875rem;
+  color: var(--danger);
+}
+
+.cp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cp-link-button {
+  background: none;
+  border: none;
+  padding: 0 4px;
+  min-height: 44px;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cp-units {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-size: 0.9375rem;
+  background: var(--primary-bg);
+  border-color: var(--primary-border);
+}
+
+.cp-units p {
+  margin: 0 0 8px;
+}
+
+.cp-units__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cp-units__form .form-select {
+  width: auto;
+  min-width: 160px;
+}
+
+.cp-section-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.cp-stuck {
+  padding: 16px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--danger);
+}
+
+.cp-stuck > p {
+  margin: 0 0 10px;
+}
+
+.cp-stuck-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cp-stuck-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--surface-sunken);
+}
+
+.cp-stuck-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cp-stuck-row__name {
+  font-weight: 600;
+}
+
+.cp-stuck-row__tries {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* The stuck badge, as on the old progress table. */
+.cp-stuck-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--danger-bg);
+  color: var(--text);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.cp-unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.cp-table-wrap {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.cp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cp-table th,
+.cp-table td {
+  padding: 10px 14px;
+  font-size: 0.9375rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cp-table thead tr {
+  background: var(--surface-muted);
+}
+
+.cp-table tbody tr {
+  border-top: 1px solid var(--surface-sunken);
+}
+
+.cp-table tbody th {
+  font-weight: 600;
+}
+
+.cp-table .cp-num {
+  text-align: center;
+}
+
+.cp-nowrap {
+  white-space: nowrap;
+}
+
+.cp-score {
+  font-weight: 700;
+}
+
+.cp-score--passed { color: var(--primary); }
+.cp-score--tried { color: var(--warning-strong); }
+.cp-score--before { color: var(--text-muted); font-weight: 400; }
+.cp-score--none { color: var(--text-subtle); font-weight: 400; }
+
+.cp-history-toggle {
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.cp-history-toggle summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--primary);
+}
+
+.cp-history {
+  font-size: 0.875rem;
+}
+
+.cp-history ul {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+}
+
+.cp-history p {
+  margin: 4px 0;
 }

@@ -78,12 +78,12 @@ describe('Assignment page', () => {
     globalThis.IntersectionObserver = FakeObserver;
   });
 
-  it('shows the close button, the lesson title and the attempt number', async () => {
+  it('shows the way back, the lesson title and the attempt number', async () => {
     api.get.mockResolvedValue({ data: overview({ attempts: 2 }) });
     renderPage();
-    expect(await screen.findByRole('heading', { name: 'Adding' })).toBeInTheDocument();
-    expect(screen.getByText('Assignment · attempt 3')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /close the assignment/i })).toHaveAttribute('href', '/learn/maths/lessons/l1');
+    expect(await screen.findByRole('heading', { name: 'Assignment: Adding' })).toBeInTheDocument();
+    expect(screen.getByText('Attempt 3')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /back to the lesson/i })).toHaveAttribute('href', '/learn/maths/lessons/l1');
   });
 
   it('shows the unit and how to type a number', async () => {
@@ -91,7 +91,7 @@ describe('Assignment page', () => {
     renderPage();
     expect(await screen.findByText('GH₵')).toBeInTheDocument();
     expect(screen.getByText(/Use a point for decimals, like 8\.4/)).toBeInTheDocument();
-    expect(screen.getByText(/Draft: a teacher hasn't checked/)).toBeInTheDocument();
+    expect(screen.getByText(/A teacher hasn't checked this question/)).toBeInTheDocument();
     expect(screen.getByTestId('hand-in')).toBeInTheDocument();
   });
 
@@ -109,7 +109,7 @@ describe('Assignment page', () => {
     expect(screen.queryByText('Pick yes')).not.toBeInTheDocument();
     const box = screen.getByLabelText('Your answer');
     expect(box).toHaveAttribute('inputmode', 'decimal');
-    expect(screen.getByRole('button', { name: /stuck\? ask for a hint/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /stuck\? ask for a hint/i })).toBeInTheDocument();
     await userEvent.type(box, '5');
     await userEvent.click(screen.getByTestId('next-question'));
 

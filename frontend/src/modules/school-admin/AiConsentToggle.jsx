@@ -22,8 +22,8 @@ const AiConsentToggle = ({ student, onChanged }) => {
   };
 
   return (
-    <div className="cell-stack">
-      <label className="check small">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.875rem' }}>
         <input
           type="checkbox"
           checked={!!student.ai_consent}
@@ -33,7 +33,7 @@ const AiConsentToggle = ({ student, onChanged }) => {
         />
         Parent agrees
       </label>
-      {error && <span role="alert" className="error-text small">{error}</span>}
+      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--danger)' }}>{error}</span>}
     </div>
   );
 };

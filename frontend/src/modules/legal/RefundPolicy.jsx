@@ -1,11 +1,12 @@
 import React from 'react';
+import { ReceiptText } from 'lucide-react';
 import { BUSINESS } from '../../constants/business';
 import LegalPage, { P, Section } from './LegalPage';
 
 // The 14-day window was confirmed by the owner (Nov 2026). Other numbers here
 // must stay in step with backend/modules/licence/service.py.
 const RefundPolicy = ({ onBack }) => (
-  <LegalPage title="Refund policy" subtitle="Last updated November 2026" onBack={onBack}>
+  <LegalPage icon={ReceiptText} title="Refund Policy" subtitle="Last updated November 2026" onBack={onBack}>
     <Section title="Students">
       <P>Students use {BUSINESS.tradingName} free of charge, so there is nothing to refund.</P>
     </Section>
@@ -30,7 +31,7 @@ const RefundPolicy = ({ onBack }) => (
     <Section title="How to ask for a refund">
       <P>
         Email{' '}
-        <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--primary)' }}>{BUSINESS.email}</a>
         {' '}from your school admin email address, with your school&apos;s name and the payment reference shown after
         payment. We reply within 5 working days.
       </P>

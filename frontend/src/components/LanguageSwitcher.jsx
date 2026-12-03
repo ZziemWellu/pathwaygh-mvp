@@ -10,8 +10,16 @@ const LanguageSwitcher = ({ style }) => {
       aria-label={t('language')}
       value={language}
       onChange={(e) => setLanguage(e.target.value)}
-      className="form-select"
-      style={{ width: 'auto', minHeight: '44px', ...style }}
+      style={{
+        padding: '4px 8px',
+        border: '1px solid var(--border)',
+        borderRadius: '6px',
+        fontSize: '0.875rem',
+        background: 'white',
+        color: 'var(--gray-500)',
+        cursor: 'pointer',
+        ...style,
+      }}
     >
       {Object.entries(LANGUAGE_NAMES).map(([code, name]) => (
         <option key={code} value={code}>{name}</option>

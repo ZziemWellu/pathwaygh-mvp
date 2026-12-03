@@ -64,8 +64,8 @@ export const QuestionForm = ({ initial, onSaved, onCancel }) => {
         <Field label="Licence" id={`${prefix}-licence`}><input id={`${prefix}-licence`} value={form.licence} onChange={set('licence')} title={LICENCE_HELP} style={fieldStyle} /></Field>
         <Field label="Attribution (reused material)" id={`${prefix}-attribution`}><input id={`${prefix}-attribution`} value={form.attribution} onChange={set('attribution')} style={fieldStyle} /></Field>
       </div>
-      <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--subtle)' }}>{LICENCE_HELP} Calculated maths belongs in the template bank, where every answer is computed.</p>
-      {error && <p role="alert" style={{ margin: 0, color: 'var(--not-passed)' }}>{error}</p>}
+      <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{LICENCE_HELP} Calculated maths belongs in the template bank, where every answer is computed.</p>
+      {error && <p role="alert" style={{ margin: 0, color: 'var(--danger)' }}>{error}</p>}
       <div style={{ display: 'flex', gap: '8px' }}>
         <Button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save as draft'}</Button>
         {onCancel && <Button variant="secondary" onClick={onCancel}>Cancel</Button>}
@@ -130,7 +130,7 @@ export const LessonForm = ({ initial, onSaved, onCancel }) => {
         <Field label="Licence" id={`${prefix}-licence`}><input id={`${prefix}-licence`} value={form.licence} onChange={set('licence')} title={LICENCE_HELP} style={fieldStyle} /></Field>
         <Field label="Attribution (reused material)" id={`${prefix}-attribution`}><input id={`${prefix}-attribution`} value={form.attribution} onChange={set('attribution')} style={fieldStyle} /></Field>
       </div>
-      {error && <p role="alert" style={{ margin: 0, color: 'var(--not-passed)' }}>{error}</p>}
+      {error && <p role="alert" style={{ margin: 0, color: 'var(--danger)' }}>{error}</p>}
       <div style={{ display: 'flex', gap: '8px' }}>
         <Button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save as draft'}</Button>
         {onCancel && <Button variant="secondary" onClick={onCancel}>Cancel</Button>}
