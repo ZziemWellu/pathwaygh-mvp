@@ -90,6 +90,8 @@ def _course_out(
         "enrolled": course.id in enrolled_ids,
         "duration_minutes": total_minutes,
         "lessons_completed": completed,
+        # Passed (or grandfathered) lessons: what "5 of 9 passed" counts.
+        "lessons_passed": sum(1 for lesson in lessons if states and states[lesson.id].passed),
         "progress": round(completed / len(lessons) * 100) if lessons else 0,
         "next_lesson": (
             {"id": next_lesson.slug, "title": next_lesson.title, "is_free_preview": next_lesson.is_free_preview}
@@ -264,7 +266,12 @@ def get_lesson(
     watched_ids = _watched_lesson_ids(db, current_user)
     out = _lesson_out(lesson, watched_ids, state)
     out["course_id"] = lesson.course.slug
+    out["course_title"] = lesson.course.title
     out["test_out_enabled"] = bool(lesson.course.test_out_enabled)
+    # Where the lesson sits in its course ("Lesson 6 of 9"), for the page heading.
+    lessons = visible_lessons(lesson.course, current_user)
+    out["lesson_number"] = lessons.index(lesson) + 1 if lesson in lessons else None
+    out["lessons_total"] = len(lessons)
 
     if lesson.exercises:
         out["exercises"] = [_exercise_out(e) for e in lesson.exercises]

@@ -35,6 +35,7 @@ from models.payment_transaction import PaymentTransaction
 from models.school import School
 from models.user import User
 from modules.licence.service import (
+    FREE_STUDENT_LIMIT,
     PRICES,
     PricingError,
     activate_from_transaction,
@@ -74,6 +75,22 @@ def _quote(db: Session, school: School, plan: str, extra_seats: Optional[int]) -
 @router.get("/")
 def payment_root():
     return {"module": "payment", "status": "active"}
+
+
+@router.get("/prices")
+def public_prices(country: str = "GH"):
+    """The published school prices, for the public landing page. Read from
+    the licence constants so the page never carries its own copy."""
+    price = PRICES.get(country.upper())
+    return {
+        "success": True,
+        "free_student_limit": FREE_STUDENT_LIMIT,
+        "first_term_free": True,
+        "pupils_free": True,
+        "currency": price["currency"] if price else None,
+        "term_per_student_minor": price["term"] if price else None,
+        "year_per_student_minor": price["year"] if price else None,
+    }
 
 
 @router.get("/quote")

@@ -139,7 +139,7 @@ def test_next_lesson_stays_locked_until_the_assignment_is_passed(client, db_sess
     attempt = start(client, headers, "maths-1")
     result = submit(client, headers, db_session, attempt["id"], correct=7)
     assert (result["score"], result["passed"]) == (70, True)
-    assert result["next_lesson"] == {"id": "maths-2", "title": "Lesson 2", "open": True}
+    assert result["next_lesson"] == {"id": "maths-2", "title": "Lesson 2", "open": True, "number": 2}
     assert statuses(client, headers) == ["passed", "open", "locked"]
     assert client.get("/api/learn/lessons/maths-2", headers=headers).status_code == 200
     lesson_one = client.get("/api/learn/courses/maths", headers=headers).json()["lessons"][0]

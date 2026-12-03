@@ -155,7 +155,12 @@ def _next_lesson(db: Session, user: User, lesson: Lesson) -> Optional[dict]:
     if not after:
         return None
     following = after[0]
-    return {"id": following.slug, "title": following.title, "open": states[following.id].open}
+    return {
+        "id": following.slug,
+        "title": following.title,
+        "open": states[following.id].open,
+        "number": lessons.index(following) + 1,
+    }
 
 
 def _overview(db: Session, user: User, lesson: Lesson) -> dict:

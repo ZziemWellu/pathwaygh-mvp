@@ -204,3 +204,16 @@ def test_a_failed_paystack_call_marks_the_transaction_failed_not_silently_lost(c
     transactions = db_session.query(PaymentTransaction).all()
     assert len(transactions) == 1
     assert transactions[0].status == "failed"
+
+
+def test_public_prices_come_from_the_licence_constants(client):
+    from modules.licence.service import FREE_STUDENT_LIMIT, PRICES
+
+    data = client.get("/api/payment/prices").json()
+    assert data["free_student_limit"] == FREE_STUDENT_LIMIT
+    assert data["currency"] == "GHS"
+    assert data["term_per_student_minor"] == PRICES["GH"]["term"]
+    assert data["year_per_student_minor"] == PRICES["GH"]["year"]
+    assert data["first_term_free"] and data["pupils_free"]
+    # A country with no price yet: no numbers, but no error either.
+    assert client.get("/api/payment/prices?country=LR").json()["term_per_student_minor"] is None
