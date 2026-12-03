@@ -1,189 +1,70 @@
-/* Practice: tabs, quick-quiz banner, subject rows with mastery. */
+/* Practice: tabs, subject rows, quiz and result. Shared pieces (rows,
+   options, question progress, score circle) live in globals.css. */
 .practice-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 420px;
-  padding: 4px;
-  margin-bottom: 20px;
-  background: var(--line);
-  border-radius: 12px;
+  margin: 16px 0 20px;
 }
 
-.practice-tab {
-  min-height: 40px;
-  border: none;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--muted);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  cursor: pointer;
-}
-
-.practice-tab.is-active {
-  background: var(--page);
-  color: var(--action);
-  box-shadow: none;
-}
-
-.practice-tab:focus-visible {
-  outline: 3px solid var(--action);
-  outline-offset: 2px;
-}
-
-.practice-quick {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px;
-  margin-bottom: 24px;
-  border-radius: 18px;
-  background: var(--action);
-  color: white;
-}
-
-.practice-quick__icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--action);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.practice-quick__text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.practice-quick__text strong {
-  font-family: var(--font);
-  font-size: 1.0625rem;
-}
-
-.practice-quick__text span {
-  font-size: 0.9375rem;
-  color: var(--action-tint);
-}
-
-.practice-quick__go {
-  min-height: 44px;
-  padding: 0 20px;
-  border: none;
-  border-radius: 11px;
-  background: var(--action);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  cursor: pointer;
-}
-
-.practice-quick__go:hover {
-  background: var(--line);
-}
-
-.practice-quick__go:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 2px;
-}
-
-.practice-h2 {
-  margin: 0 0 12px;
-  font-family: var(--font);
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
-.practice-subjects {
-  list-style: none;
-  margin: 0 0 24px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 14px;
-}
-
-@media (max-width: 400px) {
-  .practice-subjects {
-    grid-template-columns: 1fr;
-  }
-}
-
-.practice-subject {
-  padding: 16px;
-}
-
-.practice-subject__head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.practice-subject__icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: var(--action-tint);
-  color: var(--action);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.practice-subject__text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.practice-subject__text strong {
-  font-family: var(--font);
-  font-size: 1.0625rem;
-}
-
-.practice-subject__text span {
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-
-.practice-subject__foot {
-  margin-top: 14px;
+.practice-subject,
+.practice-history {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 12px 0;
 }
 
-.practice-subject__track {
-  flex: 1;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--line);
-  overflow: hidden;
+.practice-subject__bar {
+  display: block;
+  max-width: 240px;
+  margin-top: 8px;
 }
 
-.practice-subject__track > div {
-  height: 100%;
-  border-radius: 4px;
-  background: var(--action);
-  transition: width 0.5s ease;
+.practice-topic {
+  padding: 10px 0;
 }
 
-.practice-subject__status {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--muted);
-  white-space: nowrap;
+.practice-topic__line {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .practice-subject__track > div {
-    transition: none;
-  }
+.practice-stats {
+  max-width: 420px;
+  margin-bottom: 24px;
+}
+
+.practice-quiz__difficulty {
+  margin-top: 12px;
+}
+
+.practice-result {
+  margin: 8px 0 20px;
+}
+
+.practice-result__row {
+  display: flex;
+  justify-content: space-between;
+  min-height: 44px;
+  align-items: center;
+}
+
+.ai-bonus {
+  margin-top: 32px;
+}
+
+.ai-bonus__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.ai-bonus__controls .field {
+  flex: 1 1 160px;
+  margin: 0;
+}
+
+.ai-bonus__answer {
+  margin-top: 12px;
 }

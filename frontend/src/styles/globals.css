@@ -1,7 +1,7 @@
 /* ============================================================
    LEARNING HOTSPOT - DESIGN SYSTEM (issue #106)
    Every colour in the app comes from the tokens below. Components use
-   var(--token) and never a hex value; src/test/designTokens.test.js
+   a var(…) token and never a hex value; src/test/designTokens.test.js
    enforces this.
    ============================================================ */
 
@@ -669,9 +669,14 @@ svg.lucide {
 }
 
 .bar__fill {
+  display: block;
   height: 100%;
   background: var(--action);
   border-radius: 3px;
+}
+
+.bar__fill--low {
+  background: var(--not-passed);
 }
 
 /* ---------- Page heading ---------- */
@@ -1219,6 +1224,24 @@ svg.lucide {
   cursor: pointer;
 }
 
+button.option {
+  width: 100%;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+button.option:disabled {
+  cursor: default;
+}
+
+.option.is-correct {
+  border: 2px solid var(--action);
+  padding: 9px 13px;
+  background: var(--action-tint);
+}
+
 .option:hover {
   border-color: var(--action);
 }
@@ -1363,7 +1386,8 @@ svg.lucide {
   border-color: var(--action);
 }
 
-.segmented__item[aria-pressed='true'] {
+.segmented__item[aria-pressed='true'],
+.segmented__item[aria-selected='true'] {
   border-color: var(--action);
   background: var(--action-tint);
   color: var(--action-hover);
@@ -1379,4 +1403,90 @@ svg.lucide {
 .course-row .row__link {
   flex: 1;
   min-width: 0;
+}
+
+/* ---------- Flashcards ---------- */
+.flashcards__form {
+  margin-bottom: 24px;
+}
+
+.flashcards__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.flashcard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 200px;
+  margin: 8px 0 16px;
+  padding: 32px 20px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-md);
+  text-align: center;
+  cursor: pointer;
+}
+
+.flashcard:hover {
+  border-color: var(--action);
+}
+
+.flashcard__ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 400px) {
+  .flashcard__ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Progress ---------- */
+.progress-page__stats {
+  max-width: 420px;
+  margin: 16px 0 8px;
+}
+
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  color: var(--ink);
+}
+
+.achievement > svg {
+  color: var(--action);
+  flex-shrink: 0;
+}
+
+.achievement.is-locked > svg {
+  color: var(--locked);
+}
+
+.leaderboard__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.inline-form .field {
+  flex: 1 1 200px;
+  margin: 0;
 }

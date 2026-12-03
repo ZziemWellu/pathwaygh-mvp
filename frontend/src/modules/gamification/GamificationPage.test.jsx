@@ -47,7 +47,7 @@ describe('GamificationPage', () => {
     expect(await screen.findByText('120')).toBeInTheDocument();
     expect(screen.getByText('3 days')).toBeInTheDocument();
     expect(screen.getByText('7 days')).toBeInTheDocument();
-    expect(screen.getByText('2/9')).toBeInTheDocument();
+    expect(screen.getByText('2 of 9')).toBeInTheDocument();
   });
 
   it('lists both earned and locked achievements', async () => {
@@ -105,7 +105,7 @@ describe('GamificationPage', () => {
 
     render(<GamificationPage />);
 
-    expect(await screen.findByText(/#2 Me \(you\)/)).toBeInTheDocument();
-    expect(screen.getByText(/#1 TopScorer/)).toBeInTheDocument();
+    expect(await screen.findByText('Me (you)')).toBeInTheDocument();
+    expect(screen.getByText('TopScorer')).toBeInTheDocument();
   });
 });

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Layers, PartyPopperIcon, Trash2 } from 'lucide-react';
+import { Check, Trash2 } from 'lucide-react';
 import api, { extractErrorMessage } from '../../services/api';
 import { useGamificationNotify } from '../../contexts/GamificationNotifyContext';
-import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
 
 const FlashcardsModule = () => {
@@ -73,93 +72,90 @@ const FlashcardsModule = () => {
   };
 
   if (loading) {
-    return <div style={{ textAlign: 'center', padding: '40px' }}>Loading flashcards...</div>;
+    return <div className="loading" role="status">Loading flashcards…</div>;
   }
 
   const currentCard = dueCards[reviewIndex];
 
   return (
-    <div style={{ maxWidth: '700px', margin: '0 auto', padding: '20px' }}>
-      <PageHeader
-        icon={Layers}
-        title="Flashcards"
-        actions={
-          <Button variant={showManage ? 'primary' : 'secondary'} size="sm" aria-pressed={showManage} onClick={() => setShowManage(!showManage)}>
-            {showManage ? 'Back to review' : `Manage (${allCards.length})`}
-          </Button>
-        }
-      />
+    <div className="page flashcards">
+      <div className="page-header">
+        <h1>Flashcards</h1>
+        <Button variant="secondary" size="sm" aria-pressed={showManage} onClick={() => setShowManage(!showManage)}>
+          {showManage ? 'Back to review' : `Manage (${allCards.length})`}
+        </Button>
+      </div>
 
       {showManage ? (
-        <div>
-          <form className="card" onSubmit={createCard} style={{ padding: '16px', marginBottom: '20px' }}>
-            <h3 style={{ margin: '0 0 10px 0', fontSize: '0.9375rem' }}>New flashcard</h3>
-            <textarea value={front} onChange={(e) => setFront(e.target.value)} placeholder="Front (question/prompt)" rows={2} style={{ width: '100%', padding: '8px', border: '1px solid var(--line)', borderRadius: '8px', marginBottom: '8px', fontFamily: 'inherit' }} />
-            <textarea value={back} onChange={(e) => setBack(e.target.value)} placeholder="Back (answer)" rows={2} style={{ width: '100%', padding: '8px', border: '1px solid var(--line)', borderRadius: '8px', marginBottom: '8px', fontFamily: 'inherit' }} />
-            <Button size="sm" type="submit" disabled={creating || !front.trim() || !back.trim()}>
-              {creating ? 'Adding...' : 'Add Card'}
+        <>
+          <form className="box flashcards__form" onSubmit={createCard}>
+            <h2 className="section-title">New flashcard</h2>
+            <div className="field">
+              <label className="field__label" htmlFor="card-front">Front</label>
+              <textarea id="card-front" className="form-textarea" value={front} onChange={(e) => setFront(e.target.value)} placeholder="Front (question or prompt)" rows={2} />
+            </div>
+            <div className="field">
+              <label className="field__label" htmlFor="card-back">Back</label>
+              <textarea id="card-back" className="form-textarea" value={back} onChange={(e) => setBack(e.target.value)} placeholder="Back (answer)" rows={2} />
+            </div>
+            <Button type="submit" className="stack-on-phone" disabled={creating || !front.trim() || !back.trim()}>
+              {creating ? 'Adding…' : 'Add card'}
             </Button>
-            {error && <p style={{ color: 'var(--not-passed)', fontSize: '0.9375rem', marginTop: '8px' }}>{error}</p>}
+            {error && <p role="alert" className="error-text">{error}</p>}
           </form>
 
           {allCards.length === 0 ? (
-            <p style={{ textAlign: 'center', color: 'var(--subtle)' }}>No flashcards yet - add your first one above.</p>
+            <p className="note">No flashcards yet. Add your first one above.</p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <ul className="rows">
               {allCards.map((c) => (
-                <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: 'var(--page)', border: '1px solid var(--line)', borderRadius: '8px' }}>
-                  <div>
-                    <div style={{ fontSize: '0.9375rem', fontWeight: 'bold' }}>{c.front}</div>
-                    <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{c.back}</div>
-                  </div>
-                  <button onClick={() => deleteCard(c.id)} aria-label={`Delete flashcard: ${c.front}`} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--not-passed)' }}>
-                    <Trash2 size={16} />
+                <li key={c.id} className="flashcards__row">
+                  <span className="row__main">
+                    <span className="row__title">{c.front}</span>
+                    <span className="row__meta">{c.back}</span>
+                  </span>
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => deleteCard(c.id)} aria-label={`Delete flashcard: ${c.front}`}>
+                    <Trash2 size={18} aria-hidden="true" />
                   </button>
-                </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ) : dueCards.length === 0 ? (
+        <div className="note">
+          <p>No cards due for review right now.</p>
+          <Button variant="secondary" size="sm" onClick={() => setShowManage(true)}>Add a flashcard</Button>
+        </div>
+      ) : !currentCard ? (
+        <div className="note" role="status">
+          <p className="strong"><Check size={18} className="icon-inline text-action" aria-hidden="true" /> All done for now.</p>
+          <p className="muted">You reviewed every card due today.</p>
+        </div>
+      ) : (
+        <>
+          <p className="muted small">{reviewIndex + 1} of {dueCards.length} due today</p>
+          <button
+            type="button"
+            className="frame flashcard"
+            aria-label={showBack ? `Answer: ${currentCard.back}. Tap to see the question.` : `Question: ${currentCard.front}. Tap to see the answer.`}
+            onClick={() => setShowBack(!showBack)}
+          >
+            <span aria-hidden="true">{showBack ? currentCard.back : currentCard.front}</span>
+          </button>
+          {!showBack ? (
+            <p className="muted small">Tap the card to see the answer.</p>
+          ) : (
+            <div className="flashcard__ratings" role="group" aria-label="How well did you know it?">
+              {[['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy']].map(([value, label]) => (
+                <Button key={value} variant={value === 'good' ? 'primary' : 'secondary'} onClick={() => rate(value)}>{label}</Button>
               ))}
             </div>
           )}
-        </div>
-      ) : dueCards.length === 0 ? (
-        <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
-          <p style={{ color: 'var(--subtle)' }}>No cards due for review right now.</p>
-          <Button size="sm" onClick={() => setShowManage(true)} style={{ marginTop: '10px' }}>
-            Add a flashcard
-          </Button>
-        </div>
-      ) : !currentCard ? (
-        <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
-          <p style={{ fontSize: '1.125rem' }}><PartyPopperIcon className="icon-inline" size="1em" aria-hidden="true" /> All done for now!</p>
-          <p style={{ color: 'var(--subtle)' }}>You've reviewed every card due today.</p>
-        </div>
-      ) : (
-        <div>
-          <p style={{ textAlign: 'center', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '12px' }}>
-            {reviewIndex + 1} of {dueCards.length} due today
-          </p>
-          <div className="card card--interactive" onClick={() => setShowBack(!showBack)} style={{ minHeight: '180px', padding: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: '1.125rem', marginBottom: '20px' }}>
-            {showBack ? currentCard.back : currentCard.front}
-          </div>
-          {!showBack ? (
-            <p style={{ textAlign: 'center', color: 'var(--subtle)', fontSize: '0.9375rem' }}>Tap the card to reveal the answer</p>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px' }}>
-              <RatingButton label="Again" color="var(--not-passed)" onClick={() => rate('again')} />
-              <RatingButton label="Hard" color="var(--not-passed)" onClick={() => rate('hard')} />
-              <RatingButton label="Good" color="var(--action)" onClick={() => rate('good')} />
-              <RatingButton label="Easy" color="var(--action)" onClick={() => rate('easy')} />
-            </div>
-          )}
-        </div>
+        </>
       )}
     </div>
   );
 };
-
-const RatingButton = ({ label, color, onClick }) => (
-  <button onClick={onClick} style={{ padding: '10px 0', background: color, color: 'var(--page)', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.9375rem' }}>
-    {label}
-  </button>
-);
 
 export default FlashcardsModule;
