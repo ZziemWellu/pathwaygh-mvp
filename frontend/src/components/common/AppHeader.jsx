@@ -36,8 +36,9 @@ const AppHeader = ({ user }) => {
         ))}
       </nav>
       <div className="app-header__end">
-        <Link to="/profile" className="initials" aria-label={`${name}: ${t('navProfile')}`} title={name}>
+        <Link to="/profile" className="initials" title={name}>
           <span aria-hidden="true">{initialsOf(name)}</span>
+          <span className="visually-hidden">{`${name}: ${t('navProfile')}`}</span>
         </Link>
       </div>
     </header>
