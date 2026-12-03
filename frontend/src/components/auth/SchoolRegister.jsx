@@ -116,7 +116,7 @@ const SchoolRegister = ({ onSuccess, onShowPrivacy }) => {
             <span>
               I&apos;m 18 or older and authorised to register this school. I agree to the{' '}
               <a href="/terms">Terms</a> and the{' '}
-              <button type="button" onClick={onShowPrivacy} className="link-button">Privacy Policy</button>.
+              <button type="button" onClick={onShowPrivacy} className="link-button">Privacy policy</button>.
             </span>
           </label>
         </div>

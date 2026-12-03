@@ -83,6 +83,12 @@ try {
   await landing.getByRole('button', { name: 'Pupils: sign in' }).waitFor();
   await kenteCheck(landing, 'the landing page');
   await axeCheck(landing, 'the landing page');
+  const narrow = await browser.newPage({ viewport: { width: 360, height: 780 } });
+  await narrow.goto(BASE);
+  await narrow.getByRole('button', { name: 'Pupils: sign in' }).waitFor();
+  const landingExtra = await overflow(narrow);
+  check('the landing page fits a 360px phone', landingExtra <= 0, `${landingExtra}px too wide`);
+  await narrow.close();
   check('the landing page has no old tagline', !/AI-Powered|Ecosystem/i.test(await landing.locator('body').innerText()));
   check('landing page never mentions certificates', !/certificate/i.test(await landing.locator('body').innerText()));
 

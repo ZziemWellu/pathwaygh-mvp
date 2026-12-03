@@ -34,8 +34,8 @@ export const translations = {
     welcomeBack: 'Sign in',
     email: 'Email',
     password: 'Password',
-    login: 'Login',
-    loggingIn: 'Logging in...',
+    login: 'Sign in',
+    loggingIn: 'Signing in…',
     loginFailed: 'Login failed',
     loginFailedRetry: 'Login failed. Please try again.',
 
@@ -77,7 +77,7 @@ export const translations = {
     serverWakingUp: 'The server is starting up - this can take up to a minute on the first try. Please wait a moment and try again.',
     consentStatementPrimaryBeforeLink: "My parent or guardian is helping me create this account, and they agree. I agree to the",
     consentStatementBeforeLink: "I confirm I am at least 13 years old, and if I am under 18, I have my parent or guardian's permission to create this account. I agree to the",
-    privacyPolicyLinkText: 'Privacy Policy',
+    privacyPolicyLinkText: 'Privacy policy',
     consentStatementAfterLink: '.',
     consentRequired: 'You must confirm the age/consent statement to continue',
     emailOrUsername: 'Email or username',
@@ -173,7 +173,7 @@ export const translations = {
     language: 'Language',
 
     // Footer
-    footerPrivacyPolicy: 'Privacy Policy',
+    footerPrivacyPolicy: 'Privacy policy',
   },
   tw: {
     loading: 'Ɛrekɔ so...',
@@ -242,7 +242,7 @@ export const translations = {
     registrationFailedRetry: 'Wɔ kyerɛw din no anyɛ yie. Yɛsrɛ wo sɔ hwɛ bio.',
     serverWakingUp: 'Sɛva no rehyɛ ase - ebetumi agye simma aduosia ansa. Yɛsrɛ wo twɛn kakra na sɔ hwɛ bio.',
     consentStatementBeforeLink: "Migye di sɛ madi mfeɛ 13 anaa ɛboro saa, na sɛ me mfeɛ nnu 18 a, m'awofo anaa me hwɛfoɔ apene sɛ menyɛ saa akontaabu yi. Migye",
-    privacyPolicyLinkText: 'Privacy Policy',
+    privacyPolicyLinkText: 'Privacy policy',
     consentStatementAfterLink: ' no tom.',
     consentRequired: 'Ɛsɛ sɛ wugye saa asɛm yi tom ansa na woatoa so',
     guardianEmailLabel: "W'awofo anaa Hwɛfo Email",
@@ -315,7 +315,7 @@ export const translations = {
     language: 'Kasa',
 
     // Footer
-    footerPrivacyPolicy: 'Privacy Policy',
+    footerPrivacyPolicy: 'Privacy policy',
   },
   pcm: {
     loading: 'E Dey Load...',
@@ -387,7 +387,7 @@ export const translations = {
     serverWakingUp: 'Di server dey wake up - e fit take up to one minute for di first try. Abeg wait small then try again.',
     consentStatementPrimaryBeforeLink: 'My parent or guardian dey help me create this account, and dem gree. I agree to di',
     consentStatementBeforeLink: 'I confirm say I don reach 13 years, and if I no reach 18, my parent or guardian don gree make I create this account. I agree to di',
-    privacyPolicyLinkText: 'Privacy Policy',
+    privacyPolicyLinkText: 'Privacy policy',
     consentStatementAfterLink: '.',
     consentRequired: 'You must confirm di age/consent statement before you fit continue',
     emailOrUsername: 'Email or username',
@@ -483,7 +483,7 @@ export const translations = {
     language: 'Language',
 
     // Footer
-    footerPrivacyPolicy: 'Privacy Policy',
+    footerPrivacyPolicy: 'Privacy policy',
   },
 };
 

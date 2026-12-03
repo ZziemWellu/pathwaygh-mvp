@@ -105,16 +105,26 @@
   padding: 12px 0;
 }
 
+.stuck-row .row__main {
+  flex: 1 1 200px;
+}
+
 .stuck-row .row__end {
+  flex: 0 1 auto;
+  min-width: 0;
   color: var(--ink);
   text-align: left;
+}
+
+.stuck-row .row__end:has(.unlock-form) {
+  flex: 1 1 260px;
 }
 
 .unlock-form {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: 240px;
+  min-width: 0;
 }
 
 .score-table th[scope='row'] {

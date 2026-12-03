@@ -37,6 +37,9 @@ for slug, level in (("jhs-demo", "jhs"), ("shs-demo", "shs")):
     first = Lesson(course_id=course.id, slug=f"{slug}-1", title="One", lesson_type="text", order_index=0, content="Hello")
     db.add(first)
     db.add(Lesson(course_id=course.id, slug=f"{slug}-2", title="Two", lesson_type="text", order_index=1, content="Hello again"))
+    # Later lessons, so the class score table has more than two columns.
+    for n, title in enumerate(("Three", "Four", "Five", "Six"), start=3):
+        db.add(Lesson(course_id=course.id, slug=f"{slug}-{n}", title=title, lesson_type="text", order_index=n - 1, content="More"))
     db.flush()
     # Lesson One's assignment: 9 typed numbers and one multiple choice, all
     # approved, so the smoke test can fail it and then pass it.
