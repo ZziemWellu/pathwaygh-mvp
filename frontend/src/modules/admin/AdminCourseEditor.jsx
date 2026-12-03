@@ -99,7 +99,7 @@ const AdminCourseEditor = () => {
           <option value="GM">The Gambia</option>
         </select>
         <Button onClick={handleSave} disabled={saving}>
-          {saving ? 'Saving...' : 'Save Course'}
+          {saving ? 'Saving...' : 'Save course'}
         </Button>
       </div>
 

@@ -116,7 +116,7 @@ const AdminLessonEditor = () => {
         )}
 
         <Button onClick={handleSave} disabled={saving}>
-          {saving ? 'Saving...' : 'Save Lesson'}
+          {saving ? 'Saving...' : 'Save lesson'}
         </Button>
       </div>
 

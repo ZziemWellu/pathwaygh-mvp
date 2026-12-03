@@ -96,7 +96,7 @@ const AdminCourseList = () => {
             <option value="GM">The Gambia</option>
           </select>
           <Button type="submit" disabled={saving}>
-            {saving ? 'Creating...' : 'Create Course'}
+            {saving ? 'Creating...' : 'Create course'}
           </Button>
         </form>
       )}

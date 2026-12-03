@@ -62,7 +62,7 @@ const ExerciseForm = ({ initial, onSave, onCancel }) => {
       <textarea placeholder="Explanation (shown after grading)" value={form.explanation || ''} onChange={(e) => setForm({ ...form, explanation: e.target.value })} style={{ ...inputStyle, minHeight: '50px' }} />
       <div style={{ display: 'flex', gap: '8px' }}>
         <Button size="sm" type="submit" disabled={saving}>
-          {saving ? 'Saving...' : 'Save Exercise'}
+          {saving ? 'Saving...' : 'Save exercise'}
         </Button>
         <Button variant="secondary" size="sm" type="button" onClick={onCancel}>
           Cancel

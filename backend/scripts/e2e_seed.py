@@ -51,5 +51,14 @@ for slug, level in (("jhs-demo", "jhs"), ("shs-demo", "shs")):
         options=["yes", "no", "maybe", "never"], correct_index=0, explanation="The word is yes.",
         difficulty="hard", order_index=10, review_status="approved",
     ))
+# One video lesson, first in its course so it is open: the smoke test checks
+# the player only loads when the pupil taps play.
+video_course = Course(slug="jhs-video-demo", title="JHS Video Demo", description="Demo", level="jhs", country="GH")
+db.add(video_course)
+db.flush()
+db.add(Lesson(
+    course_id=video_course.id, slug="jhs-video-demo-1", title="Watch this", lesson_type="video", order_index=0,
+    content="Notes under the video.", video_url="https://www.youtube.com/watch?v=dQw4w9WgXcQ", duration_minutes=4,
+))
 db.commit()
 print("seeded")
