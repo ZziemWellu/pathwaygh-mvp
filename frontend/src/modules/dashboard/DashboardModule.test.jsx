@@ -108,12 +108,17 @@ describe('Home (DashboardModule)', () => {
     mockGets(summary({ kind: 'continue' }, { resume, this_week: { assignments_passed: 2, practice_questions: 1 } }));
     renderHome();
     expect(await screen.findByText('This week you passed 2 assignments and answered 1 practice question.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '1 active day this week' })).toBeInTheDocument();
+    expect(screen.queryByText(/Nothing yet/)).not.toBeInTheDocument();
   });
 
   it('says nothing has happened yet instead of showing zeros', async () => {
     mockGets(summary({ kind: 'practice', level: 'university' }, { this_week: { assignments_passed: 0, practice_questions: 0 } }));
     renderHome();
-    expect(await screen.findByText(/Nothing yet this week/)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Nothing yet this week' })).toBeInTheDocument();
+    expect(screen.getByText('Pass one assignment to get going.')).toBeInTheDocument();
+    // One message only: the active-days heading is not shown alongside it.
+    expect(screen.queryByText(/active day/)).not.toBeInTheDocument();
   });
 
   it('tells a school admin how many pupils are stuck, in one row to class progress', async () => {

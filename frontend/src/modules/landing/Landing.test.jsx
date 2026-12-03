@@ -30,7 +30,7 @@ describe('Landing', () => {
 
   it('explains the product and lists the five supported countries', () => {
     renderLanding();
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Find your path.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Learn it, prove it,move on.');
     for (const country of ['Ghana', 'Nigeria', 'Sierra Leone', 'Liberia', 'The Gambia']) {
       expect(screen.getByText(country)).toBeInTheDocument();
     }

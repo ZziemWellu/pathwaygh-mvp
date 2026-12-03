@@ -186,9 +186,9 @@ const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) =>
           <div className="landing__hero-copy">
             <p className="landing__eyebrow">For primary, JHS &amp; SHS students across West Africa</p>
             <h1 className="landing__title">
-              Find your path.
+              Learn it, prove&nbsp;it,
               <br />
-              <span>Pass your exams.</span>
+              <span>move on.</span>
             </h1>
             <p className="landing__lede">
               Video courses, WASSCE practice with an AI tutor that checks its own maths, and flashcards - in English,

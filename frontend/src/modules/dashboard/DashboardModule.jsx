@@ -37,6 +37,8 @@ export const resumeStatus = (step) => {
 };
 
 // One plain sentence from real counts. Nothing is made up.
+export const nothingThisWeek = (week) => Boolean(week) && !week.assignments_passed && !week.practice_questions;
+
 export const weekSentence = (week) => {
   if (!week) return null;
   const { assignments_passed: passed, practice_questions: answered } = week;
@@ -131,6 +133,14 @@ const DashboardModule = () => {
   const completionPct = lessonsTotal > 0 ? Math.round((lessonsPassed / lessonsTotal) * 100) : 0;
   const hasCourses = overview.courses_enrolled > 0;
   const activeDays = week.filter((d) => d.active).length;
+  // One message only: when nothing has been passed or answered this week the
+  // card says so; otherwise it shows the active days and the real counts.
+  const nothingYet = nothingThisWeek(thisWeek);
+  const weekHeading = nothingYet
+    ? 'Nothing yet this week'
+    : activeDays > 0
+      ? `${activeDays} active day${activeDays === 1 ? '' : 's'} this week`
+      : 'Start your streak';
   const firstName = user?.full_name?.split(' ')[0] || 'Student';
 
   return (
@@ -230,10 +240,14 @@ const DashboardModule = () => {
 
       <section className="dash-card dash-week" aria-labelledby="dash-week">
         <div className="dash-week-head">
-          <h2 id="dash-week">{activeDays > 0 ? `${activeDays} active day${activeDays === 1 ? '' : 's'} this week` : 'Start your streak'}</h2>
+          <h2 id="dash-week">{weekHeading}</h2>
           <Flame size={22} color="var(--accent-strong)" aria-hidden="true" />
         </div>
-        {thisWeek && <p className="dash-week-sentence">{weekSentence(thisWeek)}</p>}
+        {thisWeek && (
+          <p className="dash-week-sentence">
+            {nothingYet ? 'Pass one assignment to get going.' : weekSentence(thisWeek)}
+          </p>
+        )}
         <p>Finish one lesson or quiz a day to light up the week.</p>
         <ol className="dash-week-days" aria-label="This week">
           {week.map((day, i) => (

@@ -8,7 +8,7 @@
 
 export const translations = {
   en: {
-    tagline: 'AI-Powered Education & Career Ecosystem',
+    tagline: 'Learning for African pupils',
     loading: 'Loading...',
     needAccountRegister: 'Need an account? Register',
     alreadyHaveAccountLogin: 'Already have an account? Login',
@@ -177,7 +177,7 @@ export const translations = {
     footerPrivacyPolicy: 'Privacy Policy',
   },
   tw: {
-    tagline: 'AI a ɛboa Adesua ne Adwuma Ho Nhyehyɛe',
+    tagline: 'Learning for African pupils',
     loading: 'Ɛrekɔ so...',
     needAccountRegister: 'Wonni akontaabu? Kyerɛw wo din',
     alreadyHaveAccountLogin: 'Wowɔ akontaabu dedaw? Hyɛn mu',
@@ -320,7 +320,7 @@ export const translations = {
     footerPrivacyPolicy: 'Privacy Policy',
   },
   pcm: {
-    tagline: 'AI Wey Dey Help Education and Career',
+    tagline: 'Learning for African pupils',
     loading: 'E Dey Load...',
     needAccountRegister: 'You no get account? Register',
     alreadyHaveAccountLogin: 'You don get account already? Login',
