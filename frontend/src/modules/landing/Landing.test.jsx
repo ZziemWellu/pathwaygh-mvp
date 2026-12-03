@@ -91,4 +91,68 @@ describe('Landing', () => {
     expect(onSignIn).toHaveBeenCalledTimes(1);
     expect(onShowPrivacy).toHaveBeenCalledTimes(1);
   });
+
+  const STATUS = {
+    tutor_for_pupils: false,
+    whatsapp_summaries: false,
+    lesson_languages: ['en'],
+    countries: [
+      { code: 'GH', courses: 12, practice_questions: 2090 },
+      { code: 'NG', courses: 0, practice_questions: 64 },
+      { code: 'SL', courses: 0, practice_questions: 64 },
+      { code: 'LR', courses: 0, practice_questions: 64 },
+      { code: 'GM', courses: 0, practice_questions: 0 },
+    ],
+  };
+  const withStatus = (status) =>
+    api.get.mockImplementation((url) => Promise.resolve({ data: url === '/api/public/status' ? status : PRICES }));
+
+  it('marks what is coming: the tutor, WhatsApp summaries, and lessons in English for now', async () => {
+    withStatus(STATUS);
+    renderLanding();
+    expect(await screen.findByText('Lessons in English for now')).toBeInTheDocument();
+    const tutorCard = screen.getByRole('heading', { name: /Practice with an AI tutor/ }).closest('article');
+    expect(within(tutorCard).getByText('Coming soon')).toBeInTheDocument();
+    expect(screen.getByText(/checks its own maths/).closest('p')).toHaveTextContent('checks its own maths Coming soon, and flashcards');
+    const parents = screen.getByRole('heading', { name: /Parents & schools/ }).closest('article');
+    expect(within(parents).getByText('Coming soon')).toBeInTheDocument();
+    expect(within(parents).getByText(/class rosters/)).toHaveTextContent(
+      'Weekly WhatsApp progress summaries for guardians Coming soon, and class rosters and completion reports for schools.'
+    );
+    // Every card and sentence is still there.
+    expect(screen.getByText(/in English, Twi and Nigerian Pidgin\./)).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(4);
+  });
+
+  it('drops the tags once the tutor and WhatsApp are live', async () => {
+    withStatus({ ...STATUS, tutor_for_pupils: true, whatsapp_summaries: true, lesson_languages: ['en', 'tw'] });
+    renderLanding();
+    expect(await screen.findByTestId('country-GH')).toHaveTextContent('Available');
+    expect(screen.queryByText('Coming soon', { selector: 'h3 *, p *' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Lessons in English for now')).not.toBeInTheDocument();
+  });
+
+  it('tags each country by what it has', async () => {
+    withStatus(STATUS);
+    renderLanding();
+    expect(await screen.findByTestId('country-GH')).toHaveTextContent('GhanaAvailable');
+    for (const code of ['NG', 'SL', 'LR']) {
+      expect(screen.getByTestId(`country-${code}`)).toHaveTextContent('Practice questions');
+    }
+    expect(screen.getByTestId('country-GM')).toHaveTextContent('The GambiaComing soon');
+  });
+
+  it('claims nothing while the status is unknown', () => {
+    renderLanding();
+    expect(screen.queryByText('Coming soon')).not.toBeInTheDocument();
+    expect(screen.queryByText('Available')).not.toBeInTheDocument();
+  });
+
+  it('explains the real flow in three steps', () => {
+    renderLanding();
+    const steps = within(document.getElementById('how')).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(steps).toEqual(['Watch or read the lesson', 'Pass the 10-question assignment', 'The next lesson opens']);
+    expect(screen.getByText(/Score 70% to pass\. Miss it and you read the worked answers, then try again with new numbers\./)).toBeInTheDocument();
+    expect(screen.getByText(/your teacher sees who is stuck/)).toBeInTheDocument();
+  });
 });

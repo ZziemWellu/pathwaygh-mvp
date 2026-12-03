@@ -215,4 +215,30 @@ describe('Register', () => {
     const options = [...screen.getByLabelText(/your class/i).options].map((o) => o.value);
     expect(options).toEqual(['', 'SHS 1', 'SHS 2', 'SHS 3']);
   });
+
+  const STATUS = {
+    tutor_for_pupils: false, whatsapp_summaries: false, lesson_languages: ['en'],
+    countries: [
+      { code: 'GH', courses: 12, practice_questions: 2090 },
+      { code: 'NG', courses: 0, practice_questions: 64 },
+    ],
+  };
+  const withStatus = () =>
+    api.get.mockImplementation((url) => Promise.resolve({ data: url === '/api/public/status' ? STATUS : { sms: true } }));
+
+  it('says when the chosen country has no courses yet, and what is ready', async () => {
+    localStorage.setItem('pathwaygh_country', 'NG');
+    withStatus();
+    renderRegister();
+    expect(await screen.findByTestId('courses-coming')).toHaveTextContent(
+      'Courses for Nigeria are coming. Practice questions are ready now, and you can use the Ghana courses meanwhile.'
+    );
+  });
+
+  it('says nothing about coming courses for a country that has them', async () => {
+    withStatus();
+    renderRegister();
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/public/status'));
+    expect(screen.queryByTestId('courses-coming')).not.toBeInTheDocument();
+  });
 });

@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
+from core.availability import course_countries_for
 from core.database import get_db
 from core.drafts import course_is_shown, is_draft, shown_to, visible_lessons
 from core.levels import STUDENT_LEVELS
@@ -130,14 +131,15 @@ def _require_shown(user: Optional[User], course: Course, lesson: Optional[Lesson
 
 
 def _require_course_access(db: Session, user: Optional[User], course: Course) -> None:
-    """A student only opens courses for their own level and country. Courses
+    """A student only opens courses for their own level and country (or
+    Ghana's, while their country has no courses yet). Courses
     they already enrolled in stay open, so moving up from JHS to SHS doesn't
     lock away finished work. Skills courses have no school
     level and are open to any level; an older account with no level yet isn't
     narrowed by level until it chooses one."""
     if _sees_every_course(user):
         return
-    wrong_country = course.country != user.country
+    wrong_country = course.country not in course_countries_for(db, user)
     wrong_level = bool(user.level) and course.level in STUDENT_LEVELS and course.level != user.level
     if not (wrong_country or wrong_level):
         return
@@ -174,7 +176,7 @@ def get_courses(
             query = query.filter(Course.country == country)
     else:
         # Server-side, so query parameters can't widen what a student sees.
-        query = query.filter(Course.country == current_user.country)
+        query = query.filter(Course.country.in_(course_countries_for(db, current_user)))
         if current_user.level:
             query = query.filter(or_(Course.level == current_user.level, Course.level.notin_(STUDENT_LEVELS)))
     if search:

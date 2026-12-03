@@ -25,6 +25,11 @@ logger = logging.getLogger(__name__)
 TWILIO_API_URL = "https://api.twilio.com/2010-04-01/Accounts/{account_sid}/Messages.json"
 
 
+def is_configured() -> bool:
+    """Whether WhatsApp messages are really sent (not just logged)."""
+    return all(os.getenv(name) for name in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_WHATSAPP_FROM"))
+
+
 def send_whatsapp_message(
     to: str,
     body: Optional[str] = None,

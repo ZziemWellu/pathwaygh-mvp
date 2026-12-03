@@ -3,6 +3,7 @@ Dashboard Module Router - real aggregation over enrollments, lesson
 progress, and quiz history. No fabricated numbers.
 """
 
+from core.availability import course_countries_for
 from core.drafts import course_is_shown, visible_lessons
 from datetime import datetime, time, timedelta
 from typing import Optional
@@ -249,7 +250,8 @@ def _next_step(db: Session, user: User, continue_learning: Optional[dict], watch
     if level is None:
         return {"kind": "choose_level"}
     if level in STUDENT_LEVELS:
-        courses = db.query(Course).filter(Course.level == level, Course.country == user.country).all()
+        countries = course_countries_for(db, user)
+        courses = db.query(Course).filter(Course.level == level, Course.country.in_(countries)).all()
         # The student's own country first, then alphabetical for stability.
         courses.sort(key=lambda c: (c.country != user.country, c.title))
         for course in courses:

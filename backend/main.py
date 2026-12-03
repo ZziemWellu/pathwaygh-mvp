@@ -85,7 +85,8 @@ def root():
             "dashboard": "/api/dashboard",
             "tutor": "/api/tutor",
             "admin": "/api/admin",
-            "content": "/api/content"
+            "content": "/api/content",
+            "public": "/api/public"
         }
     }
 
@@ -167,6 +168,7 @@ modules = [
     ("tutor", "modules.tutor.router", "/api/tutor"),
     ("admin", "modules.admin.router", "/api/admin"),
     ("content", "modules.content.router", "/api/content"),
+    ("public", "modules.public.router", "/api/public"),
 ]
 
 loaded = []

@@ -100,6 +100,13 @@ def closed_to_pupil(user) -> bool:
     return name in NOT_FOR_PUPILS and not is_staff(user)
 
 
+def tutor_open_to_pupils() -> bool:
+    """Whether pupils can use the tutor at all: a provider pupils may use,
+    with its key set. What the landing page's "Coming soon" tag follows."""
+    name = (os.getenv("AI_PROVIDER") or "gemini").strip().lower()
+    return name not in NOT_FOR_PUPILS and is_configured()
+
+
 def provider_name() -> str:
     name = (os.getenv("AI_PROVIDER") or "gemini").strip().lower()
     if name not in PROVIDERS:
