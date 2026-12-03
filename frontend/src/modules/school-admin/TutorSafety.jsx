@@ -20,8 +20,8 @@ const levelStyle = (level) => ({
   fontWeight: 'bold',
   padding: '2px 8px',
   borderRadius: '999px',
-  background: level === 'red' ? 'var(--danger-bg)' : 'var(--warning-bg)',
-  color: level === 'red' ? 'var(--danger)' : 'var(--warning)',
+  background: level === 'var(--not-passed)' ? 'var(--surface)' : 'var(--surface)',
+  color: level === 'var(--not-passed)' ? 'var(--not-passed)' : 'var(--not-passed)',
 });
 
 // AI tutor flags and conversations. A school admin sees only their own
@@ -73,19 +73,19 @@ const TutorSafety = ({ title = 'AI tutor safety' }) => {
       <h3 id="tutor-safety-title" style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
         <ShieldAlert size={18} aria-hidden="true" /> {title}
       </h3>
-      {error && <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>}
+      {error && <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>}
 
       <h4 style={{ margin: '8px 0' }}>Flags to check ({flags.length})</h4>
       {flags.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9375rem' }}>No messages need checking.</p>
+        <p style={{ color: 'var(--muted)', fontSize: '0.9375rem' }}>No messages need checking.</p>
       ) : (
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {flags.map((flag) => (
-            <li key={flag.message_id} style={{ border: '1px solid var(--border)', borderRadius: '8px', padding: '10px' }}>
+            <li key={flag.message_id} style={{ border: '1px solid var(--line)', borderRadius: '8px', padding: '10px' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
                 <span style={levelStyle(flag.level)}>{LEVEL_LABELS[flag.level]}</span>
                 <strong>{flag.student?.full_name}</strong>
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.875rem', color: 'var(--muted)' }}>
                   {flag.categories.map((c) => CATEGORY_LABELS[c] || c).join(', ')} · {formatDate(flag.created_at)}
                 </span>
               </div>
@@ -101,15 +101,15 @@ const TutorSafety = ({ title = 'AI tutor safety' }) => {
 
       <h4 style={{ margin: '16px 0 8px' }}>Recent conversations</h4>
       {conversations.length === 0 ? (
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.9375rem' }}>No AI tutor conversations yet.</p>
+        <p style={{ color: 'var(--muted)', fontSize: '0.9375rem' }}>No AI tutor conversations yet.</p>
       ) : (
         <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {conversations.slice(0, 30).map((c) => (
-            <li key={c.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', padding: '6px 0', borderTop: '1px solid var(--surface-sunken)' }}>
-              <button type="button" onClick={() => openConversation(c.id)} style={{ background: 'none', border: 'none', color: 'var(--primary)', textDecoration: 'underline', cursor: 'pointer', padding: 0, fontSize: '0.9375rem' }}>
+            <li key={c.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', padding: '6px 0', borderTop: '1px solid var(--line)' }}>
+              <button type="button" onClick={() => openConversation(c.id)} style={{ background: 'none', border: 'none', color: 'var(--action)', textDecoration: 'underline', cursor: 'pointer', padding: 0, fontSize: '0.9375rem' }}>
                 {c.student?.full_name}
               </button>
-              <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.875rem', color: 'var(--muted)' }}>
                 {c.pupil_messages} message{c.pupil_messages === 1 ? '' : 's'} · {formatDate(c.updated_at)}
               </span>
               {c.flag_level !== 'none' && <span style={levelStyle(c.flag_level)}>{LEVEL_LABELS[c.flag_level]}</span>}
@@ -119,7 +119,7 @@ const TutorSafety = ({ title = 'AI tutor safety' }) => {
       )}
 
       {open && (
-        <div role="region" aria-label={`Conversation with ${open.student?.full_name}`} style={{ marginTop: '16px', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px', background: 'var(--surface-muted)' }}>
+        <div role="region" aria-label={`Conversation with ${open.student?.full_name}`} style={{ marginTop: '16px', border: '1px solid var(--line)', borderRadius: '8px', padding: '12px', background: 'var(--surface)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <strong>{open.student?.full_name}</strong>
             <Button variant="ghost" size="sm" onClick={() => setOpen(null)}>Close</Button>

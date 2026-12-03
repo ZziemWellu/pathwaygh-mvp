@@ -72,7 +72,7 @@ const TermsOfService = ({ onBack }) => (
     <Section title="Contact">
       <P>
         Email{' '}
-        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--primary)' }}>{BUSINESS.email}</a>
+        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--action)' }}>{BUSINESS.email}</a>
         {' '}or call {BUSINESS.phone}.
       </P>
     </Section>

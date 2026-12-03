@@ -7,12 +7,12 @@ import TutorPanel from './TutorPanel';
 // lesson or a practice question and passes that context along, so the tutor
 // knows what the pupil is working on. A new conversation starts each time the
 // panel opens.
-const AskTutorButton = ({ context }) => {
+const AskTutorButton = ({ context, variant = 'secondary', size = 'md', block = false, className }) => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="secondary" size="sm" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
-        <LightbulbIcon className="icon-inline" size="1em" aria-hidden="true" /> Stuck? Ask for a hint
+      <Button variant={variant} size={size} block={block} className={className} onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>
+        <LightbulbIcon size={18} aria-hidden="true" /> Stuck? Ask for a hint
       </Button>
       {open && <TutorPanel context={context} onClose={() => setOpen(false)} />}
     </>

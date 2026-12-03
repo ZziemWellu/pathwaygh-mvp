@@ -58,16 +58,16 @@ const APPROACH = [
 ];
 
 const cardGrid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' };
-const card = { padding: '16px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--surface, #fff)' };
-const cardTitle = { display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 6px', fontSize: '1rem', color: 'var(--text)' };
-const cardBody = { margin: 0, fontSize: '0.9375rem', lineHeight: '1.6', color: 'var(--text-muted)' };
+const card = { padding: '16px', border: '1px solid var(--line)', borderRadius: '12px', background: 'var(--page)' };
+const cardTitle = { display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 6px', fontSize: '1rem', color: 'var(--ink)' };
+const cardBody = { margin: 0, fontSize: '0.9375rem', lineHeight: '1.6', color: 'var(--muted)' };
 
 const Cards = ({ items, headingLevel: Heading = 'h3' }) => (
   <div style={cardGrid}>
     {items.map(({ icon: Icon, title, body }) => (
       <article key={title} style={card}>
         <Heading style={cardTitle}>
-          <Icon size={20} aria-hidden="true" color="var(--primary)" /> {title}
+          <Icon size={20} aria-hidden="true" color="var(--action)" /> {title}
         </Heading>
         <p style={cardBody}>{body}</p>
       </article>
@@ -98,13 +98,13 @@ const AboutPage = ({ onBack }) => (
             {person.photo ? (
               <img src={person.photo} alt="" width="56" height="56" style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
             ) : (
-              <span aria-hidden="true" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--primary-bg)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', flexShrink: 0 }}>
+              <span aria-hidden="true" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--action-tint)', color: 'var(--action)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', flexShrink: 0 }}>
                 {initials(person.name)}
               </span>
             )}
             <div>
               <h3 style={{ ...cardTitle, margin: 0 }}>{person.name}</h3>
-              <p style={{ ...cardBody, fontWeight: 'bold', color: 'var(--primary)', margin: '2px 0 6px' }}>{person.role}</p>
+              <p style={{ ...cardBody, fontWeight: 'bold', color: 'var(--action)', margin: '2px 0 6px' }}>{person.role}</p>
               <p style={cardBody}>{person.bio}</p>
             </div>
           </article>
@@ -119,7 +119,7 @@ const AboutPage = ({ onBack }) => (
     <Section title="Get in touch">
       <P>
         Email{' '}
-        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--primary)' }}>{BUSINESS.email}</a>
+        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--action)' }}>{BUSINESS.email}</a>
         {' '}or call {BUSINESS.phone}. Schools can create an account from the home page.
       </P>
     </Section>

@@ -17,12 +17,12 @@ const CoveragePanel = () => {
     api.get('/api/content/coverage').then((r) => setReport(r.data)).catch((err) => setError(errorText(err, 'Could not load the coverage report.')));
   }, []);
 
-  if (error) return <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>;
+  if (error) return <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>;
   if (!report) return <p>Loading...</p>;
 
   return (
     <div>
-      <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{report.note}</p>
+      <p style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{report.note}</p>
       <label style={{ display: 'inline-flex', gap: '6px', alignItems: 'center', margin: '8px 0 16px' }}>
         <input type="checkbox" checked={gapsOnly} onChange={(e) => setGapsOnly(e.target.checked)} /> Show only topics with gaps
       </label>
@@ -33,7 +33,7 @@ const CoveragePanel = () => {
             <details key={subject.id} className="card" style={{ padding: '12px 16px', marginBottom: '8px' }}>
               <summary style={{ cursor: 'pointer' }}>
                 <strong>{subject.name}</strong>{' '}
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
+                <span style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>
                   {subject.totals.topics_with_gaps} of {subject.totals.topics} topics have gaps · questions: {subject.totals.questions.live} approved, {subject.totals.questions.draft} draft · lessons: {subject.totals.lessons.live} approved, {subject.totals.lessons.draft} draft
                   {subject.untagged_questions ? ` · ${subject.untagged_questions} questions not tagged to a topic` : ''}
                   {subject.provisional ? ' · provisional' : ''}
@@ -60,11 +60,11 @@ const CoveragePanel = () => {
                             <tr key={topic.id}>
                               <td style={cell}>
                                 {topic.name}
-                                <div style={{ color: 'var(--text-subtle)' }}>{topic.id}{topic.priority === 1 ? ' · most examined' : ''}</div>
+                                <div style={{ color: 'var(--subtle)' }}>{topic.id}{topic.priority === 1 ? ' · most examined' : ''}</div>
                               </td>
                               <td style={cell}><Count value={topic.lessons} /></td>
                               <td style={cell}><Count value={topic.questions} /></td>
-                              <td style={{ ...cell, color: topic.gaps.length ? 'var(--danger)' : 'var(--primary)' }}>{topic.gaps.length ? topic.gaps.join('; ') : 'None'}</td>
+                              <td style={{ ...cell, color: topic.gaps.length ? 'var(--not-passed)' : 'var(--action)' }}>{topic.gaps.length ? topic.gaps.join('; ') : 'None'}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -73,7 +73,7 @@ const CoveragePanel = () => {
                   </div>
                 );
               })}
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)', marginBottom: 0 }}>
+              <p style={{ fontSize: '0.875rem', color: 'var(--subtle)', marginBottom: 0 }}>
                 Sources to check against: {subject.sources.map((s) => `${s.publisher}, ${s.document} (${s.url})`).join('; ')}
               </p>
             </details>
@@ -85,6 +85,6 @@ const CoveragePanel = () => {
   );
 };
 
-const cell = { padding: '6px 8px', borderBottom: '1px solid var(--border)', verticalAlign: 'top' };
+const cell = { padding: '6px 8px', borderBottom: '1px solid var(--line)', verticalAlign: 'top' };
 
 export default CoveragePanel;

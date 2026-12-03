@@ -52,8 +52,8 @@ const ConsentBanner = ({ user, onVerified }) => {
   return (
     <div
       style={{
-        background: 'var(--warning-bg)',
-        border: '1px solid var(--accent-border)',
+        background: 'var(--surface)',
+        border: '1px solid var(--line)',
         borderRadius: '8px',
         padding: '12px 16px',
         margin: '12px 0',
@@ -78,7 +78,7 @@ const ConsentBanner = ({ user, onVerified }) => {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder={t('consentBannerCodePlaceholder')}
-            style={{ padding: '8px 10px', border: '1px solid var(--border)', borderRadius: '6px', width: '140px' }}
+            style={{ padding: '8px 10px', border: '1px solid var(--line)', borderRadius: '6px', width: '140px' }}
           />
           <Button size="sm" type="submit" disabled={loading || code.trim().length !== 6}>
             {t('consentBannerVerify')}
@@ -87,15 +87,15 @@ const ConsentBanner = ({ user, onVerified }) => {
             type="button"
             onClick={handleResend}
             disabled={resending}
-            style={{ padding: '8px 14px', background: 'none', border: '1px solid var(--border-strong)', borderRadius: '6px', cursor: resending ? 'not-allowed' : 'pointer' }}
+            style={{ padding: '8px 14px', background: 'none', border: '1px solid var(--input-line)', borderRadius: '6px', cursor: resending ? 'not-allowed' : 'pointer' }}
           >
             {t('consentBannerResend')}
           </button>
         </form>
       )}
 
-      {error && <p style={{ color: 'var(--danger)', marginTop: '8px', marginBottom: 0 }}>{error}</p>}
-      {message && !error && <p style={{ color: 'var(--primary)', marginTop: '8px', marginBottom: 0 }}>{message}</p>}
+      {error && <p style={{ color: 'var(--not-passed)', marginTop: '8px', marginBottom: 0 }}>{error}</p>}
+      {message && !error && <p style={{ color: 'var(--action)', marginTop: '8px', marginBottom: 0 }}>{message}</p>}
     </div>
   );
 };

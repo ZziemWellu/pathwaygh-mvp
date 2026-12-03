@@ -1,5 +1,5 @@
 // Single source of truth for app navigation, shared by the desktop top bar
-// (EcosystemNavigation) and the phone tab bar (MobileTabBar) so the two
+// (AppHeader) and the phone tab bar (MobileTabBar) so the two
 // can't drift apart.
 import { useLocation } from 'react-router-dom';
 import {

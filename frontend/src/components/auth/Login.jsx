@@ -34,8 +34,8 @@ const Login = ({ onSuccess }) => {
 
   return (
     <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2 style={{ color: 'var(--primary)', textAlign: 'center' }}>{t('welcomeBack')}</h2>
-      {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
+      <h2 style={{ color: 'var(--action)', textAlign: 'center' }}>{t('welcomeBack')}</h2>
+      {error && <p style={{ color: 'var(--not-passed)', textAlign: 'center' }}>{error}</p>}
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: '16px' }}>
           <label htmlFor="login-email" style={{ display: 'block', marginBottom: '4px', fontWeight: 'bold' }}>{t('emailOrUsername')}</label>
@@ -47,7 +47,7 @@ const Login = ({ onSuccess }) => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+            style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
             placeholder={t('emailOrUsername')}
           />
         </div>
@@ -59,7 +59,7 @@ const Login = ({ onSuccess }) => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+            style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
             placeholder="••••••••"
           />
         </div>

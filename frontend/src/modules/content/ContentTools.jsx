@@ -14,7 +14,7 @@ const WritePanel = () => {
   const [saved, setSaved] = useState(null);
   return (
     <div>
-      {saved && <p role="status" style={{ color: 'var(--primary)' }}>Saved as a draft. Someone else needs to approve it in Review.</p>}
+      {saved && <p role="status" style={{ color: 'var(--action)' }}>Saved as a draft. Someone else needs to approve it in Review.</p>}
       <details className="card" style={{ padding: '14px 16px', marginBottom: '12px' }} open>
         <summary style={{ cursor: 'pointer', fontWeight: 'bold' }}>New practice question</summary>
         <div style={{ marginTop: '12px' }}><QuestionForm onSaved={() => setSaved(Date.now())} /></div>

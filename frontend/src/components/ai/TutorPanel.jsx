@@ -12,8 +12,8 @@ const markdownComponents = {
   h1: ({ children }) => <div style={{ fontWeight: 'bold', fontSize: '0.9375rem', margin: '4px 0' }}>{children}</div>,
   h2: ({ children }) => <div style={{ fontWeight: 'bold', fontSize: '0.9375rem', margin: '4px 0' }}>{children}</div>,
   h3: ({ children }) => <div style={{ fontWeight: 'bold', fontSize: '0.9375rem', margin: '4px 0' }}>{children}</div>,
-  hr: () => <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '8px 0' }} />,
-  code: ({ children }) => <code style={{ background: 'var(--surface-sunken)', padding: '1px 4px', borderRadius: '4px', fontSize: '0.9375rem' }}>{children}</code>,
+  hr: () => <hr style={{ border: 'none', borderTop: '1px solid var(--line)', margin: '8px 0' }} />,
+  code: ({ children }) => <code style={{ background: 'var(--line)', padding: '1px 4px', borderRadius: '4px', fontSize: '0.9375rem' }}>{children}</code>,
 };
 
 // Shown in the panel at all times, even before the server has answered.
@@ -103,21 +103,21 @@ const TutorPanel = ({ context = {}, onClose }) => {
       aria-label="AI tutor"
       style={{
         position: 'fixed',
-        background: 'white',
+        background: 'var(--page)',
         borderRadius: '16px',
-        boxShadow: '0 10px 40px rgba(0,0,0,0.2)',
+        
         display: 'flex',
         flexDirection: 'column',
         zIndex: 1000,
         overflow: 'hidden',
-        border: '1px solid var(--border)',
+        border: '1px solid var(--line)',
       }}
     >
       <div
         style={{
           padding: '16px 20px',
-          background: 'linear-gradient(135deg, var(--primary), var(--primary-light))',
-          color: 'white',
+          background: 'linear-gradient(135deg, var(--action), var(--action))',
+          color: 'var(--page)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -131,7 +131,7 @@ const TutorPanel = ({ context = {}, onClose }) => {
           type="button"
           onClick={onClose}
           aria-label="Close AI tutor"
-          style={{ background: 'none', border: 'none', color: 'white', fontSize: '1.25rem', cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: 'var(--page)', fontSize: '1.25rem', cursor: 'pointer' }}
         >
           ✕
         </button>
@@ -139,14 +139,14 @@ const TutorPanel = ({ context = {}, onClose }) => {
 
       <p
         role="note"
-        style={{ margin: 0, padding: '8px 16px', fontSize: '0.8125rem', background: 'var(--info-bg)', color: 'var(--text)', borderBottom: '1px solid var(--border)' }}
+        style={{ margin: 0, padding: '8px 16px', fontSize: '0.8125rem', background: 'var(--surface)', color: 'var(--ink)', borderBottom: '1px solid var(--line)' }}
       >
         <InfoIcon className="icon-inline" size="1em" aria-hidden="true" /> {notice}
       </p>
 
-      <div style={{ flex: 1, padding: '16px', overflowY: 'auto', background: 'var(--surface-muted)' }}>
+      <div style={{ flex: 1, padding: '16px', overflowY: 'auto', background: 'var(--surface)' }}>
         {messages.length === 0 && !blockedMessage && (
-          <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9375rem' }}>
+          <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.9375rem' }}>
             Tell me which part you&apos;re stuck on, and I&apos;ll give you a hint.
           </p>
         )}
@@ -157,10 +157,10 @@ const TutorPanel = ({ context = {}, onClose }) => {
                 maxWidth: '80%',
                 padding: '10px 14px',
                 borderRadius: '12px',
-                background: msg.role === 'user' ? 'var(--primary)' : msg.safeHelp ? 'var(--warning-bg)' : 'white',
-                color: msg.role === 'user' ? 'white' : 'var(--text)',
-                border: msg.role === 'assistant' ? '1px solid var(--border)' : 'none',
-                boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
+                background: msg.role === 'user' ? 'var(--action)' : msg.safeHelp ? 'var(--surface)' : 'var(--page)',
+                color: msg.role === 'user' ? 'var(--page)' : 'var(--ink)',
+                border: msg.role === 'assistant' ? '1px solid var(--line)' : 'none',
+                
               }}
             >
               {msg.role === 'assistant' ? (
@@ -169,12 +169,12 @@ const TutorPanel = ({ context = {}, onClose }) => {
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
                     <ReadAloudButton text={msg.content} />
                     {msg.grounded && (
-                      <span style={{ fontSize: '0.8125rem', color: 'var(--primary)', background: 'var(--primary-bg)', padding: '2px 8px', borderRadius: '10px' }}>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--action)', background: 'var(--action-tint)', padding: '2px 8px', borderRadius: '10px' }}>
                         <BookOpenIcon className="icon-inline" size="1em" aria-hidden="true" /> grounded in curriculum
                       </span>
                     )}
                     {msg.computedMath && (
-                      <span style={{ fontSize: '0.8125rem', color: 'var(--primary)', background: 'var(--primary-bg)', padding: '2px 8px', borderRadius: '10px' }}>
+                      <span style={{ fontSize: '0.8125rem', color: 'var(--action)', background: 'var(--action-tint)', padding: '2px 8px', borderRadius: '10px' }}>
                         <CalculatorIcon className="icon-inline" size="1em" aria-hidden="true" /> verified: {msg.computedMath.expression} = {msg.computedMath.result}
                       </span>
                     )}
@@ -188,7 +188,7 @@ const TutorPanel = ({ context = {}, onClose }) => {
         ))}
         {loading && (
           <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '12px' }} aria-label="The tutor is typing">
-            <div style={{ padding: '10px 14px', borderRadius: '12px', background: 'white', border: '1px solid var(--border)', display: 'flex', gap: '4px' }}>
+            <div style={{ padding: '10px 14px', borderRadius: '12px', background: 'var(--page)', border: '1px solid var(--line)', display: 'flex', gap: '4px' }}>
               <span style={{ animation: 'pulse 1.2s infinite 0s' }}>•</span>
               <span style={{ animation: 'pulse 1.2s infinite 0.2s' }}>•</span>
               <span style={{ animation: 'pulse 1.2s infinite 0.4s' }}>•</span>
@@ -196,7 +196,7 @@ const TutorPanel = ({ context = {}, onClose }) => {
           </div>
         )}
         {blockedMessage && (
-          <p role="status" style={{ margin: 0, padding: '12px', borderRadius: '8px', background: 'white', border: '1px solid var(--border)', fontSize: '0.9375rem' }}>
+          <p role="status" style={{ margin: 0, padding: '12px', borderRadius: '8px', background: 'var(--page)', border: '1px solid var(--line)', fontSize: '0.9375rem' }}>
             {blockedMessage}
           </p>
         )}
@@ -204,7 +204,7 @@ const TutorPanel = ({ context = {}, onClose }) => {
       </div>
 
       {!blockedMessage && (
-        <div style={{ padding: '12px 16px', borderTop: '1px solid var(--border)', display: 'flex', gap: '10px', background: 'white' }}>
+        <div style={{ padding: '12px 16px', borderTop: '1px solid var(--line)', display: 'flex', gap: '10px', background: 'var(--page)' }}>
           <input
             type="text"
             value={input}
@@ -213,7 +213,7 @@ const TutorPanel = ({ context = {}, onClose }) => {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
             placeholder="What are you stuck on?"
-            style={{ flex: 1, padding: '10px 14px', border: '1px solid var(--border)', borderRadius: '8px', outline: 'none', fontSize: '0.9375rem' }}
+            style={{ flex: 1, padding: '10px 14px', border: '1px solid var(--line)', borderRadius: '8px', outline: 'none', fontSize: '0.9375rem' }}
           />
           <Button onClick={sendMessage} disabled={loading || !input.trim() || !status}>
             Send

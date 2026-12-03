@@ -4,8 +4,8 @@ import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
 
 export const sectionStyle = { marginBottom: '24px' };
-export const headingStyle = { color: 'var(--primary)', fontSize: '1.0625rem', marginBottom: '8px' };
-export const bodyStyle = { color: 'var(--text)', fontSize: '0.9375rem', lineHeight: '1.6' };
+export const headingStyle = { color: 'var(--action)', fontSize: '1.0625rem', marginBottom: '8px' };
+export const bodyStyle = { color: 'var(--ink)', fontSize: '0.9375rem', lineHeight: '1.6' };
 
 // Shared frame for the public policy pages, which open both signed in and
 // signed out (Paystack's reviewers and parents won't have accounts).

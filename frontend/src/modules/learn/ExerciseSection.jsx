@@ -43,7 +43,7 @@ const ExerciseSection = ({ lessonId, exercises, bestScore }) => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '8px' }}>
         <h3 style={{ margin: 0, fontSize: '1.0625rem' }}>{t('learnPracticeExercises')}</h3>
         {bestScore !== null && bestScore !== undefined && !result && (
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.9375rem', color: 'var(--primary)', fontWeight: 'bold' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.9375rem', color: 'var(--action)', fontWeight: 'bold' }}>
             <Award size={15} /> {t('learnBestScore').replace('{pct}', bestScore)}
           </span>
         )}
@@ -55,13 +55,13 @@ const ExerciseSection = ({ lessonId, exercises, bestScore }) => {
             padding: '16px',
             marginBottom: '20px',
             borderRadius: '12px',
-            background: result.score >= 70 ? 'var(--primary-bg)' : 'var(--warning-bg)',
-            border: `1px solid ${result.score >= 70 ? 'var(--primary-border)' : 'var(--warning-border)'}`,
+            background: result.score >= 70 ? 'var(--action-tint)' : 'var(--surface)',
+            border: `1px solid ${result.score >= 70 ? 'var(--action-tint-strong)' : 'var(--line)'}`,
             textAlign: 'center',
           }}
         >
-          <div style={{ fontSize: '1.625rem', fontWeight: 'bold', color: result.score >= 70 ? 'var(--primary)' : 'var(--warning)' }}>{result.score}%</div>
-          <div style={{ fontSize: '0.9375rem', color: 'var(--text-muted)' }}>
+          <div style={{ fontSize: '1.625rem', fontWeight: 'bold', color: result.score >= 70 ? 'var(--action)' : 'var(--not-passed)' }}>{result.score}%</div>
+          <div style={{ fontSize: '0.9375rem', color: 'var(--muted)' }}>
             {t('learnCorrectCount').replace('{correct}', result.correct_count).replace('{total}', result.total_questions)}
           </div>
         </div>
@@ -77,19 +77,19 @@ const ExerciseSection = ({ lessonId, exercises, bestScore }) => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {exercise.options.map((option, oi) => {
                 const isSelected = answers[exercise.id] === oi;
-                let bg = 'white';
-                let border = 'var(--border)';
+                let bg = 'var(--page)';
+                let border = 'var(--line)';
                 if (graded) {
                   if (oi === graded.correct_index) {
-                    bg = 'var(--primary-bg)';
-                    border = 'var(--primary-border)';
+                    bg = 'var(--action-tint)';
+                    border = 'var(--action-tint-strong)';
                   } else if (oi === graded.selected && !graded.is_correct) {
-                    bg = 'var(--danger-bg)';
-                    border = 'var(--danger-border)';
+                    bg = 'var(--surface)';
+                    border = 'var(--line)';
                   }
                 } else if (isSelected) {
-                  bg = 'var(--primary-bg)';
-                  border = 'var(--primary)';
+                  bg = 'var(--action-tint)';
+                  border = 'var(--action)';
                 }
                 return (
                   <button
@@ -111,14 +111,14 @@ const ExerciseSection = ({ lessonId, exercises, bestScore }) => {
                     }}
                   >
                     <span>{option}</span>
-                    {graded && oi === graded.correct_index && <CheckCircle2 size={16} color="var(--primary)" />}
-                    {graded && oi === graded.selected && !graded.is_correct && <XCircle size={16} color="var(--danger)" />}
+                    {graded && oi === graded.correct_index && <CheckCircle2 size={16} color="var(--action)" />}
+                    {graded && oi === graded.selected && !graded.is_correct && <XCircle size={16} color="var(--not-passed)" />}
                   </button>
                 );
               })}
             </div>
             {graded?.explanation && (
-              <div style={{ marginTop: '8px', fontSize: '0.9375rem', color: 'var(--text-muted)', background: 'var(--surface-muted)', padding: '10px 12px', borderRadius: '8px' }}>
+              <div style={{ marginTop: '8px', fontSize: '0.9375rem', color: 'var(--muted)', background: 'var(--surface)', padding: '10px 12px', borderRadius: '8px' }}>
                 {graded.explanation}
               </div>
             )}
@@ -126,7 +126,7 @@ const ExerciseSection = ({ lessonId, exercises, bestScore }) => {
         );
       })}
 
-      {error && <p style={{ color: 'var(--danger)', fontSize: '0.9375rem' }}>{error}</p>}
+      {error && <p style={{ color: 'var(--not-passed)', fontSize: '0.9375rem' }}>{error}</p>}
 
       {result ? (
         <Button variant="secondary" onClick={handleRetry}>

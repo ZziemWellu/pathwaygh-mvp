@@ -1,7 +1,7 @@
 // Shared bits for the content tools pages.
 export const fieldStyle = {
   padding: '8px 10px',
-  border: '1px solid var(--border)',
+  border: '1px solid var(--line)',
   borderRadius: '8px',
   fontSize: '0.9375rem',
   fontFamily: 'inherit',
@@ -25,8 +25,8 @@ export const badgeStyle = (status) => ({
   fontSize: '0.8125rem',
   padding: '2px 8px',
   borderRadius: '999px',
-  border: '1px solid var(--border)',
-  background: status === 'pending_review' ? 'var(--warning-bg)' : status === 'rejected' ? 'var(--surface-sunken)' : 'var(--primary-bg)',
+  border: '1px solid var(--line)',
+  background: status === 'pending_review' ? 'var(--surface)' : status === 'rejected' ? 'var(--line)' : 'var(--action-tint)',
 });
 
 export const errorText = (err, fallback) => {

@@ -34,16 +34,16 @@ const WordOfTheDayCard = () => {
         <BookMarked size={17} /> Word of the Day
       </h2>
       <p style={{ margin: '0 0 4px 0', fontSize: '1.125rem', fontWeight: 'bold' }}>{word.word}</p>
-      <p style={{ margin: '0 0 8px 0', fontSize: '0.875rem', color: 'var(--gray-500)' }}>{word.phonetic} · {word.part_of_speech}</p>
+      <p style={{ margin: '0 0 8px 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{word.phonetic} · {word.part_of_speech}</p>
       <p style={{ margin: '0 0 8px 0', fontSize: '0.9375rem' }}>{word.definition}</p>
-      <p style={{ margin: '0 0 12px 0', fontSize: '0.9375rem', color: 'var(--gray-600)', fontStyle: 'italic' }}>"{word.context_sentence}"</p>
+      <p style={{ margin: '0 0 12px 0', fontSize: '0.9375rem', color: 'var(--muted)', fontStyle: 'italic' }}>"{word.context_sentence}"</p>
       <button
         onClick={markLearned}
         disabled={learned || marking}
         style={{
           padding: '8px 18px',
-          background: learned ? 'var(--primary-bg)' : 'var(--primary)',
-          color: learned ? 'var(--primary)' : 'white',
+          background: learned ? 'var(--action-tint)' : 'var(--action)',
+          color: learned ? 'var(--action)' : 'var(--page)',
           border: 'none',
           borderRadius: '8px',
           cursor: learned ? 'default' : 'pointer',

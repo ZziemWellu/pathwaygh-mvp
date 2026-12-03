@@ -297,7 +297,7 @@ const ProfileModule = () => {
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '1.5rem', marginBottom: '12px' }}><HourglassIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
-          <p style={{ color: 'var(--gray-500)' }}>Loading profile...</p>
+          <p style={{ color: 'var(--subtle)' }}>Loading profile...</p>
         </div>
       </div>
     );
@@ -310,9 +310,9 @@ const ProfileModule = () => {
           padding: '12px 20px',
           borderRadius: '8px',
           marginBottom: '16px',
-          background: notification.type === 'error' ? 'var(--danger-bg)' : 'var(--primary-bg)',
-          color: notification.type === 'error' ? 'var(--danger)' : 'var(--primary)',
-          border: `1px solid ${notification.type === 'error' ? 'var(--danger-border)' : 'var(--primary-border)'}`,
+          background: notification.type === 'error' ? 'var(--surface)' : 'var(--action-tint)',
+          color: notification.type === 'error' ? 'var(--not-passed)' : 'var(--action)',
+          border: `1px solid ${notification.type === 'error' ? 'var(--line)' : 'var(--action-tint-strong)'}`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center'
@@ -331,7 +331,7 @@ const ProfileModule = () => {
       <div className="card card--flush" style={{ overflow: 'hidden', marginBottom: '24px' }}>
         <div style={{
           height: '120px',
-          background: 'linear-gradient(135deg, var(--primary), var(--primary-light))',
+          background: 'linear-gradient(135deg, var(--action), var(--action))',
           position: 'relative'
         }}>
           <div style={{
@@ -349,13 +349,13 @@ const ProfileModule = () => {
                   width: '100px',
                   height: '100px',
                   borderRadius: '50%',
-                  background: 'var(--surface-sunken)',
+                  background: 'var(--line)',
                   border: '4px solid white',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '3rem',
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+                  
                   cursor: !editing ? 'pointer' : 'default',
                   position: 'relative',
                   overflow: 'hidden',
@@ -367,7 +367,7 @@ const ProfileModule = () => {
                 {getAvatarUrl() ? (
                   <img src={getAvatarUrl()} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
-                  <User size={48} color="var(--text-subtle)" aria-hidden="true" />
+                  <User size={48} color="var(--subtle)" aria-hidden="true" />
                 )}
                 {!editing && !uploading && (
                   <div style={{
@@ -375,8 +375,8 @@ const ProfileModule = () => {
                     bottom: 0,
                     left: 0,
                     right: 0,
-                    background: 'rgba(0,0,0,0.6)',
-                    color: 'white',
+                    background: 'rgba(23, 32, 27, 0.75)',
+                    color: 'var(--page)',
                     fontSize: '0.8125rem',
                     textAlign: 'center',
                     padding: '4px 0',
@@ -395,8 +395,8 @@ const ProfileModule = () => {
                   bottom: '-10px',
                   left: '50%',
                   transform: 'translateX(-50%)',
-                  background: 'rgba(0,0,0,0.8)',
-                  color: 'white',
+                  background: 'rgba(23, 32, 27, 0.75)',
+                  color: 'var(--page)',
                   padding: '4px 12px',
                   borderRadius: '12px',
                   fontSize: '0.8125rem',
@@ -418,10 +418,10 @@ const ProfileModule = () => {
               white "Change Photo" button vanished on the white card - only
               its camera emoji stayed visible, looking like a stray icon. */}
           <div style={{ marginLeft: '120px', minHeight: '54px', marginBottom: '24px' }}>
-            <h3 style={{ color: 'var(--gray-900)', margin: 0, fontSize: '1.375rem' }}>
+            <h3 style={{ color: 'var(--ink)', margin: 0, fontSize: '1.375rem' }}>
               {profile?.full_name || user?.full_name || 'Student'}
             </h3>
-            <p style={{ color: 'var(--gray-600)', margin: '2px 0 0 0', fontSize: '0.9375rem' }}>
+            <p style={{ color: 'var(--muted)', margin: '2px 0 0 0', fontSize: '0.9375rem' }}>
               {profile?.role || 'Student'} • Member since {formatDate(profile?.created_at, { fallback: 'N/A' })}
             </p>
             {!editing && (
@@ -434,43 +434,43 @@ const ProfileModule = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Full Name</label>
-                  <input name="full_name" value={formData.full_name || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Full Name</label>
+                  <input name="full_name" value={formData.full_name || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Email</label>
-                  <input name="email" value={formData.email || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} disabled />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Email</label>
+                  <input name="email" value={formData.email || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }} disabled />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>School</label>
-                  <input name="school" value={formData.school || ''} onChange={handleChange} placeholder="Your school name" style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>School</label>
+                  <input name="school" value={formData.school || ''} onChange={handleChange} placeholder="Your school name" style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Grade/Level</label>
-                  <select name="grade" value={formData.grade || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}>
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Grade/Level</label>
+                  <select name="grade" value={formData.grade || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}>
                     <option value="">Select Grade</option>
                     {gradesFrom(profile?.level).map((grade) => <option key={grade} value={grade}>{grade}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Bio / About Me</label>
-                  <textarea name="bio" value={formData.bio || ''} onChange={handleChange} placeholder="Tell us about yourself..." rows="3" style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px', resize: 'vertical' }} />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Bio / About Me</label>
+                  <textarea name="bio" value={formData.bio || ''} onChange={handleChange} placeholder="Tell us about yourself..." rows="3" style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px', resize: 'vertical' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Phone Number</label>
-                  <input name="phone" value={formData.phone || ''} onChange={handleChange} placeholder="+233 XX XXX XXXX" style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Phone Number</label>
+                  <input name="phone" value={formData.phone || ''} onChange={handleChange} placeholder="+233 XX XXX XXXX" style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Location</label>
-                  <input name="location" value={formData.location || ''} onChange={handleChange} placeholder="Accra, Kumasi, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Location</label>
+                  <input name="location" value={formData.location || ''} onChange={handleChange} placeholder="Accra, Kumasi, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Interests (comma separated)</label>
-                  <input name="interests" value={formData.interests?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'interests')} placeholder="Engineering, Medicine, Technology, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Interests (comma separated)</label>
+                  <input name="interests" value={formData.interests?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'interests')} placeholder="Engineering, Medicine, Technology, ..." style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Learning Goals (comma separated)</label>
-                  <input name="goals" value={formData.goals?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'goals')} placeholder={`Pass ${seniorExamName(user?.country)}, Study Engineering, ...`} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }} />
+                  <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--subtle)', marginBottom: '4px' }}>Learning Goals (comma separated)</label>
+                  <input name="goals" value={formData.goals?.join(', ') || ''} onChange={(e) => handleArrayChange(e, 'goals')} placeholder={`Pass ${seniorExamName(user?.country)}, Study Engineering, ...`} style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }} />
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
@@ -480,30 +480,30 @@ const ProfileModule = () => {
             </div>
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '16px' }}>
-              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
                 <div style={{ fontSize: '1.5rem' }}><BookOpenIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.coursesCompleted || 0}</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Courses</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--action)' }}>{stats.coursesCompleted || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Courses</div>
               </div>
-              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
                 <div style={{ fontSize: '1.5rem' }}><BookOpenTextIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.totalLessons || 0}</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Lessons</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--action)' }}>{stats.totalLessons || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Lessons</div>
               </div>
-              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
                 <div style={{ fontSize: '1.5rem' }}><FileTextIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.quizzesTaken || 0}</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Quizzes</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--action)' }}>{stats.quizzesTaken || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Quizzes</div>
               </div>
-              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
                 <div style={{ fontSize: '1.5rem' }}><FlameIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.studyStreak || 0}</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Day Streak</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--action)' }}>{stats.studyStreak || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Day Streak</div>
               </div>
-              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
+              <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
                 <div style={{ fontSize: '1.5rem' }}><StarIcon className="icon-inline" size="1em" aria-hidden="true" /></div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{stats.xp || 0}</div>
-                <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>XP</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--action)' }}>{stats.xp || 0}</div>
+                <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>XP</div>
               </div>
             </div>
           )}
@@ -513,7 +513,7 @@ const ProfileModule = () => {
       <div style={{
         display: 'flex',
         gap: '4px',
-        borderBottom: '2px solid var(--border)',
+        borderBottom: '2px solid var(--line)',
         marginBottom: '24px',
         paddingBottom: '0',
         overflowX: 'auto'
@@ -526,11 +526,11 @@ const ProfileModule = () => {
               padding: '12px 20px',
               background: 'transparent',
               border: 'none',
-              borderBottom: activeTab === tab.id ? '3px solid var(--primary)' : '3px solid transparent',
+              borderBottom: activeTab === tab.id ? '3px solid var(--action)' : '3px solid transparent',
               cursor: 'pointer',
               fontSize: '0.9375rem',
               fontWeight: activeTab === tab.id ? 'bold' : 'normal',
-              color: activeTab === tab.id ? 'var(--primary)' : 'var(--text-muted)',
+              color: activeTab === tab.id ? 'var(--action)' : 'var(--muted)',
               transition: 'all 0.2s ease',
               whiteSpace: 'nowrap'
             }}
@@ -543,25 +543,25 @@ const ProfileModule = () => {
       <div className="card" style={{ padding: '24px' }}>
         {activeTab === 'overview' && (
           <div>
-            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><ClipboardListIcon className="icon-inline" size="1em" aria-hidden="true" /> Overview</h3>
+            <h3 style={{ color: 'var(--ink)', marginBottom: '16px' }}><ClipboardListIcon className="icon-inline" size="1em" aria-hidden="true" /> Overview</h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Name:</strong> {profile?.full_name || user?.full_name || 'Not set'}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>{profile?.email || user?.email ? 'Email' : 'Username'}:</strong> {profile?.email || user?.email || profile?.username || user?.username || 'Not set'}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Role:</strong> {profile?.role || 'Student'}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>School:</strong> {profile?.school || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Name:</strong> {profile?.full_name || user?.full_name || 'Not set'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>{profile?.email || user?.email ? 'Email' : 'Username'}:</strong> {profile?.email || user?.email || profile?.username || user?.username || 'Not set'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Role:</strong> {profile?.role || 'Student'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>School:</strong> {profile?.school || 'Not specified'}</p>
               </div>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Grade:</strong> {profile?.grade || 'Not specified'}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Member since:</strong> {formatDate(profile?.created_at, { fallback: 'N/A' })}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Study Streak:</strong> <FlameIcon className="icon-inline" size="1em" aria-hidden="true" /> {stats.studyStreak || 0} days</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>XP:</strong> <StarIcon className="icon-inline" size="1em" aria-hidden="true" /> {stats.xp || 0}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Grade:</strong> {profile?.grade || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Member since:</strong> {formatDate(profile?.created_at, { fallback: 'N/A' })}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Study Streak:</strong> <FlameIcon className="icon-inline" size="1em" aria-hidden="true" /> {stats.studyStreak || 0} days</p>
+                <p><strong style={{ color: 'var(--muted)' }}>XP:</strong> <StarIcon className="icon-inline" size="1em" aria-hidden="true" /> {stats.xp || 0}</p>
               </div>
             </div>
             {profile?.bio && (
               <div style={{ marginTop: '12px' }}>
-                <p><strong style={{ color: 'var(--text-muted)' }}><FileTextIcon className="icon-inline" size="1em" aria-hidden="true" /> Bio:</strong></p>
-                <p style={{ color: 'var(--text-muted)' }}>{profile.bio}</p>
+                <p><strong style={{ color: 'var(--muted)' }}><FileTextIcon className="icon-inline" size="1em" aria-hidden="true" /> Bio:</strong></p>
+                <p style={{ color: 'var(--muted)' }}>{profile.bio}</p>
               </div>
             )}
           </div>
@@ -569,16 +569,16 @@ const ProfileModule = () => {
 
         {activeTab === 'academic' && (
           <div>
-            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><BookOpenIcon className="icon-inline" size="1em" aria-hidden="true" /> Academic Information</h3>
+            <h3 style={{ color: 'var(--ink)', marginBottom: '16px' }}><BookOpenIcon className="icon-inline" size="1em" aria-hidden="true" /> Academic Information</h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>School/Institution:</strong> {profile?.school || 'Not specified'}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Grade/Level:</strong> {profile?.grade || 'Not specified'}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Courses Completed:</strong> {stats.coursesCompleted || 0}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>School/Institution:</strong> {profile?.school || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Grade/Level:</strong> {profile?.grade || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Courses Completed:</strong> {stats.coursesCompleted || 0}</p>
               </div>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Quiz Average:</strong> {stats.quizAverage || 0}%</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Subjects:</strong> {profile?.subjects?.length > 0 ? profile.subjects.join(', ') : 'No subjects added yet'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Quiz Average:</strong> {stats.quizAverage || 0}%</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Subjects:</strong> {profile?.subjects?.length > 0 ? profile.subjects.join(', ') : 'No subjects added yet'}</p>
               </div>
             </div>
           </div>
@@ -586,29 +586,29 @@ const ProfileModule = () => {
 
         {activeTab === 'goals' && (
           <div>
-            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><TargetIcon className="icon-inline" size="1em" aria-hidden="true" /> Goals & Interests</h3>
+            <h3 style={{ color: 'var(--ink)', marginBottom: '16px' }}><TargetIcon className="icon-inline" size="1em" aria-hidden="true" /> Goals & Interests</h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Interests:</strong></p>
+                <p><strong style={{ color: 'var(--muted)' }}>Interests:</strong></p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
                   {profile?.interests?.length > 0 ? (
                     profile.interests.map((interest, i) => (
-                      <span key={i} style={{ background: 'var(--primary-bg)', padding: '4px 12px', borderRadius: '12px', fontSize: '0.9375rem', color: 'var(--primary)' }}>{interest}</span>
+                      <span key={i} style={{ background: 'var(--action-tint)', padding: '4px 12px', borderRadius: '12px', fontSize: '0.9375rem', color: 'var(--action)' }}>{interest}</span>
                     ))
                   ) : (
-                    <span style={{ color: 'var(--gray-500)' }}>No interests added yet</span>
+                    <span style={{ color: 'var(--subtle)' }}>No interests added yet</span>
                   )}
                 </div>
               </div>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Goals:</strong></p>
+                <p><strong style={{ color: 'var(--muted)' }}>Goals:</strong></p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
                   {profile?.goals?.length > 0 ? (
                     profile.goals.map((goal, i) => (
-                      <span key={i} style={{ background: 'var(--warning-bg)', padding: '4px 12px', borderRadius: '12px', fontSize: '0.9375rem', color: 'var(--warning)' }}>{goal}</span>
+                      <span key={i} style={{ background: 'var(--surface)', padding: '4px 12px', borderRadius: '12px', fontSize: '0.9375rem', color: 'var(--not-passed)' }}>{goal}</span>
                     ))
                   ) : (
-                    <span style={{ color: 'var(--gray-500)' }}>No goals added yet</span>
+                    <span style={{ color: 'var(--subtle)' }}>No goals added yet</span>
                   )}
                 </div>
               </div>
@@ -618,25 +618,25 @@ const ProfileModule = () => {
 
         {activeTab === 'school' && (
           <div>
-            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><SchoolIcon className="icon-inline" size="1em" aria-hidden="true" /> School</h3>
+            <h3 style={{ color: 'var(--ink)', marginBottom: '16px' }}><SchoolIcon className="icon-inline" size="1em" aria-hidden="true" /> School</h3>
             {schoolInfo?.school ? (
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>School:</strong> {schoolInfo.school.name}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>School:</strong> {schoolInfo.school.name}</p>
                 <p>
-                  <strong style={{ color: 'var(--text-muted)' }}>Join code:</strong> {schoolInfo.school.join_code}{' '}
+                  <strong style={{ color: 'var(--muted)' }}>Join code:</strong> {schoolInfo.school.join_code}{' '}
                   <Button variant="secondary" size="sm" onClick={copySchoolCode} style={{ marginLeft: '8px' }}>
                     Copy
                   </Button>
                 </p>
                 {schoolInfo.is_school_admin && (
-                  <a href="/school-admin" style={{ display: 'inline-block', marginTop: '12px', padding: '10px 20px', background: 'var(--primary)', color: 'white', borderRadius: '8px', textDecoration: 'none' }}>
+                  <a href="/school-admin" style={{ display: 'inline-block', marginTop: '12px', padding: '10px 20px', background: 'var(--action)', color: 'var(--page)', borderRadius: '8px', textDecoration: 'none' }}>
                     Open School Admin Dashboard →
                   </a>
                 )}
               </div>
             ) : (
               <div>
-                <p style={{ color: 'var(--gray-500)', marginBottom: '16px' }}>You're not linked to a school yet.</p>
+                <p style={{ color: 'var(--subtle)', marginBottom: '16px' }}>You're not linked to a school yet.</p>
                 <div style={{ display: 'flex', gap: '12px', marginBottom: '16px' }}>
                   <Button size="sm" onClick={() => { setSchoolFormMode('join'); setSchoolFormValue(''); }}>
                     Join a School
@@ -651,7 +651,7 @@ const ProfileModule = () => {
                       value={schoolFormValue}
                       onChange={(e) => setSchoolFormValue(e.target.value)}
                       placeholder="Enter join code"
-                      style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                      style={{ flex: 1, padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
                     />
                     <Button onClick={handleJoinSchool} disabled={schoolSaving}>
                       {schoolSaving ? 'Joining...' : 'Join'}
@@ -664,7 +664,7 @@ const ProfileModule = () => {
                       value={schoolFormValue}
                       onChange={(e) => setSchoolFormValue(e.target.value)}
                       placeholder="School name"
-                      style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                      style={{ flex: 1, padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
                     />
                     <Button onClick={handleCreateSchool} disabled={schoolSaving}>
                       {schoolSaving ? 'Creating...' : 'Create'}
@@ -678,48 +678,48 @@ const ProfileModule = () => {
 
         {activeTab === 'settings' && (
           <div>
-            <h3 style={{ color: 'var(--text)', marginBottom: '16px' }}><SettingsIcon className="icon-inline" size="1em" aria-hidden="true" /> Settings</h3>
+            <h3 style={{ color: 'var(--ink)', marginBottom: '16px' }}><SettingsIcon className="icon-inline" size="1em" aria-hidden="true" /> Settings</h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Phone Number:</strong> {profile?.phone || 'Not specified'}</p>
-                <p><strong style={{ color: 'var(--text-muted)' }}>Location:</strong> {profile?.location || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Phone Number:</strong> {profile?.phone || 'Not specified'}</p>
+                <p><strong style={{ color: 'var(--muted)' }}>Location:</strong> {profile?.location || 'Not specified'}</p>
               </div>
               <div>
-                <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Language:</strong></p>
+                <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--muted)' }}>Language:</strong></p>
                 <LanguageSwitcher style={{ marginBottom: '16px' }} />
               </div>
             </div>
 
-            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Parent/Guardian Email:</strong></p>
+            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--line)' }}>
+              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--muted)' }}>Parent/Guardian Email:</strong></p>
               <div style={{ display: 'flex', gap: '8px', marginBottom: '12px', maxWidth: '400px' }}>
                 <input
                   type="email"
                   value={guardianEmailValue}
                   onChange={(e) => setGuardianEmailValue(e.target.value)}
                   placeholder="parent@email.com"
-                  style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                  style={{ flex: 1, padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
                 />
                 <Button onClick={handleSaveGuardianEmail} disabled={guardianEmailSaving}>
                   {guardianEmailSaving ? 'Saving...' : 'Save'}
                 </Button>
               </div>
-              <p style={{ color: 'var(--gray-500)', fontSize: '0.9375rem' }}>
+              <p style={{ color: 'var(--subtle)', fontSize: '0.9375rem' }}>
                 Consent given: {profile?.consent_given_at ? formatDate(profile.consent_given_at) : 'Not recorded (account predates consent tracking)'}
                 {profile?.consent_version && ` · version ${profile.consent_version}`}
               </p>
-              <Link to="/privacy" style={{ color: 'var(--primary)', fontSize: '0.9375rem' }}>View Privacy Policy</Link>
+              <Link to="/privacy" style={{ color: 'var(--action)', fontSize: '0.9375rem' }}>View Privacy Policy</Link>
             </div>
 
-            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Guardian WhatsApp Updates:</strong></p>
+            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--line)' }}>
+              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--muted)' }}>Guardian WhatsApp Updates:</strong></p>
               <div style={{ display: 'flex', gap: '8px', marginBottom: '8px', maxWidth: '400px' }}>
                 <input
                   type="tel"
                   value={guardianPhoneValue}
                   onChange={(e) => setGuardianPhoneValue(e.target.value)}
                   placeholder="+233241234567"
-                  style={{ flex: 1, padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+                  style={{ flex: 1, padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
                 />
               </div>
               <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.9375rem', cursor: 'pointer', marginBottom: '12px' }}>
@@ -736,8 +736,8 @@ const ProfileModule = () => {
               </Button>
             </div>
 
-            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
-              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--text-muted)' }}>Accessibility:</strong></p>
+            <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--line)' }}>
+              <p style={{ marginBottom: '8px' }}><strong style={{ color: 'var(--muted)' }}>Accessibility:</strong></p>
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9375rem', cursor: 'pointer', marginBottom: '12px' }}>
                 <input
                   type="checkbox"
@@ -746,7 +746,7 @@ const ProfileModule = () => {
                 />
                 <span>Use a dyslexia-friendly font</span>
               </label>
-              <p style={{ marginBottom: '8px', fontSize: '0.9375rem', color: 'var(--text-muted)' }}>Text size:</p>
+              <p style={{ marginBottom: '8px', fontSize: '0.9375rem', color: 'var(--muted)' }}>Text size:</p>
               <div style={{ display: 'flex', gap: '8px' }}>
                 {textScales.map((scale) => (
                   <button
@@ -755,9 +755,9 @@ const ProfileModule = () => {
                     style={{
                       padding: '8px 16px',
                       borderRadius: '8px',
-                      border: textScale === scale ? '2px solid var(--primary)' : '1px solid var(--border)',
-                      background: textScale === scale ? 'var(--primary-bg, var(--primary-bg))' : 'white',
-                      color: 'var(--text)',
+                      border: textScale === scale ? '2px solid var(--action)' : '1px solid var(--line)',
+                      background: textScale === scale ? 'var(--action-tint)' : 'var(--page)',
+                      color: 'var(--ink)',
                       cursor: 'pointer',
                       fontWeight: textScale === scale ? 'bold' : 'normal',
                       textTransform: 'capitalize',

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -58,14 +58,48 @@ const renderPage = () =>
     </MemoryRouter>,
   );
 
+// The page watches for the end of the worked solutions scrolling into view.
+const observers = [];
+class FakeObserver {
+  constructor(callback) {
+    this.callback = callback;
+    observers.push(this);
+  }
+  observe() {}
+  disconnect() {}
+  trigger(visible) {
+    this.callback([{ isIntersecting: visible }]);
+  }
+}
+
 describe('Assignment page', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    globalThis.IntersectionObserver = FakeObserver;
+  });
+
+  it('shows the close button, the lesson title and the attempt number', async () => {
+    api.get.mockResolvedValue({ data: overview({ attempts: 2 }) });
+    renderPage();
+    expect(await screen.findByRole('heading', { name: 'Adding' })).toBeInTheDocument();
+    expect(screen.getByText('Assignment · attempt 3')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /close the assignment/i })).toHaveAttribute('href', '/learn/maths/lessons/l1');
+  });
+
+  it('shows the unit and how to type a number', async () => {
+    api.get.mockResolvedValue({ data: overview({ in_progress: { ...ATTEMPT, questions: [{ id: 'q9', type: 'numeric', question: 'How much?', unit: 'cedis', is_draft: true }] } }) });
+    renderPage();
+    expect(await screen.findByText('GH₵')).toBeInTheDocument();
+    expect(screen.getByText(/Use a point for decimals, like 8\.4/)).toBeInTheDocument();
+    expect(screen.getByText(/Draft: a teacher hasn't checked/)).toBeInTheDocument();
+    expect(screen.getByTestId('hand-in')).toBeInTheDocument();
+  });
 
   it('asks one question at a time, with a number keyboard for typed answers, and sends only the answers', async () => {
     api.get.mockResolvedValue({ data: overview() });
     api.post.mockImplementation((url) => {
       if (url.endsWith('/assignment/attempts')) return Promise.resolve({ data: { attempt: ATTEMPT } });
-      if (url.endsWith('/submit')) return Promise.resolve({ data: { ...FAILED, score: 100, passed: true, correct_count: 2, results: FAILED.results.map((r) => ({ ...r, is_correct: true })), next_lesson: { id: 'l2', title: 'Taking away', open: true } } });
+      if (url.endsWith('/submit')) return Promise.resolve({ data: { ...FAILED, score: 100, passed: true, correct_count: 2, results: FAILED.results.map((r) => ({ ...r, is_correct: true })), next_lesson: { id: 'l2', title: 'Taking away', open: true, number: 2 } } });
       return Promise.resolve({ data: {} });
     });
     renderPage();
@@ -84,8 +118,9 @@ describe('Assignment page', () => {
     await userEvent.click(screen.getByTestId('hand-in'));
 
     expect(api.post).toHaveBeenCalledWith('/api/learn/assignment-attempts/7/submit', { answers: { q1: '5', q2: 1 } });
-    expect(await screen.findByTestId('assignment-verdict')).toHaveTextContent('You passed. The next lesson is open.');
-    expect(screen.getByTestId('next-lesson')).toHaveTextContent('Next lesson: Taking away');
+    expect(await screen.findByTestId('assignment-verdict')).toHaveTextContent('Passed. Lesson 2 is open.');
+    expect(screen.getByTestId('assignment-score')).toHaveTextContent('2/2');
+    expect(screen.getByTestId('next-lesson')).toHaveTextContent('Next lesson');
   });
 
   it('shows the worked solutions, and only then lets the pupil try again', async () => {
@@ -100,13 +135,19 @@ describe('Assignment page', () => {
     await userEvent.click(screen.getByTestId('next-question'));
     await userEvent.click(screen.getByTestId('hand-in'));
 
-    expect(await screen.findByTestId('assignment-verdict')).toHaveTextContent('Not yet. You need 70% to pass.');
-    expect(screen.getByTestId('assignment-score')).toHaveTextContent('50%');
-    const tryAgain = screen.getByTestId('try-again');
-    expect(tryAgain).toBeDisabled();
-
-    await userEvent.click(screen.getByText(/worked solutions for the 1 you got wrong/i));
+    expect(await screen.findByTestId('assignment-verdict')).toHaveTextContent('Not passed yet');
+    expect(screen.getByTestId('assignment-score')).toHaveTextContent('1/2');
+    expect(screen.getByText(/You need 2 out of 2 to open the next lesson\. Read how to get the 1 you missed/)).toBeInTheDocument();
+    expect(screen.getByText('You wrote 6')).toBeInTheDocument();
+    expect(screen.getByText('Answer 5 cedis')).toBeInTheDocument();
     expect(screen.getByText('2 + 3 = 5.')).toBeVisible();
+    const tryAgain = screen.getByTestId('try-again');
+    expect(tryAgain).toHaveTextContent('Try again with new questions');
+    expect(tryAgain).toBeDisabled();
+    expect(api.post).not.toHaveBeenCalledWith('/api/learn/assignment-attempts/7/solutions-seen');
+
+    // Scrolling past the end of the solutions opens Try again.
+    act(() => observers.at(-1).trigger(true));
     await waitFor(() => expect(tryAgain).toBeEnabled());
     expect(api.post).toHaveBeenCalledWith('/api/learn/assignment-attempts/7/solutions-seen');
   });
@@ -117,8 +158,9 @@ describe('Assignment page', () => {
       data: overview({ can_start: false, blocked: { code: 'wait', message: 'Wait', wait_until: until, seconds: 90 }, last_result: { ...FAILED, solutions_seen: true } }),
     });
     renderPage();
-    expect(await screen.findByRole('status')).toHaveTextContent(/try again in 1:(29|30)/);
-    expect(screen.getByRole('link', { name: 'go back to the lesson' })).toBeInTheDocument();
+    expect(await screen.findByTestId('wait-notice')).toHaveTextContent(/try again in 1:(29|30)/);
+    const links = screen.getAllByRole('link', { name: 'Go back to the lesson' });
+    expect(links[0]).toHaveClass('btn-primary');
     expect(screen.getByTestId('try-again')).toBeDisabled();
   });
 

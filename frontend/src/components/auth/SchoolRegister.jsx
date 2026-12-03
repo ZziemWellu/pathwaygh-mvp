@@ -12,10 +12,10 @@ const ROLES = [
   ['other', 'Other'],
 ];
 
-const field = { width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '1rem' };
+const field = { width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '1rem' };
 const label = { display: 'block', marginBottom: '4px', fontWeight: 'bold' };
 const row = { marginBottom: '16px' };
-const hint = { margin: '4px 0 0', fontSize: '0.8125rem', color: 'var(--text-subtle)' };
+const hint = { margin: '4px 0 0', fontSize: '0.8125rem', color: 'var(--subtle)' };
 
 // Sign-up for the adult who runs a school's account. Unlike the student form,
 // there's no class, level or parent consent: it creates the school and makes
@@ -76,11 +76,11 @@ const SchoolRegister = ({ onSuccess, onShowPrivacy }) => {
 
   return (
     <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2 style={{ color: 'var(--primary)', textAlign: 'center', marginBottom: '4px' }}>Create a school account</h2>
-      <p style={{ textAlign: 'center', marginTop: 0, color: 'var(--text-muted)' }}>
+      <h2 style={{ color: 'var(--action)', textAlign: 'center', marginBottom: '4px' }}>Create a school account</h2>
+      <p style={{ textAlign: 'center', marginTop: 0, color: 'var(--muted)' }}>
         For head teachers and school staff. Your first term is free.
       </p>
-      {error && <p role="alert" style={{ background: 'var(--danger-bg)', color: 'var(--danger)', padding: '12px', borderRadius: '8px' }}>{error}</p>}
+      {error && <p role="alert" style={{ background: 'var(--surface)', color: 'var(--not-passed)', padding: '12px', borderRadius: '8px' }}>{error}</p>}
       <form onSubmit={submit}>
         <div style={row}>
           <label htmlFor="school_name" style={label}>School name</label>
@@ -119,8 +119,8 @@ const SchoolRegister = ({ onSuccess, onShowPrivacy }) => {
             <input type="checkbox" name="authorised" checked={form.authorised} onChange={change} style={{ marginTop: '4px' }} />
             <span>
               I&apos;m 18 or older and authorised to register this school. I agree to the{' '}
-              <a href="/terms" style={{ color: 'var(--primary)' }}>Terms</a> and the{' '}
-              <button type="button" onClick={onShowPrivacy} style={{ background: 'none', border: 'none', color: 'var(--primary)', textDecoration: 'underline', padding: 0, font: 'inherit', cursor: 'pointer' }}>Privacy Policy</button>.
+              <a href="/terms" style={{ color: 'var(--action)' }}>Terms</a> and the{' '}
+              <button type="button" onClick={onShowPrivacy} style={{ background: 'none', border: 'none', color: 'var(--action)', textDecoration: 'underline', padding: 0, font: 'inherit', cursor: 'pointer' }}>Privacy Policy</button>.
             </span>
           </label>
         </div>

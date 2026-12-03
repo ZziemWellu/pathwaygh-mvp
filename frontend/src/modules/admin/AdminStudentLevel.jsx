@@ -38,12 +38,12 @@ const AdminStudentLevel = () => {
     }
   };
 
-  const field = { padding: '8px', border: '1px solid var(--border)', borderRadius: '6px', fontSize: '0.9375rem' };
+  const field = { padding: '8px', border: '1px solid var(--line)', borderRadius: '6px', fontSize: '0.9375rem' };
 
   return (
     <section className="card" style={{ padding: '16px 20px', marginBottom: '20px' }}>
       <h2 style={{ margin: '0 0 6px', fontSize: '1.125rem' }}>Correct a student&apos;s level</h2>
-      <p style={{ margin: '0 0 10px', fontSize: '0.9375rem', color: 'var(--text-muted)' }}>
+      <p style={{ margin: '0 0 10px', fontSize: '0.9375rem', color: 'var(--muted)' }}>
         Enter their exact email or username. Each change is recorded with your reason.
       </p>
       <form onSubmit={find} style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -67,8 +67,8 @@ const AdminStudentLevel = () => {
           </div>
         </div>
       )}
-      {message && <p style={{ color: 'var(--primary)', fontSize: '0.9375rem' }}>{message}</p>}
-      {error && <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.9375rem' }}>{error}</p>}
+      {message && <p style={{ color: 'var(--action)', fontSize: '0.9375rem' }}>{message}</p>}
+      {error && <p role="alert" style={{ color: 'var(--not-passed)', fontSize: '0.9375rem' }}>{error}</p>}
     </section>
   );
 };

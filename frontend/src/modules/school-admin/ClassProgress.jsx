@@ -55,7 +55,7 @@ const UnlockForm = ({ pupil, course, onDone }) => {
           Cancel
         </Button>
       </div>
-      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--danger)' }}>{error}</span>}
+      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--not-passed)' }}>{error}</span>}
     </div>
   );
 };
@@ -69,7 +69,7 @@ const History = ({ pupil }) => {
       .then((r) => setData(r.data))
       .catch((err) => setError(extractErrorMessage(err, 'Could not load the history.')));
   }, [pupil.id]);
-  if (error) return <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.875rem' }}>{error}</p>;
+  if (error) return <p role="alert" style={{ color: 'var(--not-passed)', fontSize: '0.875rem' }}>{error}</p>;
   if (!data) return <p style={{ fontSize: '0.875rem' }}>Loading...</p>;
   return (
     <div style={{ fontSize: '0.875rem' }}>
@@ -131,7 +131,7 @@ const ClassProgress = () => {
     load();
   }, [load]);
 
-  if (error) return <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>;
+  if (error) return <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>;
   if (!data?.pupils) return null;
 
   const pupils = data.pupils.filter((p) => !stuckOnly || p.stuck_count > 0);
@@ -145,18 +145,18 @@ const ClassProgress = () => {
           <input type="checkbox" checked={stuckOnly} onChange={(e) => setStuckOnly(e.target.checked)} /> Only stuck pupils ({stuckTotal})
         </label>
       </div>
-      <p style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', margin: '0 0 8px' }}>
+      <p style={{ fontSize: '0.9375rem', color: 'var(--muted)', margin: '0 0 8px' }}>
         A pupil opens the next lesson by scoring 70% or more on the assignment. After {data.stuck_after} failed tries on a lesson they show as stuck. You can unlock the next lesson for them: it opens, but they still have to pass it to go further.
       </p>
       {pupils.length === 0 ? (
-        <div className="card" style={{ padding: '20px', color: 'var(--gray-500)' }}>
+        <div className="card" style={{ padding: '20px', color: 'var(--subtle)' }}>
           {stuckOnly ? 'No pupil is stuck.' : 'No pupils have started a course yet.'}
         </div>
       ) : (
         <div style={{ overflowX: 'auto' }}>
           <table className="card card--flush" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ background: 'var(--surface-muted)', textAlign: 'left' }}>
+              <tr style={{ background: 'var(--surface)', textAlign: 'left' }}>
                 <th style={cell}>Pupil</th>
                 <th style={cell}>Course</th>
                 <th style={cell}>Furthest lesson</th>
@@ -167,12 +167,12 @@ const ClassProgress = () => {
             <tbody>
               {pupils.map((pupil) =>
                 (pupil.courses.length ? pupil.courses : [null]).map((course, index) => (
-                  <tr key={`${pupil.id}-${course?.id || 'none'}`} style={{ borderTop: '1px solid var(--surface-sunken)', verticalAlign: 'top' }}>
+                  <tr key={`${pupil.id}-${course?.id || 'none'}`} style={{ borderTop: '1px solid var(--line)', verticalAlign: 'top' }}>
                     <td style={cell}>
                       {index === 0 && (
                         <>
                           {pupil.full_name}
-                          {pupil.grade && <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{pupil.grade}</div>}
+                          {pupil.grade && <div style={{ fontSize: '0.875rem', color: 'var(--muted)' }}>{pupil.grade}</div>}
                           <HistoryToggle pupil={pupil} />
                         </>
                       )}
@@ -181,7 +181,7 @@ const ClassProgress = () => {
                       <>
                         <td style={cell}>
                           {course.title}
-                          <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+                          <div style={{ fontSize: '0.875rem', color: 'var(--muted)' }}>
                             {course.lessons_passed} of {course.lessons_total} passed
                           </div>
                         </td>
@@ -189,7 +189,7 @@ const ClassProgress = () => {
                           {course.furthest_lesson ? `${course.furthest_lesson.number}. ${course.furthest_lesson.title}` : '-'}
                           {course.stuck.map((s) => (
                             <div key={s.id}>
-                              <span style={{ ...statusBadgeStyle('assignment_due'), background: 'var(--danger-bg)' }}>Stuck</span>{' '}
+                              <span style={{ ...statusBadgeStyle('assignment_due'), background: 'var(--surface)' }}>Stuck</span>{' '}
                               <span style={{ fontSize: '0.875rem' }}>{s.title} ({s.failed_attempts} failed tries)</span>
                             </div>
                           ))}
@@ -212,7 +212,7 @@ const ClassProgress = () => {
                       </>
                     ) : (
                       <td style={cell} colSpan={4}>
-                        <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Not enrolled in a course yet</span>
+                        <span style={{ fontSize: '0.875rem', color: 'var(--muted)' }}>Not enrolled in a course yet</span>
                       </td>
                     )}
                   </tr>

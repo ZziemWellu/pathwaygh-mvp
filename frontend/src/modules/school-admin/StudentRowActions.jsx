@@ -56,7 +56,7 @@ const StudentRowActions = ({ student, onChanged }) => {
         <button type="button" disabled={busy} onClick={resetPassword} style={{ fontSize: '0.875rem', padding: '4px', cursor: 'pointer' }}>Reset password</button>
       )}
       {temporary && <span style={{ fontSize: '0.875rem' }}>New password: <code>{temporary}</code></span>}
-      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--danger)' }}>{error}</span>}
+      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--not-passed)' }}>{error}</span>}
     </div>
   );
 };

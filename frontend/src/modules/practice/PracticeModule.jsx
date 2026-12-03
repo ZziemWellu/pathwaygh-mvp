@@ -159,12 +159,12 @@ const PracticeModule = () => {
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'var(--success)';
-    // Every band is >= 4.5:1 on white - the old 60-79 yellow (var(--accent)) was
+    if (score >= 80) return 'var(--action)';
+    // Every band is >= 4.5:1 on white - the old 60-79 yellow (var(--action)) was
     // 1.97:1, unreadable as the score text itself.
-    if (score >= 60) return 'var(--accent-strong)';
-    if (score >= 40) return 'var(--warning-strong)';
-    return 'var(--danger)';
+    if (score >= 60) return 'var(--not-passed)';
+    if (score >= 40) return 'var(--not-passed)';
+    return 'var(--not-passed)';
   };
 
   const getScoreIcon = (score) => {
@@ -191,7 +191,7 @@ const PracticeModule = () => {
     return (
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
         <PageHeader icon={PenLine} title="Practice" />
-        <p style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)' }}>Loading subjects...</p>
+        <p style={{ textAlign: 'center', padding: '20px', color: 'var(--muted)' }}>Loading subjects...</p>
       </div>
     );
   }
@@ -201,7 +201,7 @@ const PracticeModule = () => {
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
         <PageHeader icon={PenLine} title="Practice" />
         <div style={{ textAlign: 'center', padding: '20px' }}>
-          <p style={{ color: 'var(--danger)' }}><TriangleAlertIcon className="icon-inline" size="1em" aria-hidden="true" /> {error}</p>
+          <p style={{ color: 'var(--not-passed)' }}><TriangleAlertIcon className="icon-inline" size="1em" aria-hidden="true" /> {error}</p>
           <Button onClick={fetchSubjects}>Retry</Button>
         </div>
       </div>
@@ -222,25 +222,25 @@ const PracticeModule = () => {
 
       return (
         <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px' }}>
-          <h2 style={{ textAlign: 'center', color: 'var(--primary)' }}><ChartColumnIcon className="icon-inline" size="1em" aria-hidden="true" /> Quiz Results</h2>
+          <h2 style={{ textAlign: 'center', color: 'var(--action)' }}><ChartColumnIcon className="icon-inline" size="1em" aria-hidden="true" /> Quiz Results</h2>
           <div className="card" style={{ padding: '30px', textAlign: 'center' }}>
             <ScoreIcon size={64} color={scoreColor} strokeWidth={1.5} aria-hidden="true" />
             <div style={{ fontSize: '3rem', fontWeight: 'bold', color: scoreColor }}>{score}%</div>
-            <div style={{ fontSize: '1.125rem', color: 'var(--text-muted)', margin: '8px 0 16px 0' }}>{message}</div>
-            <div style={{ height: '12px', background: 'var(--surface-sunken)', borderRadius: '6px', overflow: 'hidden', margin: '16px 0' }}>
+            <div style={{ fontSize: '1.125rem', color: 'var(--muted)', margin: '8px 0 16px 0' }}>{message}</div>
+            <div style={{ height: '12px', background: 'var(--line)', borderRadius: '6px', overflow: 'hidden', margin: '16px 0' }}>
               <div style={{ width: `${score}%`, height: '100%', background: scoreColor, borderRadius: '6px', transition: 'width 1s ease' }} />
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', margin: '16px 0' }}>
-              <div style={{ padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
-                <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--gray-500)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> Correct</span>
-                <span style={{ display: 'block', fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--primary)' }}>{quizResults.correct || 0}/{totalQuestions}</span>
+              <div style={{ padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
+                <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--subtle)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> Correct</span>
+                <span style={{ display: 'block', fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--action)' }}>{quizResults.correct || 0}/{totalQuestions}</span>
               </div>
-              <div style={{ padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
-                <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--gray-500)' }}><CircleXIcon className="icon-inline" size="1em" aria-hidden="true" /> Incorrect</span>
-                <span style={{ display: 'block', fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--danger)' }}>{quizResults.incorrect || 0}/{totalQuestions}</span>
+              <div style={{ padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
+                <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--subtle)' }}><CircleXIcon className="icon-inline" size="1em" aria-hidden="true" /> Incorrect</span>
+                <span style={{ display: 'block', fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--not-passed)' }}>{quizResults.incorrect || 0}/{totalQuestions}</span>
               </div>
-              <div style={{ padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
-                <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--gray-500)' }}><TimerIcon className="icon-inline" size="1em" aria-hidden="true" /> Time</span>
+              <div style={{ padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
+                <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--subtle)' }}><TimerIcon className="icon-inline" size="1em" aria-hidden="true" /> Time</span>
                 <span style={{ display: 'block', fontSize: '1.25rem', fontWeight: 'bold' }}>{formatTime(quizResults.time_spent || 0)}</span>
               </div>
             </div>
@@ -261,29 +261,29 @@ const PracticeModule = () => {
           title={quizLabel}
           actions={
             <>
-              <span style={{ fontWeight: 'bold', color: 'var(--primary)' }}><TimerIcon className="icon-inline" size="1em" aria-hidden="true" /> {formatTime(timeSpent)}</span>
-              <span style={{ fontSize: '0.9375rem', color: 'var(--text-subtle)' }}>{answeredCount} of {totalQuestions} answered</span>
+              <span style={{ fontWeight: 'bold', color: 'var(--action)' }}><TimerIcon className="icon-inline" size="1em" aria-hidden="true" /> {formatTime(timeSpent)}</span>
+              <span style={{ fontSize: '0.9375rem', color: 'var(--subtle)' }}>{answeredCount} of {totalQuestions} answered</span>
               <Button variant="secondary" size="sm" icon={X} onClick={resetQuiz}>Quit</Button>
             </>
           }
         />
 
         <div style={{ marginBottom: '20px' }}>
-          <span style={{ fontSize: '0.9375rem', color: 'var(--gray-500)' }}>Question {currentQuestion + 1} of {totalQuestions}</span>
-          <div style={{ height: '6px', background: 'var(--surface-sunken)', borderRadius: '3px', marginTop: '8px', overflow: 'hidden' }}>
-            <div style={{ width: `${((currentQuestion + 1) / totalQuestions) * 100}%`, height: '100%', background: 'var(--primary)', borderRadius: '3px', transition: 'width 0.5s ease' }} />
+          <span style={{ fontSize: '0.9375rem', color: 'var(--subtle)' }}>Question {currentQuestion + 1} of {totalQuestions}</span>
+          <div style={{ height: '6px', background: 'var(--line)', borderRadius: '3px', marginTop: '8px', overflow: 'hidden' }}>
+            <div style={{ width: `${((currentQuestion + 1) / totalQuestions) * 100}%`, height: '100%', background: 'var(--action)', borderRadius: '3px', transition: 'width 0.5s ease' }} />
           </div>
         </div>
 
         {currentQ && (
           <div className="card" style={{ padding: '24px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <span style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Question {currentQuestion + 1}</span>
-              <span style={{ fontSize: '0.8125rem', padding: '2px 10px', borderRadius: '12px', background: 'var(--warning)', color: 'white' }}>{currentQ.difficulty || 'Medium'}</span>
+              <span style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Question {currentQuestion + 1}</span>
+              <span style={{ fontSize: '0.8125rem', padding: '2px 10px', borderRadius: '12px', background: 'var(--not-passed)', color: 'var(--page)' }}>{currentQ.difficulty || 'Medium'}</span>
             </div>
-            <h3 style={{ margin: '0 0 16px 0', fontSize: '1.125rem', color: 'var(--text)' }}>{currentQ.question}</h3>
+            <h3 style={{ margin: '0 0 16px 0', fontSize: '1.125rem', color: 'var(--ink)' }}>{currentQ.question}</h3>
             {currentQ.review_status === 'pending_review' && (
-              <p style={{ margin: '-8px 0 16px 0', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>
+              <p style={{ margin: '-8px 0 16px 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>
                 A teacher hasn&apos;t checked this new question yet. If something looks wrong, ask your teacher.
               </p>
             )}
@@ -294,8 +294,8 @@ const PracticeModule = () => {
                   onClick={() => handleAnswer(currentQuestion, option)}
                   style={{
                     padding: '12px 16px',
-                    background: quizAnswers[currentQuestion] === option ? 'var(--primary-bg)' : 'var(--surface-muted)',
-                    border: quizAnswers[currentQuestion] === option ? '2px solid var(--primary)' : '1px solid var(--border)',
+                    background: quizAnswers[currentQuestion] === option ? 'var(--action-tint)' : 'var(--surface)',
+                    border: quizAnswers[currentQuestion] === option ? '2px solid var(--action)' : '1px solid var(--line)',
                     borderRadius: '8px',
                     cursor: 'pointer',
                     textAlign: 'left',
@@ -365,7 +365,7 @@ const PracticeModule = () => {
 
             <h2 className="practice-h2">Your subjects</h2>
             {subjects.length === 0 ? (
-              <p style={{ textAlign: 'center', padding: '40px', color: 'var(--text-subtle)' }}>No practice subjects available.</p>
+              <p style={{ textAlign: 'center', padding: '40px', color: 'var(--subtle)' }}>No practice subjects available.</p>
             ) : (
               <ul className="practice-subjects">
                 {subjects.map((subject) => {
@@ -418,7 +418,7 @@ const PracticeModule = () => {
 
               {statistics.topic_mastery && statistics.topic_mastery.length > 0 && (
                 <div style={{ marginTop: '20px' }}>
-                  <h3 style={{ color: 'var(--primary)', margin: '0 0 12px 0', fontSize: '0.9375rem' }}>Your topic mastery</h3>
+                  <h3 style={{ color: 'var(--action)', margin: '0 0 12px 0', fontSize: '0.9375rem' }}>Your topic mastery</h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                     {statistics.topic_mastery.map((topic) => {
                       const pct = Math.round(topic.mastery_probability * 100);
@@ -426,43 +426,43 @@ const PracticeModule = () => {
                         <div key={`${topic.subject_id}-${topic.topic_id}`}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9375rem', marginBottom: '4px' }}>
                             <span>{topic.topic_name}</span>
-                            <span style={{ color: 'var(--text-subtle)' }}>{pct}%</span>
+                            <span style={{ color: 'var(--subtle)' }}>{pct}%</span>
                           </div>
-                          <div style={{ height: '6px', background: 'var(--surface-sunken)', borderRadius: '3px', overflow: 'hidden' }}>
-                            <div style={{ width: `${pct}%`, height: '100%', background: pct < 50 ? 'var(--warning)' : 'var(--primary)', borderRadius: '3px' }} />
+                          <div style={{ height: '6px', background: 'var(--line)', borderRadius: '3px', overflow: 'hidden' }}>
+                            <div style={{ width: `${pct}%`, height: '100%', background: pct < 50 ? 'var(--not-passed)' : 'var(--action)', borderRadius: '3px' }} />
                           </div>
                         </div>
                       );
                     })}
                   </div>
-                  <p style={{ fontSize: '0.875rem', color: 'var(--text-subtle)', marginTop: '10px' }}>
+                  <p style={{ fontSize: '0.875rem', color: 'var(--subtle)', marginTop: '10px' }}>
                     Practice quizzes automatically focus more on your weaker topics.
                   </p>
                 </div>
               )}
             </div>
           ) : (
-            <p style={{ textAlign: 'center', padding: '40px', color: 'var(--text-subtle)' }}>No statistics yet - finish a quiz to see them.</p>
+            <p style={{ textAlign: 'center', padding: '40px', color: 'var(--subtle)' }}>No statistics yet - finish a quiz to see them.</p>
           )
         )}
 
         {view === 'history' && (
           <div className="card" style={{ padding: '24px' }}>
             {quizHistory.length === 0 ? (
-              <p style={{ textAlign: 'center', padding: '40px', color: 'var(--text-subtle)' }}>No quiz attempts yet. Start your first quiz!</p>
+              <p style={{ textAlign: 'center', padding: '40px', color: 'var(--subtle)' }}>No quiz attempts yet. Start your first quiz!</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {quizHistory.slice().reverse().map((attempt, i) => {
                   const scoreColor = getScoreColor(attempt.score || 0);
                   return (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', background: 'var(--surface-muted)', borderRadius: '8px', border: '1px solid var(--border)', flexWrap: 'wrap', gap: '8px' }}>
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', background: 'var(--surface)', borderRadius: '8px', border: '1px solid var(--line)', flexWrap: 'wrap', gap: '8px' }}>
                       <div>
                         <div style={{ fontWeight: 'bold', fontSize: '0.9375rem' }}>{attempt.subject || 'Quick quiz'}</div>
-                        <div style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{formatDate(attempt.date, { fallback: 'Recently' })}</div>
+                        <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{formatDate(attempt.date, { fallback: 'Recently' })}</div>
                       </div>
                       <div style={{ textAlign: 'right' }}>
                         <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: scoreColor }}>{attempt.score || 0}%</div>
-                        <div style={{ fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{attempt.correct || 0}/{attempt.total || 0} correct</div>
+                        <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{attempt.correct || 0}/{attempt.total || 0} correct</div>
                       </div>
                     </div>
                   );
@@ -479,8 +479,8 @@ const PracticeModule = () => {
 export default PracticeModule;
 
 const StatBox = ({ value, label }) => (
-  <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface-muted)', borderRadius: '8px' }}>
-    <span style={{ display: 'block', fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--primary)' }}>{value}</span>
-    <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{label}</span>
+  <div style={{ textAlign: 'center', padding: '12px', background: 'var(--surface)', borderRadius: '8px' }}>
+    <span style={{ display: 'block', fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--action)' }}>{value}</span>
+    <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--subtle)' }}>{label}</span>
   </div>
 );

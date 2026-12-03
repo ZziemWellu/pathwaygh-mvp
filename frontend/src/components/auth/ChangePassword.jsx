@@ -32,18 +32,18 @@ const ChangePassword = ({ user, onChanged, onLogout }) => {
     }
   };
 
-  const field = { width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem' };
+  const field = { width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '0.9375rem' };
   const label = { display: 'block', marginBottom: '4px', fontWeight: 'bold' };
   const row = { marginBottom: '16px' };
 
   return (
     <main style={{ maxWidth: '400px', margin: '40px auto', padding: '0 16px' }}>
-      <h1 style={{ color: 'var(--primary)', fontSize: '1.5rem' }}>Choose your own password</h1>
+      <h1 style={{ color: 'var(--action)', fontSize: '1.5rem' }}>Choose your own password</h1>
       <p>
         Welcome, {user?.full_name}. Your school gave you a password to start with.
         Please choose a new one that only you know. Ask a parent or teacher if you need help.
       </p>
-      {error && <p role="alert" style={{ color: 'var(--danger)' }}>{error}</p>}
+      {error && <p role="alert" style={{ color: 'var(--not-passed)' }}>{error}</p>}
       <form onSubmit={submit}>
         <div style={row}>
           <label htmlFor="current-password" style={label}>Password from your school</label>
@@ -60,7 +60,7 @@ const ChangePassword = ({ user, onChanged, onLogout }) => {
         <Button type="submit" disabled={saving} style={{ width: '100%' }}>{saving ? 'Saving…' : 'Save my password'}</Button>
       </form>
       <p style={{ textAlign: 'center', marginTop: '16px' }}>
-        <button type="button" onClick={onLogout} style={{ background: 'none', border: 'none', color: 'var(--primary)', textDecoration: 'underline', cursor: 'pointer' }}>Sign out</button>
+        <button type="button" onClick={onLogout} style={{ background: 'none', border: 'none', color: 'var(--action)', textDecoration: 'underline', cursor: 'pointer' }}>Sign out</button>
       </p>
     </main>
   );

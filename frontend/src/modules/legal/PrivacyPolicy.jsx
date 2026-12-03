@@ -5,8 +5,8 @@ import Button from '../../components/ui/Button';
 import { BUSINESS } from '../../constants/business';
 
 const sectionStyle = { marginBottom: '24px' };
-const headingStyle = { color: 'var(--primary)', fontSize: '1.0625rem', marginBottom: '8px' };
-const bodyStyle = { color: 'var(--text)', fontSize: '0.9375rem', lineHeight: '1.6' };
+const headingStyle = { color: 'var(--action)', fontSize: '1.0625rem', marginBottom: '8px' };
+const bodyStyle = { color: 'var(--ink)', fontSize: '0.9375rem', lineHeight: '1.6' };
 
 const PrivacyPolicy = ({ onBack }) => {
   const handleBack = onBack ?? (() => window.history.back());
@@ -110,7 +110,7 @@ const PrivacyPolicy = ({ onBack }) => {
         <p style={bodyStyle}>
           If you'd like to access, correct, or delete your data, or if you have any questions
           about this policy, contact us at{' '}
-          <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--primary)' }}>{BUSINESS.email}</a>.
+          <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--action)' }}>{BUSINESS.email}</a>.
         </p>
       </section>
     </div>

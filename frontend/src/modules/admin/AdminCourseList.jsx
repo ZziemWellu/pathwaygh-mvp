@@ -59,7 +59,7 @@ const AdminCourseList = () => {
   };
 
   if (loading) return <div style={{ textAlign: 'center', padding: '40px' }}>Loading...</div>;
-  if (error) return <div style={{ textAlign: 'center', padding: '40px', color: 'var(--danger)' }}>{error}</div>;
+  if (error) return <div style={{ textAlign: 'center', padding: '40px', color: 'var(--not-passed)' }}>{error}</div>;
 
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
@@ -105,27 +105,27 @@ const AdminCourseList = () => {
       {courses.map((course) => (
         <div
           key={course.id}
-          style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', background: 'white', border: '1px solid var(--border)', borderRadius: '10px', marginBottom: '8px', cursor: 'pointer' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', background: 'var(--page)', border: '1px solid var(--line)', borderRadius: '10px', marginBottom: '8px', cursor: 'pointer' }}
           onClick={() => navigate(`/admin/courses/${course.id}`)}
         >
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 'bold' }}>{course.title}</div>
-            <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>{course.slug} · {course.level?.toUpperCase()} · {course.country} · {course.lesson_count} lessons</div>
+            <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>{course.slug} · {course.level?.toUpperCase()} · {course.country} · {course.lesson_count} lessons</div>
           </div>
           <button
             onClick={(e) => { e.stopPropagation(); handleDelete(course); }}
-            style={{ background: 'none', border: 'none', color: 'var(--danger)', cursor: 'pointer', padding: '6px' }}
+            style={{ background: 'none', border: 'none', color: 'var(--not-passed)', cursor: 'pointer', padding: '6px' }}
           >
             <Trash2 size={16} />
           </button>
-          <ChevronRight size={18} color="var(--gray-500)" />
+          <ChevronRight size={18} color="var(--subtle)" />
         </div>
       ))}
     </div>
   );
 };
 
-const inputStyle = { padding: '10px 12px', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '0.9375rem', fontFamily: 'inherit' };
+const inputStyle = { padding: '10px 12px', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '0.9375rem', fontFamily: 'inherit' };
 
 // Visually hidden but still announced by screen readers - this form's other
 // fields lean on placeholder text alone, but a <select>'s value never shows

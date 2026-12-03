@@ -41,10 +41,10 @@ const GamificationToast = ({ toast, onDismiss }) => (
       left: '50%',
       transform: 'translateX(-50%)',
       zIndex: 2000,
-      background: 'white',
-      border: '1px solid var(--border)',
+      background: 'var(--page)',
+      border: '1px solid var(--line)',
       borderRadius: '12px',
-      boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
+      
       padding: '14px 20px',
       minWidth: '220px',
       maxWidth: '90vw',
@@ -55,13 +55,13 @@ const GamificationToast = ({ toast, onDismiss }) => (
   >
     {toast.achievements.map((a) => (
       <div key={a.id} style={{ marginBottom: '6px' }}>
-        <AchievementIcon id={a.id} size={22} color="var(--accent-strong)" style={{ marginRight: '8px', verticalAlign: '-5px' }} />
+        <AchievementIcon id={a.id} size={22} color="var(--not-passed)" style={{ marginRight: '8px', verticalAlign: '-5px' }} />
         <strong style={{ fontSize: '0.9375rem' }}>Achievement unlocked: {a.name}</strong>
-        <div style={{ fontSize: '0.875rem', color: 'var(--gray-500, var(--text-muted))' }}>{a.description}</div>
+        <div style={{ fontSize: '0.875rem', color: 'var(--muted)' }}>{a.description}</div>
       </div>
     ))}
     {toast.xp > 0 && (
-      <div style={{ fontSize: '0.9375rem', color: 'var(--primary)', fontWeight: 'bold' }}>+{toast.xp} XP</div>
+      <div style={{ fontSize: '0.9375rem', color: 'var(--action)', fontWeight: 'bold' }}>+{toast.xp} XP</div>
     )}
   </div>
 );

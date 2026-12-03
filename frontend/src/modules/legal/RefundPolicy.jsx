@@ -31,7 +31,7 @@ const RefundPolicy = ({ onBack }) => (
     <Section title="How to ask for a refund">
       <P>
         Email{' '}
-        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--primary)' }}>{BUSINESS.email}</a>
+        <a href={`mailto:${BUSINESS.email}`} style={{ color: 'var(--action)' }}>{BUSINESS.email}</a>
         {' '}from your school admin email address, with your school&apos;s name and the payment reference shown after
         payment. We reply within 5 working days.
       </P>

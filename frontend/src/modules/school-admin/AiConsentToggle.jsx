@@ -33,7 +33,7 @@ const AiConsentToggle = ({ student, onChanged }) => {
         />
         Parent agrees
       </label>
-      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--danger)' }}>{error}</span>}
+      {error && <span role="alert" style={{ fontSize: '0.875rem', color: 'var(--not-passed)' }}>{error}</span>}
     </div>
   );
 };

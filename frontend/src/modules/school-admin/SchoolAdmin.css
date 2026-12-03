@@ -24,19 +24,19 @@
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--surface-muted);
-  color: var(--text);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .licence-card__badge--trial,
 .licence-card__badge--paid {
-  background: var(--success-bg);
-  color: var(--success-dark);
+  background: var(--action-tint);
+  color: var(--action-hover);
 }
 
 .licence-card__badge--grace {
-  background: var(--warning-bg);
-  color: var(--warning);
+  background: var(--surface);
+  color: var(--not-passed);
 }
 
 .licence-card__status p {
@@ -54,23 +54,23 @@
 }
 
 .licence-card__notice--ok {
-  background: var(--success-bg);
-  color: var(--success-dark);
+  background: var(--action-tint);
+  color: var(--action-hover);
 }
 
 .licence-card__notice--warn {
-  background: var(--warning-bg);
-  color: var(--warning);
+  background: var(--surface);
+  color: var(--not-passed);
 }
 
 .licence-card__error {
-  color: var(--danger);
+  color: var(--not-passed);
   font-size: 0.9375rem;
   margin: 0 0 12px;
 }
 
 .licence-card__muted {
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 0.9375rem;
   margin: 0 0 12px;
 }
@@ -87,13 +87,13 @@
   flex-direction: column;
   gap: 6px;
   padding: 16px;
-  border: 1px solid var(--surface-sunken);
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 
 .licence-option--best {
-  border-color: var(--primary-border);
-  background: var(--primary-bg);
+  border-color: var(--action-tint-strong);
+  background: var(--action-tint);
 }
 
 .licence-option__name {
@@ -105,18 +105,18 @@
   margin-left: 6px;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--primary-dark);
+  color: var(--action-hover);
 }
 
 .licence-option__price {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--action);
 }
 
 .licence-option__detail {
   font-size: 0.875rem;
-  color: var(--text-muted);
+  color: var(--muted);
   margin-bottom: 6px;
 }
 
@@ -136,7 +136,7 @@
 .licence-card__topup input {
   width: 80px;
   padding: 6px 8px;
-  border: 1px solid var(--surface-sunken);
+  border: 1px solid var(--line);
   border-radius: 6px;
   font: inherit;
 }
@@ -162,7 +162,7 @@
 }
 
 .licence-card__included svg {
-  color: var(--primary);
+  color: var(--action);
   flex-shrink: 0;
 }
 
@@ -182,5 +182,5 @@
 
 .school-roster__note {
   font-size: 0.9375rem;
-  color: var(--text-muted);
+  color: var(--muted);
 }

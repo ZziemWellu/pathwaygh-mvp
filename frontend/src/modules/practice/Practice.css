@@ -5,7 +5,7 @@
   max-width: 420px;
   padding: 4px;
   margin-bottom: 20px;
-  background: var(--surface-sunken);
+  background: var(--line);
   border-radius: 12px;
 }
 
@@ -14,20 +14,20 @@
   border: none;
   border-radius: 9px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--muted);
   font-weight: 700;
   font-size: 0.9375rem;
   cursor: pointer;
 }
 
 .practice-tab.is-active {
-  background: var(--surface);
-  color: var(--primary);
-  box-shadow: var(--shadow-sm);
+  background: var(--page);
+  color: var(--action);
+  box-shadow: none;
 }
 
 .practice-tab:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--action);
   outline-offset: 2px;
 }
 
@@ -38,7 +38,7 @@
   padding: 18px;
   margin-bottom: 24px;
   border-radius: 18px;
-  background: var(--primary);
+  background: var(--action);
   color: white;
 }
 
@@ -47,7 +47,7 @@
   height: 48px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.14);
-  color: var(--accent);
+  color: var(--action);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,13 +62,13 @@
 }
 
 .practice-quick__text strong {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 1.0625rem;
 }
 
 .practice-quick__text span {
   font-size: 0.9375rem;
-  color: var(--primary-bg);
+  color: var(--action-tint);
 }
 
 .practice-quick__go {
@@ -76,15 +76,15 @@
   padding: 0 20px;
   border: none;
   border-radius: 11px;
-  background: var(--accent);
-  color: var(--gray-900);
+  background: var(--action);
+  color: var(--ink);
   font-weight: 700;
   font-size: 0.9375rem;
   cursor: pointer;
 }
 
 .practice-quick__go:hover {
-  background: var(--accent-border);
+  background: var(--line);
 }
 
 .practice-quick__go:focus-visible {
@@ -94,7 +94,7 @@
 
 .practice-h2 {
   margin: 0 0 12px;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -128,8 +128,8 @@
   width: 52px;
   height: 52px;
   border-radius: 15px;
-  background: var(--primary-bg);
-  color: var(--primary);
+  background: var(--action-tint);
+  color: var(--action);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -144,13 +144,13 @@
 }
 
 .practice-subject__text strong {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 1.0625rem;
 }
 
 .practice-subject__text span {
   font-size: 0.9375rem;
-  color: var(--text-muted);
+  color: var(--muted);
 }
 
 .practice-subject__foot {
@@ -164,21 +164,21 @@
   flex: 1;
   height: 8px;
   border-radius: 4px;
-  background: var(--surface-sunken);
+  background: var(--line);
   overflow: hidden;
 }
 
 .practice-subject__track > div {
   height: 100%;
   border-radius: 4px;
-  background: var(--primary);
+  background: var(--action);
   transition: width 0.5s ease;
 }
 
 .practice-subject__status {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--muted);
   white-space: nowrap;
 }
 

@@ -1,30 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import api from '../../services/api';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { BookOpen, BookOpenText, Calculator, CircleCheck, FlaskConical, Languages, TriangleAlertIcon } from 'lucide-react';
-import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
-import './Learn.css';
 
 // [id, label]: undefined label = t('learnAllCourses'), null = t('learnMyCourses').
-// A student's list is already narrowed to their level by the server, so level
-// chips only show for staff and for older accounts with no level yet.
+// A pupil's list is already narrowed to their level by the server, so level
+// filters only show for staff and for older accounts with no level yet.
 const LEVEL_FILTERS = [['primary', 'Primary'], ['jhs', 'JHS'], ['shs', 'SHS']];
 const filtersFor = (user) => {
   const showLevels = !user?.level || user?.is_admin || user?.is_school_admin;
   return [['all', undefined], ...(showLevels ? LEVEL_FILTERS : []), ['mine', null]];
-};
-
-// Cover art per subject, from the course title (courses carry no subject field).
-const coverTheme = (title = '') => {
-  const tt = title.toLowerCase();
-  if (tt.includes('math')) return { Icon: Calculator, tone: 'primary', label: 'Mathematics' };
-  if (tt.includes('english') || tt.includes('literature')) return { Icon: Languages, tone: 'info', label: 'English Language' };
-  if (tt.includes('biology') || tt.includes('science') || tt.includes('chemistry') || tt.includes('physics')) {
-    return { Icon: FlaskConical, tone: 'earth', label: tt.includes('biology') ? 'Biology' : 'Science' };
-  }
-  return { Icon: BookOpenText, tone: 'primary', label: 'Course' };
 };
 
 const formatMinutes = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
@@ -37,11 +24,6 @@ const CourseGrid = ({ user }) => {
   // 'all' | a level | 'mine'; levels filter client-side, 'mine' uses /enrolled.
   const [filter, setFilter] = useState('all');
   const showEnrolledOnly = filter === 'mine';
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    fetchCourses();
-  }, [showEnrolledOnly, user?.country]);
 
   const fetchCourses = async () => {
     setLoading(true);
@@ -53,118 +35,82 @@ const CourseGrid = ({ user }) => {
       setCourses(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
       console.error('Learn error:', err);
-      setError(err.message || t('learnFailedToLoadCourses'));
+      setError(t('learnFailedToLoadCourses'));
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    fetchCourses();
+  }, [showEnrolledOnly, user?.country]);
+
   const visible = filter === 'all' || filter === 'mine' ? courses : courses.filter((c) => c.level === filter);
 
-  if (loading) {
-    return (
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-        <PageHeader icon={BookOpen} title={t('learnHeading')} />
-        <p style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)' }}>{t('learnLoadingCourses')}</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-        <PageHeader icon={BookOpen} title={t('learnHeading')} />
-        <div style={{ textAlign: 'center', padding: '20px' }}>
-          <p style={{ color: 'var(--danger)' }}><TriangleAlertIcon className="icon-inline" size="1em" aria-hidden="true" /> {error}</p>
-          <Button onClick={fetchCourses}>{t('retry')}</Button>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-      <PageHeader
-        icon={BookOpen}
-        title={t('learnHeading')}
-        actions={<span style={{ color: 'var(--text-subtle)', fontSize: '0.9375rem' }}>{t('learnCoursesCount').replace('{count}', visible.length)}</span>}
-      />
+    <div className="page">
+      <h1>{t('learnHeading')}</h1>
 
-      <div role="group" aria-label="Filter courses" className="learn-filters">
+      <div role="group" aria-label="Filter courses" className="segmented" style={{ margin: '16px 0' }}>
         {filtersFor(user).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={filter === id}
-            className={`learn-chip${filter === id ? ' is-active' : ''}`}
-            onClick={() => setFilter(id)}
-          >
+          <button key={id} type="button" aria-pressed={filter === id} className="segmented__item" onClick={() => setFilter(id)}>
             {label === null ? t('learnMyCourses') : label === undefined ? t('learnAllCourses') : label}
           </button>
         ))}
       </div>
 
-      {visible.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-subtle)' }}>
-          {filter === 'mine' ? (
-            <div>
-              <p>{t('learnNoEnrolledCourses')}</p>
-              <Button size="sm" onClick={() => setFilter('all')} style={{ marginTop: '12px' }}>
-                {t('learnBrowseAllCourses')}
-              </Button>
-            </div>
-          ) : (
-            <p>{t('learnNoCoursesAvailable')}</p>
-          )}
+      {loading ? (
+        <p className="loading" role="status">{t('learnLoadingCourses')}</p>
+      ) : error ? (
+        <div>
+          <p role="alert" className="error-text">{error}</p>
+          <Button variant="secondary" onClick={fetchCourses} style={{ marginTop: '12px' }}>{t('retry')}</Button>
         </div>
+      ) : visible.length === 0 ? (
+        filter === 'mine' ? (
+          <div>
+            <p className="muted">{t('learnNoEnrolledCourses')}</p>
+            <Button variant="secondary" onClick={() => setFilter('all')} style={{ marginTop: '12px' }}>{t('learnBrowseAllCourses')}</Button>
+          </div>
+        ) : (
+          <p className="muted">{t('learnNoCoursesAvailable')}</p>
+        )
       ) : (
-        <ul className="learn-grid">
+        <ul className="rows">
           {visible.map((course) => {
-            const theme = coverTheme(course.title);
-            const started = course.lessons_completed > 0;
+            const done = course.lessons_passed ?? course.lessons_completed ?? 0;
+            const total = course.lesson_count || 0;
+            const pct = total ? Math.round((done / total) * 100) : 0;
             const freeFirst = !course.enrolled && course.lessons_completed === 0 && course.next_lesson?.is_free_preview;
             const meta = [
-              t('learnLessonsCount').replace('{count}', course.lesson_count || 0),
+              course.level && course.level.toUpperCase(),
+              t('learnLessonsCount').replace('{count}', total),
               course.duration_minutes && formatMinutes(course.duration_minutes),
               freeFirst && 'first lesson free',
             ].filter(Boolean).join(' · ');
             const resume = course.enrolled && course.next_lesson;
             return (
-              <li key={course.id} className="card card--flush learn-card">
-                <div className={`learn-cover learn-cover--${theme.tone}`}>
-                  <span className="learn-cover__icon"><theme.Icon size={30} strokeWidth={1.8} aria-hidden="true" /></span>
-                  <span className="learn-cover__subject">{theme.label}</span>
-                  {course.level && <span className="learn-cover__level">{course.level.toUpperCase()}</span>}
-                </div>
-                <div className="learn-card__body">
-                  <h2 className="learn-card__title"><Link to={`/learn/${course.id}`}>{course.title}</Link></h2>
-                  {course.description && <p className="learn-card__desc">{course.description}</p>}
-                  <p className="learn-card__meta">{meta}</p>
-                  {course.enrolled && (
-                    <p className="learn-card__enrolled"><CircleCheck size={14} aria-hidden="true" /> {t('learnEnrolledBadge')}</p>
-                  )}
-                  <div className="learn-card__foot">
-                    <div
-                      className="learn-card__track"
-                      role="progressbar"
-                      aria-label={`${course.title} progress`}
-                      aria-valuenow={course.progress || 0}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                    >
-                      <div style={{ width: `${course.progress || 0}%` }} />
-                    </div>
-                    <span className="learn-card__status">
-                      {started ? `${course.lessons_completed}/${course.lesson_count}` : 'Not started'}
-                    </span>
-                    <Button
-                      size="sm"
-                      onClick={() => navigate(resume ? `/learn/${course.id}/lessons/${course.next_lesson.id}` : `/learn/${course.id}`)}
-                    >
-                      {resume ? 'Continue' : t('learnViewCourse')}
-                    </Button>
-                  </div>
-                </div>
+              <li key={course.id} className="course-row">
+                <Link to={`/learn/${course.id}`} className="row__link">
+                  <span className="row__main">
+                    <span className="row__title">{course.title}</span>
+                    <span className="row__meta">{meta}</span>
+                    {course.enrolled && (
+                      <>
+                        <span className="row__meta">{done} of {total} passed</span>
+                        <span className="bar" style={{ display: 'block', marginTop: '6px' }} role="progressbar" aria-label={`${course.title} progress`} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                          <span className="bar__fill" style={{ display: 'block', width: `${pct}%` }} />
+                        </span>
+                      </>
+                    )}
+                  </span>
+                  {!resume && <ChevronRight size={20} aria-hidden="true" className="subtle" />}
+                </Link>
+                {resume && (
+                  <Link to={`/learn/${course.id}/lessons/${course.next_lesson.id}`} className="btn btn-secondary btn-sm course-row__continue" aria-label={`Continue ${course.title}`}>
+                    Continue
+                  </Link>
+                )}
               </li>
             );
           })}

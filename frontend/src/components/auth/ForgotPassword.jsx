@@ -59,7 +59,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
   if (step === 'done') {
     return (
       <div style={{ maxWidth: '400px', margin: '0 auto', textAlign: 'center' }}>
-        <h2 style={{ color: 'var(--primary)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('resetPasswordSuccessTitle')}</h2>
+        <h2 style={{ color: 'var(--action)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('resetPasswordSuccessTitle')}</h2>
         <p>{t('resetPasswordSuccessBody')}</p>
         <Button onClick={onBackToLogin} style={{ marginTop: '16px' }}>
           {t('goToLoginNow')}
@@ -70,9 +70,9 @@ const ForgotPassword = ({ onBackToLogin }) => {
 
   return (
     <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2 style={{ color: 'var(--primary)', textAlign: 'center' }}>{t('forgotPasswordTitle')}</h2>
-      {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
-      {info && step === 'reset' && <p style={{ color: 'var(--primary)', textAlign: 'center', fontSize: '0.9375rem' }}>{info}</p>}
+      <h2 style={{ color: 'var(--action)', textAlign: 'center' }}>{t('forgotPasswordTitle')}</h2>
+      {error && <p style={{ color: 'var(--not-passed)', textAlign: 'center' }}>{error}</p>}
+      {info && step === 'reset' && <p style={{ color: 'var(--action)', textAlign: 'center', fontSize: '0.9375rem' }}>{info}</p>}
 
       {step === 'request' ? (
         <form onSubmit={handleRequestCode}>
@@ -85,7 +85,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
               placeholder={t('emailOrUsername')}
             />
           </div>
@@ -103,7 +103,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
               placeholder={t('resetPasswordCodePlaceholder')}
             />
           </div>
@@ -116,7 +116,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
               onChange={(e) => setNewPassword(e.target.value)}
               required
               minLength="8"
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
               placeholder={t('passwordPlaceholder')}
             />
           </div>
@@ -128,7 +128,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}
+              style={{ width: '100%', padding: '10px', border: '1px solid var(--line)', borderRadius: '8px' }}
               placeholder={t('confirmPasswordPlaceholder')}
             />
           </div>
@@ -139,7 +139,7 @@ const ForgotPassword = ({ onBackToLogin }) => {
       )}
 
       <p style={{ textAlign: 'center', marginTop: '16px' }}>
-        <button onClick={onBackToLogin} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline' }}>
+        <button onClick={onBackToLogin} style={{ background: 'none', border: 'none', color: 'var(--action)', cursor: 'pointer', textDecoration: 'underline' }}>
           {t('backToLogin')}
         </button>
       </p>

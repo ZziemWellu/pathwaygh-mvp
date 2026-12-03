@@ -93,7 +93,7 @@ const SchoolAdminDashboard = () => {
   };
 
   if (loading) return <div style={{ textAlign: 'center', padding: '40px' }}>Loading...</div>;
-  if (error) return <div style={{ textAlign: 'center', padding: '40px', color: 'var(--danger)' }}>{error}</div>;
+  if (error) return <div style={{ textAlign: 'center', padding: '40px', color: 'var(--not-passed)' }}>{error}</div>;
   if (!data) return null;
 
   const { school, roster, summary, licence } = data;
@@ -109,14 +109,14 @@ const SchoolAdminDashboard = () => {
         actions={
           <button
             type="button"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 14px', background: 'var(--primary-bg)', color: 'var(--text)', border: '1px solid var(--primary-border)', borderRadius: '8px', fontSize: '0.9375rem', cursor: 'pointer' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 14px', background: 'var(--action-tint)', color: 'var(--ink)', border: '1px solid var(--action-tint-strong)', borderRadius: '8px', fontSize: '0.9375rem', cursor: 'pointer' }}
             onClick={copyJoinCode}
             title="Click to copy"
             aria-label={`Copy join code ${school?.join_code || ''}`}
           >
             Join code: <strong>{school?.join_code}</strong>
             <Copy size={14} aria-hidden="true" />
-            {copied && <span style={{ color: 'var(--primary)' }} role="status">Copied!</span>}
+            {copied && <span style={{ color: 'var(--action)' }} role="status">Copied!</span>}
           </button>
         }
       />
@@ -135,7 +135,7 @@ const SchoolAdminDashboard = () => {
           </span>
         </label>
         {school?.parent_consent_attested && school?.parent_consent_attested_at && (
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginTop: '8px', marginLeft: '26px' }}>
+          <p style={{ fontSize: '0.875rem', color: 'var(--muted)', marginTop: '8px', marginLeft: '26px' }}>
             Confirmed {formatDate(school.parent_consent_attested_at)}
           </p>
         )}
@@ -146,21 +146,21 @@ const SchoolAdminDashboard = () => {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '16px', marginBottom: '24px' }}>
         <div className="card" style={{ padding: '16px', textAlign: 'center' }}>
-          <div style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--primary)' }}>{summary.student_count}</div>
-          <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Students</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--action)' }}>{summary.student_count}</div>
+          <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Students</div>
         </div>
         <div className="card" style={{ padding: '16px', textAlign: 'center' }}>
-          <div style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--primary)' }}>{summary.average_completion_rate}%</div>
-          <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Avg. Completion</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--action)' }}>{summary.average_completion_rate}%</div>
+          <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Avg. Completion</div>
         </div>
         <div className="card" style={{ padding: '16px', textAlign: 'center' }}>
-          <div style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--primary)' }}>{summary.average_quiz_score}%</div>
-          <div style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }}>Avg. Quiz Score</div>
+          <div style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--action)' }}>{summary.average_quiz_score}%</div>
+          <div style={{ fontSize: '0.875rem', color: 'var(--subtle)' }}>Avg. Quiz Score</div>
         </div>
       </div>
 
       {roster.length === 0 ? (
-        <div className="card" style={{ textAlign: 'center', padding: '40px', color: 'var(--gray-500)' }}>
+        <div className="card" style={{ textAlign: 'center', padding: '40px', color: 'var(--subtle)' }}>
           No students yet. Share the join code above so students can link themselves to {school?.name}.
         </div>
       ) : (
@@ -176,7 +176,7 @@ const SchoolAdminDashboard = () => {
             )}
           </div>
           {exportError && <p className="licence-card__error" role="alert">{exportError}</p>}
-          <p style={{ fontSize: '0.9375rem', color: 'var(--text-muted)', margin: '0 0 8px' }}>
+          <p style={{ fontSize: '0.9375rem', color: 'var(--muted)', margin: '0 0 8px' }}>
             The AI tutor stays off for each pupil until you record that their parent or guardian agrees.{' '}
             <Button variant="secondary" size="sm" onClick={consentForAll} disabled={bulkConsentBusy}>
               {bulkConsentBusy ? 'Saving…' : 'Parents agree for all pupils'}
@@ -186,7 +186,7 @@ const SchoolAdminDashboard = () => {
         <div style={{ overflowX: 'auto' }}>
           <table className="card card--flush" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ background: 'var(--surface-muted)', textAlign: 'left' }}>
+              <tr style={{ background: 'var(--surface)', textAlign: 'left' }}>
                 <th style={cellStyle}>Name</th>
                 <th style={cellStyle}>Email</th>
                 <th style={cellStyle}>Grade</th>
@@ -204,11 +204,11 @@ const SchoolAdminDashboard = () => {
             </thead>
             <tbody>
               {roster.map((student) => (
-                <tr key={student.id} style={{ borderTop: '1px solid var(--surface-sunken)' }}>
+                <tr key={student.id} style={{ borderTop: '1px solid var(--line)' }}>
                   <td style={cellStyle}>
                     {student.full_name}
                     {student.is_school_admin && (
-                      <span style={{ marginLeft: '6px', fontSize: '0.8125rem', fontWeight: 'bold', color: 'var(--primary)', background: 'var(--primary-bg)', padding: '2px 8px', borderRadius: '999px' }}>
+                      <span style={{ marginLeft: '6px', fontSize: '0.8125rem', fontWeight: 'bold', color: 'var(--action)', background: 'var(--action-tint)', padding: '2px 8px', borderRadius: '999px' }}>
                         Admin
                       </span>
                     )}

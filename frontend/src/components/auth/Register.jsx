@@ -152,7 +152,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
   if (success) {
     return (
       <div style={{ maxWidth: '400px', margin: '0 auto', textAlign: 'center' }}>
-        <h2 style={{ color: 'var(--primary)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('registrationSuccessful')}</h2>
+        <h2 style={{ color: 'var(--action)' }}><CircleCheckIcon className="icon-inline" size="1em" aria-hidden="true" /> {t('registrationSuccessful')}</h2>
         <p>{t('registrationSuccessfulBody')}</p>
         <Button onClick={onSuccess} style={{ marginTop: '16px' }}>
           {t('goToLoginNow')}
@@ -163,12 +163,12 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
 
   return (
     <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h2 style={{ color: 'var(--primary)', textAlign: 'center' }}>{t('createAccount')}</h2>
+      <h2 style={{ color: 'var(--action)', textAlign: 'center' }}>{t('createAccount')}</h2>
       
       {error && (
         <div style={{ 
-          background: 'var(--danger-bg)', 
-          color: 'var(--danger)', 
+          background: 'var(--surface)', 
+          color: 'var(--not-passed)', 
           padding: '12px', 
           borderRadius: '8px', 
           marginBottom: '16px',
@@ -192,7 +192,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             style={{
               width: '100%',
               padding: '10px',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               fontSize: '0.9375rem'
             }}
@@ -211,7 +211,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             style={{
               width: '100%',
               padding: '10px',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               fontSize: '0.9375rem'
             }}
@@ -221,7 +221,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             <option value="jhs">{t('levelJhs')}</option>
             <option value="shs">{t('levelShs')}</option>
           </select>
-          <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{t('levelHelp')}</p>
+          <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('levelHelp')}</p>
         </div>
 
         {formData.level && (
@@ -236,7 +236,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
               style={{
                 width: '100%',
                 padding: '10px',
-                border: '1px solid var(--border)',
+                border: '1px solid var(--line)',
                 borderRadius: '8px',
                 fontSize: '0.9375rem'
               }}
@@ -264,13 +264,13 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
               style={{
                 width: '100%',
                 padding: '10px',
-                border: '1px solid var(--border)',
+                border: '1px solid var(--line)',
                 borderRadius: '8px',
                 fontSize: '0.9375rem'
               }}
               placeholder={t('usernamePlaceholder')}
             />
-            <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{t('usernameHelp')}</p>
+            <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('usernameHelp')}</p>
           </div>
         ) : (
         <div style={{ marginBottom: '16px' }}>
@@ -285,7 +285,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             style={{
               width: '100%',
               padding: '10px',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               fontSize: '0.9375rem'
             }}
@@ -297,7 +297,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
           <button
             type="button"
             onClick={() => setLoginChoice(usesUsername ? 'email' : 'username')}
-            style={{ background: 'none', border: 'none', color: 'var(--primary)', textDecoration: 'underline', cursor: 'pointer', padding: 0, font: 'inherit' }}
+            style={{ background: 'none', border: 'none', color: 'var(--action)', textDecoration: 'underline', cursor: 'pointer', padding: 0, font: 'inherit' }}
           >
             {t(usesUsername ? 'useEmailInstead' : 'useUsernameInstead')}
           </button>
@@ -316,7 +316,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             style={{
               width: '100%',
               padding: '10px',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               fontSize: '0.9375rem'
             }}
@@ -336,7 +336,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             style={{
               width: '100%',
               padding: '10px',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               fontSize: '0.9375rem'
             }}
@@ -357,13 +357,13 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
               style={{
                 width: '100%',
                 padding: '10px',
-                border: '1px solid var(--border)',
+                border: '1px solid var(--line)',
                 borderRadius: '8px',
                 fontSize: '0.9375rem'
               }}
               placeholder={t('guardianPhonePlaceholder')}
             />
-            <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{t('guardianPhoneHelp')}</p>
+            <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('guardianPhoneHelp')}</p>
           </div>
         )}
 
@@ -372,7 +372,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             {t(smsAvailable === false ? 'guardianEmailLabel' : 'guardianEmailOptionalLabel')}
           </label>
           {smsAvailable === false && (
-            <p style={{ margin: '0 0 4px', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{t('guardianSmsUnavailable')}</p>
+            <p style={{ margin: '0 0 4px', fontSize: '0.875rem', color: 'var(--subtle)' }}>{t('guardianSmsUnavailable')}</p>
           )}
           <input
             id="guardian_email"
@@ -384,7 +384,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
             style={{
               width: '100%',
               padding: '10px',
-              border: '1px solid var(--border)',
+              border: '1px solid var(--line)',
               borderRadius: '8px',
               fontSize: '0.9375rem'
             }}
@@ -406,7 +406,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
               <button
                 type="button"
                 onClick={onShowPrivacy}
-                style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }}
+                style={{ background: 'none', border: 'none', color: 'var(--action)', cursor: 'pointer', textDecoration: 'underline', padding: 0, font: 'inherit' }}
               >
                 {t('privacyPolicyLinkText')}
               </button>
