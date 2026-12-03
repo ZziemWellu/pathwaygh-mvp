@@ -540,13 +540,12 @@ def _course_progress(course, lessons, states) -> dict:
     }
 
 
-@router.get("/class-progress")
-def class_progress(current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
-    """Each pupil's place in each course they're enrolled in: the furthest
-    lesson they can open, best scores, who is stuck, and what can be unlocked."""
+def _class_rows(db: Session, school_id: int):
+    """Every pupil at the school with their progress in each course they're
+    enrolled in. Returns (pupil rows, courses by id, lessons by course id)."""
     pupils = (
         db.query(User)
-        .filter(User.school_id == current_user.school_id, User.is_school_admin.is_(False))
+        .filter(User.school_id == school_id, User.is_school_admin.is_(False))
         .order_by(User.full_name)
         .all()
     )
@@ -582,6 +581,22 @@ def class_progress(current_user: User = Depends(require_school_admin), db: Sessi
                 "courses": courses_out,
             }
         )
+    return out, courses, lessons_by_course
+
+
+def stuck_pupil_count(db: Session, school_id: Optional[int]) -> int:
+    """How many pupils at the school are stuck on at least one lesson."""
+    if not school_id:
+        return 0
+    rows, _, _ = _class_rows(db, school_id)
+    return sum(1 for row in rows if row["stuck_count"])
+
+
+@router.get("/class-progress")
+def class_progress(current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
+    """Each pupil's place in each course they're enrolled in: the furthest
+    lesson they can open, best scores, who is stuck, and what can be unlocked."""
+    out, courses, lessons_by_course = _class_rows(db, current_user.school_id)
     return {
         "success": True,
         "stuck_after": gating.STUCK_AFTER_FAILURES,
@@ -589,6 +604,12 @@ def class_progress(current_user: User = Depends(require_school_admin), db: Sessi
         "units": {courses[cid].slug: gating.course_units(lessons) for cid, lessons in lessons_by_course.items()},
         "unit_openings": _unit_openings(db, current_user.school_id),
     }
+
+
+@router.get("/stuck-count")
+def stuck_count(current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
+    """The number on the School tab: pupils stuck on at least one lesson."""
+    return {"success": True, "stuck_pupils": stuck_pupil_count(db, current_user.school_id)}
 
 
 def _unit_openings(db: Session, school_id: int) -> list:

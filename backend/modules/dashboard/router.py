@@ -146,7 +146,17 @@ def get_dashboard_summary(current_user: User = Depends(get_current_user), db: Se
         # passed, in the course the pupil worked in most recently.
         "resume": max(resume_candidates, key=lambda c: c[0])[1] if resume_candidates else None,
         "this_week": _this_week(db, current_user),
+        # A school admin's Home says how many of their pupils are stuck.
+        "stuck_pupils": _stuck_pupils(db, current_user),
     }
+
+
+def _stuck_pupils(db: Session, user: User) -> Optional[int]:
+    if not (user.is_school_admin and user.school_id):
+        return None
+    from modules.school.router import stuck_pupil_count
+
+    return stuck_pupil_count(db, user.school_id)
 
 
 def _resume_step(course: Course, lessons: list, states: dict) -> Optional[dict]:

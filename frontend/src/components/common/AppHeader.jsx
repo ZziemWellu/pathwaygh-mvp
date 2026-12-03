@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { getNavItems, useActiveNavId } from './navItems';
+import { getNavItems, useActiveNavId, useStuckCount } from './navItems';
 
 export const initialsOf = (name = '') =>
   name
@@ -16,7 +16,8 @@ export const initialsOf = (name = '') =>
 // and the person's initials, which open their profile.
 const AppHeader = ({ user }) => {
   const { t } = useLanguage();
-  const items = getNavItems(user, t);
+  const stuck = useStuckCount(user);
+  const items = getNavItems(user, t, { stuck });
   const activeId = useActiveNavId(items);
   const name = user?.full_name || user?.name || t('student');
 

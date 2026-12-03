@@ -147,4 +147,20 @@ describe('Home (DashboardModule)', () => {
     expect(screen.queryByRole('button', { name: /ai tutor|hint/i })).not.toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText(/XP/)).not.toBeInTheDocument());
   });
+
+  it('tells a school admin how many pupils are stuck, in one plain row to class progress', async () => {
+    mockGets(summary({ kind: 'school_admin' }, { stuck_pupils: 3 }));
+    renderHome();
+    const row = await screen.findByTestId('home-stuck');
+    expect(row).toHaveTextContent('3 pupils are stuck.See class progress');
+    await userEvent.click(row);
+    expect(screen.getByTestId('path')).toHaveTextContent('/school-admin?view=progress');
+  });
+
+  it('shows no stuck row when nobody is stuck', async () => {
+    mockGets(summary({ kind: 'school_admin' }, { stuck_pupils: 0 }));
+    renderHome();
+    await screen.findByRole('button', { name: /open school dashboard/i });
+    expect(screen.queryByTestId('home-stuck')).not.toBeInTheDocument();
+  });
 });

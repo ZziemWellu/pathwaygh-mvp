@@ -160,6 +160,22 @@ const DashboardModule = () => {
       <h1 className="visually-hidden">Home</h1>
       {lead}
 
+      {summary.stuck_pupils > 0 && (
+        <ul className="rows" aria-label="Stuck pupils">
+          <li>
+            <Link to="/school-admin?view=progress" className="row__link" data-testid="home-stuck">
+              <span className="row__main">
+                <span className="row__title">
+                  {summary.stuck_pupils === 1 ? '1 pupil is stuck.' : `${summary.stuck_pupils} pupils are stuck.`}
+                </span>
+                <span className="row__meta">See class progress</span>
+              </span>
+              <ChevronRight size={20} aria-hidden="true" className="subtle" />
+            </Link>
+          </li>
+        </ul>
+      )}
+
       {courses.length > 0 && (
         <section aria-labelledby="home-courses">
           <h2 id="home-courses" className="section-title">Your courses</h2>
