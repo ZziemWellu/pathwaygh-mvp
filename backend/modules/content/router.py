@@ -39,7 +39,7 @@ from core.drafts import APPROVED, DRAFT, REJECTED, is_draft, is_live, serve_draf
 from core.levels import STUDENT_LEVELS
 from core.rate_limit import limiter
 from core.security import get_current_user, require_admin
-from models.assignment import AssignmentQuestion
+from models.assignment import AssignmentQuestion, AssignmentTemplate
 from models.content import ContentQuestion, ContentReport, ContentReview
 from models.course import Course, Lesson
 from models.user import User
@@ -52,6 +52,7 @@ from modules.content.importer import (
     question_template,
 )
 from modules.assignments.importer import import_all as import_assignments
+from modules.assignments import templates as question_templates
 from modules.assignments.service import question_available
 from modules.content.syllabus import is_topic, syllabus, topic_index
 from modules.practice.mastery import load_questions
@@ -957,6 +958,17 @@ def assignment_coverage(db: Session = Depends(get_db), user: User = Depends(requ
             c["approved"] += count
         if question_available(status):
             c["available"] += count
+    template_counts = {}
+    for row in db.query(AssignmentTemplate).all():
+        c = template_counts.setdefault(row.lesson_id, {"approved": 0, "draft": 0, "rejected": 0, "available": 0})
+        if row.review_status == REJECTED or row.template_id not in question_templates.TEMPLATES:
+            c["rejected"] += 1
+        elif is_draft(row.review_status):
+            c["draft"] += 1
+        else:
+            c["approved"] += 1
+        if row.template_id in question_templates.TEMPLATES and question_available(row.review_status):
+            c["available"] += 1
 
     courses = []
     missing = []
@@ -964,9 +976,10 @@ def assignment_coverage(db: Session = Depends(get_db), user: User = Depends(requ
         lessons = []
         for lesson in sorted(course.lessons, key=lambda item: item.order_index):
             c = counts.get(lesson.id, {"approved": 0, "draft": 0, "rejected": 0, "available": 0})
-            row = {"id": lesson.id, "slug": lesson.slug, "title": lesson.title, "review_status": lesson.review_status, "questions": c}
+            t = template_counts.get(lesson.id, {"approved": 0, "draft": 0, "rejected": 0, "available": 0})
+            row = {"id": lesson.id, "slug": lesson.slug, "title": lesson.title, "review_status": lesson.review_status, "questions": c, "templates": t}
             lessons.append(row)
-            if not c["available"] and lesson.review_status != REJECTED and course.review_status != REJECTED:
+            if not c["available"] and not t["available"] and lesson.review_status != REJECTED and course.review_status != REJECTED:
                 missing.append({**row, "course": {"id": course.id, "title": course.title}})
         courses.append(
             {
@@ -1054,6 +1067,54 @@ def review_assignment_question(question_id: str, payload: ReviewIn, db: Session 
     _audit(db, "assignment_question", question_id, "approved" if payload.decision == "approve" else "rejected", user, payload.note)
     db.commit()
     return {"success": True, "question": _assignment_question_out(row), "history": _history(db, "assignment_question", question_id)}
+
+
+# Templates (issue #109) make a new typed-number question for every attempt.
+# They are written in code, so they can't be edited here; a reviewer looks at
+# three sample instances and approves or removes the template as a whole.
+
+
+def _template_out(row: AssignmentTemplate) -> dict:
+    samples = question_templates.samples(row.template_id) if row.template_id in question_templates.TEMPLATES else []
+    return {
+        "id": row.template_id,
+        "lesson_id": row.lesson_id,
+        "title": row.title,
+        "difficulty": row.difficulty,
+        "review_status": row.review_status,
+        "in_code": row.template_id in question_templates.TEMPLATES,
+        "reviewed_at": row.reviewed_at.isoformat() if row.reviewed_at else None,
+        "samples": [
+            {"question": q.question, "answer": q.answer, "tolerance": q.tolerance, "unit": q.unit, "explanation": q.explanation}
+            for q in samples
+        ],
+    }
+
+
+@router.get("/assignments/lessons/{lesson_id}/templates")
+def assignment_templates(lesson_id: int, db: Session = Depends(get_db), user: User = Depends(require_reviewer)):
+    lesson = _get_lesson(db, lesson_id)
+    rows = db.query(AssignmentTemplate).filter(AssignmentTemplate.lesson_id == lesson.id).order_by(AssignmentTemplate.id).all()
+    return {
+        "success": True,
+        "lesson": {"id": lesson.id, "slug": lesson.slug, "title": lesson.title, "course": lesson.course.title},
+        "templates": [_template_out(row) for row in rows],
+    }
+
+
+@router.post("/assignments/templates/{template_id}/review")
+def review_assignment_template(template_id: str, payload: ReviewIn, db: Session = Depends(get_db), user: User = Depends(require_reviewer)):
+    row = db.query(AssignmentTemplate).filter(AssignmentTemplate.template_id == template_id).first()
+    if not row:
+        raise HTTPException(status_code=404, detail="Template not found")
+    if payload.decision == "approve" and row.template_id not in question_templates.TEMPLATES:
+        raise HTTPException(status_code=400, detail="This template is no longer in the code")
+    row.review_status = APPROVED if payload.decision == "approve" else REJECTED
+    row.reviewed_by_id = user.id
+    row.reviewed_at = datetime.now(timezone.utc)
+    _audit(db, "assignment_template", template_id, "approved" if payload.decision == "approve" else "rejected", user, payload.note)
+    db.commit()
+    return {"success": True, "template": _template_out(row), "history": _history(db, "assignment_template", template_id)}
 
 
 @router.post("/assignments/import")

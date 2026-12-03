@@ -8,24 +8,6 @@
   "pass_mark_percent": 70,
   "questions": [
     {
-      "type": "numeric",
-      "question": "Find the median of: 14, 20, 1, 1, 13",
-      "answer": 13,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 1, 1, 13, 14, 20. There are 5 numbers, so the middle one is number 3 in the list: 13.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-001"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 19, 6, 4, 17, 18, 3, 9, 5, 18, 1",
-      "answer": 7.5,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 1, 3, 4, 5, 6, 9, 17, 18, 18, 19. There are 10 numbers (an even number), so there are two middle numbers: 6 and 9. Median = (6 + 9) ÷ 2 = 7.5.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-002"
-    },
-    {
       "type": "mcq",
       "question": "Find the median of: 7, 7, 15, 7, 6, 13, 4, 6, 2",
       "options": [
@@ -54,43 +36,6 @@
       "id": "jhs-math-median-004"
     },
     {
-      "type": "numeric",
-      "question": "A set of 21 numbers is arranged in order. Which position (1st, 2nd, 3rd, ...) holds the median? Type the position number.",
-      "answer": 11,
-      "tolerance": 0.0,
-      "explanation": "For an odd number of values, the median is in position (n + 1) ÷ 2 = (21 + 1) ÷ 2 = 11.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-005"
-    },
-    {
-      "type": "numeric",
-      "question": "These are the heights in cm of 5 plants: 23, 12, 29, 28, 10. Find the median.",
-      "answer": 23,
-      "tolerance": 0.001,
-      "explanation": "In order: 10, 12, 23, 28, 29. There are 5 values, so the median is the middle value: 23.",
-      "difficulty": "medium",
-      "unit": "cm",
-      "id": "jhs-math-median-006"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 20, 17, 20, 17, 15, 8, 3, 2, 12",
-      "answer": 15,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 2, 3, 8, 12, 15, 17, 17, 20, 20. There are 9 numbers, so the middle one is number 5 in the list: 15.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-007"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 14, 2, 7, 5, 4, 17, 4, 19, 12, 7",
-      "answer": 7,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 2, 4, 4, 5, 7, 7, 12, 14, 17, 19. There are 10 numbers (an even number), so there are two middle numbers: 7 and 7. Median = (7 + 7) ÷ 2 = 7.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-008"
-    },
-    {
       "type": "mcq",
       "question": "Find the median of: 7, 10, 10, 5, 14, 8, 4",
       "options": [
@@ -103,43 +48,6 @@
       "explanation": "Do not take the middle number before arranging. In order: 4, 5, 7, 8, 10, 10, 14. The middle (number 4) is 8. (5 is only in the middle of the unarranged list.)",
       "difficulty": "medium",
       "id": "jhs-math-median-009"
-    },
-    {
-      "type": "numeric",
-      "question": "A set of 15 numbers is arranged in order. Which position (1st, 2nd, 3rd, ...) holds the median? Type the position number.",
-      "answer": 8,
-      "tolerance": 0.0,
-      "explanation": "For an odd number of values, the median is in position (n + 1) ÷ 2 = (15 + 1) ÷ 2 = 8.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-010"
-    },
-    {
-      "type": "numeric",
-      "question": "These are the prices in cedis of 5 exercise books: 15, 14, 13, 5, 6. Find the median.",
-      "answer": 13,
-      "tolerance": 0.001,
-      "explanation": "In order: 5, 6, 13, 14, 15. There are 5 values, so the median is the middle value: 13.",
-      "difficulty": "medium",
-      "unit": "cedis",
-      "id": "jhs-math-median-011"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 14, 7, 20, 1, 1, 9, 11, 11, 10",
-      "answer": 10,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 1, 1, 7, 9, 10, 11, 11, 14, 20. There are 9 numbers, so the middle one is number 5 in the list: 10.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-012"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 2, 17, 3, 8",
-      "answer": 5.5,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 2, 3, 8, 17. There are 4 numbers (an even number), so there are two middle numbers: 3 and 8. Median = (3 + 8) ÷ 2 = 5.5.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-013"
     },
     {
       "type": "mcq",
@@ -156,34 +64,6 @@
       "id": "jhs-math-median-014"
     },
     {
-      "type": "numeric",
-      "question": "These are the prices in cedis of 7 exercise books: 8, 4, 13, 7, 13, 6, 9. Find the median.",
-      "answer": 8,
-      "tolerance": 0.001,
-      "explanation": "In order: 4, 6, 7, 8, 9, 13, 13. There are 7 values, so the median is the middle value: 8.",
-      "difficulty": "medium",
-      "unit": "cedis",
-      "id": "jhs-math-median-015"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 5, 1, 2, 8, 3, 18, 20, 4, 16, 4, 16",
-      "answer": 5,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 1, 2, 3, 4, 4, 5, 8, 16, 16, 18, 20. There are 11 numbers, so the middle one is number 6 in the list: 5.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-016"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 12, 4, 19, 8, 15, 1, 11, 11, 15, 3",
-      "answer": 11,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 1, 3, 4, 8, 11, 11, 12, 15, 15, 19. There are 10 numbers (an even number), so there are two middle numbers: 11 and 11. Median = (11 + 11) ÷ 2 = 11.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-017"
-    },
-    {
       "type": "mcq",
       "question": "Find the median of: 4, 1, 3, 12, 15, 3, 10, 9, 14",
       "options": [
@@ -196,43 +76,6 @@
       "explanation": "Do not take the middle number before arranging. In order: 1, 3, 3, 4, 9, 10, 12, 14, 15. The middle (number 5) is 9. (15 is only in the middle of the unarranged list.)",
       "difficulty": "medium",
       "id": "jhs-math-median-018"
-    },
-    {
-      "type": "numeric",
-      "question": "A set of 25 numbers is arranged in order. Which position (1st, 2nd, 3rd, ...) holds the median? Type the position number.",
-      "answer": 13,
-      "tolerance": 0.0,
-      "explanation": "For an odd number of values, the median is in position (n + 1) ÷ 2 = (25 + 1) ÷ 2 = 13.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-019"
-    },
-    {
-      "type": "numeric",
-      "question": "These are the ages of 8 pupils: 16, 13, 11, 14, 16, 12, 14, 15. Find the median.",
-      "answer": 14,
-      "tolerance": 0.001,
-      "explanation": "In order: 11, 12, 13, 14, 14, 15, 16, 16. There are 8 values, so the median is the average of the two middle values: (14 + 14) ÷ 2 = 14.",
-      "difficulty": "medium",
-      "unit": "years",
-      "id": "jhs-math-median-020"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 17, 16, 14, 14, 5",
-      "answer": 14,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 5, 14, 14, 16, 17. There are 5 numbers, so the middle one is number 3 in the list: 14.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-021"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 18, 16, 16, 4, 2, 2, 18, 4",
-      "answer": 10,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 2, 2, 4, 4, 16, 16, 18, 18. There are 8 numbers (an even number), so there are two middle numbers: 4 and 16. Median = (4 + 16) ÷ 2 = 10.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-022"
     },
     {
       "type": "mcq",
@@ -249,43 +92,6 @@
       "id": "jhs-math-median-023"
     },
     {
-      "type": "numeric",
-      "question": "A set of 19 numbers is arranged in order. Which position (1st, 2nd, 3rd, ...) holds the median? Type the position number.",
-      "answer": 10,
-      "tolerance": 0.0,
-      "explanation": "For an odd number of values, the median is in position (n + 1) ÷ 2 = (19 + 1) ÷ 2 = 10.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-024"
-    },
-    {
-      "type": "numeric",
-      "question": "These are the prices in cedis of 5 exercise books: 9, 13, 11, 15, 11. Find the median.",
-      "answer": 11,
-      "tolerance": 0.001,
-      "explanation": "In order: 9, 11, 11, 13, 15. There are 5 values, so the median is the middle value: 11.",
-      "difficulty": "medium",
-      "unit": "cedis",
-      "id": "jhs-math-median-025"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 2, 16, 13, 14, 6",
-      "answer": 13,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 2, 6, 13, 14, 16. There are 5 numbers, so the middle one is number 3 in the list: 13.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-026"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 4, 14, 18, 16",
-      "answer": 15,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 4, 14, 16, 18. There are 4 numbers (an even number), so there are two middle numbers: 14 and 16. Median = (14 + 16) ÷ 2 = 15.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-027"
-    },
-    {
       "type": "mcq",
       "question": "Find the median of: 15, 10, 11, 2, 8, 13, 3, 7, 10",
       "options": [
@@ -300,34 +106,6 @@
       "id": "jhs-math-median-028"
     },
     {
-      "type": "numeric",
-      "question": "These are the prices in cedis of 6 exercise books: 13, 12, 11, 3, 12, 8. Find the median.",
-      "answer": 11.5,
-      "tolerance": 0.001,
-      "explanation": "In order: 3, 8, 11, 12, 12, 13. There are 6 values, so the median is the average of the two middle values: (11 + 12) ÷ 2 = 11.5.",
-      "difficulty": "medium",
-      "unit": "cedis",
-      "id": "jhs-math-median-029"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 2, 12, 11, 6, 16, 20, 8",
-      "answer": 11,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 2, 6, 8, 11, 12, 16, 20. There are 7 numbers, so the middle one is number 4 in the list: 11.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-030"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 16, 12, 4, 16, 6, 12, 2, 10",
-      "answer": 11,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 2, 4, 6, 10, 12, 12, 16, 16. There are 8 numbers (an even number), so there are two middle numbers: 10 and 12. Median = (10 + 12) ÷ 2 = 11.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-031"
-    },
-    {
       "type": "mcq",
       "question": "Find the median of: 5, 5, 6, 14, 15, 11, 12",
       "options": [
@@ -340,43 +118,6 @@
       "explanation": "Do not take the middle number before arranging. In order: 5, 5, 6, 11, 12, 14, 15. The middle (number 4) is 11. (14 is only in the middle of the unarranged list.)",
       "difficulty": "medium",
       "id": "jhs-math-median-032"
-    },
-    {
-      "type": "numeric",
-      "question": "A set of 9 numbers is arranged in order. Which position (1st, 2nd, 3rd, ...) holds the median? Type the position number.",
-      "answer": 5,
-      "tolerance": 0.0,
-      "explanation": "For an odd number of values, the median is in position (n + 1) ÷ 2 = (9 + 1) ÷ 2 = 5.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-033"
-    },
-    {
-      "type": "numeric",
-      "question": "These are the prices in cedis of 8 exercise books: 14, 11, 13, 3, 11, 9, 15, 15. Find the median.",
-      "answer": 12,
-      "tolerance": 0.001,
-      "explanation": "In order: 3, 9, 11, 11, 13, 14, 15, 15. There are 8 values, so the median is the average of the two middle values: (11 + 13) ÷ 2 = 12.",
-      "difficulty": "medium",
-      "unit": "cedis",
-      "id": "jhs-math-median-034"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 13, 18, 7, 12, 6",
-      "answer": 12,
-      "tolerance": 0.0,
-      "explanation": "First arrange the numbers in order: 6, 7, 12, 13, 18. There are 5 numbers, so the middle one is number 3 in the list: 12.",
-      "difficulty": "easy",
-      "id": "jhs-math-median-035"
-    },
-    {
-      "type": "numeric",
-      "question": "Find the median of: 9, 11, 7, 9, 11, 1, 18, 10, 1, 10, 9, 11",
-      "answer": 9.5,
-      "tolerance": 0.001,
-      "explanation": "Arrange the numbers in order: 1, 1, 7, 9, 9, 9, 10, 10, 11, 11, 11, 18. There are 12 numbers (an even number), so there are two middle numbers: 9 and 10. Median = (9 + 10) ÷ 2 = 9.5.",
-      "difficulty": "medium",
-      "id": "jhs-math-median-036"
     }
   ]
 }

@@ -200,36 +200,44 @@ try {
   await page.getByTestId('question-progress').waitFor();
   await axeCheck(page, 'an assignment question');
 
+  // Lesson One's typed-number questions come from a template ("What is
+  // 23 + 17?"), with new numbers on every attempt.
   const answerAll = async (right) => {
+    const asked = [];
     for (let i = 0; i < 10; i += 1) {
       const progress = await page.getByTestId('question-progress').innerText();
       if (i === 0) check('the assignment shows "Question 1 of 10"', progress.trim() === 'Question 1 of 10', progress);
       const legend = await page.locator('legend').innerText();
+      asked.push(legend);
       if (/Pick the word yes/.test(legend)) {
         await page.getByLabel(right ? 'yes' : 'no', { exact: true }).check();
       } else {
         const box = page.getByLabel('Your answer');
         if (i === 0) check('typed answers use a number keyboard', (await box.getAttribute('inputmode')) === 'decimal');
-        await box.fill(right ? legend.match(/\d+/)[0] : '0');
+        const [a, b] = legend.match(/(\d+) \+ (\d+)/).slice(1).map(Number);
+        await box.fill(right ? String(a + b) : '0');
       }
       if (i < 9) await page.getByTestId('next-question').click();
     }
     await page.getByTestId('hand-in').click();
     await page.getByTestId('assignment-verdict').waitFor();
+    return asked;
   };
 
-  await answerAll(false);
+  const firstPaper = await answerAll(false);
   await axeCheck(page, 'the result (not passed)');
   check('a wrong attempt is "Not passed yet"', /Not passed yet/.test(await page.getByTestId('assignment-verdict').innerText()));
   check('the score shows right answers out of 10', /\/10/.test(await page.getByTestId('assignment-score').innerText()));
   check('Try again waits for the worked solutions', await page.getByTestId('try-again').isDisabled());
-  check('the worked solutions are shown', await page.getByText('The answer is 1.', { exact: false }).first().isVisible());
+  check('the worked solutions are shown', await page.getByText('Add the tens, then the ones', { exact: false }).first().isVisible());
   const firstWrong = page.getByTestId('worked-solutions').locator('.missed .text-not-passed').first();
   check('wrong answers are marked with a cross icon and words', (await firstWrong.locator('svg').count()) === 1 && /You wrote/.test(await firstWrong.innerText()));
   await page.getByTestId('solutions-end').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => !document.querySelector('[data-testid="try-again"]').disabled);
   await page.getByTestId('try-again').click();
-  await answerAll(true);
+  const secondPaper = await answerAll(true);
+  const sums = (paper) => paper.filter((q) => /\+/.test(q));
+  check('the retry has different numbers', sums(secondPaper).length > 0 && !sums(secondPaper).some((q) => sums(firstPaper).includes(q)), `${sums(firstPaper)[0]} / ${sums(secondPaper)[0]}`);
   check('a right attempt passes and opens lesson 2', /Passed\. Lesson 2 is open/.test(await page.getByTestId('assignment-verdict').innerText()));
   await page.getByTestId('next-lesson').click();
   await page.waitForURL('**/lessons/jhs-demo-2');

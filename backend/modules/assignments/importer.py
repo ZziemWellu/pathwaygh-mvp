@@ -12,6 +12,11 @@ Idempotent, and safe to run on every deploy (scripts/import_assignments.py):
   in the app, is set to "rejected" so pupils stop getting it.
 - A pool whose lesson isn't in the database yet is skipped and reported; the
   next run picks it up once the lesson exists.
+
+It also keeps assignment_templates in step with the question templates in
+code (modules/assignments/templates): a new template is added as a draft for
+review, and a template that has left the code is retired. A template's review
+status is only ever changed by a reviewer.
 """
 
 import json
@@ -21,8 +26,9 @@ from typing import Optional
 from sqlalchemy.orm import Session
 
 from core.drafts import DRAFT, REJECTED
-from models.assignment import AssignmentQuestion
+from models.assignment import AssignmentQuestion, AssignmentTemplate
 from models.course import Lesson
+from modules.assignments import templates
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "assignments"
 
@@ -84,11 +90,34 @@ def import_pool(db: Session, path: Path, summary: dict, data_dir: Path = DATA_DI
     summary["lessons"].append(lesson.slug)
 
 
+def sync_templates(db: Session, summary: dict) -> None:
+    for template in templates.TEMPLATES.values():
+        lesson = db.query(Lesson).filter(Lesson.slug == template.lesson_slug).first()
+        if lesson is None:
+            continue
+        row = db.query(AssignmentTemplate).filter(AssignmentTemplate.template_id == template.id).first()
+        if row is None:
+            db.add(AssignmentTemplate(template_id=template.id, lesson_id=lesson.id, title=template.title,
+                                      difficulty=template.difficulty, review_status=DRAFT))
+            summary["templates_added"] += 1
+            continue
+        for name, value in {"lesson_id": lesson.id, "title": template.title, "difficulty": template.difficulty}.items():
+            if getattr(row, name) != value:
+                setattr(row, name, value)
+    for row in db.query(AssignmentTemplate).all():
+        # Gone from the code: it can't make questions any more.
+        if row.template_id not in templates.TEMPLATES and row.review_status != REJECTED:
+            row.review_status = REJECTED
+            summary["templates_retired"] += 1
+
+
 def import_all(db: Session, data_dir: Optional[Path] = None) -> dict:
     data_dir = data_dir or DATA_DIR
-    summary = {"added": 0, "updated": 0, "unchanged": 0, "kept_reviewed": 0, "retired": 0, "lessons": [], "missing_lessons": []}
+    summary = {"added": 0, "updated": 0, "unchanged": 0, "kept_reviewed": 0, "retired": 0, "lessons": [], "missing_lessons": [],
+               "templates_added": 0, "templates_retired": 0}
     for path in sorted(data_dir.glob("*/*/*.json")):
         import_pool(db, path, summary, data_dir)
         db.flush()
+    sync_templates(db, summary)
     db.commit()
     return summary

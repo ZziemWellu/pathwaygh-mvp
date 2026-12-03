@@ -553,13 +553,16 @@ def test_the_jhs_maths_pools_import_idempotently(db_session):
     db_session.commit()
 
     first = import_all(db_session)
-    assert first["added"] == 36 and first["lessons"] == ["jhs_math_stats_mean"]
+    # The multiple choice questions; typed numbers come from 5 templates.
+    assert first["added"] == 7 and first["lessons"] == ["jhs_math_stats_mean"]
+    assert first["templates_added"] == 5
     assert "jhs_math_stats_mode" in first["missing_lessons"]
-    row = db_session.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == "jhs-math-mean-003").one()
-    assert (row.type, row.answer, row.unit, row.review_status) == ("numeric", 21, "cedis", "pending_review")
+    row = db_session.query(AssignmentQuestion).filter(AssignmentQuestion.question_id == "jhs-math-mean-007").one()
+    assert (row.type, row.review_status) == ("mcq", "pending_review")
+    assert row.question == "What is the mean of 6, 1, 6, 6, 6?"
 
     second = import_all(db_session)
-    assert (second["added"], second["updated"], second["unchanged"]) == (0, 0, 36)
+    assert (second["added"], second["updated"], second["unchanged"], second["templates_added"]) == (0, 0, 7, 0)
 
 
 def test_the_import_never_overwrites_a_reviewed_question(db_session, tmp_path):

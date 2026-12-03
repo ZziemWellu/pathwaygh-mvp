@@ -181,7 +181,7 @@ def _system_prompt(db: Session, user: User, body: ChatRequest, mode: str) -> tup
     grounding = None
     try:
         if body.question_id:
-            grounding = question_grounding(db, body.question_id, include_answer=mode != "assignment")
+            grounding = question_grounding(db, body.question_id, include_answer=mode != "assignment", user=user)
         if not grounding:
             grounding = build_grounding_context(db, body.subject_id, body.lesson_id, body.message)
     except Exception:

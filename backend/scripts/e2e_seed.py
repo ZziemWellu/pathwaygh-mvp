@@ -18,8 +18,9 @@ os.chdir(BACKEND)
 
 from main import app  # noqa: E402,F401  (registers every model)
 from core.database import Base, SessionLocal, engine  # noqa: E402
-from models.assignment import AssignmentQuestion  # noqa: E402
+from models.assignment import AssignmentQuestion, AssignmentTemplate  # noqa: E402
 from models.course import Course, Lesson  # noqa: E402
+from modules.assignments.importer import sync_templates  # noqa: E402
 
 Base.metadata.create_all(engine)
 db = SessionLocal()
@@ -41,14 +42,10 @@ for slug, level in (("jhs-demo", "jhs"), ("shs-demo", "shs")):
     for n, title in enumerate(("Three", "Four", "Five", "Six"), start=3):
         db.add(Lesson(course_id=course.id, slug=f"{slug}-{n}", title=title, lesson_type="text", order_index=n - 1, content="More"))
     db.flush()
-    # Lesson One's assignment: 9 typed numbers and one multiple choice, all
-    # approved, so the smoke test can fail it and then pass it.
-    for n in range(1, 10):
-        level = "easy" if n <= 3 else "medium" if n <= 8 else "hard"
-        db.add(AssignmentQuestion(
-            question_id=f"{slug}-q{n}", lesson_id=first.id, type="numeric", question=f"Type the number {n}.",
-            answer=n, tolerance=0, explanation=f"The answer is {n}.", difficulty=level, order_index=n, review_status="approved",
-        ))
+    # Lesson One's assignment: typed-number questions made fresh on every
+    # attempt from the demo template (modules/assignments/templates/demo.py),
+    # approved below, so the smoke test can fail it, see new numbers on the
+    # retry, and pass it. Plus one stored multiple choice question.
     db.add(AssignmentQuestion(
         question_id=f"{slug}-q10", lesson_id=first.id, type="mcq", question="Pick the word yes.",
         options=["yes", "no", "maybe", "never"], correct_index=0, explanation="The word is yes.",
@@ -63,5 +60,10 @@ db.add(Lesson(
     course_id=video_course.id, slug="jhs-video-demo-1", title="Watch this", lesson_type="video", order_index=0,
     content="Notes under the video.", video_url="https://www.youtube.com/watch?v=dQw4w9WgXcQ", duration_minutes=4,
 ))
+db.flush()
+sync_templates(db, {"templates_added": 0, "templates_retired": 0})
+db.flush()
+for template in db.query(AssignmentTemplate).all():
+    template.review_status = "approved"
 db.commit()
 print("seeded")

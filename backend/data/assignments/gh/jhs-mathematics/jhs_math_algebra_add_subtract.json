@@ -78,24 +78,6 @@
       "id": "jhs-math-alg-005"
     },
     {
-      "type": "numeric",
-      "question": "Simplify 4ny − 12ny + 5ny. What number (coefficient) is in front of ny in your answer?",
-      "answer": -3,
-      "tolerance": 0.0,
-      "explanation": "Like terms: 4 − 12 + 5 = −3, so the answer is −3ny and the coefficient is −3.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-006"
-    },
-    {
-      "type": "numeric",
-      "question": "Simplify 8a + 6a, then find its value when a = 5.",
-      "answer": 70,
-      "tolerance": 0.0,
-      "explanation": "8a + 6a = 14a. When a = 5: 14 × 5 = 70.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-007"
-    },
-    {
       "type": "mcq",
       "question": "Which pair are like terms?",
       "options": [
@@ -180,24 +162,6 @@
       "id": "jhs-math-alg-013"
     },
     {
-      "type": "numeric",
-      "question": "Simplify 4qy − 4qy + 8qy. What number (coefficient) is in front of qy in your answer?",
-      "answer": 8,
-      "tolerance": 0.0,
-      "explanation": "Like terms: 4 − 4 + 8 = 8, so the answer is 8qy and the coefficient is 8.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-014"
-    },
-    {
-      "type": "numeric",
-      "question": "Simplify 8a + 3a, then find its value when a = 5.",
-      "answer": 55,
-      "tolerance": 0.0,
-      "explanation": "8a + 3a = 11a. When a = 5: 11 × 5 = 55.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-015"
-    },
-    {
       "type": "mcq",
       "question": "Simplify: 10nx²m + 5nx²m",
       "options": [
@@ -266,24 +230,6 @@
       "explanation": "Group the like terms: (4b + 5b) + (5y − 2y) = 9b + 3y. The b-terms and y-terms cannot be combined with each other.",
       "difficulty": "hard",
       "id": "jhs-math-alg-020"
-    },
-    {
-      "type": "numeric",
-      "question": "Simplify 8y − 9y + 2y. What number (coefficient) is in front of y in your answer?",
-      "answer": 1,
-      "tolerance": 0.0,
-      "explanation": "Like terms: 8 − 9 + 2 = 1, so the answer is y and the coefficient is 1.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-021"
-    },
-    {
-      "type": "numeric",
-      "question": "Simplify 5a + 8a, then find its value when a = 4.",
-      "answer": 52,
-      "tolerance": 0.0,
-      "explanation": "5a + 8a = 13a. When a = 4: 13 × 4 = 52.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-022"
     },
     {
       "type": "mcq",
@@ -356,24 +302,6 @@
       "id": "jhs-math-alg-027"
     },
     {
-      "type": "numeric",
-      "question": "Simplify 7ym − 4ym + 5ym. What number (coefficient) is in front of ym in your answer?",
-      "answer": 8,
-      "tolerance": 0.0,
-      "explanation": "Like terms: 7 − 4 + 5 = 8, so the answer is 8ym and the coefficient is 8.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-028"
-    },
-    {
-      "type": "numeric",
-      "question": "Simplify 9m + 4m, then find its value when m = 3.",
-      "answer": 39,
-      "tolerance": 0.0,
-      "explanation": "9m + 4m = 13m. When m = 3: 13 × 3 = 39.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-029"
-    },
-    {
       "type": "mcq",
       "question": "Simplify: 2yn²m + 5yn²m",
       "options": [
@@ -428,24 +356,6 @@
       "explanation": "Group the like terms: (8y + 9y) + (2b − 1b) = 17y + b. The y-terms and b-terms cannot be combined with each other.",
       "difficulty": "hard",
       "id": "jhs-math-alg-033"
-    },
-    {
-      "type": "numeric",
-      "question": "Simplify 15y² − 4y² + 9y². What number (coefficient) is in front of y² in your answer?",
-      "answer": 20,
-      "tolerance": 0.0,
-      "explanation": "Like terms: 15 − 4 + 9 = 20, so the answer is 20y² and the coefficient is 20.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-034"
-    },
-    {
-      "type": "numeric",
-      "question": "Simplify 2a + 8a, then find its value when a = 4.",
-      "answer": 40,
-      "tolerance": 0.0,
-      "explanation": "2a + 8a = 10a. When a = 4: 10 × 4 = 40.",
-      "difficulty": "medium",
-      "id": "jhs-math-alg-035"
     },
     {
       "type": "mcq",

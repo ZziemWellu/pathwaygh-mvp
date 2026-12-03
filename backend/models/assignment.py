@@ -13,7 +13,7 @@ questions pupils already see. Exercises are left exactly as they are.
 
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, Column, DateTime, Float, ForeignKey, Index, Integer, String, Text, false
+from sqlalchemy import JSON, BigInteger, Boolean, Column, DateTime, Float, ForeignKey, Index, Integer, String, Text, false
 from sqlalchemy.orm import relationship
 
 from core.database import Base
@@ -55,6 +55,31 @@ class AssignmentQuestion(Base):
     lesson = relationship("Lesson")
 
 
+class AssignmentTemplate(Base):
+    """A question template written in code (modules/assignments/templates),
+    which makes a new typed-number question for every attempt. The code holds
+    the maths; this row holds its review status. The importer adds a row for
+    each template whose lesson exists, and retires rows whose template has
+    left the code. A reviewer approves a template after seeing three sample
+    instances, instead of approving each question."""
+
+    __tablename__ = "assignment_templates"
+
+    id = Column(Integer, primary_key=True)
+    template_id = Column(String(120), nullable=False, unique=True, index=True)
+    lesson_id = Column(Integer, ForeignKey("lessons.id", ondelete="CASCADE"), nullable=False, index=True)
+    title = Column(String(255), nullable=False)
+    difficulty = Column(String(10), nullable=False, default="medium")
+    # core/drafts.py values, as for questions.
+    review_status = Column(String(20), nullable=False, default="pending_review", server_default="pending_review")
+    reviewed_by_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    reviewed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=_now)
+    updated_at = Column(DateTime, default=_now, onupdate=_now)
+
+    lesson = relationship("Lesson")
+
+
 class AssignmentAttempt(Base):
     """One go at a lesson's assignment. The questions served, and the order
     their options were shown in, are fixed when the attempt starts; the
@@ -66,7 +91,9 @@ class AssignmentAttempt(Base):
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     lesson_id = Column(Integer, ForeignKey("lessons.id", ondelete="CASCADE"), nullable=False, index=True)
-    question_ids = Column(JSON, nullable=False)  # question_id strings, in the order served
+    # Item ids, in the order served: a pool question's question_id, or
+    # "t:<template id>:<n>" for a question made from a template.
+    question_ids = Column(JSON, nullable=False)
     # {question_id: [original option index, ...]} in the order shown.
     option_orders = Column(JSON, nullable=False, default=dict)
     answers = Column(JSON, nullable=True)  # {question_id: what the pupil gave}
@@ -77,6 +104,10 @@ class AssignmentAttempt(Base):
     passed = Column(Boolean, nullable=True)
     # Taken before watching the lesson, on a course with test out on.
     test_out = Column(Boolean, nullable=False, default=False, server_default=false())
+    # Template questions are rebuilt from this, for marking and for the
+    # results, so their answers are never stored or sent before hand-in.
+    # Null for attempts from before templates (all pool questions).
+    seed = Column(BigInteger, nullable=True)
     started_at = Column(DateTime, nullable=False, default=_now)
     submitted_at = Column(DateTime, nullable=True)
     # When the pupil opened the worked solutions. A retry waits for it.
