@@ -42,6 +42,21 @@ describe('Landing', () => {
     expect(within(steps).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Learn it', 'Prove it', 'Move on']);
   });
 
+  it('shows real lessons from JHS Core Mathematics in the sample course', () => {
+    renderLanding();
+    const sample = screen.getByText('JHS Core Mathematics').closest('figure');
+    const titles = within(sample).getAllByRole('listitem').map((li) => li.querySelector('.row__title').textContent);
+    expect(titles).toEqual([
+      'Introduction to Statistics',
+      'Finding the Mode',
+      'Finding the Mean',
+      'Measures of Central Tendency',
+      'Drawing a Bar Graph',
+    ]);
+    expect(within(sample).getByText('100%')).toBeInTheDocument();
+    expect(within(sample).getByText(/Assignment due/)).toBeInTheDocument();
+  });
+
   it('shows the prices from the server', async () => {
     renderLanding();
     expect(await screen.findByText('GH₵30')).toBeInTheDocument();

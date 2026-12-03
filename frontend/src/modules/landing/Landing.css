@@ -77,6 +77,12 @@
   margin: 0 -8px;
 }
 
+/* Show the whole lesson title on a phone rather than cutting it off. */
+.landing__excerpt-row .row__title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .landing__section {
   padding-top: 48px;
   padding-bottom: 48px;
