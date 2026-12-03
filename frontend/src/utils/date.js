@@ -5,6 +5,7 @@
 
 const SHORT = { day: 'numeric', month: 'short', year: 'numeric' }; // 22 Oct 2026
 const LONG = { day: 'numeric', month: 'long', year: 'numeric' }; // 22 October 2026
+const DAY_MONTH = { day: 'numeric', month: 'short' }; // 22 Oct
 
 const toDate = (value) => {
   if (value === null || value === undefined || value === '') return null;
@@ -20,4 +21,10 @@ const toDate = (value) => {
 export const formatDate = (value, { long = false, fallback = '' } = {}) => {
   const date = toDate(value);
   return date ? date.toLocaleDateString('en-GB', long ? LONG : SHORT) : fallback;
+};
+
+// "3 Dec": for recent events, where the year goes without saying.
+export const formatDayMonth = (value, fallback = '') => {
+  const date = toDate(value);
+  return date ? date.toLocaleDateString('en-GB', DAY_MONTH) : fallback;
 };

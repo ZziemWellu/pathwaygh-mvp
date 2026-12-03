@@ -1,13 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
 import api, { extractErrorMessage } from '../../services/api';
-import { formatDate } from '../../utils/date';
+import { formatDate, formatDayMonth } from '../../utils/date';
 import Button from '../../components/ui/Button';
 
 // Class progress, for school staff: one class and one course at a time.
 // Who is stuck (3 failed tries on a lesson) comes first, with unlocking the
 // next lesson for them; then each pupil's best score on each lesson. The
 // server decides who is stuck and keeps who unlocked what, when and why.
+// A unit (Number, Algebra, Handling Data...) can be opened for a whole class
+// when the scheme of work is on it: its first lesson opens for them.
 
 const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
@@ -68,6 +70,61 @@ const UnlockForm = ({ pupil, course, onDone }) => {
       </div>
       {error && <p role="alert" className="error-text small">{error}</p>}
     </form>
+  );
+};
+
+// One line: which units are open for this class, and a way to open another.
+const UnitsLine = ({ grade, course, units, openings, onDone }) => {
+  const [unitId, setUnitId] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const open = openings.filter((o) => o.grade === grade && o.course.id === course.id);
+  const closed = units.filter((u) => !open.some((o) => o.unit.id === u.id));
+  const chosen = unitId || closed[0]?.id || '';
+
+  const send = async (request) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await request();
+      setUnitId('');
+      onDone();
+    } catch (err) {
+      setError(extractErrorMessage(err, 'Could not change the units.'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="units-line small" data-testid="units-line">
+      <p>
+        <span className="strong">Units open for {grade}:</span>{' '}
+        {open.length === 0
+          ? 'none. Lessons open in course order.'
+          : open.map((o, i) => (
+            <React.Fragment key={o.id}>
+              {i > 0 && '; '}
+              {o.unit.name} (opened by {o.by || 'a staff member'}, {formatDayMonth(o.at)}){' '}
+              <button type="button" className="link-button" disabled={busy} onClick={() => send(() => api.delete(`/api/school/unit-openings/${o.id}`))} aria-label={`Close ${o.unit.name} for ${grade}`}>
+                Close
+              </button>
+            </React.Fragment>
+          ))}
+      </p>
+      {closed.length > 0 && (
+        <form className="units-line__form" onSubmit={(e) => { e.preventDefault(); send(() => api.post('/api/school/unit-openings', { grade, course_id: course.id, unit_id: chosen })); }}>
+          <label className="visually-hidden" htmlFor="cp-unit">Unit to open for {grade}</label>
+          <select id="cp-unit" className="form-select" value={chosen} onChange={(e) => setUnitId(e.target.value)}>
+            {closed.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
+          </select>
+          <Button size="sm" variant="secondary" type="submit" disabled={busy || !chosen}>
+            Open for {grade}
+          </Button>
+        </form>
+      )}
+      {error && <p role="alert" className="error-text small">{error}</p>}
+    </div>
   );
 };
 
@@ -258,6 +315,9 @@ const ClassProgress = () => {
         </Button>
       </div>
       {downloadError && <p role="alert" className="error-text small">{downloadError}</p>}
+      {activeGrade !== 'all' && activeCourse && (data.units?.[activeCourse] || []).length > 0 && (
+        <UnitsLine grade={activeGrade} course={{ id: activeCourse }} units={data.units[activeCourse]} openings={data.unit_openings || []} onDone={load} />
+      )}
 
       {!rows.length ? (
         <p className="note">No pupil in {classLabel} has started {courseTitle || 'a course'} yet.</p>

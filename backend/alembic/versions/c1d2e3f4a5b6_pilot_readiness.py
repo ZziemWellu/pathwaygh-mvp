@@ -1,4 +1,5 @@
-"""Pilot readiness (issue #109): question templates with a per-attempt seed.
+"""Pilot readiness (issue #109): question templates with a per-attempt seed,
+and units opened for a whole class.
 
 Additive only, and safe on the live database:
 
@@ -9,6 +10,9 @@ Additive only, and safe on the live database:
   rebuilt from it for marking and for the results page. Existing attempts
   keep a null seed; they only ever served stored pool questions, which stay
   in assignment_questions, so their results read exactly as before.
+- unit_openings: a school admin opened a unit (a syllabus strand) of a course
+  for a class. Empty to start with, so every pupil's lessons open exactly as
+  they did until a teacher opens a unit.
 
 Revision ID: c1d2e3f4a5b6
 Revises: b0c1d2e3f4a5
@@ -42,7 +46,24 @@ def upgrade() -> None:
 
     op.add_column("assignment_attempts", sa.Column("seed", sa.BigInteger(), nullable=True))
 
+    op.create_table(
+        "unit_openings",
+        sa.Column("id", sa.Integer(), primary_key=True),
+        sa.Column("school_id", sa.Integer(), sa.ForeignKey("schools.id", ondelete="CASCADE"), nullable=False),
+        sa.Column("grade", sa.String(length=50), nullable=False),
+        sa.Column("course_id", sa.Integer(), sa.ForeignKey("courses.id", ondelete="CASCADE"), nullable=False),
+        sa.Column("unit_id", sa.String(length=120), nullable=False),
+        sa.Column("opened_by_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="SET NULL"), nullable=True),
+        sa.Column("created_at", sa.DateTime(), nullable=False),
+        sa.Column("closed_at", sa.DateTime(), nullable=True),
+        sa.Column("closed_by_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="SET NULL"), nullable=True),
+    )
+    op.create_index("ix_unit_openings_school_id", "unit_openings", ["school_id"])
+    op.create_index("ix_unit_openings_course_id", "unit_openings", ["course_id"])
+    op.create_index("ix_unit_openings_school_grade", "unit_openings", ["school_id", "grade"])
+
 
 def downgrade() -> None:
+    op.drop_table("unit_openings")
     op.drop_column("assignment_attempts", "seed")
     op.drop_table("assignment_templates")

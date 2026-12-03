@@ -127,3 +127,27 @@ class LessonUnlock(Base):
     unlocked_by_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     reason = Column(String(255), nullable=False)
     created_at = Column(DateTime, nullable=False, default=_now)
+
+
+class UnitOpening(Base):
+    """A school admin opened a unit of a course for a whole class (issue
+    #109), e.g. "JHS 2 is on Statistics". The unit's first lesson opens for
+    every pupil in that class at that school, whatever comes before it in the
+    course; inside the unit each lesson still needs the one before it passed.
+    A unit is a strand of the syllabus map (data/syllabus/gh.json), read from
+    each lesson's syllabus_topic. Who opened it, when and for which class are
+    kept, as for single-pupil unlocks."""
+
+    __tablename__ = "unit_openings"
+    __table_args__ = (Index("ix_unit_openings_school_grade", "school_id", "grade"),)
+
+    id = Column(Integer, primary_key=True)
+    school_id = Column(Integer, ForeignKey("schools.id", ondelete="CASCADE"), nullable=False, index=True)
+    grade = Column(String(50), nullable=False)  # the class, as on users.grade
+    course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    unit_id = Column(String(120), nullable=False)  # a strand id, e.g. "jhs3.maths.data"
+    opened_by_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    created_at = Column(DateTime, nullable=False, default=_now)
+    # Closing keeps the row, so the record of who opened it stays.
+    closed_at = Column(DateTime, nullable=True)
+    closed_by_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)

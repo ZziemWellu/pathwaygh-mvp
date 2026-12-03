@@ -29,7 +29,7 @@ from core.secrets_compare import secrets_match
 from core.rate_limit import limiter
 from core.security import create_access_token, get_current_user, hash_password, require_school_admin
 from core.whatsapp import send_whatsapp_message
-from models.assignment import AssignmentAttempt, LessonUnlock
+from models.assignment import AssignmentAttempt, LessonUnlock, UnitOpening
 from models.course import Course, Lesson
 from models.enrollment import Enrollment
 from models.school import School
@@ -582,7 +582,25 @@ def class_progress(current_user: User = Depends(require_school_admin), db: Sessi
                 "courses": courses_out,
             }
         )
-    return {"success": True, "stuck_after": gating.STUCK_AFTER_FAILURES, "pupils": out}
+    return {
+        "success": True,
+        "stuck_after": gating.STUCK_AFTER_FAILURES,
+        "pupils": out,
+        "units": {courses[cid].slug: gating.course_units(lessons) for cid, lessons in lessons_by_course.items()},
+        "unit_openings": _unit_openings(db, current_user.school_id),
+    }
+
+
+def _unit_openings(db: Session, school_id: int) -> list:
+    rows = (
+        db.query(UnitOpening, Course, User.full_name)
+        .join(Course, Course.id == UnitOpening.course_id)
+        .outerjoin(User, User.id == UnitOpening.opened_by_id)
+        .filter(UnitOpening.school_id == school_id, UnitOpening.closed_at.is_(None))
+        .order_by(UnitOpening.id)
+        .all()
+    )
+    return [gating.opening_out(opening, by_name, course=course) for opening, course, by_name in rows]
 
 
 def _last_active(pupil: gating.PupilData) -> Optional[str]:
@@ -637,6 +655,67 @@ def export_class_progress(
         media_type="text/csv",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+class UnitOpeningRequest(BaseModel):
+    grade: str = Field(min_length=1, max_length=50)  # the class, e.g. "JHS 2"
+    course_id: str = Field(min_length=1, max_length=255)  # the course's slug
+    unit_id: str = Field(min_length=1, max_length=120)
+
+
+@router.post("/unit-openings")
+def open_unit(request: UnitOpeningRequest, current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
+    """Opens a unit of a course for a whole class: its first lesson opens for
+    every pupil in that class here, whatever comes before it. Inside the unit
+    each lesson still needs the one before it passed. Who, when and which
+    class are kept."""
+    grade = request.grade.strip()
+    course = db.query(Course).filter(Course.slug == request.course_id).first()
+    if not course or not course_is_shown(course):
+        raise HTTPException(status_code=404, detail="Course not found")
+    units = {unit["id"]: unit for unit in gating.course_units(visible_lessons(course))}
+    if request.unit_id not in units:
+        raise HTTPException(status_code=404, detail="That unit isn't in this course")
+    in_class = (
+        db.query(User.id)
+        .filter(User.school_id == current_user.school_id, User.grade == grade, User.is_school_admin.is_(False))
+        .first()
+    )
+    if not in_class:
+        raise HTTPException(status_code=400, detail=f"No pupil at your school is in {grade}")
+    already = (
+        db.query(UnitOpening)
+        .filter(
+            UnitOpening.school_id == current_user.school_id,
+            UnitOpening.grade == grade,
+            UnitOpening.course_id == course.id,
+            UnitOpening.unit_id == request.unit_id,
+            UnitOpening.closed_at.is_(None),
+        )
+        .first()
+    )
+    if already:
+        raise HTTPException(status_code=400, detail=f"{units[request.unit_id]['name']} is already open for {grade}")
+    opening = UnitOpening(
+        school_id=current_user.school_id, grade=grade, course_id=course.id, unit_id=request.unit_id, opened_by_id=current_user.id
+    )
+    db.add(opening)
+    db.commit()
+    db.refresh(opening)
+    return {"success": True, "opening": gating.opening_out(opening, current_user.full_name, units[request.unit_id]["name"], course)}
+
+
+@router.delete("/unit-openings/{opening_id}")
+def close_unit(opening_id: int, current_user: User = Depends(require_school_admin), db: Session = Depends(get_db)):
+    """Stops opening the unit for the class. Lessons pupils have already
+    passed stay open; the record of who opened it is kept."""
+    opening = db.get(UnitOpening, opening_id)
+    if not opening or opening.school_id != current_user.school_id or opening.closed_at is not None:
+        raise HTTPException(status_code=404, detail="Not found")
+    opening.closed_at = gating.utcnow()
+    opening.closed_by_id = current_user.id
+    db.commit()
+    return {"success": True}
 
 
 @router.post("/students/{student_id}/unlock")

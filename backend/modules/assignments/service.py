@@ -1,9 +1,14 @@
 """Lesson gating: which lessons a pupil may open, and the assignment rules.
 
-The rules (issue #102, decided 2 Dec 2026):
+The rules (issue #102, decided 2 Dec 2026; units from issue #109):
 
 - Lessons in a course are taken in order_index order. The first is open. Each
   later lesson opens when the one before it is passed.
+- Lessons belong to units: the syllabus strand of their syllabus_topic (e.g.
+  Number, Algebra, Handling Data). A school admin can open a unit for a whole
+  class. Then the unit's first lesson is open for those pupils whatever comes
+  before it, and inside the unit each lesson still needs the one before it
+  passed. Nothing opens this way unless a teacher does it.
 - Passed means scoring at least 70% on that lesson's assignment. Watching is
   not enough; starting the assignment needs the lesson marked watched or read
   first, unless the course allows "test out".
@@ -29,11 +34,12 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from core.drafts import is_draft, is_live, serve_drafts
-from models.assignment import AssignmentAttempt, AssignmentQuestion, AssignmentTemplate, LessonUnlock
+from models.assignment import AssignmentAttempt, AssignmentQuestion, AssignmentTemplate, LessonUnlock, UnitOpening
 from models.course import Course, Lesson
 from models.progress import LessonProgress
 from models.user import User
 from modules.assignments import templates as question_templates
+from modules.content.syllabus import topic_index
 
 PASS_MARK = 70
 QUESTIONS_PER_ATTEMPT = 10
@@ -141,6 +147,9 @@ class LessonState:
     # The lesson that has to be passed to open this one, when it's locked.
     blocked_by: Optional[Lesson] = None
     stuck: bool = False
+    unit: Optional[dict] = None
+    # Set when this lesson is open because its unit was opened for the class.
+    unit_opening: Optional[dict] = None
     extra: dict = field(default_factory=dict)
 
     def out(self) -> dict:
@@ -156,6 +165,8 @@ class LessonState:
             "stuck": self.stuck,
             "grandfathered": self.grandfathered,
             "unlock": self.unlock,
+            "unit": self.unit,
+            "unit_opening": self.unit_opening,
             "blocked_by": (
                 {"id": self.blocked_by.slug, "title": self.blocked_by.title} if self.blocked_by is not None else None
             ),
@@ -169,12 +180,77 @@ class PupilData:
     attempts: Dict[int, list] = field(default_factory=lambda: defaultdict(list))
     unlocks: Dict[int, list] = field(default_factory=lambda: defaultdict(list))
     progress: Dict[int, LessonProgress] = field(default_factory=dict)
+    # {(course id, unit id): opening} for units opened for the pupil's class.
+    open_units: Dict[tuple, dict] = field(default_factory=dict)
+
+
+def lesson_unit(lesson: Lesson) -> Optional[dict]:
+    """The unit a lesson is in: the syllabus strand of its topic."""
+    entry = topic_index().get(lesson.syllabus_topic) if lesson.syllabus_topic else None
+    if entry is None:
+        return None
+    return {"id": entry["strand"]["id"], "name": entry["strand"]["name"]}
+
+
+def course_units(lessons: List[Lesson]) -> List[dict]:
+    """A course's units, in the order their first lesson comes."""
+    units: Dict[str, dict] = {}
+    for lesson in lessons:
+        unit = lesson_unit(lesson)
+        if unit and unit["id"] not in units:
+            units[unit["id"]] = unit
+    return list(units.values())
+
+
+def opening_out(opening: UnitOpening, by_name: Optional[str], unit_name: Optional[str] = None, course: Optional[Course] = None) -> dict:
+    out = {
+        "id": opening.id,
+        "grade": opening.grade,
+        "unit": {"id": opening.unit_id, "name": unit_name or unit_name_for(opening.unit_id)},
+        "by": by_name,
+        "at": as_utc(opening.created_at).isoformat() if opening.created_at else None,
+    }
+    if course is not None:
+        out["course"] = {"id": course.slug, "title": course.title}
+    return out
+
+
+def unit_name_for(unit_id: str) -> str:
+    for entry in topic_index().values():
+        if entry["strand"]["id"] == unit_id:
+            return entry["strand"]["name"]
+    return unit_id
+
+
+def load_open_units(db: Session, users: List[User]) -> Dict[int, Dict[tuple, dict]]:
+    """{user id: {(course id, unit id): opening}} for units opened for each
+    pupil's class at their school."""
+    out: Dict[int, Dict[tuple, dict]] = {u.id: {} for u in users}
+    classes = {(u.school_id, u.grade) for u in users if u.school_id and u.grade}
+    if not classes:
+        return out
+    rows = (
+        db.query(UnitOpening, User.full_name)
+        .outerjoin(User, User.id == UnitOpening.opened_by_id)
+        .filter(UnitOpening.school_id.in_({school for school, _ in classes}), UnitOpening.closed_at.is_(None))
+        .order_by(UnitOpening.id)
+        .all()
+    )
+    by_class: Dict[tuple, Dict[tuple, dict]] = defaultdict(dict)
+    for opening, by_name in rows:
+        by_class[(opening.school_id, opening.grade)][(opening.course_id, opening.unit_id)] = opening_out(opening, by_name)
+    for u in users:
+        out[u.id] = dict(by_class.get((u.school_id, u.grade), {}))
+    return out
 
 
 def load_pupil_data(db: Session, user_ids: List[int], lesson_ids: List[int]) -> Dict[int, PupilData]:
     data = {uid: PupilData() for uid in user_ids}
     if not user_ids or not lesson_ids:
         return data
+    users = db.query(User).filter(User.id.in_(user_ids)).all()
+    for uid, units in load_open_units(db, users).items():
+        data[uid].open_units = units
     for attempt in (
         db.query(AssignmentAttempt)
         .filter(AssignmentAttempt.user_id.in_(user_ids), AssignmentAttempt.lesson_id.in_(lesson_ids))
@@ -217,6 +293,7 @@ def compute_states(lessons: List[Lesson], counts: Dict[int, int], pupil: PupilDa
     states: Dict[int, LessonState] = {}
     previous_clears = True
     previous: Optional[Lesson] = None
+    previous_unit_id = None
     for lesson in lessons:
         submitted = [a for a in pupil.attempts.get(lesson.id, []) if a.submitted_at is not None]
         failed = sum(1 for a in submitted if not a.passed)
@@ -228,13 +305,22 @@ def compute_states(lessons: List[Lesson], counts: Dict[int, int], pupil: PupilDa
         unlocks = pupil.unlocks.get(lesson.id) or []
         count = counts.get(lesson.id, 0)
         has_assignment = count > 0
+        unit = lesson_unit(lesson)
+        unit_id = unit["id"] if unit else None
 
-        is_open = bypass or previous_clears or bool(unlocks) or passed
+        # The first lesson of a unit opened for the pupil's class starts a
+        # fresh chain: it doesn't wait for anything before it.
+        opening = None
+        if unit_id and unit_id != previous_unit_id:
+            opening = pupil.open_units.get((lesson.course_id, unit_id))
+        chain_clears = previous_clears or opening is not None
+
+        is_open = bypass or chain_clears or bool(unlocks) or passed
         if passed:
             status = PASSED
         elif not is_open:
             status = LOCKED
-        elif unlocks and not previous_clears:
+        elif unlocks and not chain_clears:
             status = UNLOCKED
         elif has_assignment and watched:
             status = DUE
@@ -255,11 +341,14 @@ def compute_states(lessons: List[Lesson], counts: Dict[int, int], pupil: PupilDa
             unlock=unlocks[-1] if unlocks else None,
             blocked_by=previous if status == LOCKED else None,
             stuck=not passed and failed >= STUCK_AFTER_FAILURES,
+            unit=unit,
+            unit_opening=opening if opening is not None and not previous_clears else None,
         )
         # A lesson with no assignment can't block - but only once it's open
         # itself, so it can't be used to skip past a locked one.
         previous_clears = passed or (is_open and not has_assignment)
         previous = lesson
+        previous_unit_id = unit_id
     # A locked lesson names the lesson that actually has to be passed: the
     # nearest lesson before it that is open but not passed.
     last_blocker = None

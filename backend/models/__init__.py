@@ -1,5 +1,5 @@
 from models.active_quiz import ActiveQuiz
-from models.assignment import AssignmentAttempt, AssignmentQuestion, AssignmentTemplate, LessonUnlock
+from models.assignment import AssignmentAttempt, AssignmentQuestion, AssignmentTemplate, LessonUnlock, UnitOpening
 from models.content import ContentQuestion, ContentReport, ContentReview
 from models.course import Course, Exercise, Lesson
 from models.enrollment import Enrollment

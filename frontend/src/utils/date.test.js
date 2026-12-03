@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate } from './date';
+import { formatDate, formatDayMonth } from './date';
 
 describe('formatDate', () => {
   it('formats day-month-year, not the US month/day order', () => {
@@ -25,5 +25,12 @@ describe('formatDate', () => {
     expect(formatDate('', { fallback: 'N/A' })).toBe('N/A');
     expect(formatDate('Announced annually', { fallback: 'N/A' })).toBe('N/A');
     expect(formatDate(null)).toBe('');
+  });
+});
+
+describe('formatDayMonth', () => {
+  it('gives the day and short month', () => {
+    expect(formatDayMonth('2026-12-03T09:00:00Z')).toBe('3 Dec');
+    expect(formatDayMonth(null, '–')).toBe('–');
   });
 });

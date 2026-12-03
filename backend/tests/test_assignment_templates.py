@@ -309,9 +309,9 @@ def test_the_migration_is_additive_and_rolls_back():
         migration.op = Operations(MigrationContext.configure(conn))
         migration.upgrade()
         assert conn.execute(text("SELECT seed, question_ids FROM assignment_attempts")).one() == (None, '["q1"]')
-        assert "assignment_templates" in inspect(conn).get_table_names()
+        assert {"assignment_templates", "unit_openings"} <= set(inspect(conn).get_table_names())
 
         migration.downgrade()
-        assert "assignment_templates" not in inspect(conn).get_table_names()
+        assert not {"assignment_templates", "unit_openings"} & set(inspect(conn).get_table_names())
         assert "seed" not in {c["name"] for c in inspect(conn).get_columns("assignment_attempts")}
         assert conn.execute(text("SELECT count(*) FROM assignment_attempts")).scalar() == 1
