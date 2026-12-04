@@ -169,3 +169,34 @@ def test_the_seed_runs_twice_without_duplicates(db_session, content):
     from core.security import verify_password
 
     assert verify_password("second-pass-2", again["accounts"][0].password_hash)
+
+
+def test_demo_pupils_get_draft_questions_with_the_switch_off(client, db_session, demo, monkeypatch):
+    """Drafts switched off for the real pilot must not empty the demo's
+    assignments: demo users always get draft questions and templates inside
+    live courses; a real pupil gets none."""
+    monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", "0")
+    course = Course(slug="jhs-science", title="JHS Integrated Science", level="jhs", country="GH")
+    db_session.add(course)
+    db_session.flush()
+    lesson = Lesson(course_id=course.id, slug="jhs-science-1", title="Cells", lesson_type="text", content="x", order_index=0)
+    db_session.add(lesson)
+    db_session.flush()
+    db_session.add(AssignmentQuestion(
+        question_id="science-draft-1", lesson_id=lesson.id, type="mcq", question="Which is a cell part?",
+        options=["nucleus", "wheel", "roof", "pen"], correct_index=0, explanation="The nucleus.",
+        difficulty="easy", order_index=0, review_status="pending_review",
+    ))
+    db_session.commit()
+
+    demo_pupil = _headers(demo["pupils"][1])
+    overview = client.get("/api/learn/lessons/jhs-science-1/assignment", headers=demo_pupil).json()
+    assert overview["question_count"] == 1 and overview["has_assignment"] is True
+    assert client.post("/api/learn/lessons/jhs-science-1/progress", json={"watched": True}, headers=demo_pupil).status_code == 200
+    started = client.post("/api/learn/lessons/jhs-science-1/assignment/attempts", headers=demo_pupil)
+    assert started.status_code == 200, started.text
+    assert [q["question"] for q in started.json()["attempt"]["questions"]] == ["Which is a cell part?"]
+
+    real = register_user(client, email="pupil@real.com")
+    real_headers = {"Authorization": f"Bearer {real['token']}"}
+    assert client.get("/api/learn/lessons/jhs-science-1/assignment", headers=real_headers).json()["question_count"] == 0

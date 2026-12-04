@@ -35,7 +35,7 @@ from typing import Dict, Iterable, List, Optional
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from core.drafts import is_draft, is_live, serve_drafts
+from core.drafts import drafts_served_to, is_draft, is_live, serve_drafts
 from models.assignment import AssignmentAttempt, AssignmentQuestion, AssignmentTemplate, LessonUnlock, UnitOpening
 from models.course import Course, Lesson
 from models.progress import LessonProgress
@@ -76,23 +76,25 @@ def bypasses_gate(user: Optional[User]) -> bool:
     return bool(user and (user.is_admin or user.is_school_admin or getattr(user, "is_contributor", False)))
 
 
-def question_available(review_status: Optional[str]) -> bool:
+def question_available(review_status: Optional[str], include_drafts: Optional[bool] = None) -> bool:
+    """include_drafts: whether drafts are served to this viewer
+    (core.drafts.drafts_served_to). None means what a real pupil gets."""
     if is_draft(review_status):
-        return serve_drafts()
+        return serve_drafts() if include_drafts is None else include_drafts
     return is_live(review_status)
 
 
-def available_questions(db: Session, lesson_id: int) -> List[AssignmentQuestion]:
+def available_questions(db: Session, lesson_id: int, include_drafts: Optional[bool] = None) -> List[AssignmentQuestion]:
     rows = (
         db.query(AssignmentQuestion)
         .filter(AssignmentQuestion.lesson_id == lesson_id)
         .order_by(AssignmentQuestion.order_index, AssignmentQuestion.id)
         .all()
     )
-    return [q for q in rows if question_available(q.review_status)]
+    return [q for q in rows if question_available(q.review_status, include_drafts)]
 
 
-def available_templates(db: Session, lesson_id: int) -> List[AssignmentTemplate]:
+def available_templates(db: Session, lesson_id: int, include_drafts: Optional[bool] = None) -> List[AssignmentTemplate]:
     """Templates pupils may get: reviewed like questions, and still in code."""
     rows = (
         db.query(AssignmentTemplate)
@@ -100,10 +102,10 @@ def available_templates(db: Session, lesson_id: int) -> List[AssignmentTemplate]
         .order_by(AssignmentTemplate.id)
         .all()
     )
-    return [t for t in rows if t.template_id in question_templates.TEMPLATES and question_available(t.review_status)]
+    return [t for t in rows if t.template_id in question_templates.TEMPLATES and question_available(t.review_status, include_drafts)]
 
 
-def available_counts(db: Session, lesson_ids: Iterable[int]) -> Dict[int, int]:
+def available_counts(db: Session, lesson_ids: Iterable[int], include_drafts: Optional[bool] = None) -> Dict[int, int]:
     """Stored questions plus templates pupils may get, per lesson."""
     lesson_ids = list(lesson_ids)
     if not lesson_ids:
@@ -116,14 +118,14 @@ def available_counts(db: Session, lesson_ids: Iterable[int]) -> Dict[int, int]:
     )
     counts: Dict[int, int] = defaultdict(int)
     for lesson_id, status, count in rows:
-        if question_available(status):
+        if question_available(status, include_drafts):
             counts[lesson_id] += count
     for lesson_id, template_id, status in (
         db.query(AssignmentTemplate.lesson_id, AssignmentTemplate.template_id, AssignmentTemplate.review_status)
         .filter(AssignmentTemplate.lesson_id.in_(lesson_ids))
         .all()
     ):
-        if template_id in question_templates.TEMPLATES and question_available(status):
+        if template_id in question_templates.TEMPLATES and question_available(status, include_drafts):
             counts[lesson_id] += 1
     return counts
 
@@ -390,7 +392,7 @@ def pass_counts(lessons: List[Lesson], states: Dict[int, LessonState]) -> dict:
 
 
 def course_states(db: Session, user: Optional[User], course: Course, lessons: List[Lesson]) -> Dict[int, LessonState]:
-    counts = available_counts(db, [lesson.id for lesson in lessons])
+    counts = available_counts(db, [lesson.id for lesson in lessons], drafts_served_to(user))
     if user is None:
         return compute_states(lessons, counts, PupilData())
     pupil = load_pupil_data(db, [user.id], [lesson.id for lesson in lessons])[user.id]

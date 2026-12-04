@@ -23,7 +23,7 @@ from core.csv_safe import csv_safe
 from core.accounts import correct_level, find_user, issue_username, temporary_password
 from core.database import get_db
 from core.demo import user_in_demo_school
-from core.drafts import course_is_shown, visible_lessons
+from core.drafts import course_is_shown, drafts_served_to, visible_lessons
 from core.levels import STUDENT_LEVELS, level_from_grade
 from core.phone import normalize_phone
 from core.secrets_compare import secrets_match
@@ -565,7 +565,7 @@ def _class_rows(db: Session, school_id: int, viewer: Optional[User] = None):
     courses = {c.id: c for c in db.query(Course).filter(Course.id.in_(course_ids)).all()} if course_ids else {}
     lessons_by_course = {cid: visible_lessons(course, viewer) for cid, course in courses.items()}
     all_lesson_ids = [lesson.id for lessons in lessons_by_course.values() for lesson in lessons]
-    counts = gating.available_counts(db, all_lesson_ids)
+    counts = gating.available_counts(db, all_lesson_ids, drafts_served_to(viewer))
     data = gating.load_pupil_data(db, pupil_ids, all_lesson_ids)
     enrolled = {}
     for e in enrolments:
