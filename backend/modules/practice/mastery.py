@@ -83,7 +83,7 @@ def effective_mastery(mastery: SkillMastery, now: Optional[datetime] = None) -> 
 def serve_draft_questions() -> bool:
     """Questions no teacher has checked stay away from students unless this is
     deliberately switched on, because a wrong answer teaches something wrong.
-    The same switch covers draft lessons and courses: see core/drafts.py."""
+    It never shows pupils a whole draft course or lesson: see core/drafts.py."""
     return serve_drafts()
 
 
@@ -237,7 +237,8 @@ def load_questions(db: Optional[Session] = None, include_drafts: Optional[bool] 
     the data file is missing or unreadable.
 
     Students get live questions only, and drafts too when
-    SERVE_DRAFT_QUESTIONS=1. review=True returns everything, rejected
+    SERVE_DRAFT_QUESTIONS=1 (or, given include_drafts from
+    core.drafts.drafts_served_to, always for a demo school's users). review=True returns everything, rejected
     questions included, for the content tools.
 
     Shared by the practice router (question selection), the dashboard (topic

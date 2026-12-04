@@ -83,7 +83,7 @@ def overview_for_users(db: Session, user_ids: list) -> dict:
             course = courses.get(e.course_id)
             if not course:
                 continue
-            # What the student can see: drafts don't count unless served.
+            # What the student can see: draft lessons and courses don't count.
             lessons = visible_lessons(course) if course_is_shown(course) else []
             lessons_total += len(lessons)
             lessons_completed += sum(1 for lesson in lessons if lesson.id in watched_ids)

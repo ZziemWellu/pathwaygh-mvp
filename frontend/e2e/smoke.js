@@ -73,6 +73,31 @@ try {
   check('the landing page shows an example pupil', await landing.getByTestId('sample-caption').isVisible());
   await landing.getByText(/Per pupil, per term/).waitFor();
   check('the landing page shows prices from the server', true);
+
+  // --- Drafts never reach the public: the seed has a "(draft)" course.
+  const publicCourses = await (await desktop.request.get(`${API}/api/learn/courses`)).json();
+  check('a visitor gets no "(draft)" course', publicCourses.length > 0 && !publicCourses.some((c) => /\(draft\)/.test(c.title)), publicCourses.map((c) => c.title).join(', '));
+
+  // --- Landing tags follow /api/public/status. The tutor is off here (Gemini).
+  const tutorCard = (page) => page.locator('article', { has: page.getByRole('heading', { name: /Practice with an AI tutor/ }) });
+  await landing.getByTestId('country-GH').getByText('Available').waitFor();
+  check('with the tutor off, its card says "Coming soon"', (await tutorCard(landing).getByText('Coming soon').count()) === 1);
+  check('the hero marks the AI tutor as coming', /checks its own maths\s*Coming soon/.test(await landing.locator('.landing__lede').innerText()));
+  check('Nigeria is tagged "Practice questions"', /Practice questions/.test(await landing.getByTestId('country-NG').innerText()));
+  check('the landing page says lessons are in English for now', await landing.getByText('Lessons in English for now').isVisible());
+  // Its own context: a service worker would answer before the route could.
+  const tutorOnContext = await browser.newContext({ viewport: { width: 1366, height: 900 }, serviceWorkers: 'block' });
+  const tutorOn = await tutorOnContext.newPage();
+  tutorOn.on('pageerror', (e) => errors.push(String(e)));
+  await tutorOn.route('**/api/public/status', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, json: { ...(await response.json()), tutor_for_pupils: true } });
+  });
+  await tutorOn.goto(BASE);
+  await tutorOn.getByTestId('country-GH').getByText('Available').waitFor();
+  check('with the tutor on, its card has no "Coming soon"', (await tutorCard(tutorOn).getByText('Coming soon').count()) === 0);
+  check('with the tutor on, the hero has no "Coming soon"', !/Coming soon/.test(await tutorOn.locator('.landing__lede').innerText()));
+  await tutorOnContext.close();
   const narrow = await browser.newPage({ viewport: { width: 360, height: 780 } });
   await narrow.goto(BASE);
   await narrow.getByRole('button', { name: 'Start learning' }).waitFor();
@@ -148,6 +173,9 @@ try {
   // --- Pupils never reach the AI tutor while the provider is Gemini (the
   // default, as here): no hint button, and the API refuses.
   await page.goto(`${BASE}/learn`);
+  await page.getByText('JHS Core Mathematics').first().waitFor();
+  check('a pupil sees no "(draft)" course', !/\(draft\)/.test(await page.locator('main').innerText()));
+  check('a real pupil sees no demo strip', (await page.getByTestId('demo-strip').count()) === 0);
   await page.getByText('JHS Core Mathematics').first().click();
   await page.getByRole('button', { name: /enroll in course/i }).click();
   await page.getByText('One', { exact: true }).first().click();
@@ -335,6 +363,29 @@ try {
   await pupilPage.getByRole('button', { name: /save my password/i }).click();
   await pupilPage.getByRole('heading', { name: /choose your own password/i }).waitFor({ state: 'detached' });
   check('after changing it, the app opens', true);
+
+  // --- The demo school (scripts/seed_demo_school.py): its admin sees the
+  // strip on every page, draft courses, and a full Class progress.
+  const demoLogin = await desktop.request.post(`${API}/api/auth/login`, { data: { identifier: 'demo.head', password: process.env.DEMO_SCHOOL_PASSWORD || '' } });
+  check('the demo admin can sign in', demoLogin.ok(), `status ${demoLogin.status()}`);
+  if (demoLogin.ok()) {
+    const demoPage = await desktop.newPage();
+    demoPage.on('pageerror', (e) => errors.push(String(e)));
+    await signIn(demoPage, await demoLogin.json());
+    await demoPage.goto(`${BASE}/school-admin`);
+    await demoPage.getByTestId('demo-strip').waitFor();
+    check('the demo strip says what it is', /Demo school: sample pupils and content, for showing how Learning Hotspot works\./.test(await demoPage.getByTestId('demo-strip').innerText()));
+    await demoPage.locator('#cp-class').selectOption('all');
+    await demoPage.getByText(/^25 pupils/).waitFor();
+    check('the demo admin sees all 25 pupils in Class progress', true);
+    check('Class progress shows stuck pupils', (await demoPage.locator('.cp-stuck-row').count()) >= 3);
+    check('Class progress shows passed lessons', (await demoPage.locator('.cp-score--passed').count()) > 20);
+    await axeCheck(demoPage, 'the demo school dashboard');
+    await demoPage.goto(`${BASE}/learn`);
+    await demoPage.getByText('JHS 3 Mathematics (draft)').waitFor();
+    check('the demo school sees draft courses, with the strip', await demoPage.getByTestId('demo-strip').isVisible());
+    await demoPage.close();
+  }
 
   check('no uncaught page errors', errors.length === 0, errors.join(' | ').slice(0, 300));
 } catch (error) {

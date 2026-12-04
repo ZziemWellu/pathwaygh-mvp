@@ -28,7 +28,7 @@ _WORD_RE = re.compile(r"[a-z0-9]+")
 
 def _lesson_grounding(db: Session, lesson_id: str) -> Optional[str]:
     lesson = db.query(Lesson).filter(Lesson.slug == lesson_id).first()
-    # A draft lesson only grounds the tutor where students may read it.
+    # A draft lesson never grounds the tutor: pupils may not read it.
     if not lesson or not lesson.content or not shown_to(lesson.review_status, None):
         return None
     return f'Lesson content for "{lesson.title}":\n{lesson.content[:MAX_LESSON_CONTENT_CHARS]}'

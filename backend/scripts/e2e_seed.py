@@ -42,6 +42,18 @@ for slug, level in (("jhs-demo", "jhs"), ("shs-demo", "shs")):
     for n, title in enumerate(("Three", "Four", "Five", "Six"), start=3):
         db.add(Lesson(course_id=course.id, slug=f"{slug}-{n}", title=title, lesson_type="text", order_index=n - 1, content="More"))
     db.flush()
+    if slug == "jhs-demo":
+        # Lessons Two to Six get an assignment question each, and the course
+        # two syllabus units, so the demo school (scripts/seed_demo_school.py)
+        # has stuck pupils, a logged unlock and a unit opened.
+        for n, lesson in enumerate(db.query(Lesson).filter(Lesson.course_id == course.id).order_by(Lesson.order_index), start=1):
+            lesson.syllabus_topic = "jhs3.maths.number.number-numeration" if n <= 3 else "jhs3.maths.data.averages"
+            if n > 1:
+                db.add(AssignmentQuestion(
+                    question_id=f"{slug}-l{n}-q1", lesson_id=lesson.id, type="mcq", question="Pick the word yes.",
+                    options=["yes", "no", "maybe", "never"], correct_index=0, explanation="The word is yes.",
+                    difficulty="easy", order_index=0, review_status="approved",
+                ))
     # Lesson One's assignment: typed-number questions made fresh on every
     # attempt from the demo template (modules/assignments/templates/demo.py),
     # approved below, so the smoke test can fail it, see new numbers on the
@@ -51,6 +63,12 @@ for slug, level in (("jhs-demo", "jhs"), ("shs-demo", "shs")):
         options=["yes", "no", "maybe", "never"], correct_index=0, explanation="The word is yes.",
         difficulty="hard", order_index=10, review_status="approved",
     ))
+# A draft course, titled as the imported ones are: visitors and pupils must
+# never see it; the demo school does.
+draft = Course(slug="jhs3-draft", title="JHS 3 Mathematics (draft)", description="Draft", level="jhs", country="GH", review_status="pending_review")
+db.add(draft)
+db.flush()
+db.add(Lesson(course_id=draft.id, slug="jhs3-draft-1", title="Sets", lesson_type="text", order_index=0, content="Draft", review_status="pending_review"))
 # One video lesson, first in its course so it is open: the smoke test checks
 # the player only loads when the pupil taps play.
 video_course = Course(slug="jhs-video-demo", title="JHS Video Demo", description="Demo", level="jhs", country="GH")

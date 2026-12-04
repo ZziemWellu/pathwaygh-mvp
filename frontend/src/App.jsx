@@ -48,6 +48,7 @@ const PolicyLinks = ({ onPrivacy }) => (
 );
 import Button from './components/ui/Button';
 import MobileTabBar from './components/common/MobileTabBar';
+import DemoStrip from './components/common/DemoStrip';
 import Landing from './modules/landing/Landing';
 import { REMOVED_PATHS } from './constants/removedPaths';
 
@@ -269,6 +270,7 @@ const App = () => {
         width: '100%'
       }}>
         <a href="#main-content" className="skip-link">Skip to main content</a>
+        <DemoStrip user={user} />
         <header className="app-header">
           <div>
             <h1 style={{ color: 'var(--primary)', fontSize: '1.375rem', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}><UserCountryFlag size={22} /> Learning Hotspot</h1>

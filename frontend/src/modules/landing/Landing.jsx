@@ -8,26 +8,37 @@ import SierraLeoneFlag from '../../components/common/SierraLeoneFlag';
 import LiberiaFlag from '../../components/common/LiberiaFlag';
 import GambiaFlag from '../../components/common/GambiaFlag';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
+import { countryAvailability, countryStatus, lessonsOnlyInEnglish, usePublicStatus } from '../../hooks/usePublicStatus';
 import './Landing.css';
 
 const COUNTRIES = [
-  { name: 'Ghana', Flag: GhanaFlag },
-  { name: 'Nigeria', Flag: NigeriaFlag },
-  { name: 'Sierra Leone', Flag: SierraLeoneFlag },
-  { name: 'Liberia', Flag: LiberiaFlag },
-  { name: 'The Gambia', Flag: GambiaFlag },
+  { code: 'GH', name: 'Ghana', Flag: GhanaFlag },
+  { code: 'NG', name: 'Nigeria', Flag: NigeriaFlag },
+  { code: 'SL', name: 'Sierra Leone', Flag: SierraLeoneFlag },
+  { code: 'LR', name: 'Liberia', Flag: LiberiaFlag },
+  { code: 'GM', name: 'The Gambia', Flag: GambiaFlag },
 ];
 
+// The real flow, lesson by lesson (modules/assignments on the server).
 const STEPS = [
   {
-    title: 'Choose your country and level',
-    body: "Courses and practice questions follow your country's syllabus - primary, JHS or SHS.",
+    title: 'Watch or read the lesson',
+    body: "Each lesson is a short video or a page to read, following your country's syllabus.",
   },
   {
-    title: 'Learn and practise every day',
-    body: "Watch short video lessons, take WASSCE practice quizzes and ask the AI tutor when you're stuck.",
+    title: 'Pass the 10-question assignment',
+    body: 'Score 70% to pass. Miss it and you read the worked answers, then try again with new numbers.',
+  },
+  {
+    title: 'The next lesson opens',
+    body: 'Pass and the next lesson is yours, and your teacher sees who is stuck.',
   },
 ];
+
+// A small "Coming soon" (or "Available") pill beside what it describes.
+const Tag = ({ children, tone = 'soon' }) => (
+  <span className={`landing__tag landing__tag--${tone}`}>{children}</span>
+);
 
 const FEATURES = [
   {
@@ -41,6 +52,7 @@ const FEATURES = [
     tint: 'accent',
     title: 'Practice with an AI tutor',
     body: 'Exam-style quizzes, and a tutor that gives hints before answers and double-checks its maths with a calculator.',
+    live: 'tutor_for_pupils',
   },
   {
     icon: Layers,
@@ -53,6 +65,9 @@ const FEATURES = [
     tint: 'rose',
     title: 'Parents & schools in the loop',
     body: 'Weekly WhatsApp progress summaries for guardians, and class rosters and completion reports for schools.',
+    // The tag goes after the WhatsApp sentence, not on the whole card.
+    tagAfter: 'Weekly WhatsApp progress summaries for guardians',
+    live: 'whatsapp_summaries',
   },
 ];
 
@@ -151,6 +166,9 @@ const PriceTable = ({ prices }) => {
 // Learning Hotspot is and who it's for, before being asked for anything.
 const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) => {
   const [prices, setPrices] = useState(null);
+  const status = usePublicStatus();
+  // Only once the server has said so: nothing is tagged while it's unknown.
+  const comingSoon = (key) => Boolean(status) && !status[key];
 
   useEffect(() => {
     api
@@ -191,8 +209,14 @@ const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) =>
               <span>move on.</span>
             </h1>
             <p className="landing__lede">
-              Video courses, WASSCE practice with an AI tutor that checks its own maths, and flashcards - in English,
-              Twi and Nigerian Pidgin.
+              Video courses, WASSCE practice with an AI tutor that checks its own maths
+              {comingSoon('tutor_for_pupils') && (
+                <>
+                  {' '}
+                  <Tag>Coming soon</Tag>
+                </>
+              )}
+              , and flashcards - in English, Twi and Nigerian Pidgin.
             </p>
             <div className="landing__ctas">
               <button type="button" className="btn btn-primary btn-lg" onClick={onGetStarted}>
@@ -204,11 +228,15 @@ const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) =>
             </div>
             <p className="landing__label">Built for five curricula</p>
             <ul className="landing__countries">
-              {COUNTRIES.map(({ name, Flag }) => (
-                <li key={name}>
-                  <Flag size={20} /> {name}
-                </li>
-              ))}
+              {COUNTRIES.map(({ code, name, Flag }) => {
+                const availability = countryAvailability(countryStatus(status, code));
+                return (
+                  <li key={code} data-testid={`country-${code}`}>
+                    <Flag size={20} /> {name}
+                    {availability && <Tag tone={availability === 'Available' ? 'live' : 'soon'}>{availability}</Tag>}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -235,15 +263,33 @@ const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) =>
         <section id="features" className="landing__inner landing__section">
           <h2 className="landing__h2">Everything a student needs, in one place</h2>
           <div className="landing__features">
-            {FEATURES.map(({ icon: Icon, tint, title, body }) => (
-              <article key={title} className="card">
-                <span className={`landing__tile landing__tile--${tint}`}>
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))}
+            {FEATURES.map(({ icon: Icon, tint, title, body, live, tagAfter }) => {
+              const soon = live && comingSoon(live);
+              return (
+                <article key={title} className="card">
+                  <span className={`landing__tile landing__tile--${tint}`}>
+                    <Icon size={24} aria-hidden="true" />
+                  </span>
+                  <h3>
+                    {title}
+                    {soon && !tagAfter && (
+                      <>
+                        {' '}
+                        <Tag>Coming soon</Tag>
+                      </>
+                    )}
+                  </h3>
+                  {soon && tagAfter ? (
+                    <p>
+                      {tagAfter} <Tag>Coming soon</Tag>
+                      {body.slice(tagAfter.length)}
+                    </p>
+                  ) : (
+                    <p>{body}</p>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -255,6 +301,11 @@ const Landing = ({ onGetStarted, onRegisterSchool, onSignIn, onShowPrivacy }) =>
                 Switch the app and the AI tutor between English, Twi and Nigerian Pidgin. Read-aloud, larger text and a
                 dyslexia-friendly font are one tap away.
               </p>
+              {lessonsOnlyInEnglish(status) && (
+                <p className="landing__languages-note">
+                  <Tag tone="light">Lessons in English for now</Tag>
+                </p>
+              )}
             </div>
             <ul>
               <li>English</li>

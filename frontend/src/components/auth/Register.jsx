@@ -4,6 +4,7 @@ import { getCountry } from '../../constants/auth';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { CircleCheckIcon } from 'lucide-react';
 import Button from '../../components/ui/Button';
+import { COUNTRY_NAMES, countryStatus, usePublicStatus } from '../../hooks/usePublicStatus';
 
 const CLASSES = {
   primary: ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'],
@@ -35,6 +36,10 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  // A country with no courses yet can still be chosen; the form says what's ready.
+  const chosenCountry = getCountry();
+  const chosenStatus = countryStatus(usePublicStatus(), chosenCountry);
+  const coursesComing = chosenStatus && chosenStatus.courses === 0 && chosenCountry !== 'GH';
 
   useEffect(() => {
     const country = getCountry();
@@ -164,7 +169,12 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
   return (
     <div style={{ maxWidth: '400px', margin: '0 auto' }}>
       <h2 style={{ color: 'var(--primary)', textAlign: 'center' }}>{t('createAccount')}</h2>
-      
+      {coursesComing && (
+        <p data-testid="courses-coming" style={{ background: 'var(--accent-bg)', border: '1px solid var(--accent)', borderRadius: '8px', padding: '10px 12px', fontSize: '0.9375rem', marginBottom: '16px' }}>
+          Courses for {COUNTRY_NAMES[chosenCountry] || chosenCountry} are coming. Practice questions are ready now, and you can use the Ghana courses meanwhile.
+        </p>
+      )}
+
       {error && (
         <div style={{ 
           background: 'var(--danger-bg)', 

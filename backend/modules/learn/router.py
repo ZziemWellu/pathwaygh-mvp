@@ -10,7 +10,9 @@ from pydantic import BaseModel
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
+from core.availability import course_countries_for
 from core.database import get_db
+from core.demo import user_in_demo_school
 from core.drafts import course_is_shown, is_draft, shown_to, visible_lessons
 from core.levels import STUDENT_LEVELS
 from core.security import get_current_user, get_current_user_optional
@@ -117,26 +119,29 @@ def _enrolled_course_ids(db: Session, user: Optional[User]) -> set:
 
 
 def _sees_every_course(user: Optional[User]) -> bool:
-    # Anonymous visitors browse the public catalogue; staff manage all of it.
-    return user is None or user.is_admin or user.is_school_admin
+    # Anonymous visitors browse the public catalogue; staff manage all of it;
+    # a demo school's users see every country's content.
+    return user is None or user.is_admin or user.is_school_admin or user_in_demo_school(user)
 
 
 def _require_shown(user: Optional[User], course: Course, lesson: Optional[Lesson] = None) -> None:
-    """Drafts are hidden from students unless SERVE_DRAFT_QUESTIONS=1 (see
-    core/drafts.py). Hidden content reads as missing, not forbidden."""
+    """Draft courses and lessons are hidden from visitors and pupils, whatever
+    SERVE_DRAFT_QUESTIONS says (see core/drafts.py). Hidden content reads as
+    missing, not forbidden."""
     if not course_is_shown(course, user) or (lesson is not None and not shown_to(lesson.review_status, user)):
         raise HTTPException(status_code=404, detail="Lesson not found" if lesson is not None else "Course not found")
 
 
 def _require_course_access(db: Session, user: Optional[User], course: Course) -> None:
-    """A student only opens courses for their own level and country. Courses
+    """A student only opens courses for their own level and country (or
+    Ghana's, while their country has no courses yet). Courses
     they already enrolled in stay open, so moving up from JHS to SHS doesn't
     lock away finished work. Skills courses have no school
     level and are open to any level; an older account with no level yet isn't
     narrowed by level until it chooses one."""
     if _sees_every_course(user):
         return
-    wrong_country = course.country != user.country
+    wrong_country = course.country not in course_countries_for(db, user)
     wrong_level = bool(user.level) and course.level in STUDENT_LEVELS and course.level != user.level
     if not (wrong_country or wrong_level):
         return
@@ -173,7 +178,7 @@ def get_courses(
             query = query.filter(Course.country == country)
     else:
         # Server-side, so query parameters can't widen what a student sees.
-        query = query.filter(Course.country == current_user.country)
+        query = query.filter(Course.country.in_(course_countries_for(db, current_user)))
         if current_user.level:
             query = query.filter(or_(Course.level == current_user.level, Course.level.notin_(STUDENT_LEVELS)))
     if search:

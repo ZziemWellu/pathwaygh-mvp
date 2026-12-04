@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from core.database import get_db
-from core.drafts import visible_lessons
+from core.drafts import drafts_served_to, visible_lessons
 from core.security import get_current_user
 from models.assignment import AssignmentAttempt
 from models.course import Lesson
@@ -188,7 +188,8 @@ def _overview(db: Session, user: User, lesson: Lesson) -> dict:
         "watched": state.watched,
         "question_count": state.question_count,
         "questions_per_attempt": service.attempt_size(
-            len(service.available_questions(db, lesson.id)), len(service.available_templates(db, lesson.id))
+            len(service.available_questions(db, lesson.id, drafts_served_to(user))),
+            len(service.available_templates(db, lesson.id, drafts_served_to(user))),
         ),
         "pass_mark": service.PASS_MARK,
         "test_out": test_out and not state.watched,
@@ -222,8 +223,8 @@ def start_attempt(lesson_slug: str, db: Session = Depends(get_db), current_user:
         status = {"lesson_locked": 403, "wait": 429}.get(blocked["code"], 409)
         raise HTTPException(status_code=status, detail=blocked)
 
-    pool = service.available_questions(db, lesson.id)
-    template_rows = service.available_templates(db, lesson.id)
+    pool = service.available_questions(db, lesson.id, drafts_served_to(current_user))
+    template_rows = service.available_templates(db, lesson.id, drafts_served_to(current_user))
     attempts = _attempts(db, current_user, lesson)
     # Everything this pupil has seen on this lesson, so nothing repeats
     # while there is something unseen.
