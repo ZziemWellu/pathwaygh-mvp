@@ -200,3 +200,42 @@ def test_demo_pupils_get_draft_questions_with_the_switch_off(client, db_session,
     real = register_user(client, email="pupil@real.com")
     real_headers = {"Authorization": f"Bearer {real['token']}"}
     assert client.get("/api/learn/lessons/jhs-science-1/assignment", headers=real_headers).json()["question_count"] == 0
+
+
+def test_demo_pupils_get_draft_practice_questions_with_the_switch_off(client, db_session, demo, monkeypatch):
+    """The same rule for the practice bank: demo users always get draft
+    practice questions; a real pupil gets them only with the switch on."""
+    monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", "0")
+    contributor = register_user(client, email="teacher@test.com")
+    db_session.query(User).filter(User.email == "teacher@test.com").update({User.is_contributor: True})
+    db_session.commit()
+    created = client.post(
+        "/api/content/questions",
+        json={
+            "subject_id": "english", "topic_id": "jhs_letters", "topic_name": "Letter writing",
+            "syllabus_topic": "jhs3.english.writing.letter-writing",
+            "question": "Which ending suits a letter to a friend?", "correct": "Your friend, Ama",
+            "wrong": ["Yours faithfully, Ama", "To whom it may concern", "Dear Sir"],
+            "explanation": "A letter to a friend has an informal ending.", "difficulty": "easy",
+        },
+        headers={"Authorization": f"Bearer {contributor['token']}"},
+    )
+    assert created.status_code == 200, created.text
+
+    def topics(headers):
+        subjects = client.get("/api/practice/subjects", headers=headers).json()["subjects"]
+        return {t["id"] for s in subjects for t in s["topics"]}
+
+    demo_pupil = _headers(demo["pupils"][2])
+    assert "jhs_letters" in topics(demo_pupil)
+    quiz = client.post("/api/practice/quiz/start", json={"subject_id": "english", "topic": "jhs_letters", "question_count": 5}, headers=demo_pupil)
+    assert quiz.status_code == 200, quiz.text
+    assert [q["question"] for q in quiz.json()["questions"]] == ["Which ending suits a letter to a friend?"]
+    assert quiz.json()["questions"][0]["review_status"] == "pending_review"  # the page says no teacher has checked it
+
+    real = register_user(client, email="pupil@real.com")
+    real_headers = {"Authorization": f"Bearer {real['token']}"}
+    assert "jhs_letters" not in topics(real_headers)
+    assert client.post("/api/practice/quiz/start", json={"subject_id": "english", "topic": "jhs_letters"}, headers=real_headers).status_code == 404
+    monkeypatch.setenv("SERVE_DRAFT_QUESTIONS", "1")
+    assert "jhs_letters" in topics(real_headers)

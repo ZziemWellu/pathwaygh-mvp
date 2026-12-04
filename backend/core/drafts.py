@@ -12,9 +12,9 @@ Two kinds of draft, with different rules:
 - Draft practice questions and assignment questions and templates inside a
   live course are served to pupils only while SERVE_DRAFT_QUESTIONS=1 (the
   pilot uses it for JHS Core Mathematics); pupils who get one are told no
-  teacher has checked it. A demo school's users always get draft assignment
-  questions and templates, switch or not, so the demo's assignments never
-  go empty when drafts are switched off for real pupils.
+  teacher has checked it. A demo school's users always get draft practice
+  questions and assignment questions and templates, switch or not, so the
+  demo never goes empty when drafts are switched off for real pupils.
 
 The same review_status values are used for practice questions, lessons and
 courses:
@@ -43,7 +43,8 @@ def serve_drafts() -> bool:
 
 def drafts_served_to(user) -> bool:
     """Whether this viewer (None for a signed-out visitor, or for "what a
-    real pupil gets") gets draft assignment questions and templates."""
+    real pupil gets") gets draft practice questions and assignment
+    questions and templates."""
     from core.demo import user_in_demo_school
 
     return serve_drafts() or user_in_demo_school(user)

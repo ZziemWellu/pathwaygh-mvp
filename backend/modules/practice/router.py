@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from core.database import get_db
+from core.drafts import drafts_served_to
 from core.levels import primary_class
 from core.security import get_current_user, get_current_user_optional
 from models.active_quiz import ActiveQuiz
@@ -83,8 +84,9 @@ def get_all_questions(
     level: Optional[str] = None,
     class_number: Optional[int] = None,
     db: Optional[Session] = None,
+    include_drafts: Optional[bool] = None,
 ):
-    data = load_questions(db)
+    data = load_questions(db, include_drafts)
     all_questions = []
     for subject in data.get("subjects", []):
         if subject_id and subject["id"] != subject_id:
@@ -138,7 +140,7 @@ def get_subjects(
         country = current_user.country
     level = current_user.level if current_user is not None else None
     class_number = primary_class(current_user.grade) if current_user is not None else None
-    data = load_questions(db)
+    data = load_questions(db, drafts_served_to(current_user))
     # Per-subject mastery (mean decayed mastery of the topics practised), so
     # Practice can show progress per subject. None until the student has
     # answered something in that subject.
@@ -204,7 +206,10 @@ def start_quiz(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    questions = get_all_questions(request.subject_id, request.topic, request.difficulty, current_user.country, current_user.level, primary_class(current_user.grade), db)
+    questions = get_all_questions(
+        request.subject_id, request.topic, request.difficulty, current_user.country, current_user.level,
+        primary_class(current_user.grade), db, drafts_served_to(current_user),
+    )
     if not questions:
         raise HTTPException(status_code=404, detail="No questions found for the selected criteria")
 
