@@ -387,6 +387,25 @@ try {
     await demoPage.close();
   }
 
+  // --- Demo Academy Abuja (issue #116): its admin sees the Nigeria JSS draft
+  // courses and the class's activity on JSS Mathematics.
+  const abujaLogin = await desktop.request.post(`${API}/api/auth/login`, { data: { identifier: 'demo.abuja.head', password: process.env.DEMO_SCHOOL_PASSWORD || '' } });
+  check('the Abuja demo admin can sign in', abujaLogin.ok(), `status ${abujaLogin.status()}`);
+  if (abujaLogin.ok()) {
+    const abujaPage = await desktop.newPage();
+    abujaPage.on('pageerror', (e) => errors.push(String(e)));
+    await signIn(abujaPage, await abujaLogin.json());
+    await abujaPage.goto(`${BASE}/school-admin`);
+    await abujaPage.locator('#cp-class').selectOption('all');
+    await abujaPage.getByText(/^10 pupils/).waitFor();
+    check('Demo Academy Abuja shows its 10 pupils in Class progress', true);
+    check('Abuja Class progress shows passed lessons', (await abujaPage.locator('.cp-score--passed').count()) > 10);
+    await abujaPage.goto(`${BASE}/learn`);
+    await abujaPage.getByText('JSS Mathematics', { exact: true }).waitFor();
+    check('the Abuja demo school sees the Nigeria JSS courses', await abujaPage.getByText('JSS Basic Science', { exact: true }).isVisible());
+    await abujaPage.close();
+  }
+
   check('no uncaught page errors', errors.length === 0, errors.join(' | ').slice(0, 300));
 } catch (error) {
   failures.push(String(error).slice(0, 500));

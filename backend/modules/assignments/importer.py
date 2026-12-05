@@ -18,8 +18,9 @@ code (modules/assignments/templates): a new template is added as a draft for
 review, and a template that has left the code is retired. A template's review
 status is only ever changed by a reviewer.
 
-Finally it tags the live JHS Core Mathematics lessons with a syllabus topic
-(LESSON_TOPICS), so their units can be opened for a class. Only a lesson
+Finally it tags the live JHS Core Mathematics lessons, and the Nigeria JSS
+draft lessons, with a syllabus topic (LESSON_TOPICS), so their units can be
+opened for a class. Only a lesson
 with no topic yet is tagged: one set in the lesson editor is kept.
 """
 
@@ -42,6 +43,31 @@ LESSON_TOPICS = (
     ("jhs_math_numbers_numerals", "jhs3.maths.number.number-numeration"),
     ("jhs_math_algebra_add_subtract", "jhs3.maths.algebra.expressions"),
     ("jhs_math_stats_*", "jhs3.maths.data.averages"),
+    # Nigeria JSS drafts (issue #116). Their migration sets these topics
+    # already; listed here too so a lesson whose topic was cleared, or one
+    # loaded without it, gets its unit back.
+    ("ng-jss-maths-whole-numbers", "ng.jss1.maths.number.whole-numbers"),
+    ("ng-jss-maths-fractions", "ng.jss1.maths.number.fractions"),
+    ("ng-jss-maths-profit-interest", "ng.jss2.maths.basic-operations.transactions"),
+    ("ng-jss-maths-approximation", "ng.jss2.maths.basic-operations.approximation"),
+    ("ng-jss-maths-simplifying-expressions", "ng.jss1.maths.algebra.simplifying-expressions"),
+    ("ng-jss-maths-simple-equations", "ng.jss1.maths.algebra.simple-equations"),
+    ("ng-jss-maths-perimeter-area", "ng.jss1.maths.mensuration-geometry.plane-shapes"),
+    ("ng-jss-maths-angles", "ng.jss1.maths.mensuration-geometry.angles"),
+    ("ng-jss-maths-averages", "ng.jss3.maths.statistics.central-tendency"),
+    ("ng-jss-maths-pie-charts", "ng.jss3.maths.statistics.data-presentation"),
+    ("ng-jss-english-parts-of-speech", "ng.jss1.english.grammar.parts-of-speech"),
+    ("ng-jss-english-tenses-concord", "ng.jss1.english.grammar.adverbials-tenses"),
+    ("ng-jss-english-vocabulary", "ng.jss2.english.reading.word-meanings"),
+    ("ng-jss-english-comprehension", "ng.jss2.english.reading.critical-reading"),
+    ("ng-jss-english-letter-writing", "ng.jss1.english.writing.letter-writing"),
+    ("ng-jss-english-figures-of-speech", "ng.jss1.english.literature.figures-of-speech"),
+    ("ng-jss-science-living-non-living", "ng.jss1.science.environment.living-non-living"),
+    ("ng-jss-science-pollution", "ng.jss1.science.environment.pollution"),
+    ("ng-jss-science-drug-abuse", "ng.jss1.science.environment.family-health"),
+    ("ng-jss-science-energy", "ng.jss1.science.energy.energy"),
+    ("ng-jss-science-renewable-energy", "ng.jss1.science.energy.renewable-energy"),
+    ("ng-jss-science-gravitation", "ng.jss1.science.development.gravitation-space"),
 )
 
 FIELDS = ("type", "question", "options", "correct_index", "answer", "tolerance", "unit", "explanation", "difficulty")
