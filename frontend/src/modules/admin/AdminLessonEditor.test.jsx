@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -45,6 +45,15 @@ describe('AdminLessonEditor syllabus topic', () => {
     await userEvent.selectOptions(select, 'jhs3.maths.data.averages');
     await userEvent.click(screen.getByRole('button', { name: 'Save Lesson' }));
     expect(api.put).toHaveBeenCalledWith('/api/admin/lessons/7', expect.objectContaining({ syllabus_topic: 'jhs3.maths.data.averages' }));
+  });
+
+  it("offers the map of the lesson's course country", async () => {
+    api.get.mockImplementation((url) =>
+      Promise.resolve({ data: url === '/api/content/syllabus' ? SYLLABUS : { ...LESSON, course_country: 'NG' } })
+    );
+    renderEditor();
+    await screen.findByLabelText('Syllabus topic');
+    await waitFor(() => expect(api.get).toHaveBeenCalledWith('/api/content/syllabus', { params: { country: 'NG' } }));
   });
 
   it('can clear the topic', async () => {

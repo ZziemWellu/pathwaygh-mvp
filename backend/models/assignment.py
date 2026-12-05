@@ -134,7 +134,7 @@ class UnitOpening(Base):
     #109), e.g. "JHS 2 is on Statistics". The unit's first lesson opens for
     every pupil in that class at that school, whatever comes before it in the
     course; inside the unit each lesson still needs the one before it passed.
-    A unit is a strand of the syllabus map (data/syllabus/gh.json), read from
+    A unit is a strand of a syllabus map (data/syllabus/*.json), read from
     each lesson's syllabus_topic. Who opened it, when and for which class are
     kept, as for single-pupil unlocks."""
 

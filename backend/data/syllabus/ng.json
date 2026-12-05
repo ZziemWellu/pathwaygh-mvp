@@ -1,0 +1,1119 @@
+{
+ "country": "NG",
+ "note": "Machine-readable map of what JSS 1-3 (Basic 7-9) pupils in Nigeria study, for tagging lessons and practice questions and for the coverage report. Written by AI (Claude) on 5 Dec 2026 from the NERDC documents for the revised 9-Year Basic Education Curriculum, as served on nerdc.gov.ng that day (JSS 1-3 Mathematics, English Studies, and Basic Science and Technology). What was checked: the theme (strand) names and the topic names for each class were read from the text of those three PDFs, and the strands and topics marked provisional: false match them. Topic names are shortened, and a few topics that NERDC lists separately are merged into one. What was not checked: the PDFs were read as extracted text, so the tables' other columns (content, activities) were only skimmed; a person should still compare the map with the printed documents. The issue named the English strands 'Reading and Comprehension' and 'Grammar (Structure)', and a Basic Science strand 'Living and Non-living Things'; the documents call them 'Reading' and 'Grammatical Accuracy', and put living and non-living things under 'Learning About Our Environment' (JSS 1), so the document's names are used. 'Concord' is not named in the English Studies document; it is kept as a provisional topic because the BECE examines it. The NECO BECE pages could not be read (the site loads its content by script), so the neco_bece source is unchecked. Priorities are a judgment of how often a topic is examined, not something NERDC publishes, and should be checked by a Nigerian teacher. Basic Science is one part of the NERDC subject Basic Science and Technology; only its Basic Science theme is mapped here.",
+ "priority": "1 = examined most often (filled first), 2 = regularly examined, 3 = less often",
+ "sources": {
+  "nerdc_maths": {
+   "publisher": "NERDC (Nigerian Educational Research and Development Council)",
+   "document": "9-Year Basic Education Curriculum: JSS 1-3 Mathematics",
+   "url": "https://nerdc.gov.ng/content_manager/jss/jss1-3_maths.pdf",
+   "listed_on": "https://nerdc.gov.ng/content_manager/jss1-3.html",
+   "checked": true,
+   "checked_note": "Themes and topic names for JSS 1, 2 and 3 read from the PDF's text on 5 Dec 2026."
+  },
+  "nerdc_english": {
+   "publisher": "NERDC",
+   "document": "9-Year Basic Education Curriculum: JSS 1-3 English Studies",
+   "url": "https://nerdc.gov.ng/content_manager/jss/jss1-3_english_studies.pdf",
+   "listed_on": "https://nerdc.gov.ng/content_manager/jss1-3.html",
+   "checked": true,
+   "checked_note": "Themes and topic names for JSS 1, 2 and 3 read from the PDF's text on 5 Dec 2026. Concord is not named in it."
+  },
+  "nerdc_bst": {
+   "publisher": "NERDC",
+   "document": "9-Year Basic Education Curriculum: JSS 1-3 Basic Science and Technology (theme: Basic Science)",
+   "url": "https://nerdc.gov.ng/content_manager/jss/jss1-3_basic_science_technology.pdf",
+   "listed_on": "https://nerdc.gov.ng/content_manager/jss1-3.html",
+   "checked": true,
+   "checked_note": "The Basic Science sub-themes (Learning About Our Environment, You and Energy, Science and Development) and their topic names for JSS 1, 2 and 3 read from the PDF's text on 5 Dec 2026."
+  },
+  "neco_bece": {
+   "publisher": "NECO (National Examinations Council); state examination boards set the BECE for state schools",
+   "document": "Basic Education Certificate Examination (BECE) subjects and syllabus",
+   "url": "https://www.neco.gov.ng/",
+   "checked": false
+  }
+ },
+ "levels": [
+  {
+   "id": "jss1",
+   "name": "JSS 1 (Basic 7)",
+   "level": "jhs",
+   "exam": "BECE",
+   "curriculum": "NERDC 9-year Basic Education Curriculum",
+   "subjects": [
+    {
+     "id": "ng.jss1.maths",
+     "name": "Mathematics",
+     "practice_subject": "mathematics_ng",
+     "sources": [
+      "nerdc_maths",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss1.maths.number",
+       "name": "Number and Numeration",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.maths.number.whole-numbers",
+         "name": "Whole numbers: counting in millions, billions and trillions",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.number.lcm-hcf",
+         "name": "LCM and HCF",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.number.binary-numbers",
+         "name": "Counting in base 2 and converting base 10 numerals to binary",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.number.fractions",
+         "name": "Fractions: equivalent fractions, ordering, decimals and percentages",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.maths.basic-operations",
+       "name": "Basic Operations",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.maths.basic-operations.addition-subtraction",
+         "name": "Addition and subtraction, including positive and negative integers",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.basic-operations.fraction-operations",
+         "name": "Addition, subtraction, multiplication and division of fractions",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.basic-operations.estimation",
+         "name": "Estimation",
+         "priority": 3,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.basic-operations.approximation",
+         "name": "Approximation",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.basic-operations.binary-operations",
+         "name": "Addition, subtraction and multiplication of numbers in base 2",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.maths.algebra",
+       "name": "Algebraic Processes",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.maths.algebra.use-of-symbols",
+         "name": "Use of symbols",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.algebra.simplifying-expressions",
+         "name": "Simplification of algebraic expressions",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.algebra.simple-equations",
+         "name": "Simple equations",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.maths.mensuration-geometry",
+       "name": "Mensuration and Geometry",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.maths.mensuration-geometry.plane-shapes",
+         "name": "Plane shapes: perimeter and area",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.mensuration-geometry.three-dimensional-figures",
+         "name": "Three-dimensional figures",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.mensuration-geometry.construction",
+         "name": "Construction of lines and angles",
+         "priority": 3,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.mensuration-geometry.angles",
+         "name": "Angles: at a point, on a straight line, vertically opposite, alternate and corresponding",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.maths.statistics",
+       "name": "Everyday Statistics",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.maths.statistics.need-for-statistics",
+         "name": "Need for statistics",
+         "priority": 3,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.statistics.data-collection",
+         "name": "Data collection",
+         "priority": 3,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.maths.statistics.data-presentation",
+         "name": "Data presentation: the median",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ng.jss1.english",
+     "name": "English Studies",
+     "practice_subject": "english_ng",
+     "sources": [
+      "nerdc_english",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss1.english.listening-speaking",
+       "name": "Listening and Speaking",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.english.listening-speaking.speech-sounds",
+         "name": "Speech sounds: vowels, consonants, clusters and diphthongs",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.listening-speaking.listening-comprehension",
+         "name": "Questions, question tags and listening comprehension",
+         "priority": 3,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.english.reading",
+       "name": "Reading",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.english.reading.intensive-reading",
+         "name": "Reading for maximum retention and recall",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.reading.main-ideas",
+         "name": "Reading for main and supporting ideas",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.reading.specific-questions",
+         "name": "Reading to answer specific questions",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.english.writing",
+       "name": "Writing",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.english.writing.composition",
+         "name": "Composition writing: narrative and descriptive",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.writing.letter-writing",
+         "name": "Letter writing: features of informal and formal letters",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.english.grammar",
+       "name": "Grammatical Accuracy",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.english.grammar.parts-of-speech",
+         "name": "Parts of speech: nouns, verbs, adjectives, adverbs, conjunctions and prepositions",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.grammar.adverbials-tenses",
+         "name": "Adverbials and tenses",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.grammar.concord",
+         "name": "Concord: subject and verb agreement",
+         "priority": 1,
+         "provisional": true
+        },
+        {
+         "id": "ng.jss1.english.grammar.active-passive",
+         "name": "Active and passive verbs",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.english.literature",
+       "name": "Literature",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.english.literature.introduction",
+         "name": "Introduction to literature: folktales, myths and legends",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.literature.genres",
+         "name": "Prose, poetry and drama: types and features",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.english.literature.figures-of-speech",
+         "name": "Figures of speech: simile and metaphor",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ng.jss1.science",
+     "name": "Basic Science",
+     "practice_subject": "science_ng",
+     "sources": [
+      "nerdc_bst",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss1.science.environment",
+       "name": "Learning About Our Environment",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.science.environment.family-health",
+         "name": "Family health: sanitation, nutrition, and drug and substance abuse",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.science.environment.pollution",
+         "name": "Environmental pollution",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.science.environment.living-non-living",
+         "name": "Living and non-living things",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.science.energy",
+       "name": "You and Energy",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.science.energy.energy",
+         "name": "Energy: meaning, forms, sources and transformation",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.science.energy.renewable-energy",
+         "name": "Renewable and non-renewable energy",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss1.science.energy.forces",
+         "name": "Forces",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss1.science.development",
+       "name": "Science and Development",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss1.science.development.gravitation-space",
+         "name": "Gravitation, the earth in space and space travel",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jss2",
+   "name": "JSS 2 (Basic 8)",
+   "level": "jhs",
+   "exam": "BECE",
+   "curriculum": "NERDC 9-year Basic Education Curriculum",
+   "subjects": [
+    {
+     "id": "ng.jss2.maths",
+     "name": "Mathematics",
+     "practice_subject": "mathematics_ng",
+     "sources": [
+      "nerdc_maths",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss2.maths.number",
+       "name": "Number and Numeration",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.maths.number.whole-numbers",
+         "name": "Whole numbers: standard form, prime factors, LCM, HCF, squares and square roots",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.number.fractions",
+         "name": "Fractions as ratios, decimals and percentages",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.maths.basic-operations",
+       "name": "Basic Operations",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.maths.basic-operations.transactions",
+         "name": "Transactions in the home and office: bills, profit, interest, discount and commission",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.basic-operations.approximation",
+         "name": "Approximation: rounding, decimal places and significant figures",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.basic-operations.directed-numbers",
+         "name": "Multiplication and division of directed numbers",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.maths.algebra",
+       "name": "Algebraic Processes",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.maths.algebra.algebraic-expressions",
+         "name": "Algebraic expressions",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.algebra.simple-equations",
+         "name": "Simple equations",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.algebra.linear-inequalities",
+         "name": "Linear inequalities",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.algebra.graphs",
+         "name": "Graphs of linear equations",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.maths.mensuration-geometry",
+       "name": "Mensuration and Geometry",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.maths.mensuration-geometry.plane-figures",
+         "name": "Plane figures",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.mensuration-geometry.angles",
+         "name": "Angles in polygons",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.mensuration-geometry.bearing",
+         "name": "Bearing",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.mensuration-geometry.construction",
+         "name": "Construction",
+         "priority": 3,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.maths.statistics",
+       "name": "Everyday Statistics",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.maths.statistics.data-presentation",
+         "name": "Data presentation: frequency tables and pie charts",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.maths.statistics.probability",
+         "name": "Probability",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ng.jss2.english",
+     "name": "English Studies",
+     "practice_subject": "english_ng",
+     "sources": [
+      "nerdc_english",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss2.english.listening-speaking",
+       "name": "Listening and Speaking",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.english.listening-speaking.vowels-consonants",
+         "name": "Revision of sounds: vowels and consonants",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.listening-speaking.stress-intonation",
+         "name": "Intonation, stress and rhythm",
+         "priority": 3,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.english.reading",
+       "name": "Reading",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.english.reading.writers-purpose",
+         "name": "Reading to understand the writer's purpose",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.reading.word-meanings",
+         "name": "Reading to identify the meanings of words in various contexts",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.reading.critical-reading",
+         "name": "Critical reading",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.reading.summary",
+         "name": "Reading for summary",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.english.writing",
+       "name": "Writing",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.english.writing.composition",
+         "name": "Composition writing: expository and argumentative",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.writing.letter-writing",
+         "name": "Letter writing: informal and formal",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.writing.summary-writing",
+         "name": "Summary writing",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.english.grammar",
+       "name": "Grammatical Accuracy",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.english.grammar.parts-of-speech",
+         "name": "Parts of speech",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.grammar.adverbials-tenses",
+         "name": "Adverbials and tenses",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.grammar.active-passive",
+         "name": "Active and passive verbs",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.grammar.direct-indirect-speech",
+         "name": "Direct and indirect speech",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.english.literature",
+       "name": "Literature",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.english.literature.prose",
+         "name": "Prose: short stories and novelettes",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.literature.folktales",
+         "name": "Nigerian and African folktales",
+         "priority": 3,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.literature.poetry-drama",
+         "name": "Poetry and drama: kinds and features",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.english.literature.figures-of-speech",
+         "name": "More figures of speech: irony and hyperbole",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ng.jss2.science",
+     "name": "Basic Science",
+     "practice_subject": "science_ng",
+     "sources": [
+      "nerdc_bst",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss2.science.environment",
+       "name": "Learning About Our Environment",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.science.environment.living-things",
+         "name": "Living things: habitats, adaptation, growth and development",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.science.environment.chemicals",
+         "name": "Chemicals",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.science.energy",
+       "name": "You and Energy",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.science.energy.work-energy-power",
+         "name": "Work, energy and power",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.science.energy.types-of-energy",
+         "name": "Types of energy",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss2.science.energy.thermal-energy",
+         "name": "Thermal energy",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss2.science.development",
+       "name": "Science and Development",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss2.science.development.crude-oil",
+         "name": "Crude oil and petrochemicals",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jss3",
+   "name": "JSS 3 (Basic 9)",
+   "level": "jhs",
+   "exam": "BECE",
+   "curriculum": "NERDC 9-year Basic Education Curriculum",
+   "subjects": [
+    {
+     "id": "ng.jss3.maths",
+     "name": "Mathematics",
+     "practice_subject": "mathematics_ng",
+     "sources": [
+      "nerdc_maths",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss3.maths.number",
+       "name": "Number and Numeration",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.maths.number.whole-numbers",
+         "name": "Whole numbers: number bases, standard form and quantitative reasoning",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.maths.number.rational-numbers",
+         "name": "Rational and non-rational numbers",
+         "priority": 3,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.maths.basic-operations",
+       "name": "Basic Operations",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.maths.basic-operations.binary-operations",
+         "name": "Addition, subtraction, multiplication and division of numbers in base 2",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.maths.algebra",
+       "name": "Algebraic Processes",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.maths.algebra.factorisation",
+         "name": "Factorisation",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.maths.algebra.equations-with-fractions",
+         "name": "Simple equations involving fractions",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.maths.algebra.simultaneous-equations",
+         "name": "Simultaneous linear equations",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.maths.mensuration-geometry",
+       "name": "Mensuration and Geometry",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.maths.mensuration-geometry.similar-shapes",
+         "name": "Similar shapes",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.maths.mensuration-geometry.trigonometry",
+         "name": "Trigonometry",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.maths.mensuration-geometry.area-plane-figures",
+         "name": "Area of plane figures: triangles, parallelograms, trapezia, circles and sectors",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.maths.mensuration-geometry.construction",
+         "name": "Construction",
+         "priority": 3,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.maths.statistics",
+       "name": "Everyday Statistics",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.maths.statistics.central-tendency",
+         "name": "Measures of central tendency: mean, median, mode and range",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.maths.statistics.data-presentation",
+         "name": "Data presentation: pie charts",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ng.jss3.english",
+     "name": "English Studies",
+     "practice_subject": "english_ng",
+     "sources": [
+      "nerdc_english",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss3.english.listening-speaking",
+       "name": "Listening and Speaking",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.english.listening-speaking.phonemes",
+         "name": "Speeches: phonemes, intonation, stress and rhythm",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.english.reading",
+       "name": "Reading",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.english.reading.critical-evaluation",
+         "name": "Reading for critical evaluation",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.english.reading.summary",
+         "name": "Reading for summary",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.english.writing",
+       "name": "Writing",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.english.writing.composition",
+         "name": "Composition writing: narrative, descriptive, expository and argumentative",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.english.writing.letter-writing",
+         "name": "Letter writing: informal and formal (revision)",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.english.writing.summary-writing",
+         "name": "Summary writing",
+         "priority": 1,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.english.grammar",
+       "name": "Grammatical Accuracy",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.english.grammar.adverbials-tenses",
+         "name": "Adverbials and tenses",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.english.grammar.adverbs-conjunctions-prepositions",
+         "name": "Adverbs, conjunctions and prepositions",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.english.grammar.active-passive",
+         "name": "Active and passive verbs",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.english.grammar.modals",
+         "name": "Modal forms",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.english.literature",
+       "name": "Literature",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.english.literature.folktales-myths",
+         "name": "Non-African folktales, and lessons from myths and legends",
+         "priority": 3,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.english.literature.revision",
+         "name": "Prose, poetry and drama (revision)",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ng.jss3.science",
+     "name": "Basic Science",
+     "practice_subject": "science_ng",
+     "sources": [
+      "nerdc_bst",
+      "neco_bece"
+     ],
+     "provisional": false,
+     "strands": [
+      {
+       "id": "ng.jss3.science.environment",
+       "name": "Learning About Our Environment",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.science.environment.family-traits",
+         "name": "Family traits",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.science.environment.environmental-hazards",
+         "name": "Environmental hazards",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.science.environment.drug-abuse",
+         "name": "Drug and substance abuse",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.science.environment.resources",
+         "name": "Resources from living and non-living things",
+         "priority": 2,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.science.energy",
+       "name": "You and Energy",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.science.energy.light-sound",
+         "name": "Light energy and sound energy",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.science.energy.magnetism",
+         "name": "Magnetism",
+         "priority": 2,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.science.energy.electrical-energy",
+         "name": "Electrical energy",
+         "priority": 1,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.science.energy.radioactivity",
+         "name": "Radioactivity",
+         "priority": 3,
+         "provisional": false
+        }
+       ]
+      },
+      {
+       "id": "ng.jss3.science.development",
+       "name": "Science and Development",
+       "provisional": false,
+       "topics": [
+        {
+         "id": "ng.jss3.science.development.skill-acquisition",
+         "name": "Skill acquisition",
+         "priority": 3,
+         "provisional": false
+        },
+        {
+         "id": "ng.jss3.science.development.ethics",
+         "name": "Ethical issues in science and development",
+         "priority": 3,
+         "provisional": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -54,7 +54,7 @@ from modules.content.importer import (
 from modules.assignments.importer import import_all as import_assignments
 from modules.assignments import templates as question_templates
 from modules.assignments.service import question_available
-from modules.content.syllabus import is_topic, syllabus, topic_index
+from modules.content.syllabus import is_topic, syllabi, syllabus, topic_index
 from modules.practice.mastery import load_questions
 
 router = APIRouter(tags=["content"])
@@ -120,8 +120,13 @@ def _history(db: Session, item_type: str, item_id) -> list:
 # ============================================================
 
 @router.get("/syllabus")
-def get_syllabus(user: User = Depends(require_reviewer)):
-    return syllabus()
+def get_syllabus(country: Optional[str] = None, user: User = Depends(require_reviewer)):
+    """One country's syllabus map (Ghana's when no country is given), e.g.
+    for the lesson editor's topic list for a Nigerian course."""
+    data = syllabus(country)
+    if data is None:
+        raise HTTPException(status_code=404, detail="There is no syllabus map for that country yet")
+    return data
 
 
 def _flat_questions(db: Session) -> list:
@@ -140,7 +145,8 @@ def coverage(db: Session = Depends(get_db), user: User = Depends(require_reviewe
     and practice questions exist, live and in draft, and what's missing."""
     index = topic_index()
     counts = {topic_id: {"questions": {"live": 0, "draft": 0}, "lessons": {"live": 0, "draft": 0}} for topic_id in index}
-    practice_subjects = {s["practice_subject"] for level in syllabus()["levels"] for s in level["subjects"]}
+    maps = syllabi()
+    practice_subjects = {s["practice_subject"] for data in maps.values() for level in data["levels"] for s in level["subjects"]}
     untagged_questions, unknown_tags = {}, set()
 
     for subject, _, q in _flat_questions(db):
@@ -171,7 +177,7 @@ def coverage(db: Session = Depends(get_db), user: User = Depends(require_reviewe
             untagged_lessons += 1
 
     levels = []
-    for level in syllabus()["levels"]:
+    for country, data, level in [(code, country_map, level) for code, country_map in maps.items() for level in country_map["levels"]]:
         subjects = []
         for subject in level["subjects"]:
             strands = []
@@ -205,17 +211,19 @@ def coverage(db: Session = Depends(get_db), user: User = Depends(require_reviewe
                     "name": subject["name"],
                     "practice_subject": subject["practice_subject"],
                     "provisional": subject["provisional"],
-                    "sources": [syllabus()["sources"][key] for key in subject["sources"]],
+                    "sources": [data["sources"][key] for key in subject["sources"]],
                     "totals": totals,
                     "untagged_questions": untagged_questions.get(subject["practice_subject"], 0),
                     "strands": strands,
                 }
             )
-        levels.append({k: level[k] for k in ("id", "name", "level", "exam", "curriculum")} | {"subjects": subjects})
+        levels.append({k: level[k] for k in ("id", "name", "level", "exam", "curriculum")} | {"country": country, "subjects": subjects})
 
     return {
         "success": True,
         "note": syllabus()["note"],
+        # Each country's map has its own note on what was and wasn't checked.
+        "notes": {code: data["note"] for code, data in maps.items()},
         "target_questions_per_topic": TARGET_QUESTIONS_PER_TOPIC,
         "levels": levels,
         "untagged_lessons": untagged_lessons,

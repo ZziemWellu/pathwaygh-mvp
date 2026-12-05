@@ -54,7 +54,8 @@ def test_every_most_examined_topic_has_a_lesson_and_enough_questions():
             questions_per_topic[q["syllabus"]] = questions_per_topic.get(q["syllabus"], 0) + 1
     missing_lessons, short = [], []
     for topic_id, entry in topic_index().items():
-        if entry["topic"]["priority"] != 1:
+        # Ghana's map; Nigeria's courses are covered in test_nigeria_courses.py.
+        if entry["country"] != "GH" or entry["topic"]["priority"] != 1:
             continue
         if topic_id not in lesson_topics:
             missing_lessons.append(topic_id)
