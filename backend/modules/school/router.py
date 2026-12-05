@@ -266,7 +266,7 @@ def issue_student_logins(
     for index, entry in enumerate(request.students, start=1):
         level = level_from_grade(entry.grade)
         if level not in STUDENT_LEVELS:
-            raise HTTPException(status_code=400, detail=f"Line {index}: '{entry.grade}' isn't a class such as Primary 4 or JHS 2")
+            raise HTTPException(status_code=400, detail=f"Line {index}: '{entry.grade}' isn't a class such as Primary 4, JHS 2 or JSS 2")
         phone = None
         if entry.guardian_phone and entry.guardian_phone.strip():
             try:
