@@ -5,12 +5,8 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { CircleCheckIcon } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import { COUNTRY_NAMES, countryStatus, usePublicStatus } from '../../hooks/usePublicStatus';
+import { classesFor, levelOption } from '../../utils/schoolLevels';
 
-const CLASSES = {
-  primary: ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'],
-  jhs: ['JHS 1', 'JHS 2', 'JHS 3'],
-  shs: ['SHS 1', 'SHS 2', 'SHS 3'],
-};
 
 const Register = ({ onSuccess, onShowPrivacy }) => {
   const { t } = useLanguage();
@@ -228,8 +224,8 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
           >
             <option value="">{t('levelPlaceholder')}</option>
             <option value="primary">{t('levelPrimary')}</option>
-            <option value="jhs">{t('levelJhs')}</option>
-            <option value="shs">{t('levelShs')}</option>
+            <option value="jhs">{levelOption('jhs', chosenCountry) || t('levelJhs')}</option>
+            <option value="shs">{levelOption('shs', chosenCountry) || t('levelShs')}</option>
           </select>
           <p style={{ margin: '4px 0 0', fontSize: '0.875rem', color: 'var(--text-subtle)' }}>{t('levelHelp')}</p>
         </div>
@@ -252,7 +248,7 @@ const Register = ({ onSuccess, onShowPrivacy }) => {
               }}
             >
               <option value="">{t('classPlaceholder')}</option>
-              {CLASSES[formData.level].map((grade) => <option key={grade} value={grade}>{grade}</option>)}
+              {classesFor(formData.level, chosenCountry).map((grade) => <option key={grade} value={grade}>{grade}</option>)}
             </select>
           </div>
         )}

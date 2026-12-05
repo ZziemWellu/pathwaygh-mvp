@@ -5,6 +5,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { BookOpen, BookOpenText, Calculator, CircleCheck, FlaskConical, Languages, TriangleAlertIcon } from 'lucide-react';
 import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
+import { levelShort } from '../../utils/schoolLevels';
 import './Learn.css';
 
 // [id, label]: undefined label = t('learnAllCourses'), null = t('learnMyCourses').
@@ -138,7 +139,7 @@ const CourseGrid = ({ user }) => {
                 <div className={`learn-cover learn-cover--${theme.tone}`}>
                   <span className="learn-cover__icon"><theme.Icon size={30} strokeWidth={1.8} aria-hidden="true" /></span>
                   <span className="learn-cover__subject">{theme.label}</span>
-                  {course.level && <span className="learn-cover__level">{course.level.toUpperCase()}</span>}
+                  {course.level && <span className="learn-cover__level">{levelShort(course.level, course.country)}</span>}
                 </div>
                 <div className="learn-card__body">
                   <h2 className="learn-card__title"><Link to={`/learn/${course.id}`}>{course.title}</Link></h2>

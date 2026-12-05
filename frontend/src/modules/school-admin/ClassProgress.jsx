@@ -269,7 +269,7 @@ const ClassProgress = () => {
   const lessons = rows[0]?.course.lessons || [];
   const stuck = rows.flatMap(({ pupil, course }) =>
     course.stuck.map((s) => ({ pupil, course, item: s, lesson: course.lessons.find((l) => l.id === s.id) || s, number: course.lessons.findIndex((l) => l.id === s.id) + 1 })),
-  );
+  ).sort((a, b) => Number(Boolean(a.item.helped)) - Number(Boolean(b.item.helped))); // still stuck first, helped after
   // A pupil whose next lesson a teacher has already opened still shows in
   // the list (with who opened it) but isn't counted as stuck.
   const stuckPupils = new Set(stuck.filter((s) => !s.item.helped).map((s) => s.pupil.id)).size;

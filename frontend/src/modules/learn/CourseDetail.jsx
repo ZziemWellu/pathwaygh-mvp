@@ -6,6 +6,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { LessonIcon } from '../../components/ui/icons';
 import Button from '../../components/ui/Button';
 import { lessonStatusLabel, passCountText, statusBadgeStyle } from './lessonStatus';
+import { levelShort } from '../../utils/schoolLevels';
 
 const CourseDetail = () => {
   const { t } = useLanguage();
@@ -74,7 +75,7 @@ const CourseDetail = () => {
       <h2 style={{ color: 'var(--primary)', margin: '12px 0 4px 0' }}>{course.title}</h2>
       {course.level && (
         <span style={{ background: 'var(--primary-bg)', padding: '2px 10px', borderRadius: '12px', fontSize: '0.875rem' }}>
-          {course.level.toUpperCase()}
+          {levelShort(course.level, course.country)}
         </span>
       )}
       <p style={{ color: 'var(--text-muted)', margin: '16px 0' }}>{course.description}</p>

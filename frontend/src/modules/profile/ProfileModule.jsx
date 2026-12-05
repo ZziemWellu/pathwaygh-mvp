@@ -9,17 +9,14 @@ import { formatDate } from '../../utils/date';
 import { BookOpen, BookOpenIcon, BookOpenTextIcon, CameraIcon, ClipboardList, ClipboardListIcon, FileTextIcon, FlameIcon, HourglassIcon, Pencil, School, SchoolIcon, Settings, SettingsIcon, StarIcon, Target, TargetIcon, User } from 'lucide-react';
 import PageHeader from '../../components/ui/PageHeader';
 import Button from '../../components/ui/Button';
+import { classesFor } from '../../utils/schoolLevels';
 
-// A student's level only moves up, so earlier classes aren't offered.
-const GRADES_BY_LEVEL = {
-  primary: ['Primary 1', 'Primary 2', 'Primary 3', 'Primary 4', 'Primary 5', 'Primary 6'],
-  jhs: ['JHS 1', 'JHS 2', 'JHS 3'],
-  shs: ['SHS 1', 'SHS 2', 'SHS 3'],
-};
-const gradesFrom = (level) => {
-  const levels = Object.keys(GRADES_BY_LEVEL);
-  const from = Math.max(levels.indexOf(level), 0);
-  return [...levels.slice(from).flatMap((l) => GRADES_BY_LEVEL[l]), 'University'];
+// A student's level only moves up, so earlier classes aren't offered. Class
+// names follow the country: JSS 2 in Nigeria, JHS 2 in Ghana.
+const LEVELS = ['primary', 'jhs', 'shs'];
+const gradesFrom = (level, country) => {
+  const from = Math.max(LEVELS.indexOf(level), 0);
+  return [...LEVELS.slice(from).flatMap((l) => classesFor(l, country)), 'University'];
 };
 
 const ProfileModule = () => {
@@ -449,7 +446,7 @@ const ProfileModule = () => {
                   <label style={{ display: 'block', fontSize: '0.9375rem', color: 'var(--gray-500)', marginBottom: '4px' }}>Grade/Level</label>
                   <select name="grade" value={formData.grade || ''} onChange={handleChange} style={{ width: '100%', padding: '10px', border: '1px solid var(--border)', borderRadius: '8px' }}>
                     <option value="">Select Grade</option>
-                    {gradesFrom(profile?.level).map((grade) => <option key={grade} value={grade}>{grade}</option>)}
+                    {gradesFrom(profile?.level, user?.country).map((grade) => <option key={grade} value={grade}>{grade}</option>)}
                   </select>
                 </div>
                 <div>

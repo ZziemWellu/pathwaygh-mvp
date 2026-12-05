@@ -95,6 +95,12 @@ def test_class_must_match_level(client):
     assert "class" in response.json()["detail"]
 
 
+def test_nigerian_pupils_sign_up_in_a_jss_class(client):
+    response = signup(client, country="NG", level="jhs", grade="JSS 1", guardian_phone=None, guardian_email="parent@example.com")
+    assert response.status_code == 200, response.text
+    assert response.json()["user"]["grade"] == "JSS 1"
+
+
 def test_username_account_with_no_guardian_contact_is_rejected(client):
     assert signup(client, guardian_phone=None).status_code == 400
 
@@ -180,6 +186,16 @@ def test_school_issues_logins_that_work_and_must_be_changed(client, school_admin
     # The old token is gone; the new one works.
     assert client.get("/api/auth/me", headers=auth(login.json()["token"])).status_code == 401
     assert client.get("/api/auth/me", headers=auth(changed.json()["token"])).status_code == 200
+
+
+def test_a_school_can_issue_logins_for_jss_classes(client, school_admin):
+    response = issue(client, school_admin, {"full_name": "Chidi Okafor", "grade": "JSS 2"}, {"full_name": "Aisha Bello", "grade": "SSS 1"})
+    assert response.status_code == 200, response.text
+    levels = {}
+    for issued in response.json()["students"]:
+        login = client.post("/api/auth/login", json={"identifier": issued["username"], "password": issued["temporary_password"]})
+        levels[issued["grade"]] = login.json()["user"]["level"]
+    assert levels == {"JSS 2": "jhs", "SSS 1": "shs"}
 
 
 def test_temporary_password_only_allows_changing_it(client, school_admin):
