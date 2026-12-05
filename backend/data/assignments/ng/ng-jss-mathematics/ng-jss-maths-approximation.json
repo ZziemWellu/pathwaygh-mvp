@@ -1,0 +1,263 @@
+{
+  "course": "ng-jss-mathematics",
+  "lesson_slug": "ng-jss-maths-approximation",
+  "lesson_title": "Approximation: rounding and significant figures",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "How many significant figures are there in 0.250?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "The leading zero is not significant. The final zero after the decimal point is significant, because it was written on purpose: 2, 5 and 0, so three.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-004"
+    },
+    {
+      "type": "mcq",
+      "question": "Estimate 503 × 47 by first rounding 503 to the nearest hundred and 47 to the nearest ten.",
+      "options": [
+        "25,000",
+        "23,641",
+        "23,500",
+        "25,150"
+      ],
+      "correct_index": 0,
+      "explanation": "503 ≈ 500 and 47 ≈ 50. So the estimate is 500 × 50 = 25,000. (The exact answer is 23,641, which is close.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-005"
+    },
+    {
+      "type": "mcq",
+      "question": "Estimate 783 × 48 by first rounding 783 to the nearest hundred and 48 to the nearest ten.",
+      "options": [
+        "39,150",
+        "38,400",
+        "40,000",
+        "37,584"
+      ],
+      "correct_index": 2,
+      "explanation": "783 ≈ 800 and 48 ≈ 50. So the estimate is 800 × 50 = 40,000. (The exact answer is 37,584, which is close.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-009"
+    },
+    {
+      "type": "mcq",
+      "question": "How many significant figures are there in 3.07?",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation": "A zero between two non-zero digits is significant. 3, 0 and 7 are all significant: three.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-013"
+    },
+    {
+      "type": "mcq",
+      "question": "Estimate 521 × 28 by first rounding 521 to the nearest hundred and 28 to the nearest ten.",
+      "options": [
+        "15,000",
+        "15,630",
+        "14,588",
+        "14,000"
+      ],
+      "correct_index": 0,
+      "explanation": "521 ≈ 500 and 28 ≈ 30. So the estimate is 500 × 30 = 15,000. (The exact answer is 14,588, which is close.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-014"
+    },
+    {
+      "type": "mcq",
+      "question": "Round ₦8,073.39 to the nearest naira.",
+      "options": [
+        "₦8,073",
+        "₦8,070",
+        "₦8,173",
+        "₦8,074"
+      ],
+      "correct_index": 0,
+      "explanation": "There are 100 kobo in a naira. 39 kobo is less than 50 kobo, so round down: ₦8,073.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-approx-015"
+    },
+    {
+      "type": "mcq",
+      "question": "Estimate 733 × 19 by first rounding 733 to the nearest hundred and 19 to the nearest ten.",
+      "options": [
+        "13,927",
+        "14,000",
+        "13,300",
+        "14,660"
+      ],
+      "correct_index": 1,
+      "explanation": "733 ≈ 700 and 19 ≈ 20. So the estimate is 700 × 20 = 14,000. (The exact answer is 13,927, which is close.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-019"
+    },
+    {
+      "type": "mcq",
+      "question": "Round ₦9,608.24 to the nearest naira.",
+      "options": [
+        "₦9,608",
+        "₦9,610",
+        "₦9,609",
+        "₦9,708"
+      ],
+      "correct_index": 0,
+      "explanation": "There are 100 kobo in a naira. 24 kobo is less than 50 kobo, so round down: ₦9,608.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-approx-020"
+    },
+    {
+      "type": "mcq",
+      "question": "How many significant figures are there in 0.108?",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "The zero before the decimal point is not significant; the zero between 1 and 8 is. That gives 1, 0 and 8: three.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-024"
+    },
+    {
+      "type": "mcq",
+      "question": "Round ₦101.12 to the nearest naira.",
+      "options": [
+        "₦201",
+        "₦100",
+        "₦102",
+        "₦101"
+      ],
+      "correct_index": 3,
+      "explanation": "There are 100 kobo in a naira. 12 kobo is less than 50 kobo, so round down: ₦101.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-approx-025"
+    },
+    {
+      "type": "mcq",
+      "question": "Estimate 762 × 18 by first rounding 762 to the nearest hundred and 18 to the nearest ten.",
+      "options": [
+        "14,400",
+        "15,240",
+        "16,000",
+        "13,716"
+      ],
+      "correct_index": 2,
+      "explanation": "762 ≈ 800 and 18 ≈ 20. So the estimate is 800 × 20 = 16,000. (The exact answer is 13,716, which is close.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-029"
+    },
+    {
+      "type": "mcq",
+      "question": "Round ₦8,528.52 to the nearest naira.",
+      "options": [
+        "₦8,530",
+        "₦8,628",
+        "₦8,528",
+        "₦8,529"
+      ],
+      "correct_index": 3,
+      "explanation": "There are 100 kobo in a naira. 52 kobo is 50 kobo or more, so round up: ₦8,529.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-approx-030"
+    },
+    {
+      "type": "mcq",
+      "question": "Estimate 773 × 26 by first rounding 773 to the nearest hundred and 26 to the nearest ten.",
+      "options": [
+        "20,800",
+        "24,000",
+        "23,190",
+        "20,098"
+      ],
+      "correct_index": 1,
+      "explanation": "773 ≈ 800 and 26 ≈ 30. So the estimate is 800 × 30 = 24,000. (The exact answer is 20,098, which is close.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-034"
+    },
+    {
+      "type": "mcq",
+      "question": "Round ₦9,912.28 to the nearest naira.",
+      "options": [
+        "₦9,910",
+        "₦10,012",
+        "₦9,912",
+        "₦9,913"
+      ],
+      "correct_index": 2,
+      "explanation": "There are 100 kobo in a naira. 28 kobo is less than 50 kobo, so round down: ₦9,912.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-approx-035"
+    },
+    {
+      "type": "mcq",
+      "question": "Estimate 684 × 49 by first rounding 684 to the nearest hundred and 49 to the nearest ten.",
+      "options": [
+        "34,300",
+        "33,516",
+        "34,200",
+        "35,000"
+      ],
+      "correct_index": 3,
+      "explanation": "684 ≈ 700 and 49 ≈ 50. So the estimate is 700 × 50 = 35,000. (The exact answer is 33,516, which is close.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-039"
+    },
+    {
+      "type": "mcq",
+      "question": "Round ₦5,647.78 to the nearest naira.",
+      "options": [
+        "₦5,648",
+        "₦5,647",
+        "₦5,747",
+        "₦5,650"
+      ],
+      "correct_index": 0,
+      "explanation": "There are 100 kobo in a naira. 78 kobo is 50 kobo or more, so round up: ₦5,648.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-approx-040"
+    },
+    {
+      "type": "mcq",
+      "question": "Round ₦5,421.73 to the nearest naira.",
+      "options": [
+        "₦5,420",
+        "₦5,422",
+        "₦5,521",
+        "₦5,421"
+      ],
+      "correct_index": 1,
+      "explanation": "There are 100 kobo in a naira. 73 kobo is 50 kobo or more, so round up: ₦5,422.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-approx-044"
+    },
+    {
+      "type": "mcq",
+      "question": "How many significant figures are there in 40.6?",
+      "options": [
+        "3",
+        "1",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "The zero between 4 and 6 is significant: 4, 0 and 6, so three.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-approx-048"
+    }
+  ]
+}

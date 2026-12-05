@@ -1,0 +1,221 @@
+{
+  "course": "ng-jss-mathematics",
+  "lesson_slug": "ng-jss-maths-perimeter-area",
+  "lesson_title": "Perimeter and area of plane shapes",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "The perimeter of a shape is...",
+      "options": [
+        "its longest side",
+        "the total distance round its edge",
+        "length × width",
+        "the space it covers"
+      ],
+      "correct_index": 1,
+      "explanation": "Perimeter is the distance all the way round a shape, measured in units of length such as m or cm. Area is the space a shape covers, measured in square units.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-006"
+    },
+    {
+      "type": "mcq",
+      "question": "Which unit is used for the area of a football field?",
+      "options": [
+        "metres (m)",
+        "square metres (m²)",
+        "kilograms (kg)",
+        "litres"
+      ],
+      "correct_index": 1,
+      "explanation": "Area is measured in square units. For a field, square metres (m²) are suitable.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-007"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the formula for the area of a parallelogram?",
+      "options": [
+        "½ × base × slanting side",
+        "base × perpendicular height",
+        "2 × (base + height)",
+        "base + height"
+      ],
+      "correct_index": 1,
+      "explanation": "A parallelogram can be cut and rearranged into a rectangle with the same base and the same perpendicular height, so its area is base × perpendicular height.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-area-008"
+    },
+    {
+      "type": "mcq",
+      "question": "A round table top has a radius of 7 cm. Taking π = 22/7, what is its circumference?",
+      "options": [
+        "44 cm",
+        "88 cm",
+        "22 cm",
+        "154 cm"
+      ],
+      "correct_index": 0,
+      "explanation": "Circumference = 2πr = 2 × 22/7 × 7 = 44 cm. (πr² would give the area, not the distance round.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-area-009"
+    },
+    {
+      "type": "mcq",
+      "question": "A square courtyard has sides of 12 m. What is its perimeter?",
+      "options": [
+        "16 m",
+        "24 m",
+        "144 m",
+        "48 m"
+      ],
+      "correct_index": 3,
+      "explanation": "A square has 4 equal sides, so perimeter = 4 × 12 = 48 m. (12 × 12 = 144 would be the area, in m².)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-010"
+    },
+    {
+      "type": "mcq",
+      "question": "A rectangular notice board is 29 cm long and 14 cm wide. What is its area?",
+      "options": [
+        "86 cm²",
+        "406 cm²",
+        "406 cm",
+        "43 cm²"
+      ],
+      "correct_index": 1,
+      "explanation": "Area = length × width = 29 × 14 = 406 cm². Area is in square units (cm²), not cm.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-011"
+    },
+    {
+      "type": "mcq",
+      "question": "A round table top has a radius of 28 cm. Taking π = 22/7, what is its circumference?",
+      "options": [
+        "352 cm",
+        "176 cm",
+        "88 cm",
+        "2464 cm"
+      ],
+      "correct_index": 1,
+      "explanation": "Circumference = 2πr = 2 × 22/7 × 28 = 176 cm. (πr² would give the area, not the distance round.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-area-017"
+    },
+    {
+      "type": "mcq",
+      "question": "A rectangular notice board is 12 cm long and 11 cm wide. What is its area?",
+      "options": [
+        "132 cm²",
+        "23 cm²",
+        "46 cm²",
+        "132 cm"
+      ],
+      "correct_index": 0,
+      "explanation": "Area = length × width = 12 × 11 = 132 cm². Area is in square units (cm²), not cm.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-018"
+    },
+    {
+      "type": "mcq",
+      "question": "A round table top has a radius of 35 cm. Taking π = 22/7, what is its circumference?",
+      "options": [
+        "3850 cm",
+        "110 cm",
+        "440 cm",
+        "220 cm"
+      ],
+      "correct_index": 3,
+      "explanation": "Circumference = 2πr = 2 × 22/7 × 35 = 220 cm. (πr² would give the area, not the distance round.)",
+      "difficulty": "medium",
+      "id": "ng-jss-math-area-024"
+    },
+    {
+      "type": "mcq",
+      "question": "A square courtyard has sides of 25 m. What is its perimeter?",
+      "options": [
+        "625 m",
+        "100 m",
+        "50 m",
+        "29 m"
+      ],
+      "correct_index": 1,
+      "explanation": "A square has 4 equal sides, so perimeter = 4 × 25 = 100 m. (25 × 25 = 625 would be the area, in m².)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-025"
+    },
+    {
+      "type": "mcq",
+      "question": "A rectangular notice board is 11 cm long and 13 cm wide. What is its area?",
+      "options": [
+        "48 cm²",
+        "143 cm",
+        "143 cm²",
+        "24 cm²"
+      ],
+      "correct_index": 2,
+      "explanation": "Area = length × width = 11 × 13 = 143 cm². Area is in square units (cm²), not cm.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-026"
+    },
+    {
+      "type": "mcq",
+      "question": "A square courtyard has sides of 9 m. What is its perimeter?",
+      "options": [
+        "13 m",
+        "18 m",
+        "36 m",
+        "81 m"
+      ],
+      "correct_index": 2,
+      "explanation": "A square has 4 equal sides, so perimeter = 4 × 9 = 36 m. (9 × 9 = 81 would be the area, in m².)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-032"
+    },
+    {
+      "type": "mcq",
+      "question": "A rectangular notice board is 8 cm long and 13 cm wide. What is its area?",
+      "options": [
+        "21 cm²",
+        "42 cm²",
+        "104 cm",
+        "104 cm²"
+      ],
+      "correct_index": 3,
+      "explanation": "Area = length × width = 8 × 13 = 104 cm². Area is in square units (cm²), not cm.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-033"
+    },
+    {
+      "type": "mcq",
+      "question": "A square courtyard has sides of 10 m. What is its perimeter?",
+      "options": [
+        "40 m",
+        "100 m",
+        "14 m",
+        "20 m"
+      ],
+      "correct_index": 0,
+      "explanation": "A square has 4 equal sides, so perimeter = 4 × 10 = 40 m. (10 × 10 = 100 would be the area, in m².)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-039"
+    },
+    {
+      "type": "mcq",
+      "question": "A rectangular notice board is 20 cm long and 13 cm wide. What is its area?",
+      "options": [
+        "260 cm",
+        "66 cm²",
+        "260 cm²",
+        "33 cm²"
+      ],
+      "correct_index": 2,
+      "explanation": "Area = length × width = 20 × 13 = 260 cm². Area is in square units (cm²), not cm.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-area-045"
+    }
+  ]
+}

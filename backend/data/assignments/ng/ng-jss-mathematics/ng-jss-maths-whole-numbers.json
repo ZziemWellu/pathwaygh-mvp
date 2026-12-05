@@ -1,0 +1,361 @@
+{
+  "course": "ng-jss-mathematics",
+  "lesson_slug": "ng-jss-maths-whole-numbers",
+  "lesson_title": "Whole numbers and place value",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "In the number 5,203,764, which place is the digit 0 in?",
+      "options": [
+        "thousands",
+        "ten thousands",
+        "hundred thousands",
+        "hundreds"
+      ],
+      "correct_index": 1,
+      "explanation": "Read the places from the right: units, tens, hundreds, thousands, ten thousands, hundred thousands, millions, ten millions, hundred millions, billions. The 0 is in the ten thousands place.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-002"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: seven million, four hundred and four thousand and eighty-five.",
+      "options": [
+        "740,485",
+        "7,040,485",
+        "7,404,085",
+        "74,040,850"
+      ],
+      "correct_index": 2,
+      "explanation": "Fill each group of three places: 7 million, then 404 thousand, then 085 units. So the number is 7,404,085. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-003"
+    },
+    {
+      "type": "mcq",
+      "question": "Four traders in Port Harcourt made these sales in a year, in naira. Which is the largest amount?",
+      "options": [
+        "₦65,192,578",
+        "₦65,192,010",
+        "₦65,192,613",
+        "₦65,192,513"
+      ],
+      "correct_index": 2,
+      "explanation": "All four have the same millions and thousands, so compare the last three digits (the hundreds, tens and units). The largest is ₦65,192,613.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-004"
+    },
+    {
+      "type": "mcq",
+      "question": "How many zeros are there in one trillion written in figures?",
+      "options": [
+        "11",
+        "9",
+        "15",
+        "12"
+      ],
+      "correct_index": 3,
+      "explanation": "One thousand is 1,000 (3 zeros), one million is 1,000,000 (6 zeros), one billion is 1,000,000,000 (9 zeros) and one trillion has 12 zeros. So one trillion has 12 zeros.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-007"
+    },
+    {
+      "type": "mcq",
+      "question": "In the number 3,981,057,642, which place is the digit 9 in?",
+      "options": [
+        "ten millions",
+        "millions",
+        "billions",
+        "hundred millions"
+      ],
+      "correct_index": 3,
+      "explanation": "Read the places from the right: units, tens, hundreds, thousands, ten thousands, hundred thousands, millions, ten millions, hundred millions, billions. The 9 is in the hundred millions place.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-009"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: forty-two million, six hundred and four thousand and eighty-five.",
+      "options": [
+        "42,060,485",
+        "4,260,485",
+        "426,040,850",
+        "42,604,085"
+      ],
+      "correct_index": 3,
+      "explanation": "Fill each group of three places: 42 million, then 604 thousand, then 085 units. So the number is 42,604,085. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-010"
+    },
+    {
+      "type": "mcq",
+      "question": "Four traders in Ibadan made these sales in a year, in naira. Which is the largest amount?",
+      "options": [
+        "₦31,527,816",
+        "₦31,527,313",
+        "₦31,527,722",
+        "₦31,527,409"
+      ],
+      "correct_index": 0,
+      "explanation": "All four have the same millions and thousands, so compare the last three digits (the hundreds, tens and units). The largest is ₦31,527,816.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-011"
+    },
+    {
+      "type": "mcq",
+      "question": "In the number 10,479,562, which place is the digit 1 in?",
+      "options": [
+        "ten millions",
+        "millions",
+        "hundred thousands",
+        "hundred millions"
+      ],
+      "correct_index": 0,
+      "explanation": "Read the places from the right: units, tens, hundreds, thousands, ten thousands, hundred thousands, millions, ten millions, hundred millions, billions. The 1 is in the ten millions place.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-015"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: fourteen million, fourteen thousand and forty-four.",
+      "options": [
+        "141,444",
+        "14,001,444",
+        "14,014,044",
+        "140,140,440"
+      ],
+      "correct_index": 2,
+      "explanation": "Fill each group of three places: 14 million, then 014 thousand, then 044 units. So the number is 14,014,044. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-016"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: nine million, fourteen thousand and forty-three.",
+      "options": [
+        "9,001,443",
+        "91,443",
+        "9,014,043",
+        "90,140,430"
+      ],
+      "correct_index": 2,
+      "explanation": "Fill each group of three places: 9 million, then 014 thousand, then 043 units. So the number is 9,014,043. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-020"
+    },
+    {
+      "type": "mcq",
+      "question": "Four traders in Owerri made these sales in a year, in naira. Which is the largest amount?",
+      "options": [
+        "₦26,542,988",
+        "₦26,542,521",
+        "₦26,542,617",
+        "₦26,542,784"
+      ],
+      "correct_index": 0,
+      "explanation": "All four have the same millions and thousands, so compare the last three digits (the hundreds, tens and units). The largest is ₦26,542,988.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-021"
+    },
+    {
+      "type": "mcq",
+      "question": "How many zeros are there in one billion written in figures?",
+      "options": [
+        "8",
+        "6",
+        "12",
+        "9"
+      ],
+      "correct_index": 3,
+      "explanation": "One thousand is 1,000 (3 zeros), one million is 1,000,000 (6 zeros), one billion is 1,000,000,000 (9 zeros) and one trillion has 12 zeros. So one billion has 9 zeros.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-024"
+    },
+    {
+      "type": "mcq",
+      "question": "In the number 9,754,803,612, which place is the digit 5 in?",
+      "options": [
+        "hundred millions",
+        "millions",
+        "hundred thousands",
+        "ten millions"
+      ],
+      "correct_index": 3,
+      "explanation": "Read the places from the right: units, tens, hundreds, thousands, ten thousands, hundred thousands, millions, ten millions, hundred millions, billions. The 5 is in the ten millions place.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-026"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: twenty-seven million, four hundred and three thousand and seventy-five.",
+      "options": [
+        "27,040,375",
+        "274,030,750",
+        "27,403,075",
+        "2,740,375"
+      ],
+      "correct_index": 2,
+      "explanation": "Fill each group of three places: 27 million, then 403 thousand, then 075 units. So the number is 27,403,075. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-027"
+    },
+    {
+      "type": "mcq",
+      "question": "Four traders in Enugu made these sales in a year, in naira. Which is the largest amount?",
+      "options": [
+        "₦57,763,890",
+        "₦57,763,955",
+        "₦57,763,799",
+        "₦57,763,321"
+      ],
+      "correct_index": 1,
+      "explanation": "All four have the same millions and thousands, so compare the last three digits (the hundreds, tens and units). The largest is ₦57,763,955.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-028"
+    },
+    {
+      "type": "mcq",
+      "question": "In the number 9,613,472, which place is the digit 6 in?",
+      "options": [
+        "hundred thousands",
+        "thousands",
+        "millions",
+        "ten thousands"
+      ],
+      "correct_index": 0,
+      "explanation": "Read the places from the right: units, tens, hundreds, thousands, ten thousands, hundred thousands, millions, ten millions, hundred millions, billions. The 6 is in the hundred thousands place.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-032"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: twenty-eight million, eleven thousand and two.",
+      "options": [
+        "28,011,002",
+        "280,110,020",
+        "28,001,102",
+        "28,112"
+      ],
+      "correct_index": 0,
+      "explanation": "Fill each group of three places: 28 million, then 011 thousand, then 002 units. So the number is 28,011,002. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-033"
+    },
+    {
+      "type": "mcq",
+      "question": "Four traders in Kaduna made these sales in a year, in naira. Which is the largest amount?",
+      "options": [
+        "₦64,281,981",
+        "₦64,281,249",
+        "₦64,281,452",
+        "₦64,281,743"
+      ],
+      "correct_index": 0,
+      "explanation": "All four have the same millions and thousands, so compare the last three digits (the hundreds, tens and units). The largest is ₦64,281,981.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-034"
+    },
+    {
+      "type": "mcq",
+      "question": "In the number 4,215,893, which place is the digit 1 in?",
+      "options": [
+        "thousands",
+        "hundred thousands",
+        "hundreds",
+        "ten thousands"
+      ],
+      "correct_index": 3,
+      "explanation": "Read the places from the right: units, tens, hundreds, thousands, ten thousands, hundred thousands, millions, ten millions, hundred millions, billions. The 1 is in the ten thousands place.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-038"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: fifty-three million, five hundred and three thousand and twenty-four.",
+      "options": [
+        "53,050,324",
+        "53,503,024",
+        "535,030,240",
+        "5,350,324"
+      ],
+      "correct_index": 1,
+      "explanation": "Fill each group of three places: 53 million, then 503 thousand, then 024 units. So the number is 53,503,024. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-039"
+    },
+    {
+      "type": "mcq",
+      "question": "Four traders in Kano made these sales in a year, in naira. Which is the largest amount?",
+      "options": [
+        "₦59,312,781",
+        "₦59,312,102",
+        "₦59,312,233",
+        "₦59,312,323"
+      ],
+      "correct_index": 0,
+      "explanation": "All four have the same millions and thousands, so compare the last three digits (the hundreds, tens and units). The largest is ₦59,312,781.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-040"
+    },
+    {
+      "type": "mcq",
+      "question": "How many zeros are there in one million written in figures?",
+      "options": [
+        "6",
+        "3",
+        "9",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "One thousand is 1,000 (3 zeros), one million is 1,000,000 (6 zeros), one billion is 1,000,000,000 (9 zeros) and one trillion has 12 zeros. So one million has 6 zeros.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-043"
+    },
+    {
+      "type": "mcq",
+      "question": "In the number 36,241,750, which place is the digit 3 in?",
+      "options": [
+        "millions",
+        "ten millions",
+        "hundred thousands",
+        "hundred millions"
+      ],
+      "correct_index": 1,
+      "explanation": "Read the places from the right: units, tens, hundreds, thousands, ten thousands, hundred thousands, millions, ten millions, hundred millions, billions. The 3 is in the ten millions place.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-045"
+    },
+    {
+      "type": "mcq",
+      "question": "Write in figures: forty-two million, one hundred thousand and forty-three.",
+      "options": [
+        "421,000,430",
+        "42,010,043",
+        "4,210,043",
+        "42,100,043"
+      ],
+      "correct_index": 3,
+      "explanation": "Fill each group of three places: 42 million, then 100 thousand, then 043 units. So the number is 42,100,043. Each group after the millions must have exactly three digits, so keep the zeros.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-whole-046"
+    },
+    {
+      "type": "mcq",
+      "question": "Four traders in Jos made these sales in a year, in naira. Which is the largest amount?",
+      "options": [
+        "₦67,300,081",
+        "₦67,300,804",
+        "₦67,300,086",
+        "₦67,300,716"
+      ],
+      "correct_index": 1,
+      "explanation": "All four have the same millions and thousands, so compare the last three digits (the hundreds, tens and units). The largest is ₦67,300,804.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-whole-047"
+    }
+  ]
+}

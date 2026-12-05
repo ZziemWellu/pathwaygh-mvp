@@ -1,0 +1,235 @@
+{
+  "course": "ng-jss-mathematics",
+  "lesson_slug": "ng-jss-maths-profit-interest",
+  "lesson_title": "Profit, loss, simple interest and discount",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "A trader sells an item for less than she paid for it. What does she make?",
+      "options": [
+        "A loss",
+        "A discount",
+        "Simple interest",
+        "A profit"
+      ],
+      "correct_index": 0,
+      "explanation": "When the selling price is less than the cost price, the difference is a loss. Loss = cost price − selling price.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-money-006"
+    },
+    {
+      "type": "mcq",
+      "question": "Percentage profit is calculated as...",
+      "options": [
+        "selling price − cost price × 100",
+        "cost price ÷ profit × 100",
+        "profit ÷ cost price × 100",
+        "profit ÷ selling price × 100"
+      ],
+      "correct_index": 2,
+      "explanation": "Percentage profit (and loss) is always worked out on the cost price: profit ÷ cost price × 100.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-money-007"
+    },
+    {
+      "type": "mcq",
+      "question": "In the simple interest formula I = PRT/100, what does R stand for?",
+      "options": [
+        "The rate per cent per year",
+        "The number of years",
+        "The principal",
+        "The amount repaid"
+      ],
+      "correct_index": 0,
+      "explanation": "P is the principal (the amount saved or borrowed), R is the rate per cent per annum and T is the time in years.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-money-008"
+    },
+    {
+      "type": "mcq",
+      "question": "A discount is...",
+      "options": [
+        "an amount taken off the marked price",
+        "money added to a bill as a fee",
+        "the profit a trader makes",
+        "interest paid by a bank"
+      ],
+      "correct_index": 0,
+      "explanation": "A discount is a reduction on the marked price. A 10% discount on ₦5,000 takes ₦500 off, so the customer pays ₦4,500.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-money-009"
+    },
+    {
+      "type": "mcq",
+      "question": "An electricity bill charges ₦70 for each unit used plus a fixed charge of ₦1,000. A family in Abuja used 92 units. What is the bill?",
+      "options": [
+        "₦6,440",
+        "₦98,440",
+        "₦76,440",
+        "₦7,440"
+      ],
+      "correct_index": 3,
+      "explanation": "Cost of the units = 92 × ₦70 = ₦6,440. Add the fixed charge: ₦6,440 + ₦1,000 = ₦7,440.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-010"
+    },
+    {
+      "type": "mcq",
+      "question": "A tailor in Kano spends ₦10,000 making a dress and wants a 40% profit. What should she sell it for?",
+      "options": [
+        "₦10,040",
+        "₦6,000",
+        "₦14,000",
+        "₦4,000"
+      ],
+      "correct_index": 2,
+      "explanation": "Profit = 40% of ₦10,000 = ₦4,000. Selling price = cost price + profit = ₦10,000 + ₦4,000 = ₦14,000.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-011"
+    },
+    {
+      "type": "mcq",
+      "question": "An electricity bill charges ₦50 for each unit used plus a fixed charge of ₦1,200. A family in Abuja used 229 units. What is the bill?",
+      "options": [
+        "₦71,450",
+        "₦286,250",
+        "₦12,650",
+        "₦11,450"
+      ],
+      "correct_index": 2,
+      "explanation": "Cost of the units = 229 × ₦50 = ₦11,450. Add the fixed charge: ₦11,450 + ₦1,200 = ₦12,650.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-017"
+    },
+    {
+      "type": "mcq",
+      "question": "A tailor in Lagos spends ₦1,000 making a dress and wants a 30% profit. What should she sell it for?",
+      "options": [
+        "₦300",
+        "₦1,300",
+        "₦700",
+        "₦1,030"
+      ],
+      "correct_index": 1,
+      "explanation": "Profit = 30% of ₦1,000 = ₦300. Selling price = cost price + profit = ₦1,000 + ₦300 = ₦1,300.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-018"
+    },
+    {
+      "type": "mcq",
+      "question": "An electricity bill charges ₦50 for each unit used plus a fixed charge of ₦1,000. A family in Enugu used 246 units. What is the bill?",
+      "options": [
+        "₦12,300",
+        "₦258,300",
+        "₦62,300",
+        "₦13,300"
+      ],
+      "correct_index": 3,
+      "explanation": "Cost of the units = 246 × ₦50 = ₦12,300. Add the fixed charge: ₦12,300 + ₦1,000 = ₦13,300.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-024"
+    },
+    {
+      "type": "mcq",
+      "question": "A tailor in Benin City spends ₦2,000 making a dress and wants a 25% profit. What should she sell it for?",
+      "options": [
+        "₦2,500",
+        "₦2,025",
+        "₦500",
+        "₦1,500"
+      ],
+      "correct_index": 0,
+      "explanation": "Profit = 25% of ₦2,000 = ₦500. Selling price = cost price + profit = ₦2,000 + ₦500 = ₦2,500.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-025"
+    },
+    {
+      "type": "mcq",
+      "question": "An electricity bill charges ₦70 for each unit used plus a fixed charge of ₦1,000. A family in Kano used 147 units. What is the bill?",
+      "options": [
+        "₦157,290",
+        "₦11,290",
+        "₦10,290",
+        "₦80,290"
+      ],
+      "correct_index": 1,
+      "explanation": "Cost of the units = 147 × ₦70 = ₦10,290. Add the fixed charge: ₦10,290 + ₦1,000 = ₦11,290.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-031"
+    },
+    {
+      "type": "mcq",
+      "question": "A tailor in Kano spends ₦10,000 making a dress and wants a 10% profit. What should she sell it for?",
+      "options": [
+        "₦9,000",
+        "₦11,000",
+        "₦10,010",
+        "₦1,000"
+      ],
+      "correct_index": 1,
+      "explanation": "Profit = 10% of ₦10,000 = ₦1,000. Selling price = cost price + profit = ₦10,000 + ₦1,000 = ₦11,000.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-032"
+    },
+    {
+      "type": "mcq",
+      "question": "An electricity bill charges ₦70 for each unit used plus a fixed charge of ₦1,200. A family in Owerri used 224 units. What is the bill?",
+      "options": [
+        "₦99,680",
+        "₦284,480",
+        "₦15,680",
+        "₦16,880"
+      ],
+      "correct_index": 3,
+      "explanation": "Cost of the units = 224 × ₦70 = ₦15,680. Add the fixed charge: ₦15,680 + ₦1,200 = ₦16,880.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-038"
+    },
+    {
+      "type": "mcq",
+      "question": "A tailor in Benin City spends ₦4,000 making a dress and wants a 10% profit. What should she sell it for?",
+      "options": [
+        "₦400",
+        "₦3,600",
+        "₦4,400",
+        "₦4,010"
+      ],
+      "correct_index": 2,
+      "explanation": "Profit = 10% of ₦4,000 = ₦400. Selling price = cost price + profit = ₦4,000 + ₦400 = ₦4,400.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-039"
+    },
+    {
+      "type": "mcq",
+      "question": "An electricity bill charges ₦80 for each unit used plus a fixed charge of ₦500. A family in Kano used 70 units. What is the bill?",
+      "options": [
+        "₦40,600",
+        "₦45,600",
+        "₦6,100",
+        "₦5,600"
+      ],
+      "correct_index": 2,
+      "explanation": "Cost of the units = 70 × ₦80 = ₦5,600. Add the fixed charge: ₦5,600 + ₦500 = ₦6,100.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-045"
+    },
+    {
+      "type": "mcq",
+      "question": "A tailor in Port Harcourt spends ₦2,000 making a dress and wants a 30% profit. What should she sell it for?",
+      "options": [
+        "₦600",
+        "₦2,030",
+        "₦2,600",
+        "₦1,400"
+      ],
+      "correct_index": 2,
+      "explanation": "Profit = 30% of ₦2,000 = ₦600. Selling price = cost price + profit = ₦2,000 + ₦600 = ₦2,600.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-money-046"
+    }
+  ]
+}

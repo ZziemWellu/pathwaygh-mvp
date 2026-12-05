@@ -12,7 +12,8 @@ from modules.content.importer import BANNED, parse_lessons_markdown
 from modules.content.syllabus import topic_index
 
 BACKEND = Path(__file__).resolve().parents[1]
-DRAFTS = sorted((BACKEND / "data" / "courses" / "drafts").glob("*.md"))
+# Ghana's drafts; Nigeria's (ng_*.md) are tested in test_nigeria_courses.py.
+DRAFTS = sorted(p for p in (BACKEND / "data" / "courses" / "drafts").glob("*.md") if not p.name.startswith("ng_"))
 BANK = json.loads((BACKEND / "data" / "practice" / "bank_gh.json").read_text(encoding="utf-8"))
 QUESTIONS = [q for s in BANK["subjects"] for t in s["topics"] for q in t["questions"]]
 
