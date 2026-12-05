@@ -1,0 +1,431 @@
+{
+  "course": "ng-jss-english",
+  "lesson_slug": "ng-jss-english-letter-writing",
+  "lesson_title": "Formal and informal letters",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-eng-letters-001",
+      "type": "mcq",
+      "question": "Where does the writer's address go in a letter written in Nigerian schools?",
+      "options": [
+        "In the middle of the page",
+        "At the top right-hand corner",
+        "After the closing",
+        "At the bottom left"
+      ],
+      "correct_index": 1,
+      "explanation": "In both formal and informal letters, the writer's address is written at the top right-hand corner, with the date under it.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-002",
+      "type": "mcq",
+      "question": "Where is the date written?",
+      "options": [
+        "After the closing",
+        "Under the writer's address",
+        "Before the salutation, on the left",
+        "Above the writer's address"
+      ],
+      "correct_index": 1,
+      "explanation": "The date goes directly below the writer's address, at the top right.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-003",
+      "type": "mcq",
+      "question": "Which kind of letter has TWO addresses?",
+      "options": [
+        "A letter to your cousin",
+        "A letter to your mother",
+        "A formal letter",
+        "An informal letter to a friend"
+      ],
+      "correct_index": 2,
+      "explanation": "A formal letter has the writer's address (top right) and the receiver's address (on the left, below the date). An informal letter has only the writer's address.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-004",
+      "type": "mcq",
+      "question": "Which salutation suits a letter to your Local Government Chairman?",
+      "options": [
+        "Dear Chairman Bello,",
+        "My dear friend,",
+        "Dear Sir,",
+        "Hello Sir!"
+      ],
+      "correct_index": 2,
+      "explanation": "A formal letter to an official usually begins 'Dear Sir,' or 'Dear Madam,'. 'Hello' and 'My dear friend' are informal.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-005",
+      "type": "mcq",
+      "question": "Which closing goes with the salutation 'Dear Sir,' in a formal letter?",
+      "options": [
+        "Yours faithfully,",
+        "Your loving son,",
+        "Bye for now,",
+        "Yours affectionately,"
+      ],
+      "correct_index": 0,
+      "explanation": "In a formal letter that begins 'Dear Sir,' or 'Dear Madam,', close with 'Yours faithfully,' followed by your full name.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-006",
+      "type": "mcq",
+      "question": "Which closing suits an informal letter to a friend?",
+      "options": [
+        "Yours faithfully,",
+        "Yours sincerely,",
+        "Your obedient servant,",
+        "Thank you, Sir,"
+      ],
+      "correct_index": 1,
+      "explanation": "An informal letter to a friend usually closes 'Yours sincerely,' (or 'Yours affectionately,' to a relative), followed by your first name.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-007",
+      "type": "mcq",
+      "question": "In a formal letter, what comes after 'Yours faithfully,'?",
+      "options": [
+        "Your nickname",
+        "Your signature and full name",
+        "Your first name only",
+        "Your class and age"
+      ],
+      "correct_index": 1,
+      "explanation": "A formal letter ends with your signature and your full name, so the reader knows exactly who wrote it.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-008",
+      "type": "mcq",
+      "question": "In an informal letter to your friend Zainab, how do you sign off after 'Yours sincerely,'?",
+      "options": [
+        "With your first name",
+        "With your school's name",
+        "With your full name and title",
+        "With 'The Writer'"
+      ],
+      "correct_index": 0,
+      "explanation": "In an informal letter, the reader knows you, so your first name is enough.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-009",
+      "type": "mcq",
+      "question": "A formal letter usually has a heading. Where does it go?",
+      "options": [
+        "Under the signature",
+        "After the closing",
+        "Just after the salutation, before the first paragraph",
+        "At the very top, above the addresses"
+      ],
+      "correct_index": 2,
+      "explanation": "The heading (title) of a formal letter comes after 'Dear Sir,' and before the body. It states the subject in a few words, for example 'REQUEST FOR A STREET LIGHT'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-010",
+      "type": "mcq",
+      "question": "Which of these is an informal letter?",
+      "options": [
+        "A letter to the principal asking for a transfer",
+        "A letter to your cousin about your holiday",
+        "A letter to a company applying for a job",
+        "A letter to the Commissioner about bad roads"
+      ],
+      "correct_index": 1,
+      "explanation": "An informal letter is written to someone you know well, such as a relative or friend. The others are to officials or organisations, so they are formal.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-011",
+      "type": "mcq",
+      "question": "Which sentence is suitable for a formal letter?",
+      "options": [
+        "Guess what happened to me last week!",
+        "Greet everybody at home for me.",
+        "I write to draw your attention to the poor state of our road.",
+        "How far? Hope you dey fine."
+      ],
+      "correct_index": 2,
+      "explanation": "A formal letter uses polite, plain language and comes straight to the point. Pidgin, slang and family greetings belong in informal letters, if anywhere.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-012",
+      "type": "mcq",
+      "question": "Which is a good opening sentence for an informal letter?",
+      "options": [
+        "I write to complain about your service.",
+        "I wish to apply for the post of clerk.",
+        "I hope you and your family are well.",
+        "With reference to your advertisement,"
+      ],
+      "correct_index": 2,
+      "explanation": "An informal letter usually opens with friendly greetings and good wishes. The others are openings for formal letters.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-013",
+      "type": "mcq",
+      "question": "Where is the receiver's address placed in a formal letter?",
+      "options": [
+        "It is not written",
+        "On the left, below the writer's address and date",
+        "At the top right",
+        "At the bottom of the letter"
+      ],
+      "correct_index": 1,
+      "explanation": "The receiver's address starts on the left-hand side of the page, below the level of the date.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-014",
+      "type": "mcq",
+      "question": "Which of these should NOT appear in a formal letter?",
+      "options": [
+        "Slang and abbreviations like 'u' for 'you'",
+        "A heading",
+        "The receiver's address",
+        "The writer's full name"
+      ],
+      "correct_index": 0,
+      "explanation": "Formal letters avoid slang, text-message spellings and contractions like 'don't'. A heading, the receiver's address and your full name all belong in a formal letter.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-015",
+      "type": "mcq",
+      "question": "A letter to the editor of a newspaper about refuse on your street is...",
+      "options": [
+        "a formal letter",
+        "an informal letter",
+        "a diary entry",
+        "a semi-formal letter to a friend"
+      ],
+      "correct_index": 0,
+      "explanation": "You are writing to an official (the editor) you do not know personally, about a public matter, so it is a formal letter.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-016",
+      "type": "mcq",
+      "question": "How should the body of a letter be arranged?",
+      "options": [
+        "In paragraphs, each with one main point",
+        "In one long paragraph",
+        "As a list of single words",
+        "In a table"
+      ],
+      "correct_index": 0,
+      "explanation": "Use paragraphs. Each one deals with one main point, which makes the letter easy to follow.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-017",
+      "type": "mcq",
+      "question": "Which is the correct way to write a date in a letter?",
+      "options": [
+        "March",
+        "the 12th",
+        "12-3",
+        "12th March, 2026"
+      ],
+      "correct_index": 3,
+      "explanation": "Write the date in full, with the day, month and year, for example 12th March, 2026 (or 12 March 2026).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-018",
+      "type": "mcq",
+      "question": "Which salutation suits an informal letter to your elder brother, Emeka?",
+      "options": [
+        "Dear Sir,",
+        "To whom it may concern,",
+        "Dear Emeka,",
+        "Dear Madam,"
+      ],
+      "correct_index": 2,
+      "explanation": "In an informal letter you use the person's first name, or a family title such as 'Dear Brother,'. 'Dear Sir' and 'To whom it may concern' are formal.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-019",
+      "type": "mcq",
+      "question": "What is the purpose of the first paragraph of a formal letter?",
+      "options": [
+        "To sign your name",
+        "To state why you are writing",
+        "To tell a joke",
+        "To greet the reader's family"
+      ],
+      "correct_index": 1,
+      "explanation": "A formal letter comes to the point at once: the first paragraph says what the letter is about.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-020",
+      "type": "mcq",
+      "question": "Which of these is the best heading for a letter asking the principal for permission to hold a debate?",
+      "options": [
+        "Hello Principal",
+        "Debate Is Good And I Like It Very Much",
+        "REQUEST FOR PERMISSION TO HOLD A DEBATE",
+        "My Letter"
+      ],
+      "correct_index": 2,
+      "explanation": "A heading is short and states the subject of the letter clearly. It is usually written in capital letters (or underlined).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-021",
+      "type": "mcq",
+      "question": "Which closing is suitable for a letter to your mother?",
+      "options": [
+        "Yours faithfully,",
+        "Thank you for your cooperation,",
+        "Your loving son,",
+        "Your obedient servant,"
+      ],
+      "correct_index": 2,
+      "explanation": "Letters to close family can close warmly, for example 'Your loving son,' or 'Your loving daughter,'. 'Yours faithfully' is for formal letters.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-022",
+      "type": "mcq",
+      "question": "Which part of a letter is the 'salutation'?",
+      "options": [
+        "The closing, such as 'Yours faithfully,'",
+        "The heading",
+        "The greeting, such as 'Dear Sir,'",
+        "The writer's address"
+      ],
+      "correct_index": 2,
+      "explanation": "The salutation is the greeting at the start of the letter, such as 'Dear Sir,' or 'Dear Chidi,'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-023",
+      "type": "mcq",
+      "question": "Which part of a letter is the 'complimentary close'?",
+      "options": [
+        "The heading",
+        "The date",
+        "The greeting",
+        "The ending before your name, such as 'Yours sincerely,'"
+      ],
+      "correct_index": 3,
+      "explanation": "The complimentary close is the polite ending, such as 'Yours faithfully,' or 'Yours sincerely,', just before your signature and name.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-024",
+      "type": "mcq",
+      "question": "Which punctuation follows the salutation 'Dear Sir'?",
+      "options": [
+        "An exclamation mark",
+        "A comma",
+        "A question mark",
+        "A full stop"
+      ],
+      "correct_index": 1,
+      "explanation": "In Nigerian schools the salutation is followed by a comma: 'Dear Sir,'. (Some styles use a colon in business letters, but not a full stop.)",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-025",
+      "type": "mcq",
+      "question": "What is the best final paragraph of an informal letter?",
+      "options": [
+        "The matter should be treated as urgent.",
+        "Greet your family for me. I look forward to hearing from you.",
+        "I write to request a transfer.",
+        "Please find attached a copy of my report card."
+      ],
+      "correct_index": 1,
+      "explanation": "An informal letter often ends with greetings to the family and a wish to hear from the reader. The other sentences belong in formal letters.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-026",
+      "type": "mcq",
+      "question": "A semi-formal letter is written to...",
+      "options": [
+        "yourself",
+        "someone you know, but in a respectful tone, such as your class teacher",
+        "a close friend only",
+        "a government ministry you have never written to"
+      ],
+      "correct_index": 1,
+      "explanation": "A semi-formal letter goes to someone you know but must still respect, such as a teacher or a family friend. It mixes friendly and formal features.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-letters-027",
+      "type": "mcq",
+      "question": "Which of these is a feature of an informal letter but NOT of a formal letter?",
+      "options": [
+        "The writer's address",
+        "The date",
+        "Paragraphs",
+        "Chatty language and personal news"
+      ],
+      "correct_index": 3,
+      "explanation": "Both kinds have the writer's address, the date and paragraphs. Chatty language and personal news are only for informal letters.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-letters-028",
+      "type": "mcq",
+      "question": "Which of these is an advantage of planning a letter before writing it?",
+      "options": [
+        "Your points come in a sensible order",
+        "You do not need paragraphs",
+        "You can skip the address",
+        "The letter becomes longer"
+      ],
+      "correct_index": 0,
+      "explanation": "A short plan (a list of points, one per paragraph) helps you put your ideas in order and not forget any.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-029",
+      "type": "mcq",
+      "question": "Which sentence uses the correct tone for a letter to your principal?",
+      "options": [
+        "Do it quick, please.",
+        "You must do this for me now.",
+        "I would be grateful if you could consider my request.",
+        "Abeg help me o."
+      ],
+      "correct_index": 2,
+      "explanation": "A letter to the principal should be polite and respectful. Commands, Pidgin and slang are not suitable.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-letters-030",
+      "type": "mcq",
+      "question": "In a formal letter, after 'Yours faithfully,' which of these is correct?",
+      "options": [
+        "(signature) Ibrahim Musa",
+        "(no name)",
+        "Ibro",
+        "Your boy"
+      ],
+      "correct_index": 0,
+      "explanation": "Sign, then write your full name. A nickname, 'your boy' or no name at all is not acceptable in a formal letter.",
+      "difficulty": "easy"
+    }
+  ]
+}

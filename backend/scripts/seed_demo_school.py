@@ -3,6 +3,10 @@ Learning Hotspot works: one admin, two teachers and 25 sample pupils across
 JHS 1-3, with attempts, passes, a few stuck pupils, one logged unlock and one
 unit opened, so Class progress, Home and Progress look like a school in use.
 
+It also creates "Demo Academy Abuja" (issue #116), a Nigerian demo school:
+one admin, one teacher and 10 sample pupils across JSS 1-3, with the same
+kind of activity on the JSS Mathematics draft course.
+
     python scripts/seed_demo_school.py
 
 Safe to run again: it finds the school and its accounts and adds nothing
@@ -63,6 +67,33 @@ UNLOCKED_PUPIL = 9
 # The class a unit is opened for.
 UNIT_CLASS = "JHS 2"
 
+# Demo Academy Abuja, the Nigerian demo school (issue #116). Made-up names
+# again: common Nigerian first names with a sample surname.
+ABUJA_NAME = "Demo Academy Abuja"
+ABUJA_COUNTRY = "NG"
+ABUJA_COURSE = "ng-jss-mathematics"
+ABUJA_ADMIN = ("demo.abuja.head", "Funmi Sample (demo head teacher)")
+ABUJA_TEACHERS = [("demo.abuja.teacher", "Emeka Example (demo teacher)")]
+ABUJA_PUPILS = [
+    # (first name, surname, class, plan) with plans as in PLANS.
+    ("Chidi", "Sample", "JSS 1", ("passed", 4)),
+    ("Aisha", "Example", "JSS 1", ("passed", 3)),
+    ("Tunde", "Demo", "JSS 1", ("stuck", 2)),
+    ("Ngozi", "Sample", "JSS 2", ("passed", 5)),
+    ("Musa", "Example", "JSS 2", ("passed", 2)),
+    ("Ifeoma", "Demo", "JSS 2", ("new",)),
+    ("Bola", "Sample", "JSS 2", ("passed", 3)),
+    ("Zainab", "Example", "JSS 3", ("stuck", 1)),
+    ("Obinna", "Demo", "JSS 3", ("passed", 6)),
+    ("Halima", "Sample", "JSS 3", ("passed", 1)),
+]
+ABUJA_UNLOCKED_PUPIL = 7
+ABUJA_UNIT_CLASS = "JSS 2"
+
+
+def abuja_pupils() -> List[tuple]:
+    return [(f"demo.ng.{first.lower()}", f"{first} {surname}", grade, plan) for first, surname, grade, plan in ABUJA_PUPILS]
+
 
 def pupils() -> List[tuple]:
     out = []
@@ -85,12 +116,12 @@ def _join_code(db: Session) -> str:
             return code
 
 
-def _account(db: Session, username: str, full_name: str, password_hash: str, **fields):
+def _account(db: Session, username: str, full_name: str, password_hash: str, country: str = COUNTRY, **fields):
     from models.user import User
 
     user = db.query(User).filter(User.username == username).first()
     if user is None:
-        user = User(username=username, full_name=full_name, password_hash=password_hash, country=COUNTRY, **fields)
+        user = User(username=username, full_name=full_name, password_hash=password_hash, country=country, **fields)
         db.add(user)
         db.flush()
     else:
@@ -194,6 +225,52 @@ def _profile(db: Session, pupil, passes: int, rng: random.Random) -> None:
 def seed(db: Session, password: str) -> dict:
     """Creates or refreshes the demo school. Commits. Returns what it made."""
     from core.drafts import visible_lessons
+
+    def pick_course(db):
+        courses = demo_courses(db)
+        course = courses[0] if courses else None
+        return course, (visible_lessons(course) if course else [])
+
+    def pick_unit(units):
+        return units[1] if len(units) > 1 else units[0]
+
+    return _seed_school(
+        db, password, name=SCHOOL_NAME, country=COUNTRY, admin=ADMIN, teachers=TEACHERS, pupil_rows=pupils(),
+        pick_course=pick_course, unlocked_pupil=UNLOCKED_PUPIL, unit_class=UNIT_CLASS, pick_unit=pick_unit,
+    )
+
+
+def seed_abuja(db: Session, password: str) -> dict:
+    """Creates or refreshes Demo Academy Abuja, with its activity on the
+    Nigeria JSS Mathematics draft course (when the course is loaded).
+    Commits. Returns what it made."""
+    from core.drafts import visible_lessons
+    from models.course import Course
+    from models.user import User
+
+    def pick_course(db):
+        course = db.query(Course).filter(Course.slug == ABUJA_COURSE, Course.country == ABUJA_COUNTRY).first()
+        if course is None:
+            return None, []
+        # A draft course: the lessons a demo school's user sees.
+        admin = db.query(User).filter(User.username == ABUJA_ADMIN[0]).one()
+        lessons = visible_lessons(course, admin)
+        return (course, lessons) if lessons else (None, [])
+
+    def pick_unit(units):
+        # The unit whose strand belongs to the class it is opened for.
+        prefix = "ng." + ABUJA_UNIT_CLASS.lower().replace(" ", "") + "."
+        return next((unit for unit in units if unit["id"].startswith(prefix)), units[0])
+
+    return _seed_school(
+        db, password, name=ABUJA_NAME, country=ABUJA_COUNTRY, admin=ABUJA_ADMIN, teachers=ABUJA_TEACHERS,
+        pupil_rows=abuja_pupils(), pick_course=pick_course, unlocked_pupil=ABUJA_UNLOCKED_PUPIL,
+        unit_class=ABUJA_UNIT_CLASS, pick_unit=pick_unit,
+    )
+
+
+def _seed_school(db: Session, password: str, *, name, country, admin, teachers, pupil_rows, pick_course,
+                 unlocked_pupil, unit_class, pick_unit) -> dict:
     from core.security import hash_password
     from models.assignment import AssignmentAttempt, LessonUnlock, UnitOpening
     from models.enrollment import Enrollment
@@ -202,27 +279,29 @@ def seed(db: Session, password: str) -> dict:
     from modules.licence.service import grant_trial, licence_status
 
     password_hash = hash_password(password)
+    admin_row, teacher_rows = admin, teachers
 
-    admin = _account(db, ADMIN[0], ADMIN[1], password_hash, is_school_admin=True, level=None)
-    school = db.query(School).filter(School.name == SCHOOL_NAME, School.is_demo.is_(True)).first()
+    admin = _account(db, admin_row[0], admin_row[1], password_hash, country=country, is_school_admin=True, level=None)
+    school = db.query(School).filter(School.name == name, School.is_demo.is_(True)).first()
     if school is None:
         school = School(
-            name=SCHOOL_NAME, country=COUNTRY, join_code=_join_code(db), created_by_id=admin.id, is_demo=True,
+            name=name, country=country, join_code=_join_code(db), created_by_id=admin.id, is_demo=True,
             parent_consent_attested=True, parent_consent_attested_at=_now(), parent_consent_attested_by_id=admin.id,
         )
         db.add(school)
         db.flush()
     admin.school_id = school.id
-    teachers = [_account(db, u, n, password_hash, is_school_admin=True, level=None, school_id=school.id) for u, n in TEACHERS]
+    db.flush()
+    teachers = [_account(db, u, n, password_hash, country=country, is_school_admin=True, level=None, school_id=school.id)
+                for u, n in teacher_rows]
     if not licence_status(db, school)["premium"]:
         grant_trial(db, school)
 
-    courses = demo_courses(db)
-    course = courses[0] if courses else None
-    lessons = visible_lessons(course) if course else []
+    course, lessons = pick_course(db)
     made = {"school": school, "accounts": [admin, *teachers], "pupils": [], "course": course, "unlock": None, "unit": None}
-    for username, full_name, grade, plan in pupils():
-        pupil = _account(db, username, full_name, password_hash, level="jhs", grade=grade, school_id=school.id, is_school_admin=False)
+    for username, full_name, grade, plan in pupil_rows:
+        pupil = _account(db, username, full_name, password_hash, country=country, level="jhs", grade=grade,
+                         school_id=school.id, is_school_admin=False)
         made["pupils"].append(pupil)
         if course is None:
             continue
@@ -237,7 +316,7 @@ def seed(db: Session, password: str) -> dict:
 
     if course is not None:
         # One logged unlock: a teacher opened the next lesson for a stuck pupil.
-        pupil = made["pupils"][UNLOCKED_PUPIL]
+        pupil = made["pupils"][unlocked_pupil]
         existing = db.query(LessonUnlock).filter(LessonUnlock.user_id == pupil.id).first()
         if existing is None:
             states = gating.course_states(db, pupil, course, lessons)
@@ -255,8 +334,8 @@ def seed(db: Session, password: str) -> dict:
         opening = db.query(UnitOpening).filter(UnitOpening.school_id == school.id, UnitOpening.closed_at.is_(None)).first()
         units = gating.course_units(lessons)
         if opening is None and units:
-            unit = units[1] if len(units) > 1 else units[0]
-            opening = UnitOpening(school_id=school.id, grade=UNIT_CLASS, course_id=course.id, unit_id=unit["id"], opened_by_id=admin.id)
+            unit = pick_unit(units)
+            opening = UnitOpening(school_id=school.id, grade=unit_class, course_id=course.id, unit_id=unit["id"], opened_by_id=admin.id)
             db.add(opening)
         made["unit"] = opening
     db.commit()
@@ -270,22 +349,26 @@ def main(argv: Optional[list] = None) -> None:
     password = os.environ.get("DEMO_SCHOOL_PASSWORD") or secrets.token_urlsafe(9)
     db = SessionLocal()
     try:
-        made = seed(db, password)
-        school = made["school"]
-        print(f"\n{school.name} (demo school, join code {school.join_code})")
-        if made["course"] is None:
-            print("No live JHS course with assignments in Ghana yet: accounts made, no activity added.")
-        else:
-            print(f"Course: {made['course'].title}")
-            print(f"Logged unlock: {'yes' if made['unlock'] else 'no stuck pupil with a locked lesson'}")
-            print(f"Unit opened for {UNIT_CLASS}: {'yes' if made['unit'] else 'no (the course has no units)'}")
-        print(f"\nPassword for every demo account: {password}\n")
-        print(f"{'Login':<20} {'Role':<10} Name")
-        for user in made["accounts"]:
-            role = "admin" if user.username == ADMIN[0] else "teacher"
-            print(f"{user.username:<20} {role:<10} {user.full_name}")
-        for user in made["pupils"]:
-            print(f"{user.username:<20} {'pupil':<10} {user.full_name} ({user.grade})")
+        schools = [
+            (seed(db, password), UNIT_CLASS, "No live JHS course with assignments in Ghana yet"),
+            (seed_abuja(db, password), ABUJA_UNIT_CLASS, "The JSS Mathematics draft course is not loaded yet"),
+        ]
+        print(f"\nPassword for every demo account: {password}")
+        for made, unit_class, no_course in schools:
+            school = made["school"]
+            print(f"\n{school.name} (demo school, {school.country}, join code {school.join_code})")
+            if made["course"] is None:
+                print(f"{no_course}: accounts made, no activity added.")
+            else:
+                print(f"Course: {made['course'].title}")
+                print(f"Logged unlock: {'yes' if made['unlock'] else 'no stuck pupil with a locked lesson'}")
+                print(f"Unit opened for {unit_class}: {'yes' if made['unit'] else 'no (the course has no units)'}")
+            print(f"\n{'Login':<20} {'Role':<10} Name")
+            for n, user in enumerate(made["accounts"]):
+                role = "admin" if n == 0 else "teacher"
+                print(f"{user.username:<20} {role:<10} {user.full_name}")
+            for user in made["pupils"]:
+                print(f"{user.username:<20} {'pupil':<10} {user.full_name} ({user.grade})")
     finally:
         db.close()
 

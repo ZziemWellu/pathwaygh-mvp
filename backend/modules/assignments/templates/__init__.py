@@ -27,7 +27,7 @@ import random
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional
 
-from modules.assignments.templates import demo, jhs_maths
+from modules.assignments.templates import demo, jhs_maths, ng_jss_maths, ng_jss_science
 from modules.assignments.templates.base import Pool
 
 ITEM_PREFIX = "t:"
@@ -95,7 +95,7 @@ def _run(maker, rng: random.Random, prefix: str) -> Optional[dict]:
 
 def _build_registry() -> Dict[str, Template]:
     registry: Dict[str, Template] = {}
-    for module in (jhs_maths, demo):
+    for module in (jhs_maths, ng_jss_maths, ng_jss_science, demo):
         for slug, prefix, _title_text, makers in module.LESSONS:
             pool_prefix = module.pool_prefix(prefix)
             for maker, difficulty in _numeric_makers(makers):

@@ -1,0 +1,431 @@
+{
+  "course": "ng-jss-basic-science",
+  "lesson_slug": "ng-jss-science-gravitation",
+  "lesson_title": "Gravitation, weight and the earth in space",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-sci-gravity-001",
+      "type": "mcq",
+      "question": "What is gravity?",
+      "options": [
+        "The force that pushes objects away from the earth",
+        "The speed of light",
+        "The force that pulls objects towards the centre of the earth",
+        "The weight of air only"
+      ],
+      "correct_index": 2,
+      "explanation": "Gravity is the force of attraction between masses. The earth's gravity pulls things towards its centre, which is why a dropped mango falls down.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-002",
+      "type": "mcq",
+      "question": "Why does a mango fall to the ground when it drops from a tree?",
+      "options": [
+        "The tree pushes it",
+        "Air is heavier than mangoes",
+        "The wind always blows downwards",
+        "The earth's gravity pulls it down"
+      ],
+      "correct_index": 3,
+      "explanation": "Gravity pulls the mango towards the centre of the earth.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-003",
+      "type": "mcq",
+      "question": "What is the unit of weight?",
+      "options": [
+        "The newton (N)",
+        "The kilogram (kg)",
+        "The joule (J)",
+        "The metre (m)"
+      ],
+      "correct_index": 0,
+      "explanation": "Weight is a force, so it is measured in newtons. Mass is measured in kilograms.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-004",
+      "type": "mcq",
+      "question": "What is the difference between mass and weight?",
+      "options": [
+        "They are the same thing",
+        "Weight is the amount of matter; mass is the pull of gravity",
+        "Mass is the amount of matter; weight is the pull of gravity on it",
+        "Mass changes on the moon but weight does not"
+      ],
+      "correct_index": 2,
+      "explanation": "Mass is how much matter an object has (kg) and stays the same everywhere. Weight is the force of gravity on that mass (N) and changes with gravity.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-005",
+      "type": "mcq",
+      "question": "An astronaut travels from the earth to the moon. What happens to her mass?",
+      "options": [
+        "It becomes one-sixth",
+        "It becomes zero",
+        "It doubles",
+        "It stays the same"
+      ],
+      "correct_index": 3,
+      "explanation": "Mass is the amount of matter in her body, which does not change by travelling. Her weight changes, because the moon's gravity is weaker.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-006",
+      "type": "mcq",
+      "question": "An astronaut travels from the earth to the moon. What happens to his weight?",
+      "options": [
+        "It stays the same",
+        "It becomes six times bigger",
+        "It becomes smaller, about one-sixth",
+        "It becomes bigger"
+      ],
+      "correct_index": 2,
+      "explanation": "The moon's gravity is about one-sixth of the earth's, so his weight there is about one-sixth of his weight on earth.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-007",
+      "type": "mcq",
+      "question": "Which instrument is used to measure weight?",
+      "options": [
+        "A thermometer",
+        "A measuring cylinder",
+        "A ruler",
+        "A spring balance"
+      ],
+      "correct_index": 3,
+      "explanation": "A spring balance measures force, so it measures weight in newtons. A ruler measures length, a thermometer temperature, and a measuring cylinder volume.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-008",
+      "type": "mcq",
+      "question": "On earth, the pull of gravity on each kilogram is about...",
+      "options": [
+        "10 newtons",
+        "0.1 newton",
+        "100 newtons",
+        "1 newton"
+      ],
+      "correct_index": 0,
+      "explanation": "The earth pulls each kilogram with a force of about 10 N (more exactly 9.8 N). So a 1 kg bag of sugar weighs about 10 N.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-009",
+      "type": "mcq",
+      "question": "What keeps the moon moving round the earth?",
+      "options": [
+        "Magnets on the moon",
+        "The wind",
+        "The earth's gravity",
+        "The sun's light"
+      ],
+      "correct_index": 2,
+      "explanation": "The earth's gravity pulls the moon towards it and keeps it in orbit.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-010",
+      "type": "mcq",
+      "question": "What keeps the earth moving round the sun?",
+      "options": [
+        "The wind",
+        "The sun's gravity",
+        "The moon's light",
+        "Electricity"
+      ],
+      "correct_index": 1,
+      "explanation": "The sun's gravity holds the earth and the other planets in their orbits.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-011",
+      "type": "mcq",
+      "question": "How long does the earth take to go once round the sun?",
+      "options": [
+        "About 365¼ days (one year)",
+        "One month",
+        "One week",
+        "24 hours"
+      ],
+      "correct_index": 0,
+      "explanation": "One revolution round the sun takes about 365¼ days. That is why we add a leap day every four years.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-012",
+      "type": "mcq",
+      "question": "What causes day and night?",
+      "options": [
+        "The moon blocking the sun every evening",
+        "Clouds covering the sun",
+        "The earth spinning on its axis",
+        "The sun moving round the earth"
+      ],
+      "correct_index": 2,
+      "explanation": "The earth rotates once every 24 hours. The side facing the sun has day; the side facing away has night.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-013",
+      "type": "mcq",
+      "question": "How long does the earth take to spin once on its axis?",
+      "options": [
+        "About 7 days",
+        "About 365 days",
+        "About 24 hours",
+        "About 30 days"
+      ],
+      "correct_index": 2,
+      "explanation": "One rotation takes about 24 hours, giving one day and one night.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-014",
+      "type": "mcq",
+      "question": "The earth is a...",
+      "options": [
+        "comet",
+        "planet",
+        "star",
+        "moon"
+      ],
+      "correct_index": 1,
+      "explanation": "The earth is a planet: it moves round a star, the sun. The sun is a star; the moon is a satellite of the earth.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-015",
+      "type": "mcq",
+      "question": "Which of these is a natural satellite of the earth?",
+      "options": [
+        "Mars",
+        "NigeriaSat-1",
+        "The moon",
+        "The sun"
+      ],
+      "correct_index": 2,
+      "explanation": "A satellite is a body that orbits a planet. The moon is the earth's natural satellite. NigeriaSat-1 is an artificial (man-made) satellite, and Mars is a planet.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-016",
+      "type": "mcq",
+      "question": "What was Nigeria's first satellite, launched in 2003?",
+      "options": [
+        "Hubble",
+        "Sputnik 1",
+        "Apollo 11",
+        "NigeriaSat-1"
+      ],
+      "correct_index": 3,
+      "explanation": "NigeriaSat-1 was launched in 2003 to take pictures of the earth for mapping, farming and disaster management.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-gravity-017",
+      "type": "mcq",
+      "question": "Artificial satellites are useful for...",
+      "options": [
+        "stopping earthquakes",
+        "growing crops in space",
+        "making rain fall",
+        "communication, weather forecasting and mapping"
+      ],
+      "correct_index": 3,
+      "explanation": "Satellites carry telephone, television and internet signals, watch the weather and take pictures for maps.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-018",
+      "type": "mcq",
+      "question": "Which of these needs satellites to work?",
+      "options": [
+        "Satellite television and GPS on a phone",
+        "A bicycle",
+        "A hoe",
+        "A clay pot"
+      ],
+      "correct_index": 0,
+      "explanation": "Satellite TV and GPS (finding your position on a map app) receive signals from satellites in orbit.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-019",
+      "type": "mcq",
+      "question": "Astronauts in a spacecraft orbiting the earth float about. This is called...",
+      "options": [
+        "weightlessness",
+        "evaporation",
+        "heaviness",
+        "friction"
+      ],
+      "correct_index": 0,
+      "explanation": "The astronauts and their spacecraft are falling round the earth together, so they float as if they had no weight. This is called weightlessness.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-020",
+      "type": "mcq",
+      "question": "Counting from the sun, which planet is the earth?",
+      "options": [
+        "First",
+        "Eighth",
+        "Fifth",
+        "Third"
+      ],
+      "correct_index": 3,
+      "explanation": "The order is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune: the earth is third.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-021",
+      "type": "mcq",
+      "question": "How many planets are in our solar system?",
+      "options": [
+        "Eight",
+        "Twelve",
+        "Nine",
+        "Seven"
+      ],
+      "correct_index": 0,
+      "explanation": "There are eight planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. (Pluto has been called a dwarf planet since 2006.)",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-022",
+      "type": "mcq",
+      "question": "Why does a ball thrown upwards come back down?",
+      "options": [
+        "Gravity pulls it back towards the earth",
+        "It runs out of air",
+        "The air pushes it down",
+        "The sun pulls it down"
+      ],
+      "correct_index": 0,
+      "explanation": "Gravity slows the ball as it rises, stops it, and pulls it back down.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-023",
+      "type": "mcq",
+      "question": "Which has the greatest weight on earth?",
+      "options": [
+        "A 20 kg bag of garri",
+        "A 1 kg bag of sugar",
+        "A 50 kg bag of rice",
+        "A 5 kg tuber of yam"
+      ],
+      "correct_index": 2,
+      "explanation": "On the same planet, weight is proportional to mass. The bag with the greatest mass, 50 kg, has the greatest weight (about 500 N).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-gravity-024",
+      "type": "mcq",
+      "question": "Where would a 10 kg box have the least weight?",
+      "options": [
+        "On the moon",
+        "On the earth",
+        "At the bottom of a well",
+        "On a hill in Jos"
+      ],
+      "correct_index": 0,
+      "explanation": "The moon's gravity is much weaker than the earth's, so the box weighs much less there. On earth, its weight hardly changes from place to place.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-025",
+      "type": "mcq",
+      "question": "A spacecraft must travel very fast to get into space because...",
+      "options": [
+        "the moon pulls it back",
+        "space is very small",
+        "it must overcome the earth's gravity",
+        "the air is too hot"
+      ],
+      "correct_index": 2,
+      "explanation": "To escape the earth's strong pull, a rocket must reach a very high speed, which needs a great deal of energy.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-026",
+      "type": "mcq",
+      "question": "Who is known for describing gravity after, the story says, seeing an apple fall?",
+      "options": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Thomas Edison",
+        "Charles Darwin"
+      ],
+      "correct_index": 1,
+      "explanation": "Isaac Newton described the law of universal gravitation in the seventeenth century. The unit of force, the newton, is named after him.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-027",
+      "type": "mcq",
+      "question": "The weight of an object is calculated as...",
+      "options": [
+        "mass × acceleration due to gravity (W = mg)",
+        "mass + gravity",
+        "mass ÷ gravity",
+        "volume × length"
+      ],
+      "correct_index": 0,
+      "explanation": "W = m × g. With g = 10 N/kg on earth, a 4 kg object weighs 4 × 10 = 40 N.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-028",
+      "type": "mcq",
+      "question": "A pupil has a mass of 45 kg. Taking g = 10 N/kg, what is her weight on earth?",
+      "options": [
+        "4.5 N",
+        "55 N",
+        "450 N",
+        "45 N"
+      ],
+      "correct_index": 2,
+      "explanation": "W = m × g = 45 × 10 = 450 N.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-029",
+      "type": "mcq",
+      "question": "A bag weighs 200 N on earth. Taking g = 10 N/kg, what is its mass?",
+      "options": [
+        "2 kg",
+        "20 kg",
+        "2,000 kg",
+        "200 kg"
+      ],
+      "correct_index": 1,
+      "explanation": "m = W ÷ g = 200 ÷ 10 = 20 kg.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-gravity-030",
+      "type": "mcq",
+      "question": "Which of these is TRUE about gravity?",
+      "options": [
+        "Gravity works only on living things",
+        "Every object with mass attracts every other object with mass",
+        "Gravity pushes objects apart",
+        "Only the earth has gravity"
+      ],
+      "correct_index": 1,
+      "explanation": "Gravity acts between all masses. The earth's pull is strong because its mass is so large; the pull between two pupils is far too small to notice.",
+      "difficulty": "hard"
+    }
+  ]
+}

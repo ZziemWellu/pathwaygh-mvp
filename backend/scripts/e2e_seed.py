@@ -4,6 +4,7 @@ but a SQLite database, so it can never touch a real one.
     DATABASE_URL=sqlite:///./e2e.db python scripts/e2e_seed.py
 """
 
+import importlib.util
 import json
 import os
 import sys
@@ -20,7 +21,7 @@ from main import app  # noqa: E402,F401  (registers every model)
 from core.database import Base, SessionLocal, engine  # noqa: E402
 from models.assignment import AssignmentQuestion, AssignmentTemplate  # noqa: E402
 from models.course import Course, Lesson  # noqa: E402
-from modules.assignments.importer import sync_templates  # noqa: E402
+from modules.assignments.importer import DATA_DIR as ASSIGNMENTS_DIR, import_pool, sync_templates  # noqa: E402
 
 Base.metadata.create_all(engine)
 db = SessionLocal()
@@ -79,9 +80,22 @@ db.add(Lesson(
     content="Notes under the video.", video_url="https://www.youtube.com/watch?v=dQw4w9WgXcQ", duration_minutes=4,
 ))
 db.flush()
+# The Nigeria JSS draft courses and their draft pools (issue #116), loaded as
+# on a real deploy: by their migration, then the assignment importer. They
+# stay drafts, so only the demo schools see them.
+_spec = importlib.util.spec_from_file_location("ng_drafts", next((BACKEND / "alembic/versions").glob("e3f4a5b6c7d8_*.py")))
+_ng_drafts = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_ng_drafts)
+_ng_drafts.load(db.connection())
+_summary = {"added": 0, "updated": 0, "unchanged": 0, "kept_reviewed": 0, "retired": 0, "lessons": [], "missing_lessons": []}
+for path in sorted((ASSIGNMENTS_DIR / "ng").glob("*/*.json")):
+    import_pool(db, path, _summary)
+db.flush()
 sync_templates(db, {"templates_added": 0, "templates_retired": 0})
 db.flush()
 for template in db.query(AssignmentTemplate).all():
-    template.review_status = "approved"
+    # The demo template only: Nigeria's stay drafts, as in production.
+    if not template.template_id.startswith("ng-"):
+        template.review_status = "approved"
 db.commit()
 print("seeded")

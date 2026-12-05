@@ -79,6 +79,10 @@ def upgrade():
         sa.column("syllabus_topic", sa.String),
     )
     for path in sorted(DRAFTS_DIR.glob("*.md")):
+        # Nigeria's drafts (ng_*.md, issue #116) are loaded, as Nigerian
+        # courses, by their own migration.
+        if path.name.startswith("ng_"):
+            continue
         items = _lessons(path.read_text(encoding="utf-8"))
         if not items:
             continue

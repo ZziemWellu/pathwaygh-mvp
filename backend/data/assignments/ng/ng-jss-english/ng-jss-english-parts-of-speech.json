@@ -1,0 +1,459 @@
+{
+  "course": "ng-jss-english",
+  "lesson_slug": "ng-jss-english-parts-of-speech",
+  "lesson_title": "Parts of speech",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-eng-pos-001",
+      "type": "mcq",
+      "question": "In the sentence 'Amaka bought a red bag at Balogun Market', which word is an adjective?",
+      "options": [
+        "bag",
+        "red",
+        "bought",
+        "at"
+      ],
+      "correct_index": 1,
+      "explanation": "An adjective describes a noun. 'Red' describes the noun 'bag', so it is the adjective. 'Bought' is a verb, 'bag' is a noun and 'at' is a preposition.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-002",
+      "type": "mcq",
+      "question": "In the sentence 'The children sang loudly in the hall', which word is an adverb?",
+      "options": [
+        "hall",
+        "loudly",
+        "sang",
+        "children"
+      ],
+      "correct_index": 1,
+      "explanation": "An adverb tells us more about a verb. 'Loudly' tells us how the children sang, so it is an adverb. Many adverbs of manner end in -ly.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-003",
+      "type": "mcq",
+      "question": "Which word in this sentence is a pronoun? 'Emeka gave her the book.'",
+      "options": [
+        "her",
+        "book",
+        "Emeka",
+        "gave"
+      ],
+      "correct_index": 0,
+      "explanation": "A pronoun takes the place of a noun. 'Her' stands for a girl or woman we already know about, so it is a pronoun. 'Emeka' is a proper noun.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-004",
+      "type": "mcq",
+      "question": "Which of these words is a proper noun?",
+      "options": [
+        "river",
+        "city",
+        "market",
+        "Abuja"
+      ],
+      "correct_index": 3,
+      "explanation": "A proper noun is the name of a particular person, place or thing, and it begins with a capital letter. 'Abuja' names one particular city. 'City', 'river' and 'market' are common nouns.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-005",
+      "type": "mcq",
+      "question": "In 'Tunde and Bola went to school', which word is a conjunction?",
+      "options": [
+        "school",
+        "went",
+        "to",
+        "and"
+      ],
+      "correct_index": 3,
+      "explanation": "A conjunction joins words or groups of words. 'And' joins 'Tunde' and 'Bola'. 'To' is a preposition here, and 'went' is a verb.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-006",
+      "type": "mcq",
+      "question": "In 'The cat is under the table', which word is a preposition?",
+      "options": [
+        "under",
+        "table",
+        "cat",
+        "is"
+      ],
+      "correct_index": 0,
+      "explanation": "A preposition shows the relationship between a noun and another word, often position. 'Under' tells us where the cat is in relation to the table.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-007",
+      "type": "mcq",
+      "question": "Which word in this sentence is a verb? 'Our teacher explains the lesson clearly.'",
+      "options": [
+        "lesson",
+        "clearly",
+        "explains",
+        "teacher"
+      ],
+      "correct_index": 2,
+      "explanation": "A verb is an action or doing word. 'Explains' is what the teacher does. 'Clearly' is an adverb that tells us how she explains.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-008",
+      "type": "mcq",
+      "question": "'Ouch! I have cut my finger.' What part of speech is 'Ouch'?",
+      "options": [
+        "A conjunction",
+        "An interjection",
+        "An adverb",
+        "A noun"
+      ],
+      "correct_index": 1,
+      "explanation": "An interjection is a word that expresses sudden feeling, such as pain, surprise or joy. It is often followed by an exclamation mark. 'Ouch' expresses sudden pain.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-009",
+      "type": "mcq",
+      "question": "Which word in this sentence is a noun? 'The happy farmer harvested his yams early.'",
+      "options": [
+        "early",
+        "happy",
+        "harvested",
+        "farmer"
+      ],
+      "correct_index": 3,
+      "explanation": "A noun names a person, place, animal or thing. 'Farmer' names a person (and 'yams' is also a noun, but it is not an option). 'Happy' is an adjective, 'harvested' a verb and 'early' an adverb.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-010",
+      "type": "mcq",
+      "question": "What part of speech is 'quickly' in 'Musa ran quickly to catch the bus'?",
+      "options": [
+        "Preposition",
+        "Adjective",
+        "Verb",
+        "Adverb"
+      ],
+      "correct_index": 3,
+      "explanation": "'Quickly' tells us how Musa ran, so it modifies the verb 'ran'. A word that modifies a verb is an adverb.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-011",
+      "type": "mcq",
+      "question": "In 'She is a very intelligent girl', what part of speech is 'very'?",
+      "options": [
+        "Adjective",
+        "Pronoun",
+        "Noun",
+        "Adverb"
+      ],
+      "correct_index": 3,
+      "explanation": "'Very' tells us how intelligent she is. It modifies the adjective 'intelligent'. A word that modifies an adjective is an adverb (an adverb of degree).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-012",
+      "type": "mcq",
+      "question": "Which of these is a collective noun?",
+      "options": [
+        "farmer",
+        "sheep",
+        "grass",
+        "flock"
+      ],
+      "correct_index": 3,
+      "explanation": "A collective noun names a group as one unit: a flock of sheep, a team of players, a herd of cattle. 'Sheep', 'farmer' and 'grass' are not names for groups.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-013",
+      "type": "mcq",
+      "question": "Choose the abstract noun.",
+      "options": [
+        "chair",
+        "honesty",
+        "Kaduna",
+        "teacher"
+      ],
+      "correct_index": 1,
+      "explanation": "An abstract noun names an idea, quality or feeling that you cannot touch, such as honesty, love or courage. A chair and a teacher can be seen and touched; Kaduna is a proper noun.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-014",
+      "type": "mcq",
+      "question": "In 'The book on the shelf is mine', what part of speech is 'mine'?",
+      "options": [
+        "Adjective",
+        "Pronoun",
+        "Noun",
+        "Verb"
+      ],
+      "correct_index": 1,
+      "explanation": "'Mine' stands in place of 'my book', so it is a (possessive) pronoun. Compare 'my book', where 'my' comes before the noun.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-015",
+      "type": "mcq",
+      "question": "In 'Ngozi is taller than her brother', which word is the adjective?",
+      "options": [
+        "brother",
+        "taller",
+        "Ngozi",
+        "than"
+      ],
+      "correct_index": 1,
+      "explanation": "'Taller' describes Ngozi by comparing her with her brother. It is the comparative form of the adjective 'tall'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-016",
+      "type": "mcq",
+      "question": "Which sentence uses 'well' as an adverb?",
+      "options": [
+        "Well, let us start.",
+        "The well is deep.",
+        "Water came from the well.",
+        "Chioma sings well."
+      ],
+      "correct_index": 3,
+      "explanation": "In 'Chioma sings well', 'well' tells us how she sings, so it is an adverb. In 'the well is deep' and 'from the well' it is a noun, and 'Well, let us start' uses it as an interjection.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-pos-017",
+      "type": "mcq",
+      "question": "Choose the word that is used as a verb: 'They book their tickets early.'",
+      "options": [
+        "They",
+        "tickets",
+        "their",
+        "book"
+      ],
+      "correct_index": 3,
+      "explanation": "Here 'book' means 'reserve', an action the people do, so it is a verb. The same word is a noun in 'I read a book'. The part of speech depends on how the word is used in the sentence.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-pos-018",
+      "type": "mcq",
+      "question": "Which word is a conjunction in 'I stayed at home because it was raining'?",
+      "options": [
+        "stayed",
+        "at",
+        "raining",
+        "because"
+      ],
+      "correct_index": 3,
+      "explanation": "'Because' joins the two clauses and gives a reason. It is a conjunction. 'At' is a preposition.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-019",
+      "type": "mcq",
+      "question": "Pick the possessive adjective: 'Their house is near the stream.'",
+      "options": [
+        "near",
+        "stream",
+        "house",
+        "Their"
+      ],
+      "correct_index": 3,
+      "explanation": "'Their' comes before the noun 'house' and shows who owns it, so it works as a possessive adjective (also called a determiner).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-020",
+      "type": "mcq",
+      "question": "Which of these words is a preposition?",
+      "options": [
+        "beautiful",
+        "quickly",
+        "between",
+        "although"
+      ],
+      "correct_index": 2,
+      "explanation": "'Between' is a preposition, as in 'between the two houses'. 'Beautiful' is an adjective, 'quickly' an adverb and 'although' a conjunction.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-021",
+      "type": "mcq",
+      "question": "What part of speech is the word in capitals? 'The ANCIENT city of Kano has strong walls.'",
+      "options": [
+        "Verb",
+        "Adverb",
+        "Adjective",
+        "Noun"
+      ],
+      "correct_index": 2,
+      "explanation": "'Ancient' describes the noun 'city', so it is an adjective.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-022",
+      "type": "mcq",
+      "question": "What part of speech is the word in capitals? 'Halima danced GRACEFULLY at the festival.'",
+      "options": [
+        "Adjective",
+        "Pronoun",
+        "Adverb",
+        "Noun"
+      ],
+      "correct_index": 2,
+      "explanation": "'Gracefully' tells us how Halima danced. It modifies the verb 'danced', so it is an adverb.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-023",
+      "type": "mcq",
+      "question": "What part of speech is the word in capitals? 'The pupils waited OUTSIDE the staff room.'",
+      "options": [
+        "Conjunction",
+        "Adjective",
+        "Preposition",
+        "Verb"
+      ],
+      "correct_index": 2,
+      "explanation": "'Outside' comes before the noun phrase 'the staff room' and shows where they waited in relation to it, so here it is a preposition.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-024",
+      "type": "mcq",
+      "question": "What part of speech is the word in capitals? 'WE will visit Calabar during the holiday.'",
+      "options": [
+        "Adverb",
+        "Adjective",
+        "Noun",
+        "Pronoun"
+      ],
+      "correct_index": 3,
+      "explanation": "'We' stands for the speaker and others, in place of their names. It is a pronoun.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-025",
+      "type": "mcq",
+      "question": "What part of speech is the word in capitals? 'The market was busy, BUT we found a seat.'",
+      "options": [
+        "Conjunction",
+        "Adverb",
+        "Interjection",
+        "Preposition"
+      ],
+      "correct_index": 0,
+      "explanation": "'But' joins two clauses that contrast with each other. It is a conjunction.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-026",
+      "type": "mcq",
+      "question": "Which sentence contains an interjection?",
+      "options": [
+        "Hurray! Our team has won.",
+        "The team won because they trained hard.",
+        "Has our team won?",
+        "Our team has won the cup."
+      ],
+      "correct_index": 0,
+      "explanation": "'Hurray!' expresses sudden joy and stands apart from the rest of the sentence: it is an interjection. The other sentences have none.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-027",
+      "type": "mcq",
+      "question": "Choose the common noun in 'Adaeze crossed the Niger at Onitsha by boat.'",
+      "options": [
+        "boat",
+        "Niger",
+        "Adaeze",
+        "Onitsha"
+      ],
+      "correct_index": 0,
+      "explanation": "A common noun is a general name for any one of a kind, such as 'boat'. 'Adaeze', 'Niger' and 'Onitsha' name particular people and places, so they are proper nouns.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-028",
+      "type": "mcq",
+      "question": "Which word in this sentence is an adjective? 'The tall boy carried a heavy load.'",
+      "options": [
+        "carried",
+        "load",
+        "boy",
+        "heavy"
+      ],
+      "correct_index": 3,
+      "explanation": "'Heavy' describes the noun 'load', so it is an adjective. ('Tall' is an adjective too, describing 'boy', but it is not one of the options.)",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-029",
+      "type": "mcq",
+      "question": "Which of these words can only be a conjunction, not a preposition?",
+      "options": [
+        "after",
+        "since",
+        "although",
+        "before"
+      ],
+      "correct_index": 2,
+      "explanation": "'Before', 'after' and 'since' can be prepositions ('before lunch') or conjunctions ('before we ate'). 'Although' joins clauses only: it is always a conjunction.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-pos-030",
+      "type": "mcq",
+      "question": "How many verbs are in this sentence? 'Kemi woke up, bathed and ate her breakfast.'",
+      "options": [
+        "Four",
+        "One",
+        "Three",
+        "Two"
+      ],
+      "correct_index": 2,
+      "explanation": "The actions are 'woke (up)', 'bathed' and 'ate': three verbs. 'Breakfast' is a noun.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-pos-031",
+      "type": "mcq",
+      "question": "In 'He spoke softly so that the baby would not wake', which word is an adverb of manner?",
+      "options": [
+        "spoke",
+        "baby",
+        "wake",
+        "softly"
+      ],
+      "correct_index": 3,
+      "explanation": "'Softly' tells us how he spoke. Adverbs of manner answer the question 'how?'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-pos-032",
+      "type": "mcq",
+      "question": "Which word is a demonstrative pronoun in 'This is my seat'?",
+      "options": [
+        "is",
+        "my",
+        "This",
+        "seat"
+      ],
+      "correct_index": 2,
+      "explanation": "'This' points to a particular thing and stands alone in place of a noun, so it is a demonstrative pronoun. In 'this seat' it would be a demonstrative adjective.",
+      "difficulty": "hard"
+    }
+  ]
+}

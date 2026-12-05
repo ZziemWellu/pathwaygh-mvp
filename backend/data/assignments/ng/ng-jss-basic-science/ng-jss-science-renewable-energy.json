@@ -1,0 +1,431 @@
+{
+  "course": "ng-jss-basic-science",
+  "lesson_slug": "ng-jss-science-renewable-energy",
+  "lesson_title": "Renewable and non-renewable energy",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-sci-renewable-001",
+      "type": "mcq",
+      "question": "What is a renewable source of energy?",
+      "options": [
+        "One that is replaced naturally and will not run out",
+        "One that comes only from crude oil",
+        "One that is always dirty",
+        "One that will soon run out"
+      ],
+      "correct_index": 0,
+      "explanation": "Renewable sources, such as sunlight, wind and flowing water, are replaced by nature and will not run out.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-002",
+      "type": "mcq",
+      "question": "What is a non-renewable source of energy?",
+      "options": [
+        "One that never runs out",
+        "One that cannot be replaced once it is used up",
+        "One that is replaced every day",
+        "One that comes from the sun"
+      ],
+      "correct_index": 1,
+      "explanation": "Non-renewable sources, such as crude oil, natural gas and coal, took millions of years to form and cannot be replaced once used up.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-003",
+      "type": "mcq",
+      "question": "Which of these is a renewable source of energy?",
+      "options": [
+        "Coal",
+        "Wind",
+        "Crude oil",
+        "Natural gas"
+      ],
+      "correct_index": 1,
+      "explanation": "Wind is caused by the sun heating the air, so it keeps coming. Coal, crude oil and natural gas are fossil fuels and will run out.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-004",
+      "type": "mcq",
+      "question": "Which of these is a non-renewable source of energy?",
+      "options": [
+        "Wind",
+        "Crude oil",
+        "Flowing water",
+        "Sunlight"
+      ],
+      "correct_index": 1,
+      "explanation": "Crude oil is a fossil fuel. It formed over millions of years and cannot be replaced.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-005",
+      "type": "mcq",
+      "question": "Coal, crude oil and natural gas are called fossil fuels because...",
+      "options": [
+        "they are found in museums",
+        "they come from the sun directly",
+        "they formed from the remains of plants and animals that lived millions of years ago",
+        "they are made in factories"
+      ],
+      "correct_index": 2,
+      "explanation": "Fossil fuels formed from the buried remains of ancient living things, under heat and pressure, over millions of years.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-006",
+      "type": "mcq",
+      "question": "Which Nigerian city is known as the 'Coal City'?",
+      "options": [
+        "Lagos",
+        "Sokoto",
+        "Enugu",
+        "Kano"
+      ],
+      "correct_index": 2,
+      "explanation": "Enugu is called the Coal City because of the coal mines opened there in the early twentieth century.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-007",
+      "type": "mcq",
+      "question": "Kainji, Jebba and Shiroro are examples of...",
+      "options": [
+        "coal mines",
+        "oil refineries",
+        "hydroelectric power stations",
+        "wind farms"
+      ],
+      "correct_index": 2,
+      "explanation": "They are hydroelectric power stations. Kainji and Jebba are on the River Niger and Shiroro is on the Kaduna River.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-008",
+      "type": "mcq",
+      "question": "Hydroelectric power uses the energy of...",
+      "options": [
+        "the moon",
+        "burning coal",
+        "falling or flowing water",
+        "burning firewood"
+      ],
+      "correct_index": 2,
+      "explanation": "Water falling from a dam turns turbines that drive generators. Hydroelectricity is renewable.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-009",
+      "type": "mcq",
+      "question": "Which renewable source would be MOST useful in the far north of Nigeria, where there is strong sunshine for most of the year?",
+      "options": [
+        "Tidal energy",
+        "Geothermal energy from volcanoes",
+        "Solar energy",
+        "Hydroelectric power from the sea"
+      ],
+      "correct_index": 2,
+      "explanation": "The far north gets strong sunshine for most of the year, so solar panels work well there. There is no sea or active volcano there.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-010",
+      "type": "mcq",
+      "question": "Which of these is a disadvantage of solar energy?",
+      "options": [
+        "It pollutes the air",
+        "Panels produce little electricity at night or when it is very cloudy",
+        "It will run out soon",
+        "It is a fossil fuel"
+      ],
+      "correct_index": 1,
+      "explanation": "Solar panels need sunlight, so batteries are needed to store energy for the night. Solar energy does not run out or pollute the air.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-011",
+      "type": "mcq",
+      "question": "Which of these is a disadvantage of burning fossil fuels?",
+      "options": [
+        "They do not produce heat",
+        "They are renewable",
+        "They pollute the air and add carbon dioxide",
+        "They never run out"
+      ],
+      "correct_index": 2,
+      "explanation": "Burning fossil fuels releases smoke and carbon dioxide, which add to air pollution and climate change. They will also run out.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-012",
+      "type": "mcq",
+      "question": "Firewood is renewable only if...",
+      "options": [
+        "it is burnt quickly",
+        "new trees are planted to replace those cut down",
+        "it is very dry",
+        "it is sold in the market"
+      ],
+      "correct_index": 1,
+      "explanation": "Trees can grow again, so firewood is renewable as long as we replant. Cutting without replanting leads to deforestation and desert spreading.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-013",
+      "type": "mcq",
+      "question": "Cutting down too many trees for firewood can lead to...",
+      "options": [
+        "deforestation and soil erosion",
+        "cleaner rivers",
+        "more rainfall immediately",
+        "more coal"
+      ],
+      "correct_index": 0,
+      "explanation": "Without trees, soil is washed or blown away (erosion) and land can turn to desert. That is why replanting matters.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-014",
+      "type": "mcq",
+      "question": "Which of these gives biogas?",
+      "options": [
+        "Rotting animal dung and plant waste",
+        "Plastic bags",
+        "Iron rods",
+        "Sand and stones"
+      ],
+      "correct_index": 0,
+      "explanation": "Bacteria break down dung and plant waste in a closed tank (digester), producing biogas, which can be used for cooking. It is renewable.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-renewable-015",
+      "type": "mcq",
+      "question": "Natural gas found in the Niger Delta is a...",
+      "options": [
+        "type of wind energy",
+        "renewable source of energy",
+        "type of solar energy",
+        "non-renewable source of energy"
+      ],
+      "correct_index": 3,
+      "explanation": "Natural gas is a fossil fuel. Once used up, it cannot be replaced.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-016",
+      "type": "mcq",
+      "question": "Why is it wise for Nigeria to use more renewable energy?",
+      "options": [
+        "Fossil fuels will run out and they pollute the environment",
+        "Renewable energy is always free to set up",
+        "Fossil fuels are renewable",
+        "Renewable energy can be used only at night"
+      ],
+      "correct_index": 0,
+      "explanation": "Fossil fuels are limited and polluting. Renewable sources last and are cleaner, although they cost money to set up.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-017",
+      "type": "mcq",
+      "question": "Which of these fuels is renewable?",
+      "options": [
+        "Diesel",
+        "Coal",
+        "Kerosene",
+        "Biomass (plant and animal material)"
+      ],
+      "correct_index": 3,
+      "explanation": "Biomass, such as plant waste and dung, can be replaced by growing more plants. Kerosene and diesel come from crude oil; coal is a fossil fuel.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-018",
+      "type": "mcq",
+      "question": "A windmill or wind turbine changes...",
+      "options": [
+        "light energy into chemical energy",
+        "chemical energy into light",
+        "kinetic energy of the wind into electrical (or mechanical) energy",
+        "sound energy into heat"
+      ],
+      "correct_index": 2,
+      "explanation": "The moving air turns the blades. A turbine connected to a generator makes electricity; a windmill can also pump water.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-019",
+      "type": "mcq",
+      "question": "Petrol, diesel and kerosene are obtained from...",
+      "options": [
+        "water",
+        "coal",
+        "the sun",
+        "crude oil"
+      ],
+      "correct_index": 3,
+      "explanation": "They are separated from crude oil in a refinery, such as those at Port Harcourt, Warri and Kaduna.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-020",
+      "type": "mcq",
+      "question": "Which energy source does NOT depend on the sun?",
+      "options": [
+        "Geothermal energy from heat inside the earth",
+        "Wind energy",
+        "Solar energy",
+        "Biomass"
+      ],
+      "correct_index": 0,
+      "explanation": "Geothermal energy comes from heat deep inside the earth. Wind is driven by the sun's heating of the air, and plants (biomass) grow using sunlight.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-renewable-021",
+      "type": "mcq",
+      "question": "Which of these is a reason solar panels are useful in rural areas far from the grid?",
+      "options": [
+        "They work only in big cities",
+        "They make electricity where there are no power lines",
+        "They need diesel every day",
+        "They make loud noise"
+      ],
+      "correct_index": 1,
+      "explanation": "A solar panel works wherever the sun shines, so villages without power lines can have electricity.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-022",
+      "type": "mcq",
+      "question": "Coal was used in the past to power...",
+      "options": [
+        "steam trains on the Nigerian railway",
+        "mobile phones directly",
+        "wind turbines",
+        "solar panels"
+      ],
+      "correct_index": 0,
+      "explanation": "Coal from Enugu fuelled steam locomotives on the Nigerian railway and some power stations.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-023",
+      "type": "mcq",
+      "question": "Which of these is a disadvantage of hydroelectric dams?",
+      "options": [
+        "They flood land and can displace communities",
+        "They produce smoke",
+        "They run out quickly",
+        "They burn coal"
+      ],
+      "correct_index": 0,
+      "explanation": "Building a dam floods a large area behind it, so villages and farmland may be lost. Hydroelectric power itself does not burn fuel or make smoke.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-renewable-024",
+      "type": "mcq",
+      "question": "Which statement about renewable energy is TRUE?",
+      "options": [
+        "Crude oil forms again in one year",
+        "Coal is renewable",
+        "Renewable energy cannot produce electricity",
+        "Sunlight and wind will still be available in a hundred years"
+      ],
+      "correct_index": 3,
+      "explanation": "Sunlight and wind are replaced naturally. Coal and crude oil take millions of years to form, and renewable sources can produce electricity.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-025",
+      "type": "mcq",
+      "question": "Which of these is the cleanest for the air when used to cook?",
+      "options": [
+        "Kerosene",
+        "Electricity from a solar panel",
+        "Charcoal",
+        "Firewood in a closed kitchen"
+      ],
+      "correct_index": 1,
+      "explanation": "Using solar electricity makes no smoke where you cook. Firewood, charcoal and kerosene all produce smoke and fumes.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-026",
+      "type": "mcq",
+      "question": "Saving energy at home means...",
+      "options": [
+        "switching off lights and appliances when not in use",
+        "keeping the fridge door open",
+        "running the generator all day",
+        "leaving the fan on in an empty room"
+      ],
+      "correct_index": 0,
+      "explanation": "Switching things off saves fuel and money and reduces pollution.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-027",
+      "type": "mcq",
+      "question": "Crude oil was first found in commercial quantity in Nigeria at...",
+      "options": [
+        "Jos",
+        "Kano",
+        "Oloibiri",
+        "Enugu"
+      ],
+      "correct_index": 2,
+      "explanation": "Crude oil was first found in commercial quantity at Oloibiri, in present-day Bayelsa State, in 1956.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-renewable-028",
+      "type": "mcq",
+      "question": "Which of these is a non-renewable source that is dug out of the ground in Enugu?",
+      "options": [
+        "Coal",
+        "Biogas",
+        "Sunlight",
+        "Wind"
+      ],
+      "correct_index": 0,
+      "explanation": "Coal is mined from the ground at Enugu. It is a fossil fuel, so it is non-renewable.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-renewable-029",
+      "type": "mcq",
+      "question": "Tidal energy comes from...",
+      "options": [
+        "burning wood",
+        "the rise and fall of the sea",
+        "crude oil",
+        "coal mines"
+      ],
+      "correct_index": 1,
+      "explanation": "Tides, the regular rise and fall of the sea, can turn turbines. It is renewable.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-renewable-030",
+      "type": "mcq",
+      "question": "Which pair contains only non-renewable sources?",
+      "options": [
+        "Biomass and wind",
+        "Solar and natural gas",
+        "Coal and natural gas",
+        "Wind and coal"
+      ],
+      "correct_index": 2,
+      "explanation": "Coal and natural gas are both fossil fuels. Every other pair contains at least one renewable source.",
+      "difficulty": "medium"
+    }
+  ]
+}

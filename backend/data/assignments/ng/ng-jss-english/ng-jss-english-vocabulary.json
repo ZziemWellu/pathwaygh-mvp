@@ -1,0 +1,459 @@
+{
+  "course": "ng-jss-english",
+  "lesson_slug": "ng-jss-english-vocabulary",
+  "lesson_title": "Vocabulary: synonyms, antonyms and words in context",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-eng-vocab-001",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The hall was ENORMOUS.'",
+      "options": [
+        "tiny",
+        "noisy",
+        "empty",
+        "huge"
+      ],
+      "correct_index": 3,
+      "explanation": "'Enormous' means very large. 'Huge' has the same meaning. 'Tiny' is its opposite.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-002",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The pupils were DILIGENT in their work.'",
+      "options": [
+        "hardworking",
+        "careless",
+        "lazy",
+        "late"
+      ],
+      "correct_index": 0,
+      "explanation": "'Diligent' means showing care and effort in your work, so 'hardworking' is nearest. 'Lazy' and 'careless' are opposites.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-003",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The old man was too FRAIL to walk to the market.'",
+      "options": [
+        "angry",
+        "strong",
+        "rich",
+        "weak"
+      ],
+      "correct_index": 3,
+      "explanation": "'Frail' means physically weak, often because of age or illness.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-004",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The thief was APPREHENDED at the motor park.'",
+      "options": [
+        "hidden",
+        "praised",
+        "arrested",
+        "released"
+      ],
+      "correct_index": 2,
+      "explanation": "To 'apprehend' a person is to arrest or catch them.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-005",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'Her answer was ACCURATE.'",
+      "options": [
+        "long",
+        "wrong",
+        "correct",
+        "quick"
+      ],
+      "correct_index": 2,
+      "explanation": "'Accurate' means exact and correct. 'Wrong' is the opposite.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-006",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The farmers were ANXIOUS about the late rains.'",
+      "options": [
+        "sure",
+        "worried",
+        "happy",
+        "careless"
+      ],
+      "correct_index": 1,
+      "explanation": "'Anxious' means worried or nervous about something that may happen.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-007",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The principal COMMENDED the prefects.'",
+      "options": [
+        "punished",
+        "blamed",
+        "praised",
+        "dismissed"
+      ],
+      "correct_index": 2,
+      "explanation": "To 'commend' someone is to praise them. 'Blamed' and 'punished' are close to the opposite.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-008",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'Water is SCARCE in the dry season.'",
+      "options": [
+        "hard to find",
+        "expensive to cook",
+        "dirty",
+        "plentiful"
+      ],
+      "correct_index": 0,
+      "explanation": "'Scarce' means in short supply, not easy to find. 'Plentiful' is its opposite.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-009",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'He gave a BRIEF speech.'",
+      "options": [
+        "boring",
+        "loud",
+        "short",
+        "long"
+      ],
+      "correct_index": 2,
+      "explanation": "'Brief' means lasting a short time.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-010",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The road to the village is HAZARDOUS at night.'",
+      "options": [
+        "narrow",
+        "safe",
+        "beautiful",
+        "dangerous"
+      ],
+      "correct_index": 3,
+      "explanation": "'Hazardous' means risky or dangerous.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-011",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'The water in the pot is COLD.'",
+      "options": [
+        "fresh",
+        "cool",
+        "hot",
+        "chilly"
+      ],
+      "correct_index": 2,
+      "explanation": "An antonym has the opposite meaning. The opposite of 'cold' is 'hot'. 'Cool' and 'chilly' are close in meaning to 'cold'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-012",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'Obinna is a GENEROUS boy.'",
+      "options": [
+        "polite",
+        "kind",
+        "mean",
+        "giving"
+      ],
+      "correct_index": 2,
+      "explanation": "A generous person gives freely. The opposite is 'mean' (unwilling to give). 'Kind' and 'giving' are close in meaning, not opposite.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-013",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'The examination was DIFFICULT.'",
+      "options": [
+        "tough",
+        "hard",
+        "long",
+        "easy"
+      ],
+      "correct_index": 3,
+      "explanation": "'Difficult' means hard to do. Its opposite is 'easy'. 'Hard' and 'tough' are synonyms.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-014",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'The shop was CROWDED on Saturday.'",
+      "options": [
+        "full",
+        "empty",
+        "busy",
+        "noisy"
+      ],
+      "correct_index": 1,
+      "explanation": "'Crowded' means full of people. The opposite is 'empty'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-015",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'Funke ARRIVED early.'",
+      "options": [
+        "came",
+        "entered",
+        "departed",
+        "reached"
+      ],
+      "correct_index": 2,
+      "explanation": "To 'arrive' is to come to a place. The opposite is to 'depart', to leave.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-016",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'The tailor ACCEPTED the offer.'",
+      "options": [
+        "welcomed",
+        "rejected",
+        "took",
+        "received"
+      ],
+      "correct_index": 1,
+      "explanation": "To 'accept' is to agree to take something. The opposite is to 'reject' or refuse it.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-017",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'Our team's VICTORY made the school proud.'",
+      "options": [
+        "trophy",
+        "win",
+        "success",
+        "defeat"
+      ],
+      "correct_index": 3,
+      "explanation": "'Victory' means a win. Its opposite is 'defeat'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-018",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'The soup was TASTELESS.'",
+      "options": [
+        "cold",
+        "bland",
+        "delicious",
+        "salty"
+      ],
+      "correct_index": 2,
+      "explanation": "'Tasteless' food has little flavour. The opposite is 'delicious' (very tasty). 'Bland' is a synonym.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-019",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'The new rule is TEMPORARY.'",
+      "options": [
+        "permanent",
+        "short",
+        "recent",
+        "brief"
+      ],
+      "correct_index": 0,
+      "explanation": "'Temporary' means lasting only for a time. The opposite is 'permanent', lasting for ever or a very long time.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-020",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to the word in capitals: 'He gave an HONEST answer.'",
+      "options": [
+        "frank",
+        "dishonest",
+        "truthful",
+        "sincere"
+      ],
+      "correct_index": 1,
+      "explanation": "Adding the prefix dis- makes the opposite: honest, dishonest. 'Truthful', 'sincere' and 'frank' are synonyms.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-021",
+      "type": "mcq",
+      "question": "Which prefix makes the opposite of 'possible'?",
+      "options": [
+        "im-",
+        "un-",
+        "dis-",
+        "in-"
+      ],
+      "correct_index": 0,
+      "explanation": "Before p, b and m we usually use im-: impossible, impolite, immature. 'Unpossible' and 'dispossible' are not words, and 'inpossible' is not correct.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-022",
+      "type": "mcq",
+      "question": "Which prefix makes the opposite of 'legal'?",
+      "options": [
+        "il-",
+        "dis-",
+        "un-",
+        "im-"
+      ],
+      "correct_index": 0,
+      "explanation": "Before l we use il-: illegal, illogical, illiterate.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-023",
+      "type": "mcq",
+      "question": "Which word is spelt correctly?",
+      "options": [
+        "neccessary",
+        "necesary",
+        "nesessary",
+        "necessary"
+      ],
+      "correct_index": 3,
+      "explanation": "'Necessary' has one c and two s's: n-e-c-e-s-s-a-r-y.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-024",
+      "type": "mcq",
+      "question": "Which of these words is spelt correctly?",
+      "options": [
+        "resieve",
+        "recieve",
+        "receive",
+        "receeve"
+      ],
+      "correct_index": 2,
+      "explanation": "The rule 'i before e except after c' helps here: after c, write ei: receive, ceiling, deceive.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-025",
+      "type": "mcq",
+      "question": "What does 'to let the cat out of the bag' mean?",
+      "options": [
+        "to go shopping",
+        "to set an animal free",
+        "to tell a secret by mistake",
+        "to lose something"
+      ],
+      "correct_index": 2,
+      "explanation": "This is an idiom: its meaning is not the meaning of the separate words. To let the cat out of the bag is to reveal a secret, usually by accident.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-026",
+      "type": "mcq",
+      "question": "What does 'to be all ears' mean?",
+      "options": [
+        "to refuse to listen",
+        "to listen carefully",
+        "to have big ears",
+        "to speak loudly"
+      ],
+      "correct_index": 1,
+      "explanation": "This idiom means to listen with full attention: 'Tell me what happened. I am all ears.'",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-027",
+      "type": "mcq",
+      "question": "Choose the word that best completes the sentence: 'The mosquito net ___ us from malaria.'",
+      "options": [
+        "projects",
+        "produces",
+        "protects",
+        "promotes"
+      ],
+      "correct_index": 2,
+      "explanation": "To 'protect' is to keep safe from harm, which is what a net does against mosquitoes. 'Projects', 'promotes' and 'produces' look similar but mean something else.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-028",
+      "type": "mcq",
+      "question": "Choose the word that best completes the sentence: 'The doctor ___ some drugs for the sick child.'",
+      "options": [
+        "inscribed",
+        "prescribed",
+        "described",
+        "subscribed"
+      ],
+      "correct_index": 1,
+      "explanation": "A doctor 'prescribes' medicine: she says what the patient should take. 'Described' means told what something is like.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-029",
+      "type": "mcq",
+      "question": "Choose the word that best completes the sentence: 'Please ___ your seat belt before the bus moves.'",
+      "options": [
+        "fasten",
+        "fasting",
+        "faster",
+        "fashion"
+      ],
+      "correct_index": 0,
+      "explanation": "To 'fasten' is to fix or close something tightly, such as a belt or a button.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-030",
+      "type": "mcq",
+      "question": "In 'The farmer will reap what he has sown', what does 'reap' mean?",
+      "options": [
+        "plant",
+        "sell",
+        "harvest",
+        "water"
+      ],
+      "correct_index": 2,
+      "explanation": "To 'reap' a crop is to cut and gather it: to harvest it. To 'sow' is to plant the seeds.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-vocab-031",
+      "type": "mcq",
+      "question": "Choose the word nearest in meaning to the word in capitals: 'The baby was ASLEEP when the visitors came.'",
+      "options": [
+        "awake",
+        "crying",
+        "playing",
+        "sleeping"
+      ],
+      "correct_index": 3,
+      "explanation": "'Asleep' means sleeping. 'Awake' is the opposite.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-vocab-032",
+      "type": "mcq",
+      "question": "Choose the word that is NOT a synonym of 'big'.",
+      "options": [
+        "huge",
+        "large",
+        "slim",
+        "giant"
+      ],
+      "correct_index": 2,
+      "explanation": "'Large', 'huge' and 'giant' all mean big. 'Slim' means thin, so it is not a synonym of 'big'.",
+      "difficulty": "easy"
+    }
+  ]
+}

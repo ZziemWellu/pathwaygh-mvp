@@ -1,0 +1,431 @@
+{
+  "course": "ng-jss-basic-science",
+  "lesson_slug": "ng-jss-science-pollution",
+  "lesson_title": "Environmental pollution",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-sci-pollution-001",
+      "type": "mcq",
+      "question": "What is pollution?",
+      "options": [
+        "Cleaning the environment",
+        "Planting trees in the environment",
+        "Adding harmful substances to the environment",
+        "Measuring the temperature"
+      ],
+      "correct_index": 2,
+      "explanation": "Pollution is the release of harmful substances (pollutants) into air, water or land, making it unsafe for living things.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-002",
+      "type": "mcq",
+      "question": "A substance that causes pollution is called a...",
+      "options": [
+        "pollutant",
+        "vitamin",
+        "fertiliser only",
+        "nutrient"
+      ],
+      "correct_index": 0,
+      "explanation": "Anything that pollutes the environment, such as smoke, sewage or plastic waste, is a pollutant.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-003",
+      "type": "mcq",
+      "question": "Smoke from vehicles and generators mainly causes...",
+      "options": [
+        "air pollution",
+        "water pollution",
+        "soil erosion",
+        "noise pollution"
+      ],
+      "correct_index": 0,
+      "explanation": "Exhaust fumes from vehicles and generators release gases such as carbon monoxide into the air: air pollution. (Generators also cause noise, but the smoke pollutes the air.)",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-004",
+      "type": "mcq",
+      "question": "Gas flaring in the Niger Delta mainly causes...",
+      "options": [
+        "air pollution",
+        "drought",
+        "noise pollution only",
+        "soil erosion"
+      ],
+      "correct_index": 0,
+      "explanation": "Gas flaring burns the gas that comes up with crude oil, releasing smoke, soot and gases into the air.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-005",
+      "type": "mcq",
+      "question": "Oil spills from pipelines in the Niger Delta mostly pollute...",
+      "options": [
+        "the moon",
+        "only the air",
+        "only cities in the North",
+        "rivers, creeks and farmland"
+      ],
+      "correct_index": 3,
+      "explanation": "Spilt crude oil spreads over water and soaks into soil, killing fish and crops. This is water and land pollution.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-006",
+      "type": "mcq",
+      "question": "Which of these causes water pollution?",
+      "options": [
+        "Emptying sewage into a stream",
+        "Covering a well",
+        "Boiling drinking water",
+        "Planting trees by a river"
+      ],
+      "correct_index": 0,
+      "explanation": "Sewage carries germs and waste into the water, making it unsafe. The other actions protect water.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-007",
+      "type": "mcq",
+      "question": "Loud music from a church, mosque or club speaker all night is an example of...",
+      "options": [
+        "land pollution",
+        "water pollution",
+        "noise pollution",
+        "air pollution"
+      ],
+      "correct_index": 2,
+      "explanation": "Unwanted loud sound that disturbs people is noise pollution. It can damage hearing and stop people sleeping.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-008",
+      "type": "mcq",
+      "question": "Dumping refuse and plastic bags on open land causes...",
+      "options": [
+        "eclipse",
+        "noise pollution",
+        "land pollution",
+        "air pollution only"
+      ],
+      "correct_index": 2,
+      "explanation": "Refuse dumped on land is land pollution. It also blocks gutters and breeds flies, rats and mosquitoes.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-009",
+      "type": "mcq",
+      "question": "Which disease can people get from drinking polluted water?",
+      "options": [
+        "Malaria",
+        "Sickle cell anaemia",
+        "Cholera",
+        "Measles"
+      ],
+      "correct_index": 2,
+      "explanation": "Cholera is spread by germs in water or food polluted with faeces. Malaria is spread by mosquitoes, measles by droplets in the air, and sickle cell anaemia is inherited.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-010",
+      "type": "mcq",
+      "question": "Why are plastic bags a serious land and water pollutant?",
+      "options": [
+        "They are good food for animals",
+        "They do not rot away easily",
+        "They rot very quickly",
+        "They make the soil more fertile"
+      ],
+      "correct_index": 1,
+      "explanation": "Plastic is not biodegradable: it can stay in the environment for many years. It blocks gutters, causing floods, and kills animals that eat it.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-011",
+      "type": "mcq",
+      "question": "Blocked gutters full of refuse often lead to...",
+      "options": [
+        "earthquakes",
+        "drought",
+        "eclipses",
+        "flooding"
+      ],
+      "correct_index": 3,
+      "explanation": "When gutters are blocked, rain water cannot flow away, so it floods streets and houses.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-012",
+      "type": "mcq",
+      "question": "Which gas from burning fuel is poisonous and has no smell?",
+      "options": [
+        "Carbon monoxide",
+        "Nitrogen",
+        "Oxygen",
+        "Water vapour"
+      ],
+      "correct_index": 0,
+      "explanation": "Carbon monoxide is a poisonous gas with no colour or smell. It is why a generator must never be run indoors or near windows.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-013",
+      "type": "mcq",
+      "question": "Why should a generator never be used inside a closed room?",
+      "options": [
+        "Its fumes contain carbon monoxide, which can kill",
+        "It will become quieter",
+        "It will use less fuel",
+        "It will produce more light"
+      ],
+      "correct_index": 0,
+      "explanation": "Carbon monoxide from the exhaust builds up in a closed space and can kill people while they sleep. Keep generators outside, away from windows.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-014",
+      "type": "mcq",
+      "question": "Which of these is a good way to reduce land pollution?",
+      "options": [
+        "Burning plastic in the compound",
+        "Dumping refuse in gutters",
+        "Throwing sachets from the bus",
+        "Putting refuse in covered bins for collection"
+      ],
+      "correct_index": 3,
+      "explanation": "Covered bins keep refuse in one place until it is collected. Burning plastic pollutes the air; dumping in gutters causes floods.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-015",
+      "type": "mcq",
+      "question": "Which of these reduces air pollution?",
+      "options": [
+        "Running old smoky vehicles",
+        "Burning tyres",
+        "Planting trees",
+        "Burning bush to clear land"
+      ],
+      "correct_index": 2,
+      "explanation": "Trees take in carbon dioxide and trap dust. Bush burning, smoky vehicles and burning tyres all add smoke to the air.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-016",
+      "type": "mcq",
+      "question": "Which of these is a source of noise pollution?",
+      "options": [
+        "A generator running all night",
+        "A quiet library",
+        "A covered well",
+        "A tree"
+      ],
+      "correct_index": 0,
+      "explanation": "A running generator makes continuous loud noise.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-017",
+      "type": "mcq",
+      "question": "Long exposure to very loud noise can cause...",
+      "options": [
+        "faster growth",
+        "stronger bones",
+        "loss of hearing",
+        "better eyesight"
+      ],
+      "correct_index": 2,
+      "explanation": "Very loud noise over a long time damages the ear and can cause permanent hearing loss.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-018",
+      "type": "mcq",
+      "question": "Fish die in a river where a factory pours its waste. The main reason is that the waste...",
+      "options": [
+        "poisons the water and reduces its oxygen",
+        "makes the water colder",
+        "makes the river flow faster",
+        "adds food for the fish"
+      ],
+      "correct_index": 0,
+      "explanation": "Factory waste can contain poisons, and rotting waste uses up the oxygen dissolved in the water, which fish need to breathe.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-019",
+      "type": "mcq",
+      "question": "Which agency in Nigeria sets and enforces rules on environmental standards?",
+      "options": [
+        "NECO",
+        "NESREA",
+        "INEC",
+        "NYSC"
+      ],
+      "correct_index": 1,
+      "explanation": "NESREA, the National Environmental Standards and Regulations Enforcement Agency, enforces environmental laws. NECO conducts examinations, NYSC is the youth service, and INEC conducts elections.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-pollution-020",
+      "type": "mcq",
+      "question": "Monthly environmental sanitation in many Nigerian states mainly helps to...",
+      "options": [
+        "conduct examinations",
+        "clear refuse and clean gutters",
+        "count the population",
+        "build new roads"
+      ],
+      "correct_index": 1,
+      "explanation": "On sanitation days, people clean their surroundings, clear refuse and unblock gutters, which reduces pollution and disease.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-021",
+      "type": "mcq",
+      "question": "Using kerosene stoves and firewood inside a closed kitchen mainly pollutes...",
+      "options": [
+        "the air indoors",
+        "nothing",
+        "the river",
+        "the soil only"
+      ],
+      "correct_index": 0,
+      "explanation": "Burning fuel indoors releases smoke and harmful gases into the air of the house, which can cause breathing problems.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-022",
+      "type": "mcq",
+      "question": "What does 'biodegradable' mean?",
+      "options": [
+        "Can never rot",
+        "Can be broken down by bacteria and other living things",
+        "Made of metal",
+        "Made in a factory"
+      ],
+      "correct_index": 1,
+      "explanation": "Biodegradable waste, such as food peels and leaves, is broken down naturally by bacteria and fungi. Plastic is not biodegradable.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-023",
+      "type": "mcq",
+      "question": "Which of these wastes is biodegradable?",
+      "options": [
+        "Yam peels",
+        "Plastic bottles",
+        "Glass bottles",
+        "Iron sheets"
+      ],
+      "correct_index": 0,
+      "explanation": "Yam peels rot away, broken down by bacteria and fungi. Plastic and glass last for a very long time; iron rusts slowly but is not broken down by living things.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-024",
+      "type": "mcq",
+      "question": "Which of these is an example of recycling?",
+      "options": [
+        "Melting old plastic bottles to make new products",
+        "Burning refuse",
+        "Dumping refuse in a river",
+        "Burying batteries in the farm"
+      ],
+      "correct_index": 0,
+      "explanation": "Recycling is turning used materials into new products. It reduces the waste that pollutes land and water.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-025",
+      "type": "mcq",
+      "question": "Acid rain is caused mainly by...",
+      "options": [
+        "gases from burning fuels dissolving in rain water",
+        "boiling water",
+        "salt from the sea",
+        "too many trees"
+      ],
+      "correct_index": 0,
+      "explanation": "Gases such as sulphur dioxide and nitrogen oxides from burning fuels dissolve in rain to make it acidic. Acid rain damages crops, buildings and lakes.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-pollution-026",
+      "type": "mcq",
+      "question": "Which body organ is most harmed by breathing polluted air for a long time?",
+      "options": [
+        "The skin of the feet",
+        "The lungs",
+        "The ears",
+        "The teeth"
+      ],
+      "correct_index": 1,
+      "explanation": "Smoke and dust are breathed into the lungs, causing coughs, asthma attacks and other lung diseases.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-027",
+      "type": "mcq",
+      "question": "Spraying too much pesticide on a farm can pollute nearby streams because...",
+      "options": [
+        "streams flow uphill",
+        "pesticides make water boil",
+        "rain washes the chemicals into the water",
+        "pesticides turn into fish"
+      ],
+      "correct_index": 2,
+      "explanation": "Rain carries chemicals from the farm into streams and rivers, where they can poison fish and the people who drink the water.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-028",
+      "type": "mcq",
+      "question": "Which of these is the best way to keep a well's water clean?",
+      "options": [
+        "Dig it beside a pit toilet",
+        "Leave it open to the rain",
+        "Wash clothes next to it",
+        "Cover it and keep it away from toilets and refuse"
+      ],
+      "correct_index": 3,
+      "explanation": "A covered well, far from pit toilets and refuse dumps, is protected from germs and dirt.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-pollution-029",
+      "type": "mcq",
+      "question": "Pollution of the air by dust from untarred roads in the dry season is made worse by...",
+      "options": [
+        "the rainy season",
+        "the harmattan winds",
+        "planting grass",
+        "cold water"
+      ],
+      "correct_index": 1,
+      "explanation": "In the harmattan, dry dusty winds blow from the Sahara, and dust from roads and bare ground fills the air.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-pollution-030",
+      "type": "mcq",
+      "question": "Which of these is NOT a type of pollution?",
+      "options": [
+        "Photosynthesis",
+        "Water pollution",
+        "Air pollution",
+        "Noise pollution"
+      ],
+      "correct_index": 0,
+      "explanation": "Photosynthesis is how green plants make food. It is not pollution; it actually adds oxygen to the air.",
+      "difficulty": "easy"
+    }
+  ]
+}

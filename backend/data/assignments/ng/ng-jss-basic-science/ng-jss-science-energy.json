@@ -1,0 +1,431 @@
+{
+  "course": "ng-jss-basic-science",
+  "lesson_slug": "ng-jss-science-energy",
+  "lesson_title": "Energy: forms, sources and changes",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-sci-energy-001",
+      "type": "mcq",
+      "question": "What is energy?",
+      "options": [
+        "The weight of an object",
+        "A type of food only",
+        "The ability to do work",
+        "The size of an object"
+      ],
+      "correct_index": 2,
+      "explanation": "Energy is the ability (capacity) to do work. We need it to move, lift, heat and light things.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-002",
+      "type": "mcq",
+      "question": "What is the SI unit of energy?",
+      "options": [
+        "The joule (J)",
+        "The metre (m)",
+        "The kilogram (kg)",
+        "The newton (N)"
+      ],
+      "correct_index": 0,
+      "explanation": "Energy is measured in joules (J). The newton is the unit of force, the metre of length and the kilogram of mass.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-003",
+      "type": "mcq",
+      "question": "What is the main source of energy for the earth?",
+      "options": [
+        "Crude oil",
+        "Generators",
+        "The moon",
+        "The sun"
+      ],
+      "correct_index": 3,
+      "explanation": "Almost all the earth's energy comes from the sun. Plants trap it as food, and even crude oil formed from living things that got their energy from the sun.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-004",
+      "type": "mcq",
+      "question": "The energy a moving object has is called...",
+      "options": [
+        "chemical energy",
+        "sound energy",
+        "potential energy",
+        "kinetic energy"
+      ],
+      "correct_index": 3,
+      "explanation": "Kinetic energy is the energy of motion. A moving bus, a falling mango and running water all have kinetic energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-005",
+      "type": "mcq",
+      "question": "A stone held at the top of a hill has energy because of its position. This is...",
+      "options": [
+        "kinetic energy",
+        "potential energy",
+        "light energy",
+        "sound energy"
+      ],
+      "correct_index": 1,
+      "explanation": "Potential energy is stored energy due to position or condition. A raised object has gravitational potential energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-006",
+      "type": "mcq",
+      "question": "The energy stored in food, fuel and batteries is...",
+      "options": [
+        "sound energy",
+        "kinetic energy",
+        "nuclear energy",
+        "chemical energy"
+      ],
+      "correct_index": 3,
+      "explanation": "Food, firewood, petrol and batteries store chemical energy, which is released when they are digested, burnt or used.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-007",
+      "type": "mcq",
+      "question": "What energy change takes place in a torchlight (battery torch)?",
+      "options": [
+        "Light energy to chemical energy",
+        "Sound energy to light energy",
+        "Heat energy to chemical energy",
+        "Chemical energy to electrical energy to light (and heat) energy"
+      ],
+      "correct_index": 3,
+      "explanation": "The battery's chemical energy becomes electrical energy, which the bulb changes into light, with some heat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-008",
+      "type": "mcq",
+      "question": "What energy change takes place in a solar panel?",
+      "options": [
+        "Electrical energy to light energy",
+        "Heat energy to chemical energy",
+        "Light energy to electrical energy",
+        "Chemical energy to sound energy"
+      ],
+      "correct_index": 2,
+      "explanation": "A solar panel changes the sun's light energy directly into electrical energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-009",
+      "type": "mcq",
+      "question": "An electric fan changes electrical energy mainly into...",
+      "options": [
+        "chemical energy",
+        "nuclear energy",
+        "light energy",
+        "kinetic energy"
+      ],
+      "correct_index": 3,
+      "explanation": "The fan's motor turns electrical energy into kinetic (movement) energy of the blades, with a little sound and heat.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-010",
+      "type": "mcq",
+      "question": "A radio changes electrical energy mainly into...",
+      "options": [
+        "light energy only",
+        "sound energy",
+        "chemical energy",
+        "potential energy"
+      ],
+      "correct_index": 1,
+      "explanation": "The loudspeaker in a radio turns electrical energy into sound energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-011",
+      "type": "mcq",
+      "question": "When we burn firewood, chemical energy is changed mainly into...",
+      "options": [
+        "electrical energy",
+        "heat and light energy",
+        "sound energy only",
+        "nuclear energy"
+      ],
+      "correct_index": 1,
+      "explanation": "Burning releases the chemical energy in wood as heat and light.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-012",
+      "type": "mcq",
+      "question": "A petrol generator changes chemical energy into...",
+      "options": [
+        "electrical energy (through movement)",
+        "chemical energy",
+        "nuclear energy",
+        "light energy directly"
+      ],
+      "correct_index": 0,
+      "explanation": "Burning petrol drives the engine (kinetic energy), which turns the generator to make electrical energy.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-013",
+      "type": "mcq",
+      "question": "Which of these states the law of conservation of energy?",
+      "options": [
+        "Energy cannot be created or destroyed, only changed from one form to another",
+        "Energy is destroyed when a car stops",
+        "Energy is always lost for ever",
+        "Energy is created when we eat"
+      ],
+      "correct_index": 0,
+      "explanation": "The total amount of energy stays the same. When a car stops, its kinetic energy is changed into heat in the brakes, not destroyed.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-014",
+      "type": "mcq",
+      "question": "A mango falling from a tree changes...",
+      "options": [
+        "potential energy into kinetic energy",
+        "heat energy into potential energy",
+        "light energy into sound energy",
+        "kinetic energy into chemical energy"
+      ],
+      "correct_index": 0,
+      "explanation": "As it falls, the mango loses height (potential energy) and gains speed (kinetic energy).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-015",
+      "type": "mcq",
+      "question": "Which of these has kinetic energy?",
+      "options": [
+        "A battery in a drawer",
+        "A book on a shelf",
+        "A tin of sardines",
+        "A flowing river"
+      ],
+      "correct_index": 3,
+      "explanation": "The river's water is moving, so it has kinetic energy. The book, battery and tin are not moving; the battery and food store chemical energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-016",
+      "type": "mcq",
+      "question": "Which of these is an example of sound energy?",
+      "options": [
+        "A stretched catapult",
+        "Food",
+        "Sunlight",
+        "The noise of a drum"
+      ],
+      "correct_index": 3,
+      "explanation": "A drum's vibrations make sound energy. A stretched catapult stores potential energy, and food stores chemical energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-017",
+      "type": "mcq",
+      "question": "A stretched catapult (rubber) stores...",
+      "options": [
+        "potential (elastic) energy",
+        "light energy",
+        "kinetic energy only",
+        "sound energy"
+      ],
+      "correct_index": 0,
+      "explanation": "A stretched elastic band stores potential energy because of its condition. When released, it becomes kinetic energy of the stone.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-018",
+      "type": "mcq",
+      "question": "Green plants change light energy into...",
+      "options": [
+        "chemical energy in food",
+        "nuclear energy",
+        "sound energy",
+        "electrical energy"
+      ],
+      "correct_index": 0,
+      "explanation": "In photosynthesis, plants store the sun's light energy as chemical energy in food.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-019",
+      "type": "mcq",
+      "question": "Where does the energy we use to walk and play come from?",
+      "options": [
+        "The food we eat",
+        "The shoes we wear",
+        "The air only",
+        "The clothes we wear"
+      ],
+      "correct_index": 0,
+      "explanation": "Food contains chemical energy, which the body releases by respiration and uses for movement.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-020",
+      "type": "mcq",
+      "question": "Heat energy always flows from...",
+      "options": [
+        "a hotter object to a colder one",
+        "a dark object to a light one only",
+        "a colder object to a hotter one",
+        "a small object to a big one"
+      ],
+      "correct_index": 0,
+      "explanation": "Heat flows from hot to cold. A hot cup of tea cools as heat flows into the cooler air.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-021",
+      "type": "mcq",
+      "question": "Which of these produces light energy?",
+      "options": [
+        "A plate of rice",
+        "A wooden spoon",
+        "A stone",
+        "A burning candle"
+      ],
+      "correct_index": 3,
+      "explanation": "A burning candle changes chemical energy into light and heat.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-022",
+      "type": "mcq",
+      "question": "Electrical energy for many Nigerian homes comes from the national grid. Which of these is one source of the grid's electricity?",
+      "options": [
+        "Mango trees",
+        "Hydroelectric dams such as Kainji",
+        "The moon",
+        "Sand"
+      ],
+      "correct_index": 1,
+      "explanation": "Kainji, Jebba and Shiroro hydroelectric power stations, and gas-fired power stations, supply the national grid.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-023",
+      "type": "mcq",
+      "question": "Which energy change happens in an electric iron?",
+      "options": [
+        "Heat energy to electrical energy",
+        "Light energy to chemical energy",
+        "Electrical energy to heat energy",
+        "Sound energy to heat energy"
+      ],
+      "correct_index": 2,
+      "explanation": "An electric iron changes electrical energy into heat energy for pressing clothes.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-024",
+      "type": "mcq",
+      "question": "Which energy change happens when you rub your palms together quickly?",
+      "options": [
+        "Heat energy to light energy",
+        "Kinetic energy to heat energy",
+        "Chemical energy to light energy",
+        "Sound energy to kinetic energy"
+      ],
+      "correct_index": 1,
+      "explanation": "The movement (kinetic energy) is changed into heat by friction, so your palms feel warm.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-025",
+      "type": "mcq",
+      "question": "Which form of energy reaches us from the sun through empty space?",
+      "options": [
+        "Kinetic energy of air",
+        "Sound energy",
+        "Light (and heat) energy",
+        "Chemical energy"
+      ],
+      "correct_index": 2,
+      "explanation": "Light and heat from the sun travel through space, which has no air. Sound cannot travel through empty space.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-energy-026",
+      "type": "mcq",
+      "question": "Water stored behind a dam has...",
+      "options": [
+        "light energy",
+        "potential energy",
+        "sound energy",
+        "chemical energy"
+      ],
+      "correct_index": 1,
+      "explanation": "The water is held high up behind the dam, so it has potential energy. When it flows down, it becomes kinetic energy that turns turbines.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-027",
+      "type": "mcq",
+      "question": "Which of these is a renewable form of energy we get from the sun?",
+      "options": [
+        "Petrol",
+        "Coal",
+        "Kerosene",
+        "Solar energy"
+      ],
+      "correct_index": 3,
+      "explanation": "Solar energy comes straight from the sun and will not run out. Coal, petrol and kerosene come from fossil fuels.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-028",
+      "type": "mcq",
+      "question": "A car battery stores energy in what form?",
+      "options": [
+        "Chemical energy",
+        "Kinetic energy",
+        "Light energy",
+        "Sound energy"
+      ],
+      "correct_index": 0,
+      "explanation": "A battery stores chemical energy, which it changes into electrical energy when it is used.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-energy-029",
+      "type": "mcq",
+      "question": "Which is the correct energy change when a pupil eats bread and then runs?",
+      "options": [
+        "Light energy to sound energy",
+        "Electrical energy to chemical energy",
+        "Kinetic energy to chemical energy",
+        "Chemical energy to kinetic energy"
+      ],
+      "correct_index": 3,
+      "explanation": "Bread stores chemical energy. The body releases it and uses it to move: kinetic energy.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-energy-030",
+      "type": "mcq",
+      "question": "Why does a bus need fuel to move?",
+      "options": [
+        "Fuel gives the bus colour",
+        "Fuel cools the engine only",
+        "Fuel makes the bus lighter",
+        "Fuel provides the chemical energy changed into kinetic energy"
+      ],
+      "correct_index": 3,
+      "explanation": "The engine burns fuel, releasing chemical energy that is changed into kinetic energy to move the bus (and a lot of heat).",
+      "difficulty": "easy"
+    }
+  ]
+}

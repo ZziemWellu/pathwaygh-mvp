@@ -402,7 +402,9 @@ def test_coverage_counts_live_and_draft_items_per_topic(client, db_session, admi
     db_session.query(Lesson).filter(Lesson.slug == "jhs3-course-1").update({Lesson.syllabus_topic: "jhs3.maths.number.ratio-proportion"})
     db_session.commit()
     report, topics = _coverage_topics(client, admin)
-    assert [level["id"] for level in report["levels"]] == ["jhs3", "shs3"]
+    # Ghana's map first, then Nigeria's (data/syllabus/ng.json).
+    assert [(level["country"], level["id"]) for level in report["levels"]] == [("GH", "jhs3"), ("GH", "shs3"), ("NG", "jss1"), ("NG", "jss2"), ("NG", "jss3")]
+    assert set(report["notes"]) == {"GH", "NG"}
     letters, letters_before = topics["jhs3.english.writing.letter-writing"], before["jhs3.english.writing.letter-writing"]
     assert letters["questions"]["draft"] == letters_before["questions"]["draft"] + 1
     assert letters["questions"]["live"] == letters_before["questions"]["live"] == 0
@@ -414,7 +416,7 @@ def test_coverage_counts_live_and_draft_items_per_topic(client, db_session, admi
 
 
 def test_syllabus_map_is_well_formed():
-    data = syllabus()
+    data = syllabus("GH")
     ids = [t for t in topic_index()]
     assert len(ids) == len(set(ids))
     for level in data["levels"]:

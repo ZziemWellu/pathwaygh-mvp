@@ -1,0 +1,263 @@
+{
+  "course": "ng-jss-mathematics",
+  "lesson_slug": "ng-jss-maths-pie-charts",
+  "lesson_title": "Pie charts",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "The angles of all the sectors in a pie chart add up to...",
+      "options": [
+        "180°",
+        "90°",
+        "100°",
+        "360°"
+      ],
+      "correct_index": 3,
+      "explanation": "A pie chart is a whole circle, and the angles at the centre of a circle add up to 360°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-004"
+    },
+    {
+      "type": "mcq",
+      "question": "A sector of a pie chart has an angle of 90°. What fraction of the whole does it show?",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/9",
+        "1/4"
+      ],
+      "correct_index": 3,
+      "explanation": "90° out of 360° is 90/360 = 1/4 of the whole.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-005"
+    },
+    {
+      "type": "mcq",
+      "question": "To find the angle for one item in a pie chart, you work out...",
+      "options": [
+        "(total ÷ item's value) × 360°",
+        "item's value × 360°",
+        "(item's value ÷ total) × 360°",
+        "(item's value ÷ 360) × total"
+      ],
+      "correct_index": 2,
+      "explanation": "Each item gets the same share of 360° as its share of the total: (value ÷ total) × 360°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-pie-006"
+    },
+    {
+      "type": "mcq",
+      "question": "A sector of a pie chart has an angle of 45°. What fraction of the whole is it?",
+      "options": [
+        "45/100",
+        "1/4",
+        "1/45",
+        "1/8"
+      ],
+      "correct_index": 3,
+      "explanation": "Fraction = 45/360. Divide the top and bottom by 45: 1/8.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-pie-007"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows a family's monthly spending (food: 32; rent: 79; transport: 211; school fees: 38). Which item has the largest sector?",
+      "options": [
+        "school fees",
+        "transport",
+        "rent",
+        "food"
+      ],
+      "correct_index": 1,
+      "explanation": "The largest value gets the largest sector: transport, with 211 out of 360, an angle of 211°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-008"
+    },
+    {
+      "type": "mcq",
+      "question": "A sector of a pie chart has an angle of 120°. What fraction of the whole is it?",
+      "options": [
+        "120/100",
+        "1/3",
+        "1/120",
+        "2/3"
+      ],
+      "correct_index": 1,
+      "explanation": "Fraction = 120/360. Divide the top and bottom by 120: 1/3.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-pie-012"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows ways pupils come to school (walking: 35; keke (tricycle): 10; bus: 2; car: 13). Which item has the largest sector?",
+      "options": [
+        "bus",
+        "walking",
+        "car",
+        "keke (tricycle)"
+      ],
+      "correct_index": 1,
+      "explanation": "The largest value gets the largest sector: walking, with 35 out of 60, an angle of 210°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-013"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows ways pupils come to school (walking: 6; keke (tricycle): 25; bus: 7; car: 82). Which item has the largest sector?",
+      "options": [
+        "walking",
+        "keke (tricycle)",
+        "car",
+        "bus"
+      ],
+      "correct_index": 2,
+      "explanation": "The largest value gets the largest sector: car, with 82 out of 120, an angle of 246°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-017"
+    },
+    {
+      "type": "mcq",
+      "question": "A sector of a pie chart has an angle of 60°. What fraction of the whole is it?",
+      "options": [
+        "1/60",
+        "1/6",
+        "1/3",
+        "60/100"
+      ],
+      "correct_index": 1,
+      "explanation": "Fraction = 60/360. Divide the top and bottom by 60: 1/6.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-pie-021"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows pupils' favourite food in a JSS 2 class (jollof rice: 14; amala and ewedu: 17; pounded yam: 3; beans and plantain: 11). Which item has the largest sector?",
+      "options": [
+        "beans and plantain",
+        "pounded yam",
+        "amala and ewedu",
+        "jollof rice"
+      ],
+      "correct_index": 2,
+      "explanation": "The largest value gets the largest sector: amala and ewedu, with 17 out of 45, an angle of 136°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-022"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows a family's monthly spending (food: 34; rent: 43; transport: 104; school fees: 179). Which item has the largest sector?",
+      "options": [
+        "school fees",
+        "rent",
+        "food",
+        "transport"
+      ],
+      "correct_index": 0,
+      "explanation": "The largest value gets the largest sector: school fees, with 179 out of 360, an angle of 179°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-026"
+    },
+    {
+      "type": "mcq",
+      "question": "A sector of a pie chart has an angle of 30°. What fraction of the whole is it?",
+      "options": [
+        "30/100",
+        "1/30",
+        "1/12",
+        "1/6"
+      ],
+      "correct_index": 2,
+      "explanation": "Fraction = 30/360. Divide the top and bottom by 30: 1/12.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-pie-030"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows pupils' favourite food in a JSS 2 class (jollof rice: 5; amala and ewedu: 4; pounded yam: 9; beans and plantain: 27). Which item has the largest sector?",
+      "options": [
+        "beans and plantain",
+        "jollof rice",
+        "pounded yam",
+        "amala and ewedu"
+      ],
+      "correct_index": 0,
+      "explanation": "The largest value gets the largest sector: beans and plantain, with 27 out of 45, an angle of 216°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-031"
+    },
+    {
+      "type": "mcq",
+      "question": "A sector of a pie chart has an angle of 72°. What fraction of the whole is it?",
+      "options": [
+        "1/5",
+        "1/72",
+        "2/5",
+        "72/100"
+      ],
+      "correct_index": 0,
+      "explanation": "Fraction = 72/360. Divide the top and bottom by 72: 1/5.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-pie-035"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows a family's monthly spending (food: 18; rent: 37; transport: 4; school fees: 13). Which item has the largest sector?",
+      "options": [
+        "school fees",
+        "food",
+        "rent",
+        "transport"
+      ],
+      "correct_index": 2,
+      "explanation": "The largest value gets the largest sector: rent, with 37 out of 72, an angle of 185°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-036"
+    },
+    {
+      "type": "mcq",
+      "question": "A sector of a pie chart has an angle of 150°. What fraction of the whole is it?",
+      "options": [
+        "5/12",
+        "1/150",
+        "150/100",
+        "5/6"
+      ],
+      "correct_index": 0,
+      "explanation": "Fraction = 150/360. Divide the top and bottom by 30: 5/12.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-pie-040"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows a family's monthly spending (food: 8; rent: 20; transport: 10; school fees: 34). Which item has the largest sector?",
+      "options": [
+        "rent",
+        "food",
+        "transport",
+        "school fees"
+      ],
+      "correct_index": 3,
+      "explanation": "The largest value gets the largest sector: school fees, with 34 out of 72, an angle of 170°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-041"
+    },
+    {
+      "type": "mcq",
+      "question": "A pie chart shows ways pupils come to school (walking: 2; keke (tricycle): 11; bus: 5; car: 18). Which item has the largest sector?",
+      "options": [
+        "keke (tricycle)",
+        "walking",
+        "bus",
+        "car"
+      ],
+      "correct_index": 3,
+      "explanation": "The largest value gets the largest sector: car, with 18 out of 36, an angle of 180°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-pie-045"
+    }
+  ]
+}

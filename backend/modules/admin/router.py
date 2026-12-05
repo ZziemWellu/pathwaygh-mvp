@@ -54,6 +54,8 @@ def _lesson_out(lesson: Lesson) -> dict:
         "video_provider": lesson.video_provider,
         "content": lesson.content,
         "syllabus_topic": lesson.syllabus_topic,
+        # Which country's syllabus map the topic dropdown should offer.
+        "course_country": lesson.course.country if lesson.course else None,
         "exercise_count": len(lesson.exercises),
     }
 
@@ -151,7 +153,7 @@ class LessonIn(BaseModel):
     video_url: Optional[str] = None
     video_provider: Optional[str] = None
     content: Optional[str] = None
-    # A topic id from data/syllabus/gh.json. Its strand is the lesson's unit,
+    # A topic id from a syllabus map (data/syllabus/*.json). Its strand is the lesson's unit,
     # which a school can open for a class. Left as it is when not sent.
     syllabus_topic: Optional[str] = None
 

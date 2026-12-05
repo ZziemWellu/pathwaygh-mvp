@@ -5,7 +5,7 @@ import api from '../../services/api';
 import AdminExerciseEditor from './AdminExerciseEditor';
 import Button from '../../components/ui/Button';
 
-// The syllabus map (data/syllabus/gh.json) as dropdown groups: one group per
+// The syllabus map (data/syllabus/<country>.json) as dropdown groups: one group per
 // strand, which is the lesson's unit, e.g. "JHS 3 · Mathematics · Number".
 const topicGroups = (syllabus) =>
   (syllabus?.levels || []).flatMap((level) =>
@@ -24,9 +24,11 @@ const AdminLessonEditor = () => {
   const [saving, setSaving] = useState(false);
   const [groups, setGroups] = useState([]);
 
+  // The map for the lesson's course country (data/syllabus/<country>.json).
+  const country = lesson?.course_country || 'GH';
   useEffect(() => {
-    api.get('/api/content/syllabus').then((r) => setGroups(topicGroups(r.data))).catch(() => setGroups([]));
-  }, []);
+    api.get('/api/content/syllabus', { params: { country } }).then((r) => setGroups(topicGroups(r.data))).catch(() => setGroups([]));
+  }, [country]);
 
   useEffect(() => {
     fetchLesson();

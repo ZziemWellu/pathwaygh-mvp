@@ -1,0 +1,347 @@
+{
+  "course": "ng-jss-mathematics",
+  "lesson_slug": "ng-jss-maths-angles",
+  "lesson_title": "Angles on a line, at a point and with parallel lines",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "type": "mcq",
+      "question": "Two straight lines cross. One of the four angles formed is 144°. What is the angle vertically opposite it?",
+      "options": [
+        "36°",
+        "216°",
+        "54°",
+        "144°"
+      ],
+      "correct_index": 3,
+      "explanation": "Vertically opposite angles are equal, so the angle opposite 144° is also 144°. (The angles next to it are 36°, because they are on a straight line with it.)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-004"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 244°?",
+      "options": [
+        "reflex",
+        "obtuse",
+        "acute",
+        "right angle"
+      ],
+      "correct_index": 0,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 244° is reflex.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-005"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 109°. What is the size of the angle alternate to it?",
+      "options": [
+        "109°",
+        "71°",
+        "251°",
+        "19°"
+      ],
+      "correct_index": 0,
+      "explanation": "Alternate angles (a Z shape between parallel lines) are equal. So the angle is 109°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-006"
+    },
+    {
+      "type": "mcq",
+      "question": "Angles at a point add up to...",
+      "options": [
+        "360°",
+        "180°",
+        "90°",
+        "270°"
+      ],
+      "correct_index": 0,
+      "explanation": "A full turn is 360°, so the angles round a point add up to 360°. Angles on a straight line add up to 180°.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-007"
+    },
+    {
+      "type": "mcq",
+      "question": "Two straight lines cross. One of the four angles formed is 65°. What is the angle vertically opposite it?",
+      "options": [
+        "25°",
+        "295°",
+        "115°",
+        "65°"
+      ],
+      "correct_index": 3,
+      "explanation": "Vertically opposite angles are equal, so the angle opposite 65° is also 65°. (The angles next to it are 115°, because they are on a straight line with it.)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-011"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 221°?",
+      "options": [
+        "right angle",
+        "obtuse",
+        "reflex",
+        "acute"
+      ],
+      "correct_index": 2,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 221° is reflex.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-012"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 36°. What is the size of the angle alternate to it?",
+      "options": [
+        "144°",
+        "54°",
+        "36°",
+        "324°"
+      ],
+      "correct_index": 2,
+      "explanation": "Alternate angles (a Z shape between parallel lines) are equal. So the angle is 36°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-013"
+    },
+    {
+      "type": "mcq",
+      "question": "Two straight lines cross. One of the four angles formed is 54°. What is the angle vertically opposite it?",
+      "options": [
+        "36°",
+        "126°",
+        "54°",
+        "306°"
+      ],
+      "correct_index": 2,
+      "explanation": "Vertically opposite angles are equal, so the angle opposite 54° is also 54°. (The angles next to it are 126°, because they are on a straight line with it.)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-017"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 299°?",
+      "options": [
+        "obtuse",
+        "right angle",
+        "reflex",
+        "acute"
+      ],
+      "correct_index": 2,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 299° is reflex.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-018"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 142°. What is the size of the angle co-interior to it?",
+      "options": [
+        "218°",
+        "142°",
+        "52°",
+        "38°"
+      ],
+      "correct_index": 3,
+      "explanation": "Co-interior angles (a C or U shape between parallel lines) add up to 180°. So the angle is 38°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-019"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 111°?",
+      "options": [
+        "right angle",
+        "acute",
+        "reflex",
+        "obtuse"
+      ],
+      "correct_index": 3,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 111° is obtuse.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-023"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 141°. What is the size of the angle alternate to it?",
+      "options": [
+        "141°",
+        "51°",
+        "39°",
+        "219°"
+      ],
+      "correct_index": 0,
+      "explanation": "Alternate angles (a Z shape between parallel lines) are equal. So the angle is 141°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-024"
+    },
+    {
+      "type": "mcq",
+      "question": "Two straight lines cross. One of the four angles formed is 53°. What is the angle vertically opposite it?",
+      "options": [
+        "37°",
+        "53°",
+        "307°",
+        "127°"
+      ],
+      "correct_index": 1,
+      "explanation": "Vertically opposite angles are equal, so the angle opposite 53° is also 53°. (The angles next to it are 127°, because they are on a straight line with it.)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-027"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 254°?",
+      "options": [
+        "reflex",
+        "obtuse",
+        "right angle",
+        "acute"
+      ],
+      "correct_index": 0,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 254° is reflex.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-028"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 127°. What is the size of the angle corresponding to it?",
+      "options": [
+        "37°",
+        "233°",
+        "53°",
+        "127°"
+      ],
+      "correct_index": 3,
+      "explanation": "Corresponding angles (an F shape on parallel lines) are equal. So the angle is 127°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-029"
+    },
+    {
+      "type": "mcq",
+      "question": "Two straight lines cross. One of the four angles formed is 83°. What is the angle vertically opposite it?",
+      "options": [
+        "7°",
+        "83°",
+        "277°",
+        "97°"
+      ],
+      "correct_index": 1,
+      "explanation": "Vertically opposite angles are equal, so the angle opposite 83° is also 83°. (The angles next to it are 97°, because they are on a straight line with it.)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-033"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 79°?",
+      "options": [
+        "right angle",
+        "acute",
+        "obtuse",
+        "reflex"
+      ],
+      "correct_index": 1,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 79° is acute.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-034"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 76°. What is the size of the angle alternate to it?",
+      "options": [
+        "284°",
+        "104°",
+        "76°",
+        "14°"
+      ],
+      "correct_index": 2,
+      "explanation": "Alternate angles (a Z shape between parallel lines) are equal. So the angle is 76°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-035"
+    },
+    {
+      "type": "mcq",
+      "question": "Two straight lines cross. One of the four angles formed is 94°. What is the angle vertically opposite it?",
+      "options": [
+        "94°",
+        "4°",
+        "266°",
+        "86°"
+      ],
+      "correct_index": 0,
+      "explanation": "Vertically opposite angles are equal, so the angle opposite 94° is also 94°. (The angles next to it are 86°, because they are on a straight line with it.)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-039"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 159°?",
+      "options": [
+        "obtuse",
+        "right angle",
+        "acute",
+        "reflex"
+      ],
+      "correct_index": 0,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 159° is obtuse.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-040"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 141°. What is the size of the angle corresponding to it?",
+      "options": [
+        "219°",
+        "39°",
+        "141°",
+        "51°"
+      ],
+      "correct_index": 2,
+      "explanation": "Corresponding angles (an F shape on parallel lines) are equal. So the angle is 141°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-041"
+    },
+    {
+      "type": "mcq",
+      "question": "Two straight lines cross. One of the four angles formed is 129°. What is the angle vertically opposite it?",
+      "options": [
+        "39°",
+        "51°",
+        "129°",
+        "231°"
+      ],
+      "correct_index": 2,
+      "explanation": "Vertically opposite angles are equal, so the angle opposite 129° is also 129°. (The angles next to it are 51°, because they are on a straight line with it.)",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-045"
+    },
+    {
+      "type": "mcq",
+      "question": "What type of angle is 52°?",
+      "options": [
+        "obtuse",
+        "acute",
+        "reflex",
+        "right angle"
+      ],
+      "correct_index": 1,
+      "explanation": "An acute angle is less than 90°, a right angle is exactly 90°, an obtuse angle is between 90° and 180°, and a reflex angle is between 180° and 360°. 52° is acute.",
+      "difficulty": "easy",
+      "id": "ng-jss-math-angles-046"
+    },
+    {
+      "type": "mcq",
+      "question": "A straight line crosses two parallel lines. One angle is 47°. What is the size of the angle corresponding to it?",
+      "options": [
+        "43°",
+        "47°",
+        "133°",
+        "313°"
+      ],
+      "correct_index": 1,
+      "explanation": "Corresponding angles (an F shape on parallel lines) are equal. So the angle is 47°.",
+      "difficulty": "medium",
+      "id": "ng-jss-math-angles-047"
+    }
+  ]
+}

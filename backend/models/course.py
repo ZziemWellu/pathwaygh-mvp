@@ -48,7 +48,7 @@ class Lesson(Base):
 
     # See core/drafts.py. Lessons made before drafts existed are "published".
     review_status = Column(String(20), nullable=False, default="published", server_default="published")
-    # A topic id from data/syllabus/gh.json, for the coverage report.
+    # A topic id from a syllabus map (data/syllabus/*.json), for the coverage report.
     syllabus_topic = Column(String(120), nullable=True, index=True)
     # Where reused material came from (CC BY, CC BY-SA, CC0 or public domain
     # only), shown under the lesson. Null for original writing.
