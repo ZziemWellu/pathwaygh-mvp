@@ -480,7 +480,15 @@ def test_school_staff_see_stuck_pupils_and_unlock_the_next_lesson(client, db_ses
     row = next(p for p in view["pupils"] if p["id"] == pupil_user["id"])
     course = row["courses"][0]
     assert row["stuck_count"] == 1
-    assert course["stuck"] == [{"id": "maths-1", "title": "Lesson 1", "failed_attempts": 3}]
+    assert course["stuck"] == [
+        {
+            "id": "maths-1",
+            "title": "Lesson 1",
+            "failed_attempts": 3,
+            "next": {"id": "maths-2", "title": "Lesson 2", "open": False, "unlock": None},
+            "helped": False,
+        }
+    ]
     assert course["furthest_lesson"]["id"] == "maths-1"
     assert course["next_locked"] == {"id": "maths-2", "title": "Lesson 2"}
     assert course["lessons"][0]["best_score"] == 20
@@ -503,6 +511,19 @@ def test_school_staff_see_stuck_pupils_and_unlock_the_next_lesson(client, db_ses
     assert client.get("/api/learn/lessons/maths-2", headers=pupil_headers).status_code == 200
     assert client.get("/api/learn/lessons/maths-3", headers=pupil_headers).status_code == 403
     assert client.post(f"/api/school/students/{pupil_user['id']}/unlock", json={"lesson_id": "maths-2", "reason": "Again"}, headers=head).status_code == 400
+
+    # Still in the stuck list, now marked helped with the unlock, and not counted.
+    view = client.get("/api/school/class-progress", headers=head).json()
+    row = next(p for p in view["pupils"] if p["id"] == pupil_user["id"])
+    stuck = row["courses"][0]["stuck"][0]
+    assert row["stuck_count"] == 0
+    assert stuck["helped"] is True and stuck["next"]["open"] is True
+    assert stuck["next"]["unlock"]["reason"] == "Knows this from class"
+    assert row["courses"][0]["next_locked"] == {"id": "maths-3", "title": "Lesson 3"}
+    # One unlock at a time: lesson 3 can't be unlocked until lesson 2 is passed.
+    response = client.post(f"/api/school/students/{pupil_user['id']}/unlock", json={"lesson_id": "maths-3", "reason": "Ready"}, headers=head)
+    assert response.status_code == 400
+    assert "pass it" in response.json()["detail"]
 
     history = client.get(f"/api/school/students/{pupil_user['id']}/assignment-history", headers=head).json()
     assert len(history["attempts"]) == 3

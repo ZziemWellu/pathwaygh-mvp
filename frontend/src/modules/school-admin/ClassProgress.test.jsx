@@ -133,6 +133,33 @@ describe('Class progress', () => {
     );
   });
 
+  it('shows who opened the next lesson for a stuck pupil, with no second unlock and no stuck count', async () => {
+    const helped = structuredClone(PROGRESS);
+    const course = helped.pupils[0].courses[0];
+    course.lessons[1] = { ...course.lessons[1], status: 'unlocked' };
+    course.lessons.push({ id: 'm3', title: 'Mode', status: 'locked', has_assignment: true, best_score: null, attempts: 0, passed: false });
+    course.next_locked = { id: 'm3', title: 'Mode' };
+    course.stuck = [
+      {
+        id: 'm1',
+        title: 'Mean',
+        failed_attempts: 3,
+        helped: true,
+        next: { id: 'm2', title: 'Median', open: true, unlock: { by: 'Mr Asante', reason: 'Went over it after class', at: '2026-12-04T12:00:00Z' } },
+      },
+    ];
+    helped.pupils[0].stuck_count = 0;
+    api.get.mockImplementation((url) =>
+      Promise.resolve({ data: url === '/api/school/class-progress' ? helped : { attempts: [], unlocks: [] } }),
+    );
+    render(<ClassProgress />);
+    const stuckBox = await screen.findByRole('region', { name: 'Stuck' });
+    expect(within(stuckBox).getByText('Median unlocked by Mr Asante on 4 Dec')).toBeInTheDocument();
+    expect(within(stuckBox).getByText('Helped')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Unlock next lesson' })).not.toBeInTheDocument();
+    expect(screen.getByText(/2 pupils · nobody stuck/)).toBeInTheDocument();
+  });
+
   it('says in one line which units are open for the class, and opens another', async () => {
     api.post.mockResolvedValue({ data: { success: true } });
     render(<ClassProgress />);

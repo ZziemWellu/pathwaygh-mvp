@@ -13,19 +13,24 @@ import Button from '../../components/ui/Button';
 
 const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
-const UnlockForm = ({ pupil, course, onDone }) => {
+// The lesson after the one a pupil is stuck on. Older responses had no
+// `next` on stuck entries, so fall back to the course's first locked lesson.
+const targetFor = (course, item) => (item && item.next !== undefined ? item.next : course.next_locked);
+
+const UnlockForm = ({ pupil, course, item, onDone }) => {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
-  const inputId = `unlock-${pupil.id}-${course.id}`;
+  const target = targetFor(course, item);
+  const inputId = `unlock-${pupil.id}-${course.id}-${target?.id || 'none'}`;
 
   const save = async (event) => {
     event.preventDefault();
     setBusy(true);
     setError(null);
     try {
-      await api.post(`/api/school/students/${pupil.id}/unlock`, { lesson_id: course.next_locked.id, reason: reason.trim() });
+      await api.post(`/api/school/students/${pupil.id}/unlock`, { lesson_id: target.id, reason: reason.trim() });
       setOpen(false);
       setReason('');
       onDone();
@@ -36,7 +41,16 @@ const UnlockForm = ({ pupil, course, onDone }) => {
     }
   };
 
-  if (!course.next_locked) return <span className="cp-small cp-muted">Every lesson is open</span>;
+  if (!target) return <span className="cp-small cp-muted">Last lesson in the course</span>;
+  if (target.open) {
+    const by = target.unlock?.by;
+    const on = target.unlock?.at ? formatDayMonth(target.unlock.at) : null;
+    return (
+      <span className="cp-small cp-muted">
+        {target.unlock ? `${target.title} unlocked${by ? ` by ${by}` : ''}${on ? ` on ${on}` : ''}` : `${target.title} is open`}
+      </span>
+    );
+  }
   if (!open) {
     return (
       <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
@@ -47,12 +61,12 @@ const UnlockForm = ({ pupil, course, onDone }) => {
   return (
     <form className="cp-unlock-form" onSubmit={save}>
       <label className="cp-label" htmlFor={inputId}>
-        Why are you unlocking {course.next_locked.title} for {pupil.full_name}?
+        Why are you unlocking {target.title} for {pupil.full_name}?
       </label>
       <input
         id={inputId}
         className="form-input"
-        aria-label={`Reason for unlocking ${course.next_locked.title} for ${pupil.full_name}`}
+        aria-label={`Reason for unlocking ${target.title} for ${pupil.full_name}`}
         required
         minLength={3}
         maxLength={255}
@@ -254,9 +268,11 @@ const ClassProgress = () => {
     .filter((row) => row.course);
   const lessons = rows[0]?.course.lessons || [];
   const stuck = rows.flatMap(({ pupil, course }) =>
-    course.stuck.map((s) => ({ pupil, course, lesson: course.lessons.find((l) => l.id === s.id) || s, number: course.lessons.findIndex((l) => l.id === s.id) + 1 })),
+    course.stuck.map((s) => ({ pupil, course, item: s, lesson: course.lessons.find((l) => l.id === s.id) || s, number: course.lessons.findIndex((l) => l.id === s.id) + 1 })),
   );
-  const stuckPupils = new Set(stuck.map((s) => s.pupil.id)).size;
+  // A pupil whose next lesson a teacher has already opened still shows in
+  // the list (with who opened it) but isn't counted as stuck.
+  const stuckPupils = new Set(stuck.filter((s) => !s.item.helped).map((s) => s.pupil.id)).size;
   const courseTitle = courses.find((c) => c.id === activeCourse)?.title;
   const classLabel = activeGrade === 'all' ? 'All classes' : activeGrade;
 
@@ -333,11 +349,11 @@ const ClassProgress = () => {
               <p className="cp-muted">Nobody is stuck.</p>
             ) : (
               <ul className="cp-stuck-list">
-                {stuck.map(({ pupil, course, lesson, number }) => (
+                {stuck.map(({ pupil, course, item, lesson, number }) => (
                   <li key={`${pupil.id}-${lesson.id}`} className="cp-stuck-row">
                     <div className="cp-stuck-row__main">
                       <span className="cp-stuck-row__name">
-                        {pupil.full_name} <span className="cp-stuck-badge">Stuck</span>
+                        {pupil.full_name} {item.helped ? <span className="cp-small cp-muted">Helped</span> : <span className="cp-stuck-badge">Stuck</span>}
                       </span>
                       <span className="cp-small">Lesson {number}: {lesson.title}</span>
                       <span className="cp-small cp-stuck-row__tries">
@@ -345,7 +361,7 @@ const ClassProgress = () => {
                       </span>
                     </div>
                     <div className="cp-stuck-row__end">
-                      <UnlockForm pupil={pupil} course={course} onDone={load} />
+                      <UnlockForm pupil={pupil} course={course} item={item} onDone={load} />
                     </div>
                   </li>
                 ))}
