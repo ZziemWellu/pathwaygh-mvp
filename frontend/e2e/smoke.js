@@ -178,6 +178,9 @@ try {
   check('a real pupil sees no demo strip', (await page.getByTestId('demo-strip').count()) === 0);
   await page.getByText('JHS Core Mathematics').first().click();
   await page.getByRole('button', { name: /enroll in course/i }).click();
+  // Lesson rows only open once the enrolment is saved; clicking before then
+  // does nothing, which made this step flaky on a busy runner.
+  await page.getByTestId('course-pass-count').waitFor();
   await page.getByText('One', { exact: true }).first().click();
   await page.waitForURL('**/lessons/**');
   await page.getByTestId('start-assignment').waitFor();
