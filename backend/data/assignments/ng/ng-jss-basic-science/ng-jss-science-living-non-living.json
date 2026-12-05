@@ -1,0 +1,431 @@
+{
+  "course": "ng-jss-basic-science",
+  "lesson_slug": "ng-jss-science-living-non-living",
+  "lesson_title": "Living and non-living things",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-sci-living-001",
+      "type": "mcq",
+      "question": "Which of these is a living thing?",
+      "options": [
+        "A bucket of water",
+        "A stone",
+        "A chair",
+        "A goat"
+      ],
+      "correct_index": 3,
+      "explanation": "A goat feeds, breathes, moves, grows, reproduces, gets rid of waste and responds to its surroundings. A stone, a chair and water do none of these.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-002",
+      "type": "mcq",
+      "question": "Which of these is a non-living thing?",
+      "options": [
+        "A housefly",
+        "A mushroom",
+        "A bicycle",
+        "A mango tree"
+      ],
+      "correct_index": 2,
+      "explanation": "A bicycle does not feed, grow or reproduce. A mango tree, a housefly and a mushroom are all living things.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-003",
+      "type": "mcq",
+      "question": "Which of these is a characteristic of ALL living things?",
+      "options": [
+        "They reproduce",
+        "They are green",
+        "They make noise",
+        "They have legs"
+      ],
+      "correct_index": 0,
+      "explanation": "All living things reproduce (make more of their own kind). Not all have legs, are green or make noise: a mango tree has no legs, and a goat is not green.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-004",
+      "type": "mcq",
+      "question": "The ability of a living thing to respond to changes around it is called...",
+      "options": [
+        "excretion",
+        "respiration",
+        "nutrition",
+        "irritability (sensitivity)"
+      ],
+      "correct_index": 3,
+      "explanation": "Irritability, also called sensitivity, is responding to a stimulus: you pull your hand from a hot pot, and the leaves of the 'touch-me-not' plant (Mimosa) fold when touched.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-005",
+      "type": "mcq",
+      "question": "The removal of waste products made in the body is called...",
+      "options": [
+        "excretion",
+        "growth",
+        "reproduction",
+        "respiration"
+      ],
+      "correct_index": 0,
+      "explanation": "Excretion is getting rid of the waste made by the body's own processes, such as carbon dioxide breathed out and urea in urine.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-006",
+      "type": "mcq",
+      "question": "The process by which living things release energy from food is called...",
+      "options": [
+        "excretion",
+        "respiration",
+        "nutrition",
+        "irritability"
+      ],
+      "correct_index": 1,
+      "explanation": "Respiration releases energy from food (glucose) inside the cells, usually using oxygen. It is not the same as breathing, which only moves air in and out.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-007",
+      "type": "mcq",
+      "question": "Which process gives living things the food they need?",
+      "options": [
+        "Nutrition",
+        "Reproduction",
+        "Excretion",
+        "Irritability"
+      ],
+      "correct_index": 0,
+      "explanation": "Nutrition is taking in or making food. Animals eat food; green plants make their own by photosynthesis.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-008",
+      "type": "mcq",
+      "question": "A seed planted in moist soil becomes a seedling and then a big plant. Which characteristic of living things does this show?",
+      "options": [
+        "Growth",
+        "Movement from place to place",
+        "Irritability",
+        "Excretion"
+      ],
+      "correct_index": 0,
+      "explanation": "Growth is a permanent increase in size. The seed becoming a big plant shows growth.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-009",
+      "type": "mcq",
+      "question": "How do green plants get their food?",
+      "options": [
+        "They eat insects",
+        "They take it from the air only",
+        "They do not need food",
+        "They make it in their leaves using sunlight"
+      ],
+      "correct_index": 3,
+      "explanation": "Green plants make their own food by photosynthesis: in the leaves, using sunlight, water and carbon dioxide. (A few plants also trap insects, but they still photosynthesise.)",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-010",
+      "type": "mcq",
+      "question": "Which of these is TRUE of plants but NOT of animals?",
+      "options": [
+        "They grow",
+        "They respire",
+        "They make their own food",
+        "They reproduce"
+      ],
+      "correct_index": 2,
+      "explanation": "Both plants and animals respire, grow and reproduce. Only green plants make their own food, by photosynthesis.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-011",
+      "type": "mcq",
+      "question": "Which of these is TRUE of most animals but NOT of plants?",
+      "options": [
+        "They need water",
+        "They respire",
+        "They grow",
+        "They move from place to place"
+      ],
+      "correct_index": 3,
+      "explanation": "Most animals move their whole body from place to place. Plants stay rooted, although parts of them move (leaves turn towards light).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-012",
+      "type": "mcq",
+      "question": "A car moves and uses fuel, but it is a non-living thing. Why?",
+      "options": [
+        "It is made of metal",
+        "It is too big",
+        "It has wheels",
+        "It cannot grow or reproduce"
+      ],
+      "correct_index": 3,
+      "explanation": "A car can move and 'use' fuel, but it cannot grow, reproduce or respond to its surroundings on its own. Living things show all the characteristics.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-living-013",
+      "type": "mcq",
+      "question": "Which group contains only living things?",
+      "options": [
+        "Water, soil, air",
+        "Lizard, grass, bean seedling",
+        "Lizard, stone, grass",
+        "Table, chair, bean seedling"
+      ],
+      "correct_index": 1,
+      "explanation": "A lizard, grass and a bean seedling all feed, grow and reproduce. Stone, water, soil, air, tables and chairs are non-living.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-014",
+      "type": "mcq",
+      "question": "Which of these was once living but is now non-living?",
+      "options": [
+        "A wooden desk",
+        "A plastic bucket",
+        "A glass cup",
+        "A piece of iron"
+      ],
+      "correct_index": 0,
+      "explanation": "Wood comes from a tree that was once living. Plastic, iron and glass were never living.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-015",
+      "type": "mcq",
+      "question": "Living things are divided into two main groups. They are...",
+      "options": [
+        "metals and non-metals",
+        "solids and liquids",
+        "plants and animals",
+        "land and water"
+      ],
+      "correct_index": 2,
+      "explanation": "The two main groups of living things taught at this level are plants and animals. Solids and liquids are states of matter, and metals are non-living materials.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-016",
+      "type": "mcq",
+      "question": "Which of these is an animal?",
+      "options": [
+        "A snail",
+        "A mushroom",
+        "A pawpaw tree",
+        "A fern"
+      ],
+      "correct_index": 0,
+      "explanation": "A snail is an animal (a mollusc). A fern and a pawpaw tree are plants, and a mushroom is a fungus.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-017",
+      "type": "mcq",
+      "question": "Breathing out carbon dioxide is an example of...",
+      "options": [
+        "growth",
+        "reproduction",
+        "excretion",
+        "nutrition"
+      ],
+      "correct_index": 2,
+      "explanation": "Carbon dioxide is a waste product of respiration. Removing it from the body when we breathe out is excretion.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-018",
+      "type": "mcq",
+      "question": "The letters MRS GREN help us remember the characteristics of living things. What does the 'R' after 'M' stand for?",
+      "options": [
+        "Rain",
+        "Reading",
+        "Running",
+        "Respiration"
+      ],
+      "correct_index": 3,
+      "explanation": "MRS GREN: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-019",
+      "type": "mcq",
+      "question": "What does the 'S' in MRS GREN stand for?",
+      "options": [
+        "Soil",
+        "Sensitivity",
+        "Size",
+        "Sleeping"
+      ],
+      "correct_index": 1,
+      "explanation": "S is for Sensitivity (irritability): responding to changes in the surroundings.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-020",
+      "type": "mcq",
+      "question": "A hen lays eggs that hatch into chicks. This shows...",
+      "options": [
+        "respiration",
+        "reproduction",
+        "irritability",
+        "excretion"
+      ],
+      "correct_index": 1,
+      "explanation": "Making new individuals of the same kind is reproduction.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-021",
+      "type": "mcq",
+      "question": "When a child touches a hot pot, she quickly pulls her hand away. This shows...",
+      "options": [
+        "excretion",
+        "growth",
+        "nutrition",
+        "irritability (sensitivity)"
+      ],
+      "correct_index": 3,
+      "explanation": "Responding quickly to a stimulus, here heat, is irritability or sensitivity.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-022",
+      "type": "mcq",
+      "question": "Which of these is NOT a characteristic of living things?",
+      "options": [
+        "Excretion",
+        "Growth",
+        "Rusting",
+        "Respiration"
+      ],
+      "correct_index": 2,
+      "explanation": "Rusting happens to iron, which is non-living. Growth, respiration and excretion are characteristics of living things.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-023",
+      "type": "mcq",
+      "question": "A plant's shoot bends towards light coming from a window. This shows that plants...",
+      "options": [
+        "are non-living",
+        "respond to their surroundings",
+        "do not need light",
+        "walk to the light"
+      ],
+      "correct_index": 1,
+      "explanation": "The shoot grows towards light: the plant is responding to a stimulus. Plants show sensitivity, even though they cannot walk.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-024",
+      "type": "mcq",
+      "question": "Which of these needs food to stay alive?",
+      "options": [
+        "A radio",
+        "A torchlight",
+        "A cow",
+        "A rock"
+      ],
+      "correct_index": 2,
+      "explanation": "A cow is living, so it needs food. A radio and a torch need batteries or electricity, not food, and a rock needs nothing.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-025",
+      "type": "mcq",
+      "question": "Which of these is made of non-living materials only?",
+      "options": [
+        "A bucket of sand",
+        "A farm with goats",
+        "A bowl of beans seedlings",
+        "A pond with fish"
+      ],
+      "correct_index": 0,
+      "explanation": "Sand and a plastic bucket are non-living. The other options contain living things: seedlings, fish and goats.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-living-026",
+      "type": "mcq",
+      "question": "Animals that eat only plants are called...",
+      "options": [
+        "omnivores",
+        "herbivores",
+        "producers",
+        "carnivores"
+      ],
+      "correct_index": 1,
+      "explanation": "Herbivores, such as goats and cows, eat only plants. Carnivores eat meat; omnivores eat both; producers are green plants.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-027",
+      "type": "mcq",
+      "question": "Which of these animals is an omnivore?",
+      "options": [
+        "A goat",
+        "A cow",
+        "A human being",
+        "A lion"
+      ],
+      "correct_index": 2,
+      "explanation": "Humans eat both plants and animals, so they are omnivores. Cows and goats are herbivores; lions are carnivores.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-living-028",
+      "type": "mcq",
+      "question": "The tiny building blocks that all living things are made of are called...",
+      "options": [
+        "atoms only",
+        "organs only",
+        "cells",
+        "stones"
+      ],
+      "correct_index": 2,
+      "explanation": "All living things are made of cells. (Everything, living or not, is made of atoms, but cells are what living things are built from.)",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-living-029",
+      "type": "mcq",
+      "question": "Which of these living things has only one cell?",
+      "options": [
+        "Amoeba",
+        "Housefly",
+        "Mango tree",
+        "Goat"
+      ],
+      "correct_index": 0,
+      "explanation": "Amoeba is a one-celled (unicellular) living thing, seen only with a microscope. The others are made of many cells.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-living-030",
+      "type": "mcq",
+      "question": "Which of these is the best reason why a seed is a living thing?",
+      "options": [
+        "It does not move",
+        "It is hard",
+        "It is small",
+        "It can grow into a new plant when it gets water, air and warmth"
+      ],
+      "correct_index": 3,
+      "explanation": "A seed contains a young plant. Given water, air and warmth it germinates and grows, which only living things can do.",
+      "difficulty": "medium"
+    }
+  ]
+}

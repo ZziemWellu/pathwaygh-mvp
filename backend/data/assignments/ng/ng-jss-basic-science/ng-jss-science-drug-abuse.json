@@ -1,0 +1,431 @@
+{
+  "course": "ng-jss-basic-science",
+  "lesson_slug": "ng-jss-science-drug-abuse",
+  "lesson_title": "Family health: drug and substance abuse",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-sci-drugs-001",
+      "type": "mcq",
+      "question": "What is a drug?",
+      "options": [
+        "Any kind of food",
+        "A type of vitamin only",
+        "A drink of water",
+        "A substance that changes the way the body or mind works"
+      ],
+      "correct_index": 3,
+      "explanation": "A drug is any substance that, when taken in, changes how the body or mind works. Some are medicines that help when used correctly; others are harmful.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-002",
+      "type": "mcq",
+      "question": "Drug abuse means...",
+      "options": [
+        "using a drug in a wrong way or without a doctor's advice",
+        "taking medicine as the doctor prescribed",
+        "eating a balanced diet",
+        "selling food in the market"
+      ],
+      "correct_index": 0,
+      "explanation": "Drug abuse is using a drug for the wrong purpose, in the wrong amount, or without a doctor's prescription.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-003",
+      "type": "mcq",
+      "question": "Which of these is an example of drug abuse?",
+      "options": [
+        "Taking codeine cough syrup to 'get high'",
+        "Taking malaria drugs prescribed by a doctor",
+        "Using an inhaler for asthma as prescribed",
+        "Taking vitamin C with meals as advised by a nurse"
+      ],
+      "correct_index": 0,
+      "explanation": "Using a cough syrup containing codeine for its effect on the mind, not for a cough, is drug abuse. The others are correct uses of medicine.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-004",
+      "type": "mcq",
+      "question": "Which of these substances is commonly abused by young people in Nigeria?",
+      "options": [
+        "Tramadol",
+        "Folic acid",
+        "Oral rehydration salts",
+        "Vitamin C"
+      ],
+      "correct_index": 0,
+      "explanation": "Tramadol is a strong painkiller that is widely abused. ORS, vitamin C and folic acid are not drugs of abuse.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-005",
+      "type": "mcq",
+      "question": "Indian hemp is another name for...",
+      "options": [
+        "kola nut",
+        "coffee",
+        "cannabis (marijuana)",
+        "tobacco"
+      ],
+      "correct_index": 2,
+      "explanation": "Indian hemp is cannabis, also called marijuana. It is an illegal drug in Nigeria.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-006",
+      "type": "mcq",
+      "question": "Which Nigerian agency arrests people who deal in hard drugs?",
+      "options": [
+        "NIPOST",
+        "NAFDAC",
+        "NECO",
+        "NDLEA"
+      ],
+      "correct_index": 3,
+      "explanation": "The National Drug Law Enforcement Agency (NDLEA) enforces the laws against illegal drugs. NAFDAC regulates food, medicines and other products.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-007",
+      "type": "mcq",
+      "question": "What is the main work of NAFDAC?",
+      "options": [
+        "To conduct the BECE",
+        "To build roads",
+        "To arrest drug dealers",
+        "To control the quality of food, drugs and other regulated products"
+      ],
+      "correct_index": 3,
+      "explanation": "NAFDAC, the National Agency for Food and Drug Administration and Control, checks that food, medicines and similar products are safe and genuine.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-008",
+      "type": "mcq",
+      "question": "Why should you check for a NAFDAC registration number on a medicine?",
+      "options": [
+        "It shows the medicine is sweet",
+        "It shows the product has been registered with NAFDAC",
+        "It is the price of the medicine",
+        "It shows the medicine is free"
+      ],
+      "correct_index": 1,
+      "explanation": "A NAFDAC registration number shows the product has been registered. Fake medicines often have no number or a false one.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-009",
+      "type": "mcq",
+      "question": "Which of these is a possible effect of drug abuse?",
+      "options": [
+        "Stronger bones",
+        "Better examination results",
+        "Damage to the brain and mental illness",
+        "Better eyesight"
+      ],
+      "correct_index": 2,
+      "explanation": "Abused drugs can damage the brain, liver and lungs, and can lead to mental illness, addiction and failure in school.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-010",
+      "type": "mcq",
+      "question": "When a person cannot stop taking a drug even though it harms them, this is called...",
+      "options": [
+        "addiction (dependence)",
+        "immunity",
+        "nutrition",
+        "digestion"
+      ],
+      "correct_index": 0,
+      "explanation": "Addiction, or dependence, is when the body and mind need the drug, and the person cannot stop without help.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-011",
+      "type": "mcq",
+      "question": "Alcohol mainly damages which organ when abused for a long time?",
+      "options": [
+        "The teeth",
+        "The nails",
+        "The liver",
+        "The hair"
+      ],
+      "correct_index": 2,
+      "explanation": "The liver breaks down alcohol. Heavy drinking over years damages it and can lead to cirrhosis.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-012",
+      "type": "mcq",
+      "question": "Smoking cigarettes is known to cause...",
+      "options": [
+        "typhoid",
+        "measles",
+        "malaria",
+        "lung cancer"
+      ],
+      "correct_index": 3,
+      "explanation": "Tobacco smoke contains chemicals that cause lung cancer and other lung and heart diseases.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-013",
+      "type": "mcq",
+      "question": "Which substance in cigarettes makes smokers addicted?",
+      "options": [
+        "Oxygen",
+        "Glucose",
+        "Vitamin A",
+        "Nicotine"
+      ],
+      "correct_index": 3,
+      "explanation": "Nicotine is the addictive drug in tobacco.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-014",
+      "type": "mcq",
+      "question": "Which of these is a SAFE way to use medicine?",
+      "options": [
+        "Share your medicine with a friend",
+        "Take it exactly as a doctor or pharmacist directs",
+        "Take double the dose to get well faster",
+        "Buy any drug from a roadside hawker"
+      ],
+      "correct_index": 1,
+      "explanation": "Medicine must be taken in the right dose, at the right time, as directed. Overdosing, sharing or buying from hawkers is unsafe.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-015",
+      "type": "mcq",
+      "question": "Why is it dangerous to buy medicine from a hawker on a bus?",
+      "options": [
+        "It is too heavy to carry",
+        "It may be fake, expired or wrongly stored",
+        "Hawkers' medicines are always too cheap",
+        "It is always sweet"
+      ],
+      "correct_index": 1,
+      "explanation": "Medicines from hawkers may be fake, expired or spoiled by heat and sun. Buy from a registered pharmacy or patent medicine store.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-016",
+      "type": "mcq",
+      "question": "Taking an antibiotic and stopping before the end of the course can...",
+      "options": [
+        "make the drug work better",
+        "cure all diseases",
+        "allow germs to become resistant to the drug",
+        "make you taller"
+      ],
+      "correct_index": 2,
+      "explanation": "If you stop early, some germs survive and can become resistant, so the drug no longer works against them. Finish the course as prescribed.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-drugs-017",
+      "type": "mcq",
+      "question": "Which of these is a good way to say NO to drugs?",
+      "options": [
+        "Refuse firmly and walk away from the person offering them",
+        "Hide the drug for later",
+        "Take a little to please your friends",
+        "Sell it to someone else"
+      ],
+      "correct_index": 0,
+      "explanation": "Refusing firmly and leaving is the safest response. Report the person to a teacher or parent.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-018",
+      "type": "mcq",
+      "question": "Peer pressure means...",
+      "options": [
+        "pressure in the blood only",
+        "advice from a doctor",
+        "being pushed by people of your own age to behave like them",
+        "pressure in a car tyre"
+      ],
+      "correct_index": 2,
+      "explanation": "Peers are people of your own age. Peer pressure is feeling you must do what they do, which is a common reason young people start taking drugs.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-019",
+      "type": "mcq",
+      "question": "A drug that slows down the activity of the brain is called a...",
+      "options": [
+        "stimulant",
+        "vitamin",
+        "vaccine",
+        "depressant"
+      ],
+      "correct_index": 3,
+      "explanation": "Depressants, such as alcohol, slow down the brain and body. Stimulants speed them up.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-drugs-020",
+      "type": "mcq",
+      "question": "A drug that speeds up the activity of the brain, such as caffeine, is called a...",
+      "options": [
+        "vaccine",
+        "stimulant",
+        "depressant",
+        "antibiotic"
+      ],
+      "correct_index": 1,
+      "explanation": "Stimulants speed up the brain and body. Caffeine in coffee and kola nut is a mild stimulant.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-sci-drugs-021",
+      "type": "mcq",
+      "question": "Which of these is a sign that someone may be abusing drugs?",
+      "options": [
+        "Going to bed early",
+        "Doing homework on time",
+        "Eating fruit every day",
+        "Sudden change in behaviour and falling school performance"
+      ],
+      "correct_index": 3,
+      "explanation": "Sudden changes in mood, friends and behaviour, and falling grades, can be signs of drug abuse.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-022",
+      "type": "mcq",
+      "question": "Sniffing glue, petrol or other chemicals is dangerous mainly because it...",
+      "options": [
+        "can damage the brain and cause sudden death",
+        "cleans the lungs",
+        "makes you more intelligent",
+        "cures malaria"
+      ],
+      "correct_index": 0,
+      "explanation": "Inhaled chemicals reach the brain quickly. They can damage it and can stop the heart.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-sci-drugs-023",
+      "type": "mcq",
+      "question": "Sanitation, nutrition and drug abuse are all topics under...",
+      "options": [
+        "electricity",
+        "space travel",
+        "energy",
+        "family health"
+      ],
+      "correct_index": 3,
+      "explanation": "In the Basic Science curriculum, family health covers sanitation, nutrition and drug and substance abuse.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-024",
+      "type": "mcq",
+      "question": "What is a balanced diet?",
+      "options": [
+        "Eating as much as possible",
+        "Food containing all the classes of food in the right amounts",
+        "Eating only meat",
+        "Eating only rice"
+      ],
+      "correct_index": 1,
+      "explanation": "A balanced diet contains carbohydrates, proteins, fats and oils, vitamins, mineral salts and water in the right amounts.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-025",
+      "type": "mcq",
+      "question": "Which food class mainly builds and repairs the body?",
+      "options": [
+        "Proteins",
+        "Carbohydrates",
+        "Water",
+        "Fats and oils"
+      ],
+      "correct_index": 0,
+      "explanation": "Proteins, from beans, fish, meat and eggs, build and repair body tissues.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-026",
+      "type": "mcq",
+      "question": "Which food class gives the body most of its energy?",
+      "options": [
+        "Mineral salts",
+        "Proteins",
+        "Carbohydrates",
+        "Vitamins"
+      ],
+      "correct_index": 2,
+      "explanation": "Carbohydrates, from foods such as rice, yam, garri and bread, are the body's main source of energy.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-027",
+      "type": "mcq",
+      "question": "What is sanitation?",
+      "options": [
+        "Cooking food",
+        "Watching television",
+        "Keeping our surroundings clean to protect health",
+        "Taking medicine"
+      ],
+      "correct_index": 2,
+      "explanation": "Sanitation means keeping the home, school and community clean and disposing of waste properly, so that diseases do not spread.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-028",
+      "type": "mcq",
+      "question": "Which of these is a good sanitation practice?",
+      "options": [
+        "Washing hands with soap after using the toilet",
+        "Keeping stagnant water in old tyres",
+        "Leaving food uncovered",
+        "Defecating in the bush near a stream"
+      ],
+      "correct_index": 0,
+      "explanation": "Washing hands with soap removes germs. The other practices spread disease.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-029",
+      "type": "mcq",
+      "question": "Why do some young people start taking drugs?",
+      "options": [
+        "Because schools require it",
+        "Peer pressure and wanting to feel 'big'",
+        "Because drugs are part of a balanced diet",
+        "Because doctors advise it"
+      ],
+      "correct_index": 1,
+      "explanation": "Common reasons are peer pressure, curiosity and wanting to look grown-up. None of these makes drug abuse safe.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-sci-drugs-030",
+      "type": "mcq",
+      "question": "A pupil finds his friend has collapsed after taking an unknown drug. What should he do FIRST?",
+      "options": [
+        "Give the friend more of the drug",
+        "Leave him to sleep it off",
+        "Call an adult and get medical help quickly",
+        "Hide the drug and say nothing"
+      ],
+      "correct_index": 2,
+      "explanation": "Getting an adult and medical help at once can save a life. Never give more of the drug or leave the person alone.",
+      "difficulty": "easy"
+    }
+  ]
+}

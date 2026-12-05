@@ -196,3 +196,85 @@ def test_the_maths_mcqs_have_one_right_answer():
             if q["question"].startswith("What type of angle is"):
                 a = int(re.search(r"is (\d+)°", q["question"]).group(1))
                 assert right == ("acute" if a < 90 else "obtuse" if a < 180 else "reflex"), q["id"]
+
+
+# --- JSS English Studies and Basic Science ---------------------------------------------
+
+written_builder = _load_script("build_assignments_ng_jss_written")
+WRITTEN = [
+    # (draft file, course slug, course title, subject name, question id prefix, strand names)
+    pytest.param("ng_jss_english.md", "ng-jss-english", "JSS English Studies", "English Studies", "ng-jss-eng-",
+                 {"Grammatical Accuracy", "Reading", "Writing", "Literature"}, id="english"),
+    pytest.param("ng_jss_basic_science.md", "ng-jss-basic-science", "JSS Basic Science", "Basic Science", "ng-jss-sci-",
+                 {"Learning About Our Environment", "You and Energy", "Science and Development"}, id="science"),
+]
+
+
+@pytest.mark.parametrize("filename,course,title,subject,prefix,strands", WRITTEN)
+def test_the_written_courses_have_six_tagged_lessons(filename, course, title, subject, prefix, strands):
+    result = lessons_in(filename)
+    assert [(c["slug"], c["title"], c["level"]) for c in result.new_courses] == [(course, title, "jhs")]
+    lessons = result.items
+    assert len(lessons) == 6
+    by_name = {}
+    for lesson in lessons:
+        body = lesson["content"]
+        assert "## Worked example" in body and "## Try it" in body and "Answer" in body.split("## Try it")[1], lesson["slug"]
+        entry = topic_index()[lesson["syllabus_topic"]]
+        assert entry["country"] == "NG" and entry["subject"]["name"] == subject, lesson["slug"]
+        by_name.setdefault(entry["strand"]["name"], set()).add(entry["strand"]["id"])
+    assert set(by_name) == strands
+    assert all(len(ids) == 1 for ids in by_name.values()), by_name
+    text = (DRAFTS_DIR / filename).read_text(encoding="utf-8")
+    for pattern, _ in BANNED:
+        assert not pattern.search(text)
+    assert "GH₵" not in text and "cedi" not in text.lower() and "In this lesson we will" not in text
+
+
+def test_committed_written_pools_match_the_generator():
+    files = written_builder.build()
+    on_disk = {p.relative_to(NG_POOLS).as_posix() for course in ("ng-jss-english", "ng-jss-basic-science")
+               for p in (NG_POOLS / course).iterdir()}
+    assert set(files) == on_disk
+    for name, content in files.items():
+        assert (NG_POOLS / name).read_bytes().decode("utf-8") == content, \
+            f"{name} is out of date: run python scripts/build_assignments_ng_jss_written.py"
+
+
+@pytest.mark.parametrize("filename,course,title,subject,prefix,strands", WRITTEN)
+def test_written_pool_rules(filename, course, title, subject, prefix, strands):
+    lesson_slugs = [lesson["slug"] for lesson in lessons_in(filename).items]
+    pools = {}
+    for path in sorted((NG_POOLS / course).glob("*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        pools[doc["lesson_slug"]] = doc
+    assert set(pools) == set(lesson_slugs)
+    seen_questions = set()
+    for slug, doc in pools.items():
+        questions = doc["questions"]
+        assert doc["course"] == course
+        assert doc["review_status"] == "pending_review" and "Not yet checked" in doc["source"]
+        assert doc["pass_mark_percent"] == 70 and doc["questions_per_attempt"] == 10
+        # At least 30 multiple choice questions per lesson (issue #116).
+        assert len(questions) >= 30, slug
+        for q in questions:
+            assert q["type"] == "mcq" and q["id"].startswith(prefix), q["id"]
+            assert q["question"] not in seen_questions, q["id"]
+            seen_questions.add(q["question"])
+            assert q["explanation"].strip() and q["difficulty"] in {"easy", "medium", "hard"}, q["id"]
+            assert len(q["options"]) == 4 and len(set(q["options"])) == 4 and 0 <= q["correct_index"] < 4, q["id"]
+            assert "GH₵" not in q["question"] + q["explanation"], q["id"]
+        assert len({q["difficulty"] for q in questions}) >= 2, slug
+
+
+def test_gravitation_templates_use_weight_equals_mass_times_g():
+    ids = sorted(t.id for t in templates.for_lesson("ng-jss-science-gravitation"))
+    assert ids == ["ng-jss-sci-gravity:gr_mass", "ng-jss-sci-gravity:gr_moon_weight", "ng-jss-sci-gravity:gr_weight"]
+    for q in _instances("ng-jss-sci-gravity:gr_weight"):
+        assert _num(re.search(r"mass of (\d+) kg", q.question).group(1)) * 10 == q.answer
+    for q in _instances("ng-jss-sci-gravity:gr_mass"):
+        assert _num(re.search(r"weighs (\d+) N", q.question).group(1)) / 10 == q.answer
+    for q in _instances("ng-jss-sci-gravity:gr_moon_weight"):
+        assert abs(_num(re.search(r"mass (\d+) kg", q.question).group(1)) * 1.6 - q.answer) < 1e-9
+    for template_id in ids:
+        assert len({q.question for q in _instances(template_id, 60)}) >= 5, template_id

@@ -1,0 +1,459 @@
+{
+  "course": "ng-jss-english",
+  "lesson_slug": "ng-jss-english-tenses-concord",
+  "lesson_title": "Tenses and concord",
+  "review_status": "pending_review",
+  "source": "Drafted by AI (Claude) to match the reading lesson. Not yet checked by a teacher.",
+  "questions_per_attempt": 10,
+  "pass_mark_percent": 70,
+  "questions": [
+    {
+      "id": "ng-jss-eng-tense-001",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Every morning, my father ___ to work at seven o'clock.'",
+      "options": [
+        "gone",
+        "goes",
+        "going",
+        "go"
+      ],
+      "correct_index": 1,
+      "explanation": "'Every morning' shows a habit, so we use the simple present tense. 'My father' is singular (he), so the verb takes -s: 'goes'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-002",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Yesterday, Chidi ___ a letter to his uncle in Port Harcourt.'",
+      "options": [
+        "has written",
+        "is writing",
+        "writes",
+        "wrote"
+      ],
+      "correct_index": 3,
+      "explanation": "'Yesterday' points to a finished time in the past, so we use the simple past tense: 'wrote'. The present perfect ('has written') is not used with a finished past time such as 'yesterday'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-003",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Look! The children ___ football in the field.'",
+      "options": [
+        "are playing",
+        "played",
+        "plays",
+        "play"
+      ],
+      "correct_index": 0,
+      "explanation": "'Look!' shows the action is happening now, so we use the present continuous: 'are playing'. 'Children' is plural, so 'are', not 'is'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-004",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'The list of names ___ on the notice board.'",
+      "options": [
+        "are",
+        "have been",
+        "is",
+        "were"
+      ],
+      "correct_index": 2,
+      "explanation": "The subject is 'the list', which is singular; 'of names' only describes it. A singular subject takes a singular verb: 'The list ... is'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-005",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Neither the teacher nor the pupils ___ in the class.'",
+      "options": [
+        "was",
+        "were",
+        "has been",
+        "is"
+      ],
+      "correct_index": 1,
+      "explanation": "With 'neither ... nor', the verb agrees with the subject nearer to it. 'The pupils' is plural, so we use 'were'.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-tense-006",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Each of the boys ___ a uniform.'",
+      "options": [
+        "were having",
+        "has",
+        "have",
+        "are having"
+      ],
+      "correct_index": 1,
+      "explanation": "'Each' is singular: it means every single one. So 'Each of the boys has a uniform'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-007",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'The number of pupils in our class ___ forty.'",
+      "options": [
+        "were",
+        "are",
+        "is",
+        "have"
+      ],
+      "correct_index": 2,
+      "explanation": "The subject is 'the number', which is singular; 'of pupils' describes it. So the verb is singular: 'The number of pupils ... is forty.' (Compare 'A number of pupils are absent', which means 'several pupils'.)",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-tense-008",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Aisha and her sister ___ to the same school.'",
+      "options": [
+        "go",
+        "is going",
+        "goes",
+        "has gone"
+      ],
+      "correct_index": 0,
+      "explanation": "Two people joined by 'and' make a plural subject, so the verb is plural: 'Aisha and her sister go'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-009",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'By the time we arrived, the bus ___.'",
+      "options": [
+        "had left",
+        "leaves",
+        "is leaving",
+        "has left"
+      ],
+      "correct_index": 0,
+      "explanation": "Two past actions: the bus left first, then we arrived. The earlier past action takes the past perfect: 'had left'.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-tense-010",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'I ___ in Kaduna since 2020.'",
+      "options": [
+        "have lived",
+        "live",
+        "lived",
+        "am living"
+      ],
+      "correct_index": 0,
+      "explanation": "'Since 2020' shows an action that started in the past and continues now. We use the present perfect: 'I have lived in Kaduna since 2020.'",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-011",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'If it rains tomorrow, we ___ indoors.'",
+      "options": [
+        "are played",
+        "played",
+        "will play",
+        "would have played"
+      ],
+      "correct_index": 2,
+      "explanation": "For a likely future condition, use the present tense after 'if' and 'will' in the main clause: 'If it rains tomorrow, we will play indoors.'",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-012",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Mathematics ___ my best subject.'",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "correct_index": 0,
+      "explanation": "'Mathematics' ends in -s but is the name of one subject, so it takes a singular verb: 'Mathematics is'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-013",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'The news from the village ___ good.'",
+      "options": [
+        "is",
+        "were",
+        "have been",
+        "are"
+      ],
+      "correct_index": 0,
+      "explanation": "'News' is an uncountable noun and takes a singular verb, even though it ends in -s.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-014",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'One of my friends ___ in Ibadan.'",
+      "options": [
+        "are living",
+        "have lived",
+        "live",
+        "lives"
+      ],
+      "correct_index": 3,
+      "explanation": "The subject is 'one', which is singular; 'of my friends' describes it. So the verb is singular: 'One of my friends lives in Ibadan.'",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-015",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'The class ___ quiet when the principal came in.'",
+      "options": [
+        "became",
+        "become",
+        "becoming",
+        "becomes"
+      ],
+      "correct_index": 0,
+      "explanation": "'When the principal came in' is in the past, so the main verb is also past: 'became'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-016",
+      "type": "mcq",
+      "question": "Which sentence is correct?",
+      "options": [
+        "She don't like rice.",
+        "She doesn't like rice.",
+        "She doesn't likes rice.",
+        "She do not likes rice."
+      ],
+      "correct_index": 1,
+      "explanation": "With 'she' we use 'does', and after 'does' or 'doesn't' the main verb has no -s: 'She doesn't like rice.'",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-017",
+      "type": "mcq",
+      "question": "Which sentence about the boys is correct?",
+      "options": [
+        "The boys has finished their work.",
+        "The boys have finished their work.",
+        "The boys have finish their work.",
+        "The boys is finished their work."
+      ],
+      "correct_index": 1,
+      "explanation": "'The boys' is plural, so we use 'have'. After 'have', use the past participle: 'finished'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-018",
+      "type": "mcq",
+      "question": "What is the past tense of 'bring'?",
+      "options": [
+        "brung",
+        "brought",
+        "bringed",
+        "brang"
+      ],
+      "correct_index": 1,
+      "explanation": "'Bring' is an irregular verb: bring, brought, brought.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-019",
+      "type": "mcq",
+      "question": "What is the past participle of 'write'?",
+      "options": [
+        "writing",
+        "writed",
+        "wrote",
+        "written"
+      ],
+      "correct_index": 3,
+      "explanation": "'Write' is irregular: write (present), wrote (past), written (past participle), as in 'I have written'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-020",
+      "type": "mcq",
+      "question": "What is the past tense of 'teach'?",
+      "options": [
+        "tought",
+        "thought",
+        "taught",
+        "teached"
+      ],
+      "correct_index": 2,
+      "explanation": "'Teach' is irregular: teach, taught, taught. 'Thought' is the past of 'think'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-021",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Ten kilometres ___ a long way to walk.'",
+      "options": [
+        "have",
+        "is",
+        "are",
+        "were"
+      ],
+      "correct_index": 1,
+      "explanation": "An amount of distance, money or time is treated as one quantity, so it takes a singular verb: 'Ten kilometres is a long way.'",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-tense-022",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'The teacher, together with her pupils, ___ visiting the museum.'",
+      "options": [
+        "is",
+        "have been",
+        "are",
+        "were"
+      ],
+      "correct_index": 0,
+      "explanation": "The subject is 'the teacher'. Words added with 'together with' or 'as well as' do not change the subject, so the verb stays singular.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-tense-023",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Everybody ___ to the end-of-term party.'",
+      "options": [
+        "have invited",
+        "are invited",
+        "were inviting",
+        "is invited"
+      ],
+      "correct_index": 3,
+      "explanation": "'Everybody' is singular, so it takes a singular verb: 'Everybody is invited'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-024",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'While Mama was cooking, the light ___ off.'",
+      "options": [
+        "goes",
+        "was gone",
+        "has gone",
+        "went"
+      ],
+      "correct_index": 3,
+      "explanation": "A longer past action ('was cooking') is interrupted by a short one in the simple past: 'the light went off'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-025",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Tomorrow at this time, we ___ for the BECE.'",
+      "options": [
+        "have written",
+        "are wrote",
+        "will be writing",
+        "wrote"
+      ],
+      "correct_index": 2,
+      "explanation": "An action in progress at a particular time in the future takes the future continuous: 'will be writing'.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-tense-026",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'The cattle ___ grazing by the river.'",
+      "options": [
+        "has",
+        "was",
+        "are",
+        "is"
+      ],
+      "correct_index": 2,
+      "explanation": "'Cattle' is a plural noun, so it takes a plural verb: 'The cattle are grazing'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-027",
+      "type": "mcq",
+      "question": "Which tense is used in 'Ifeoma has eaten her lunch'?",
+      "options": [
+        "Present continuous",
+        "Present perfect",
+        "Past perfect",
+        "Simple past"
+      ],
+      "correct_index": 1,
+      "explanation": "'Has' or 'have' + past participle ('eaten') makes the present perfect tense.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-028",
+      "type": "mcq",
+      "question": "Which tense is used in 'They were singing in the choir'?",
+      "options": [
+        "Past perfect",
+        "Simple past",
+        "Past continuous",
+        "Present continuous"
+      ],
+      "correct_index": 2,
+      "explanation": "'Was' or 'were' + the -ing form makes the past continuous tense.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-029",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Either my brother or my sisters ___ coming to fetch me.'",
+      "options": [
+        "are",
+        "is",
+        "was",
+        "has"
+      ],
+      "correct_index": 0,
+      "explanation": "With 'either ... or', the verb agrees with the nearer subject. 'My sisters' is plural, so 'are'.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ng-jss-eng-tense-030",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'The scissors ___ on the table.'",
+      "options": [
+        "has been",
+        "is",
+        "was",
+        "are"
+      ],
+      "correct_index": 3,
+      "explanation": "'Scissors' is a plural noun (like trousers and spectacles), so it takes a plural verb: 'The scissors are on the table.'",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ng-jss-eng-tense-031",
+      "type": "mcq",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "Each pupil have a textbook.",
+        "Each pupils have textbooks.",
+        "Each pupil has a textbook.",
+        "Each pupils has a textbook."
+      ],
+      "correct_index": 2,
+      "explanation": "'Each' is followed by a singular noun and a singular verb: 'Each pupil has'.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ng-jss-eng-tense-032",
+      "type": "mcq",
+      "question": "Choose the correct verb: 'Ade usually ___ his homework after supper.'",
+      "options": [
+        "doing",
+        "done",
+        "do",
+        "does"
+      ],
+      "correct_index": 3,
+      "explanation": "'Usually' shows a habit, so use the simple present. 'Ade' is he, so the verb takes -es: 'does'.",
+      "difficulty": "easy"
+    }
+  ]
+}
