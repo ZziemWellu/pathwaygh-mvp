@@ -6,9 +6,13 @@ from typing import Optional
 
 STUDENT_LEVELS = ("primary", "jhs", "shs")
 
+# Nigeria and Sierra Leone call the same classes JSS and SSS (Junior and
+# Senior Secondary School); they're stored under the same levels.
+_OTHER_NAMES = {"jss": "jhs", "sss": "shs"}
+
 
 def level_from_grade(grade: Optional[str]) -> Optional[str]:
-    """'JHS 2' -> 'jhs', 'Primary 4' -> 'primary', 'University' -> 'university'.
+    """'JHS 2' -> 'jhs', 'JSS 2' -> 'jhs', 'Primary 4' -> 'primary', 'University' -> 'university'.
     Grade is the profile's free-text field (the Profile form offers exactly
     these values), so match on the prefix rather than the exact string."""
     if not grade:
@@ -16,6 +20,9 @@ def level_from_grade(grade: Optional[str]) -> Optional[str]:
     g = grade.strip().lower()
     for level in STUDENT_LEVELS:
         if g.startswith(level):
+            return level
+    for name, level in _OTHER_NAMES.items():
+        if g.startswith(name):
             return level
     return "university" if g.startswith("univ") else None
 

@@ -174,6 +174,9 @@ def test_country_cannot_be_changed_through_the_profile(client):
 
 def test_level_helpers():
     assert level_from_grade("Primary 4") == "primary"
+    # Nigeria and Sierra Leone: JSS and SSS are the same levels as JHS and SHS.
+    assert level_from_grade("JSS 2") == "jhs"
+    assert level_from_grade("sss 3") == "shs"
     assert level_from_grade("University") == "university"
     assert can_move_to_level(None, "primary")
     assert can_move_to_level("primary", "shs")
