@@ -523,6 +523,25 @@ def _pupil_for_staff(db: Session, staff: User, student_id: int) -> User:
     return student
 
 
+def _stuck_out(lesson, lessons, states) -> dict:
+    """A lesson the pupil is stuck on, with the lesson after it. Once a teacher
+    has opened that next lesson the pupil has been helped: Class progress shows
+    who opened it instead of another Unlock button, and the stuck counts leave
+    them out."""
+    index = lessons.index(lesson)
+    following = lessons[index + 1] if index + 1 < len(lessons) else None
+    helped = bool(following and states[following.id].open)
+    return {
+        "id": lesson.slug,
+        "title": lesson.title,
+        "failed_attempts": states[lesson.id].failed_attempts,
+        "next": {"id": following.slug, "title": following.title, "open": states[following.id].open, "unlock": states[following.id].unlock}
+        if following
+        else None,
+        "helped": helped,
+    }
+
+
 def _course_progress(course, lessons, states) -> dict:
     open_lessons = [lesson for lesson in lessons if states[lesson.id].open]
     furthest = open_lessons[-1] if open_lessons else None
@@ -534,11 +553,7 @@ def _course_progress(course, lessons, states) -> dict:
         **gating.pass_counts(lessons, states),
         "furthest_lesson": {"id": furthest.slug, "title": furthest.title, "number": lessons.index(furthest) + 1} if furthest else None,
         "next_locked": {"id": first_locked.slug, "title": first_locked.title} if first_locked else None,
-        "stuck": [
-            {"id": lesson.slug, "title": lesson.title, "failed_attempts": states[lesson.id].failed_attempts}
-            for lesson in lessons
-            if states[lesson.id].stuck
-        ],
+        "stuck": [_stuck_out(lesson, lessons, states) for lesson in lessons if states[lesson.id].stuck],
         "lessons": [{"id": lesson.slug, "title": lesson.title, **states[lesson.id].out()} for lesson in lessons],
     }
 
@@ -586,7 +601,8 @@ def _class_rows(db: Session, school_id: int, viewer: Optional[User] = None):
                 "id": pupil.id,
                 "full_name": pupil.full_name,
                 "grade": pupil.grade,
-                "stuck_count": sum(len(c["stuck"]) for c in courses_out),
+                # Pupils a teacher has already helped (next lesson unlocked) aren't counted.
+                "stuck_count": sum(1 for c in courses_out for item in c["stuck"] if not item["helped"]),
                 "last_active": _last_active(data[pupil.id]),
                 "courses": courses_out,
             }
@@ -782,6 +798,16 @@ def unlock_lesson(
     first_locked = next(item for item in lessons if states[item.id].status == gating.LOCKED)
     if first_locked.id != lesson.id:
         raise HTTPException(status_code=400, detail=f"Unlock the next lesson first: {first_locked.title}")
+    # One unlock at a time: a lesson opened by an unlock has to be passed
+    # before the one after it can be unlocked, so a pupil is never moved on
+    # two lessons without passing either.
+    index = lessons.index(lesson)
+    before = lessons[index - 1] if index > 0 else None
+    if before is not None and states[before.id].status == gating.UNLOCKED:
+        raise HTTPException(
+            status_code=400,
+            detail=f"{before.title} was unlocked for this pupil and isn't passed yet. They need to pass it before another lesson is unlocked.",
+        )
     unlock = LessonUnlock(user_id=student.id, lesson_id=lesson.id, unlocked_by_id=current_user.id, reason=request.reason.strip())
     db.add(unlock)
     db.commit()
